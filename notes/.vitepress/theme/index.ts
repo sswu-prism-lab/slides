@@ -5,6 +5,15 @@ import PyRunner from './PyRunner.vue'
 import CppRunner from './CppRunner.vue'
 import PdfButton from './PdfButton.vue'
 import './custom.css'
+// W13 interactive notes: playground components (animations with adjustable settings).
+import './playground/playground.css'
+import MlpFlow from './playground/MlpFlow.vue'
+import Conv1dPlay from './playground/Conv1dPlay.vue'
+import Window2dPlay from './playground/Window2dPlay.vue'
+import CompGraphPlay from './playground/CompGraphPlay.vue'
+import BackpropPlay from './playground/BackpropPlay.vue'
+import GdPlay from './playground/GdPlay.vue'
+import SoftmaxPlay from './playground/SoftmaxPlay.vue'
 
 export default {
   extends: DefaultTheme,
@@ -20,5 +29,13 @@ export default {
     app.component('PyRunner', PyRunner)
     // C++ 실습 러너 (원격 컴파일 API, 자료구조 노트용).
     app.component('CppRunner', CppRunner)
+    // 인터랙티브 Playground (인공지능수학 W13 · 신경망의 데이터 흐름).
+    app.component('MlpFlow', MlpFlow)
+    app.component('Conv1dPlay', Conv1dPlay)
+    app.component('Window2dPlay', Window2dPlay)
+    app.component('CompGraphPlay', CompGraphPlay)
+    app.component('BackpropPlay', BackpropPlay)
+    app.component('GdPlay', GdPlay)
+    app.component('SoftmaxPlay', SoftmaxPlay)
   },
 } satisfies Theme
