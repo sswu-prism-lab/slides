@@ -108,8 +108,8 @@ const mathLines = computed(() => {
           <line
             v-for="(w, i) in row" :key="i"
             :x1="LX[0] + 24" :y1="Y0[i]" :x2="LX[1] - 24" :y2="Y1[j]"
-            :stroke="edgeColor(w)" :stroke-width="edgeWidth(w)"
-            :class="{ flow: step === 1 }" :opacity="step === 1 ? 1 : 0.35"
+            :class="{ flow: step === 1 }"
+            :style="{ stroke: edgeColor(w), strokeWidth: edgeWidth(w), opacity: step === 1 ? 1 : 0.35 }"
           />
         </template>
         <!-- layer 2 edges -->
@@ -117,8 +117,8 @@ const mathLines = computed(() => {
           <line
             v-for="(w, j) in row" :key="j"
             :x1="LX[1] + 24" :y1="Y1[j]" :x2="LX[2] - 24" :y2="Y2[k]"
-            :stroke="edgeColor(w)" :stroke-width="edgeWidth(w)"
-            :class="{ flow: step === 3 }" :opacity="step === 3 ? 1 : 0.35"
+            :class="{ flow: step === 3 }"
+            :style="{ stroke: edgeColor(w), strokeWidth: edgeWidth(w), opacity: step === 3 ? 1 : 0.35 }"
           />
         </template>
 
