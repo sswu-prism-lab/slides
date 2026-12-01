@@ -78,19 +78,19 @@ const mathLines = computed(() => {
 
         <!-- operator nodes -->
         <circle cx="240" cy="110" r="26" class="opnode" :class="{ on: step === 1 || step === 5 }" />
-        <text x="240" y="117" text-anchor="middle" font-size="20">+</text>
+        <text x="240" y="117" text-anchor="middle" style="font-size: 20px">+</text>
         <circle cx="420" cy="180" r="26" class="opnode" :class="{ on: step === 2 || step === 4 }" />
-        <text x="420" y="187" text-anchor="middle" font-size="20">×</text>
+        <text x="420" y="187" text-anchor="middle" style="font-size: 20px">×</text>
 
         <!-- variable names -->
-        <text x="54" y="58" text-anchor="end" font-size="15" font-weight="700">x</text>
-        <text x="54" y="157" text-anchor="end" font-size="15" font-weight="700">y</text>
-        <text x="54" y="245" text-anchor="end" font-size="15" font-weight="700">z</text>
-        <text x="548" y="185" font-size="15" font-weight="700">f</text>
-        <text x="322" y="126" font-size="13" font-weight="700">q</text>
+        <text x="54" y="58" text-anchor="end" style="font-size: 15px" font-weight="700">x</text>
+        <text x="54" y="157" text-anchor="end" style="font-size: 15px" font-weight="700">y</text>
+        <text x="54" y="245" text-anchor="end" style="font-size: 15px" font-weight="700">z</text>
+        <text x="548" y="185" style="font-size: 15px" font-weight="700">f</text>
+        <text x="322" y="126" style="font-size: 13px" font-weight="700">q</text>
 
         <!-- forward values (above the edges) -->
-        <g class="fval" font-size="13">
+        <g class="fval" style="font-size: 13px">
           <text x="130" y="62">{{ num(v.x) }}</text>
           <text x="130" y="128">{{ num(v.y) }}</text>
           <text x="200" y="213">{{ num(v.z) }}</text>
@@ -98,7 +98,7 @@ const mathLines = computed(() => {
           <text v-if="step >= 2" x="470" y="170">{{ num(f) }}</text>
         </g>
         <!-- gradients (below the edges) -->
-        <g class="gval" font-size="13">
+        <g class="gval" style="font-size: 13px">
           <text v-if="step >= 3" x="470" y="202">1</text>
           <text v-if="step >= 4" x="300" y="158">{{ num(v.z) }}</text>
           <text v-if="step >= 4" x="230" y="238">{{ num(q) }}</text>
@@ -106,7 +106,7 @@ const mathLines = computed(() => {
           <text v-if="step >= 5" x="150" y="156">{{ num(v.z) }}</text>
         </g>
 
-        <g font-size="11">
+        <g style="font-size: 11px">
           <rect x="430" y="18" width="12" height="12" class="lg-f" /><text x="448" y="28">{{ t('순전파 값', 'forward value') }}</text>
           <rect x="430" y="38" width="12" height="12" class="lg-g" /><text x="448" y="48">{{ t('역전파 기울기 ∂f/∂(·)', 'backward gradient ∂f/∂(·)') }}</text>
         </g>

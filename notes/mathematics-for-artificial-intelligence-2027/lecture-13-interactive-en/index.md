@@ -1,6 +1,6 @@
 # W13 · Data Flow in Neural Networks
 
-> 🌐 [한국어판](../lecture-13-interactive/)
+> 🌐 [한국어판](../lecture-13-interactive/) · 🖥️ [Slide version](https://sswu-prism-lab.github.io/slides/mathematics-for-artificial-intelligence-2027/lecture-13-interactive/)
 
 This week traces **what computations a vector or tensor goes through** as it passes layer by layer through a neural network, and **how the network learns** by following those computations backwards. Linear algebra (weeks 9–10), differentiation (week 11) and matrix calculus (week 12) all meet in this one topic.
 

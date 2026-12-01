@@ -76,8 +76,8 @@ def sigmoid(x): return 1.0 / (1.0 + np.exp(-x))
 
 x0, x1, y = 1.0, 2.0, 1.0
 
-def loss_and_grad(p):
-    w = p[:6]; b = p[6:]
+def loss_and_grad(theta):
+    w = theta[:6]; b = theta[6:]
     # forward pass
     a0 = sigmoid(w[0]*x0 + w[2]*x1 + b[0])
     a1 = sigmoid(w[1]*x0 + w[3]*x1 + b[1])
@@ -90,23 +90,23 @@ def loss_and_grad(p):
     g = np.array([dz0*x0, dz1*x0, dz0*x1, dz1*x1, d2*a0, d2*a1, dz0, dz1, d2])
     return L, g
 
-p0 = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.1, -0.2, 0.05])
+theta0 = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.1, -0.2, 0.05])
 
 # (1) six updates with learning rate 0.5
-p = p0.copy()
+theta = theta0.copy()
 for step in range(6):
-    L, g = loss_and_grad(p)
+    L, g = loss_and_grad(theta)
     print(f"loss after {step} updates = {L:.6f}")
-    p = p - 0.5 * g                    # update: move against the gradient
+    theta = theta - 0.5 * g                    # update: move against the gradient
 
 # (2) effect of the learning rate (loss after 20 updates)
 print()
 for eta in [0.01, 0.5, 3.0]:
-    p = p0.copy()
+    theta = theta0.copy()
     for _ in range(20):
-        L, g = loss_and_grad(p)
-        p = p - eta * g
-    print(f"eta = {eta:>4} : loss after 20 updates = {loss_and_grad(p)[0]:.6f}")
+        L, g = loss_and_grad(theta)
+        theta = theta - eta * g
+    print(f"eta = {eta:>4} : loss after 20 updates = {loss_and_grad(theta)[0]:.6f}")
 ```
 
 </PyRunner>

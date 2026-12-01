@@ -76,8 +76,8 @@ def sigmoid(x): return 1.0 / (1.0 + np.exp(-x))
 
 x0, x1, y = 1.0, 2.0, 1.0
 
-def loss_and_grad(p):
-    w = p[:6]; b = p[6:]
+def loss_and_grad(theta):
+    w = theta[:6]; b = theta[6:]
     # 순전파
     a0 = sigmoid(w[0]*x0 + w[2]*x1 + b[0])
     a1 = sigmoid(w[1]*x0 + w[3]*x1 + b[1])
@@ -90,23 +90,23 @@ def loss_and_grad(p):
     g = np.array([dz0*x0, dz1*x0, dz0*x1, dz1*x1, d2*a0, d2*a1, dz0, dz1, d2])
     return L, g
 
-p0 = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.1, -0.2, 0.05])
+theta0 = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.1, -0.2, 0.05])
 
 # (1) 학습률 0.5 로 6번 갱신
-p = p0.copy()
+theta = theta0.copy()
 for step in range(6):
-    L, g = loss_and_grad(p)
+    L, g = loss_and_grad(theta)
     print(f"갱신 {step}회 후 손실 = {L:.6f}")
-    p = p - 0.5 * g                    # 갱신: 기울기의 반대 방향으로
+    theta = theta - 0.5 * g                    # 갱신: 기울기의 반대 방향으로
 
 # (2) 학습률에 따른 차이 (20번 갱신 후의 손실)
 print()
 for eta in [0.01, 0.5, 3.0]:
-    p = p0.copy()
+    theta = theta0.copy()
     for _ in range(20):
-        L, g = loss_and_grad(p)
-        p = p - eta * g
-    print(f"eta = {eta:>4} : 20회 갱신 후 손실 = {loss_and_grad(p)[0]:.6f}")
+        L, g = loss_and_grad(theta)
+        theta = theta - eta * g
+    print(f"eta = {eta:>4} : 20회 갱신 후 손실 = {loss_and_grad(theta)[0]:.6f}")
 ```
 
 </PyRunner>

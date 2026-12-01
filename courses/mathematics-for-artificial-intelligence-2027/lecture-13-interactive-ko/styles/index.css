@@ -1,0 +1,280 @@
+/* Shared styles for the interactive playground components (W13 interactive notes). */
+.pg {
+  --pg-pos: #c2553f;      /* positive / forward */
+  --pg-neg: #3172b7;      /* negative */
+  --pg-grad: #b7791f;     /* gradients / backward */
+  --pg-accent: #4ba08f;   /* active highlight (same green as the Run button) */
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  padding: 14px 16px 12px;
+  margin: 18px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dark .pg {
+  --pg-pos: #e58b78;
+  --pg-neg: #7fb0e6;
+  --pg-grad: #e0b25a;
+  --pg-accent: #6fc7b5;
+}
+.pg-title {
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pg-title::before {
+  content: 'PLAYGROUND';
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--vp-c-brand-1);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0;
+}
+.pg-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.pg-controls input[type='range'] {
+  width: 110px;
+  accent-color: var(--vp-c-brand-1);
+}
+.pg-controls input[type='text'],
+.pg-controls input[type='number'],
+.pg-controls select {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  padding: 2px 6px;
+  font: inherit;
+}
+.pg-controls input[type='text'] {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+}
+.pg-btn {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pg-btn:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.pg-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pg-btn.primary {
+  background: #4ba08f;
+  border-color: #4ba08f;
+  color: #fff;
+}
+.pg-btn.primary:hover:not(:disabled) {
+  color: #fff;
+  filter: brightness(1.08);
+}
+.pg-val {
+  font-family: var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+  display: inline-block;
+}
+.pg-math {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0 4px;
+  min-height: 2.6em;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.pg-note {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.pg-scroll {
+  overflow-x: auto;
+}
+.pg svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.pg svg text {
+  fill: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+}
+/* number cells used by the convolution / pooling grids */
+.pg-cell {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  border-radius: 5px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  transition: background 0.15s, border-color 0.15s;
+}
+.pg-cell.pad {
+  border-style: dashed;
+  color: var(--vp-c-text-3);
+}
+.pg-cell.win {
+  border: 2px solid var(--pg-accent);
+  background: color-mix(in srgb, var(--pg-accent) 22%, var(--vp-c-bg));
+}
+.pg-cell.cur {
+  border: 2px solid var(--pg-grad);
+  font-weight: 700;
+}
+.pg-cell.empty {
+  color: transparent;
+}
+.pg-cell.editable {
+  cursor: pointer;
+}
+.pg-grid {
+  display: grid;
+  gap: 3px;
+  width: max-content;
+}
+.pg-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+  margin-bottom: 4px;
+}
+
+/* ===== Slidev deck adaptations (interactive lecture 13) ===== */
+/* The playground components were written for the VitePress notes site and read its
+   colour variables; define the same variables here for light and dark mode. */
+:root {
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-soft: #f6f6f7;
+  --vp-c-divider: #e2e2e3;
+  --vp-c-text-1: #3c3c43;
+  --vp-c-text-2: #67676c;
+  --vp-c-text-3: #929295;
+  --vp-c-brand-1: #4a7294;
+  --vp-font-family-mono: ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+.dark {
+  --vp-c-bg: #1b1b1f;
+  --vp-c-bg-soft: #202127;
+  --vp-c-divider: #2e2e32;
+  --vp-c-text-1: #dfdfd6;
+  --vp-c-text-2: #98989f;
+  --vp-c-text-3: #6a6a71;
+  --vp-c-brand-1: #8fb3d3;
+}
+
+/* On a slide the playground is laid out in two columns: the picture on the left,
+   controls and the running computation on the right, so that it fits a 16:9 canvas. */
+.slidev-layout .pg {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 16px;
+  align-content: start;
+}
+.slidev-layout .pg > * {
+  grid-column: 2;
+}
+.slidev-layout .pg > .pg-scroll {
+  grid-column: 1;
+  grid-row: 1 / span 12;
+  align-self: start;
+  max-width: 560px;
+}
+.slidev-layout .pg .pg-title { margin-bottom: 4px; }
+.slidev-layout .pg .pg-controls { margin: 4px 0; gap: 4px 10px; }
+.slidev-layout .pg .pg-controls input[type='range'] { width: 86px; }
+.slidev-layout .pg .pg-math { font-size: 11px; padding: 6px 8px; margin: 4px 0 2px; min-height: 0; }
+.slidev-layout .pg .pg-note { font-size: 11px; margin-top: 2px; }
+.slidev-layout .pg .pg-cell { width: 31px; height: 31px; font-size: 11.5px; }
+.slidev-layout .pg p { margin: 0; }
+.slidev-layout .pg button,
+.slidev-layout .pg select,
+.slidev-layout .pg input { font-size: 12px; }
+
+/* English glosses, as on the notes site */
+.gloss {
+  font-size: 0.7em;
+  vertical-align: super;
+  color: #6b74b3;
+  margin-left: 1px;
+}
+
+/* Exercise / solution / table slides: compact text so that worked solutions fit one slide */
+.slidev-layout .ex {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.slidev-layout .ex.sol {
+  font-size: 0.98rem;
+}
+.slidev-layout .ex.dense {
+  font-size: 0.84rem;
+}
+.slidev-layout .ex p { margin: 0.35em 0; }
+.slidev-layout .ex ul,
+.slidev-layout .ex ol {
+  padding-left: 1.5em;
+  margin: 0.2em 0;
+}
+.slidev-layout .ex ol { list-style: decimal; }
+.slidev-layout .ex ol > li { margin: 0.3em 0; padding: 0; }
+.slidev-layout .ex ul > li { margin: 0.25em 0; line-height: 1.5; }
+.slidev-layout .ex ul > li::before { left: -1.2em; font-size: 0.7em; top: 0.25em; }
+.slidev-layout .ex ul ul > li,
+.slidev-layout .ex ol ul > li { left: 0; font-size: 1em; }
+.slidev-layout .ex .katex-display { margin: 0.25em 0; }
+.slidev-layout .ex table { font-size: 0.95em; margin: 0.3em 0; }
+.slidev-layout .ex table th,
+.slidev-layout .ex table td { padding: 0.18em 0.7em; }
+.slidev-layout table { font-size: 0.85em; }
+.slidev-layout table th,
+.slidev-layout table td { padding: 0.25em 0.8em; }
+
+/* Gradient-descent playground: the step table is wide, so it runs under the plot. */
+.slidev-layout .pg-gd > .pg-scroll { grid-row: 1 / span 4; }
+.slidev-layout .pg-gd > .pg-math,
+.slidev-layout .pg-gd > .pg-math ~ .pg-note { grid-column: 1 / -1; }
+
+/* Backpropagation playground: drop the closing help line so the last stage fits the slide. */
+.slidev-layout .pg-bp > .pg-note:last-child { display: none; }
+.slidev-layout .ex ol ul > li { margin: 0.4em 0; }
