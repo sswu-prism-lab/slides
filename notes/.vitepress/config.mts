@@ -235,6 +235,28 @@ export default defineConfig({
           ],
         },
         {
+          text: 'W13 · 신경망의 데이터 흐름 (인터랙티브)',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive/' },
+            { text: '1. 퍼셉트론의 데이터 흐름', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive/perceptron' },
+            { text: '2. 합성곱 신경망의 데이터 흐름', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive/convolution' },
+            { text: '3. 역전파', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive/backpropagation' },
+            { text: '4. 경사하강법과 학습', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive/training' },
+          ],
+        },
+        {
+          text: 'W13 · Data Flow in Neural Networks (Interactive, EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive-en/' },
+            { text: '1. Data flow in a perceptron', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive-en/perceptron' },
+            { text: '2. Data flow in a CNN', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive-en/convolution' },
+            { text: '3. Backpropagation', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive-en/backpropagation' },
+            { text: '4. Gradient descent and training', link: '/mathematics-for-artificial-intelligence-2027/lecture-13-interactive-en/training' },
+          ],
+        },
+        {
           text: 'W14 · 기말고사 요약',
           collapsed: true,
           items: [
