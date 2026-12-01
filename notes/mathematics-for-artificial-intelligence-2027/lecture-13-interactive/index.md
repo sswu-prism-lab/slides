@@ -1,6 +1,6 @@
 # W13 · 신경망의 데이터 흐름
 
-> 🌐 [English version](../lecture-13-interactive-en/)
+> 🌐 [English version](../lecture-13-interactive-en/) · 🖥️ [슬라이드 버전](https://sswu-prism-lab.github.io/slides/mathematics-for-artificial-intelligence-2027/lecture-13-interactive-ko/)
 
 신경망에 들어간 벡터나 텐서가 층을 하나씩 지나며 **어떤 계산을 거쳐 출력이 되는지**, 그리고 그 계산을 **거꾸로 따라가며 어떻게 학습하는지**를 추적하는 주차입니다. 지금까지 배운 선형대수(9–10주차), 미분(11주차), 행렬 미분(12주차)이 모두 이 한 주제에서 만납니다.
 

@@ -157,7 +157,7 @@ const spark = computed(() => {
 </script>
 
 <template>
-  <div class="pg">
+  <div class="pg pg-bp">
     <div class="pg-title">{{ t('2-2-1 신경망의 순전파 · 역전파 · 갱신', 'Forward, backward and update on the 2-2-1 network') }}</div>
 
     <div class="pg-controls">
@@ -180,30 +180,30 @@ const spark = computed(() => {
             :x1="P[e.from][0] + 26" :y1="P[e.from][1]" :x2="P[e.to][0] - 26" :y2="P[e.to][1]"
             class="edge" :class="edgeState(e.i)"
           />
-          <text :x="e.lx" :y="e.ly" text-anchor="middle" font-size="11" class="halo">w{{ e.i }}={{ fmt(w[e.i], 3) }}</text>
-          <text v-if="wKnown(e.i)" :x="e.lx" :y="e.ly + 13" text-anchor="middle" font-size="11" class="grad halo">∂={{ fmt(G.gw[e.i], 4) }}</text>
+          <text :x="e.lx" :y="e.ly" text-anchor="middle" style="font-size: 11px" class="halo">w{{ e.i }}={{ fmt(w[e.i], 3) }}</text>
+          <text v-if="wKnown(e.i)" :x="e.lx" :y="e.ly + 13" text-anchor="middle" style="font-size: 11px" class="grad halo">∂={{ fmt(G.gw[e.i], 4) }}</text>
         </g>
 
         <g v-for="n in (['x0', 'x1'] as const)" :key="n">
           <circle :cx="P[n][0]" :cy="P[n][1]" r="26" class="node" :class="{ on: step === 0 }" />
-          <text :x="P[n][0]" :y="P[n][1] + 4" text-anchor="middle" font-size="12">{{ fmt(inp[n], 2) }}</text>
-          <text :x="P[n][0]" :y="P[n][1] - 32" text-anchor="middle" font-size="11">{{ n === 'x0' ? 'x₀' : 'x₁' }}</text>
+          <text :x="P[n][0]" :y="P[n][1] + 4" text-anchor="middle" style="font-size: 12px">{{ fmt(inp[n], 2) }}</text>
+          <text :x="P[n][0]" :y="P[n][1] - 32" text-anchor="middle" style="font-size: 11px">{{ n === 'x0' ? 'x₀' : 'x₁' }}</text>
         </g>
         <g v-for="(n, j) in (['a0', 'a1'] as const)" :key="n">
           <circle :cx="P[n][0]" :cy="P[n][1]" r="26" class="node" :class="{ on: nodeOn(n) }" />
-          <text v-if="step >= j + 1" :x="P[n][0]" :y="P[n][1] + 4" text-anchor="middle" font-size="12">{{ fmt(F[n], 3) }}</text>
-          <text :x="P[n][0]" :y="P[n][1] - 32" text-anchor="middle" font-size="11">{{ j ? 'a₁ = σ(z₁)' : 'a₀ = σ(z₀)' }}</text>
-          <text :x="P[n][0]" :y="P[n][1] + 42" text-anchor="middle" font-size="11">b{{ j }}={{ fmt(b[j], 3) }}</text>
-          <text v-if="bKnown(j)" :x="P[n][0]" :y="P[n][1] + 55" text-anchor="middle" font-size="11" class="grad">∂={{ fmt(G.gb[j], 4) }}</text>
+          <text v-if="step >= j + 1" :x="P[n][0]" :y="P[n][1] + 4" text-anchor="middle" style="font-size: 12px">{{ fmt(F[n], 3) }}</text>
+          <text :x="P[n][0]" :y="P[n][1] - 32" text-anchor="middle" style="font-size: 11px">{{ j ? 'a₁ = σ(z₁)' : 'a₀ = σ(z₀)' }}</text>
+          <text :x="P[n][0]" :y="P[n][1] + 42" text-anchor="middle" style="font-size: 11px">b{{ j }}={{ fmt(b[j], 3) }}</text>
+          <text v-if="bKnown(j)" :x="P[n][0]" :y="P[n][1] + 55" text-anchor="middle" style="font-size: 11px" class="grad">∂={{ fmt(G.gb[j], 4) }}</text>
         </g>
         <g>
           <circle :cx="P.a2[0]" :cy="P.a2[1]" r="26" class="node" :class="{ on: nodeOn('a2') }" />
-          <text v-if="step >= 3" :x="P.a2[0]" :y="P.a2[1] + 4" text-anchor="middle" font-size="12">{{ fmt(F.a2, 3) }}</text>
-          <text :x="P.a2[0]" :y="P.a2[1] - 32" text-anchor="middle" font-size="11">a₂</text>
-          <text :x="P.a2[0]" :y="P.a2[1] + 42" text-anchor="middle" font-size="11">b2={{ fmt(b[2], 3) }}</text>
-          <text v-if="bKnown(2)" :x="P.a2[0]" :y="P.a2[1] + 55" text-anchor="middle" font-size="11" class="grad">∂={{ fmt(G.gb[2], 4) }}</text>
-          <text v-if="step >= 4" :x="P.a2[0] + 36" :y="P.a2[1] - 4" font-size="12" font-weight="700">L =</text>
-          <text v-if="step >= 4" :x="P.a2[0] + 36" :y="P.a2[1] + 12" font-size="12" font-weight="700">{{ fmt(F.L, 5) }}</text>
+          <text v-if="step >= 3" :x="P.a2[0]" :y="P.a2[1] + 4" text-anchor="middle" style="font-size: 12px">{{ fmt(F.a2, 3) }}</text>
+          <text :x="P.a2[0]" :y="P.a2[1] - 32" text-anchor="middle" style="font-size: 11px">a₂</text>
+          <text :x="P.a2[0]" :y="P.a2[1] + 42" text-anchor="middle" style="font-size: 11px">b2={{ fmt(b[2], 3) }}</text>
+          <text v-if="bKnown(2)" :x="P.a2[0]" :y="P.a2[1] + 55" text-anchor="middle" style="font-size: 11px" class="grad">∂={{ fmt(G.gb[2], 4) }}</text>
+          <text v-if="step >= 4" :x="P.a2[0] + 36" :y="P.a2[1] - 4" style="font-size: 12px" font-weight="700">L =</text>
+          <text v-if="step >= 4" :x="P.a2[0] + 36" :y="P.a2[1] + 12" style="font-size: 12px" font-weight="700">{{ fmt(F.L, 5) }}</text>
         </g>
       </svg>
     </div>

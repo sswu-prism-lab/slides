@@ -67,7 +67,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <div class="pg">
+  <div class="pg pg-gd">
     <div class="pg-title">{{ t('경사하강법과 학습률', 'Gradient descent and the learning rate') }}</div>
 
     <div class="pg-controls">
@@ -100,10 +100,10 @@ const rows = computed(() => {
         <line :x1="ML" :y1="MT" :x2="ML" :y2="H - MB" class="axis" />
         <g v-for="x in xticks" :key="x">
           <line :x1="sx(x)" :y1="H - MB" :x2="sx(x)" :y2="H - MB + 4" class="axis" />
-          <text :x="sx(x)" :y="H - 6" text-anchor="middle" font-size="11">{{ x }}</text>
+          <text :x="sx(x)" :y="H - 6" text-anchor="middle" style="font-size: 11px">{{ x }}</text>
         </g>
-        <text :x="W - MR" :y="H - MB - 6" text-anchor="end" font-size="11">w</text>
-        <text :x="ML + 6" :y="MT + 12" font-size="11">f(w)</text>
+        <text :x="W - MR" :y="H - MB - 6" text-anchor="end" style="font-size: 11px">w</text>
+        <text :x="ML + 6" :y="MT + 12" style="font-size: 11px">f(w)</text>
         <g clip-path="url(#gd-clip)">
           <polyline :points="curve" class="curve" />
           <polyline :points="path" class="path" />

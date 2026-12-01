@@ -125,27 +125,27 @@ const mathLines = computed(() => {
         <!-- input nodes -->
         <g v-for="(y, i) in Y0" :key="'n0' + i">
           <circle :cx="LX[0]" :cy="y" r="24" class="node" :class="{ on: step === 0 }" />
-          <text :x="LX[0]" :y="y + 4" text-anchor="middle" font-size="12">{{ fmt(x[i], 2) }}</text>
-          <text :x="LX[0] - 34" :y="y + 4" text-anchor="end" font-size="11">x{{ i }}</text>
+          <text :x="LX[0]" :y="y + 4" text-anchor="middle" style="font-size: 12px">{{ fmt(x[i], 2) }}</text>
+          <text :x="LX[0] - 34" :y="y + 4" text-anchor="end" style="font-size: 11px">x{{ i }}</text>
         </g>
         <!-- hidden nodes -->
         <g v-for="(y, j) in Y1" :key="'n1' + j">
           <circle :cx="LX[1]" :cy="y" r="24" class="node" :class="{ on: step === 1 || step === 2, done: step > 2 }" />
-          <text :x="LX[1]" :y="y + 4" text-anchor="middle" font-size="12">{{ hiddenText(j) }}</text>
-          <text v-if="step >= 1" :x="LX[1]" :y="y - 29" text-anchor="middle" font-size="10">{{ step === 1 ? 'z₁' : 'a₁' }}[{{ j }}]</text>
+          <text :x="LX[1]" :y="y + 4" text-anchor="middle" style="font-size: 12px">{{ hiddenText(j) }}</text>
+          <text v-if="step >= 1" :x="LX[1]" :y="y - 29" text-anchor="middle" style="font-size: 10px">{{ step === 1 ? 'z₁' : 'a₁' }}[{{ j }}]</text>
         </g>
         <!-- output nodes -->
         <g v-for="(y, k) in Y2" :key="'n2' + k">
           <circle :cx="LX[2]" :cy="y" r="24" class="node" :class="{ on: step >= 3 }" />
-          <text :x="LX[2]" :y="y + 4" text-anchor="middle" font-size="12">{{ outText(k) }}</text>
-          <text v-if="step >= 3" :x="LX[2]" :y="y - 29" text-anchor="middle" font-size="10">{{ step === 3 ? 'z₂' : 'a₂' }}[{{ k }}]</text>
+          <text :x="LX[2]" :y="y + 4" text-anchor="middle" style="font-size: 12px">{{ outText(k) }}</text>
+          <text v-if="step >= 3" :x="LX[2]" :y="y - 29" text-anchor="middle" style="font-size: 10px">{{ step === 3 ? 'z₂' : 'a₂' }}[{{ k }}]</text>
         </g>
 
-        <text :x="LX[0]" y="272" text-anchor="middle" font-size="11">{{ t('입력층', 'input') }}</text>
-        <text :x="LX[1]" y="272" text-anchor="middle" font-size="11">{{ t('은닉층', 'hidden') }}</text>
-        <text :x="LX[2]" y="272" text-anchor="middle" font-size="11">{{ t('출력층', 'output') }}</text>
-        <text :x="(LX[0] + LX[1]) / 2" y="14" text-anchor="middle" font-size="11">W₁ (3×2), b₁</text>
-        <text :x="(LX[1] + LX[2]) / 2" y="14" text-anchor="middle" font-size="11">W₂ (2×3), b₂</text>
+        <text :x="LX[0]" y="272" text-anchor="middle" style="font-size: 11px">{{ t('입력층', 'input') }}</text>
+        <text :x="LX[1]" y="272" text-anchor="middle" style="font-size: 11px">{{ t('은닉층', 'hidden') }}</text>
+        <text :x="LX[2]" y="272" text-anchor="middle" style="font-size: 11px">{{ t('출력층', 'output') }}</text>
+        <text :x="(LX[0] + LX[1]) / 2" y="14" text-anchor="middle" style="font-size: 11px">W₁ (3×2), b₁</text>
+        <text :x="(LX[1] + LX[2]) / 2" y="14" text-anchor="middle" style="font-size: 11px">W₂ (2×3), b₂</text>
       </svg>
     </div>
 

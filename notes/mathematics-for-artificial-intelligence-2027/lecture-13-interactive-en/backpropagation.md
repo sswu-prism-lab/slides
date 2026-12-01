@@ -247,19 +247,19 @@ def sigmoid(x): return 1.0 / (1.0 + np.exp(-x))
 
 x0, x1, y = 1.0, 2.0, 1.0
 
-def forward(p):
-    """p = [w0..w5, b0, b1, b2] -> intermediate values and the loss"""
-    w, b = p[:6], p[6:]
+def forward(theta):
+    """theta = [w0..w5, b0, b1, b2] -> intermediate values and the loss"""
+    w, b = theta[:6], theta[6:]
     a0 = sigmoid(w[0]*x0 + w[2]*x1 + b[0])
     a1 = sigmoid(w[1]*x0 + w[3]*x1 + b[1])
     a2 = w[4]*a0 + w[5]*a1 + b[2]
     L = 0.5 * (y - a2)**2
     return a0, a1, a2, L
 
-def backward(p):
+def backward(theta):
     """backpropagation: gradients of all nine parameters"""
-    w = p[:6]
-    a0, a1, a2, _ = forward(p)
+    w = theta[:6]
+    a0, a1, a2, _ = forward(theta)
     d2  = a2 - y                       # (1) dL/da2
     dz0 = d2 * w[4] * a0 * (1 - a0)    # (3) dL/dz0
     dz1 = d2 * w[5] * a1 * (1 - a1)    #     dL/dz1
@@ -267,13 +267,13 @@ def backward(p):
                      d2*a0, d2*a1,                     # w4, w5
                      dz0, dz1, d2])                    # b0, b1, b2
 
-p = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.1, -0.2, 0.05])
-a0, a1, a2, L = forward(p)
+theta = np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.1, -0.2, 0.05])
+a0, a1, a2, L = forward(theta)
 print(f"forward: a0={a0:.4f}, a1={a1:.4f}, a2={a2:.4f}, L={L:.6f}\n")
 
-analytic = backward(p)
+analytic = backward(theta)
 h = 1e-6
-numeric = np.array([(forward(p + h*e)[3] - forward(p - h*e)[3]) / (2*h) for e in np.eye(9)])
+numeric = np.array([(forward(theta + h*e)[3] - forward(theta - h*e)[3]) / (2*h) for e in np.eye(9)])
 
 names = ["w0", "w1", "w2", "w3", "w4", "w5", "b0", "b1", "b2"]
 print("param   backprop     numerical")

@@ -54,8 +54,8 @@ const mathLine = computed(() => {
     <div class="pg-title">{{ t('1차원 합성곱', '1-D convolution') }}</div>
 
     <div class="pg-controls">
-      <label>{{ t('입력 x', 'Input x') }} <input v-model="inputText" type="text" size="30" /></label>
-      <label>{{ t('커널 k', 'Kernel k') }} <input v-model="kernelText" type="text" size="10" /></label>
+      <label>{{ t('입력 x', 'Input x') }} <input v-model="inputText" type="text" style="width: 17em" /></label>
+      <label>{{ t('커널 k', 'Kernel k') }} <input v-model="kernelText" type="text" style="width: 6em" /></label>
     </div>
     <div class="pg-controls">
       <label>{{ t('패딩 P', 'Padding P') }}
