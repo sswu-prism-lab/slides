@@ -75,6 +75,23 @@ heading: 강좌 일정
 
 ---
 layout: prism
+heading: "이번 주 구성: 2회차"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">이산 확률변수</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">다항 변수</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">가우시안 분포</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: 복습 (1/2)
 ---
 
@@ -695,6 +712,16 @@ $$
 $$
 
 <img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aml/aml-2027/Figure2.4.png" class="img-center" style="width: 14rem;" />
+
+---
+layout: prism
+heading: B회차
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">3주차 · 둘째 회차 (90분)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">가우시안 분포</p>
+</div>
 
 ---
 layout: prism

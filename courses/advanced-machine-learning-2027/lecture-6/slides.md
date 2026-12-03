@@ -75,6 +75,24 @@ heading: Course Schedule
 
 ---
 layout: prism
+heading: "This Week: Two Sessions"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Dual Representation</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Constructing Kernels</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Gaussian Processes</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Maximum Margin Classifier</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: Recap (1/4)
 ---
 
@@ -570,6 +588,16 @@ print(f"corr(y at far inputs)      = {c_far:.3f}  (nearly independent)")
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: Session B
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 06 · Second session (90 min)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Maximum Margin Classifier</p>
+</div>
 
 ---
 layout: prism

@@ -74,6 +74,25 @@ heading: 강좌 일정
 
 ---
 layout: prism
+heading: "이번 주 구성: 2회차"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">서론</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">확률론</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">모델 선택 및 차원의 저주</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">결정 이론</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">정보 이론</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: 목차
 ---
 <div style="margin-top: 1.5rem; margin-left: 3rem">
@@ -717,6 +736,16 @@ s^2(x)&=\beta^{-1}+\boldsymbol{\phi}(x)^\top\mathbf{S}\boldsymbol{\phi}(x)\\
 \mathbf{S}^{-1}&=\alpha\mathbf{I}+\beta\sum_{n=1}^{N}\boldsymbol{\phi}(x_n)\boldsymbol{\phi}(x_n)^\top
 \end{aligned}
 $$
+
+---
+layout: prism
+heading: B회차
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">2주차 · 둘째 회차 (90분)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">모델 선택 및 차원의 저주 · 결정 이론 · 정보 이론</p>
+</div>
 
 ---
 layout: prism

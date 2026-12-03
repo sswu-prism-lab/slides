@@ -194,34 +194,29 @@ heading: The Course in a Nutshell
 
 ---
 layout: prism
-heading: Course Schedule Again (TBA)
+heading: "Course Schedule: Two Sessions per Week"
 ---
 
-<div class="absolute left-10 right-10" style="top: 0; bottom: 0rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; align-items: center;">
+<div class="absolute left-10 right-10" style="top: 0; bottom: 0rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: center;">
   <div>
-    <p style="margin: .5rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W01</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: .5rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W02</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: .5rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W03</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: .5rem 0 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W04</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 0 0 1rem 1.5rem; font-size: 1.1rem; color:#111;"><span style="font-size:0.75em; color:#4a6fa5;">▶</span> <span class="text-gray-900 dark:text-gray-100"><i>Homework 1</i></span></p>
-    <p style="margin: .5rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W05</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: .5rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W06</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: .5rem 0 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W07</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 0 0 1rem 1.5rem; font-size: 1.1rem; color:#111;"><span style="font-size:0.75em; color:#4a6fa5;">▶</span> <span class="text-gray-900 dark:text-gray-100"><i>Homework 1</i></span></p>
-    <p style="margin: .5rem 0 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W08</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 0 0 1rem 1.5rem; font-size: 1.1rem; color:#111;"><span style="font-size:0.75em; color:#4a6fa5;">▶</span> <span class="text-gray-900 dark:text-gray-100"><i>Homework 1</i></span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W01</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Course Introduction</span> <span style="color:#9aa0a6;">· <b>B</b> Math Review & Readiness Check</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W02</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Curve Fitting, Probability Theory</span> <span style="color:#9aa0a6;">· <b>B</b> Model Selection, Decision & Information Theory</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W03</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Discrete & Multinomial Variables</span> <span style="color:#9aa0a6;">· <b>B</b> Gaussian Distribution</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W04</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Least Squares & Regularization</span> <span style="color:#9aa0a6;">· <b>B</b> Bias–Variance, Bayesian Regression</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W05</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Discriminant Functions</span> <span style="color:#9aa0a6;">· <b>B</b> Probabilistic Models, Laplace Approximation</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W06</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Dual Representation, Kernels, GP</span> <span style="color:#9aa0a6;">· <b>B</b> Maximum Margin Classifiers</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W07</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Midterm Review I</span> <span style="color:#9aa0a6;">· <b>B</b> Midterm Review II</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W08</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Midterm Exam</span> <span style="color:#9aa0a6;">· <b>B</b> Exam Solutions & Feedback</span></p>
   </div>
   <div>
-    <p style="margin: 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W09</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 1rem 0 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W10</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 0 0 1rem 1.5rem; font-size: 1.1rem; color:#111;"><span style="font-size:0.75em; color:#4a6fa5;">▶</span> <span class="text-gray-900 dark:text-gray-100"><i>Homework 1</i></span></p>
-    <p style="margin: 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W11</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-<p style="margin: 1rem 0 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W12</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 0 0 1rem 1.5rem; font-size: 1.1rem; color:#111;"><span style="font-size:0.75em; color:#4a6fa5;">▶</span> <span class="text-gray-900 dark:text-gray-100"><i>Homework 1</i></span></p>
-    <p style="margin: 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W13</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W14</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-<p style="margin: 1rem 0 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">W15</span> <span class="text-gray-900 dark:text-gray-100">TBA</span></p>
-    <p style="margin: 0 0 1rem 1.5rem; font-size: 1.1rem; color:#111;"><span style="font-size:0.75em; color:#4a6fa5;">▶</span> <span class="text-gray-900 dark:text-gray-100"><i>Homework 1</i></span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W09</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Bayesian Networks, Conditional Independence</span> <span style="color:#9aa0a6;">· <b>B</b> Markov Random Fields</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W10</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> K-Means, Mixture of Gaussians</span> <span style="color:#9aa0a6;">· <b>B</b> General EM Algorithm</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W11</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Variational Inference</span> <span style="color:#9aa0a6;">· <b>B</b> Variational Regression Models</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W12</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Basic Sampling, MCMC</span> <span style="color:#9aa0a6;">· <b>B</b> Gibbs & Slice Sampling</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W13</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> PCA, Probabilistic PCA</span> <span style="color:#9aa0a6;">· <b>B</b> Kernel PCA</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W14</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Final Review I</span> <span style="color:#9aa0a6;">· <b>B</b> Final Review II</span></p>
+    <p style="margin: 0.55rem 0; font-size: 0.95rem; line-height: 1.25;"><span style="color:#4a6fa5; font-weight:bold;">W15</span> <span class="text-gray-900 dark:text-gray-100"><b>A</b> Final Exam</span> <span style="color:#9aa0a6;">· <b>B</b> Exam Solutions & Feedback</span></p>
+    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">Each week has two 90-minute sessions (A and B).</p>
   </div>
 </div>
 
