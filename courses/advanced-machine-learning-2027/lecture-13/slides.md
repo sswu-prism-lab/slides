@@ -87,6 +87,7 @@ heading: "This Week: Two Sessions"
   <div>
     <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Kernel PCA</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">ICA and Autoencoders</p>
   </div>
 </div>
 
@@ -115,6 +116,7 @@ heading: Table of Contents
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Principal Component Analysis</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Probabilistic PCA</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Kernel PCA</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">ICA and Autoencoders</span></p>
 </div>
 </div>
 
@@ -221,6 +223,7 @@ heading: Table of Contents
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Principal Component Analysis</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Probabilistic PCA</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Kernel PCA</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">ICA and Autoencoders</span></p>
 </div>
 </div>
 
@@ -354,7 +357,7 @@ heading: Session B
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
   <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 13 · Second session (90 min)</p>
-  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Kernel PCA</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Kernel PCA · ICA and Autoencoders</p>
 </div>
 
 ---
@@ -367,6 +370,7 @@ heading: Table of Contents
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Principal Component Analysis</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Probabilistic PCA</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Kernel PCA</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">ICA and Autoencoders</span></p>
 </div>
 </div>
 
@@ -443,6 +447,196 @@ print(f"separation accuracy from 1st component = {acc:.1%} (impossible for linea
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: Table of Contents
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem">
+<div>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Principal Component Analysis</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Probabilistic PCA</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Kernel PCA</span></p>
+    <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">ICA and Autoencoders</span></p>
+</div>
+</div>
+
+---
+layout: prism
+heading: Independent Component Analysis (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.3em; }
+</style>
+
+- In probabilistic PCA the latent space is determined only up to a rotation, because the Gaussian prior is rotationally symmetric:
+
+$$
+\mathbf{C}=\mathbf{W}\mathbf{W}^{\top}+\sigma^2\mathbf{I}=(\mathbf{W}\mathbf{R})(\mathbf{W}\mathbf{R})^{\top}+\sigma^2\mathbf{I}\qquad\text{for any rotation }\mathbf{R}
+$$
+
+- [Independent component analysis; ICA]{.hl} keeps the linear map but uses independent, [non-Gaussian]{.hl} latent variables:
+
+$$
+\mathbf{x}=\mathbf{W}\mathbf{z},\qquad p(\mathbf{z})=\prod_{j=1}^{M}p(z_j),\qquad\text{e.g. }\;p(z_j)=\frac{1}{\pi\cosh(z_j)}
+$$
+
+- A non-Gaussian prior is not rotationally symmetric, so the individual sources become identifiable (up to order and scale).
+
+<div class="sub-item">
+
+Example: separating two voices recorded by two microphones (blind source separation).
+
+</div>
+
+---
+layout: prism
+heading: Independent Component Analysis (2/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- PCA whitening removes correlations but leaves a rotation undetermined. Choosing the rotation that makes the axes most non-Gaussian recovers the sources.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(8)
+N = 5000
+S = np.c_[rng.uniform(-1, 1, N), rng.laplace(0, 1, N)]            # two independent non-Gaussian sources
+S = (S - S.mean(0))/S.std(0)
+A = np.array([[1.0, 0.6], [0.4, 1.0]]); X = S @ A.T               # observed mixtures x = A s
+lam, U = np.linalg.eigh(np.cov(X.T)); Zw = (X - X.mean(0)) @ U / np.sqrt(lam)   # PCA whitening
+def match(Y): c = np.abs(np.corrcoef(Y.T, S.T)[:2, 2:]); return np.round(c.max(1), 3).tolist()
+print("whitened (PCA) components, |corr| with the true sources:", match(Zw))
+def kurt(y): return np.mean(y**4) - 3                             # zero for a Gaussian
+def R(a): return np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+angles = np.linspace(0, np.pi/2, 181)
+score = [sum(abs(kurt(y)) for y in (Zw @ R(a)).T) for a in angles]   # non-Gaussianity of the rotated axes
+a = angles[int(np.argmax(score))]; Y = Zw @ R(a)
+print(f"best rotation = {np.degrees(a):.1f} deg; ICA components, |corr| with the true sources:", match(Y))
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: Autoencoders (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- An [autoencoder]{.hl} is a network with $D$ inputs, $M<D$ hidden units, and $D$ outputs, trained to reproduce its input:
+
+$$
+E(\mathbf{w})=\frac{1}{2}\sum_{n=1}^{N}\|\mathbf{y}(\mathbf{x}_n,\mathbf{w})-\mathbf{x}_n\|^2
+$$
+
+- With linear units, the minimum projects onto the $M$-dimensional principal subspace: the network rediscovers PCA.
+
+<div class="sub-item">
+
+A single hidden layer with nonlinear units still gives the principal subspace, so one layer brings nothing new.
+
+</div>
+
+- Adding nonlinear layers before and after the bottleneck gives an encoder $\mathbb{R}^D\to\mathbb{R}^M$ and a decoder $\mathbb{R}^M\to\mathbb{R}^D$ that are both nonlinear, so the data are projected onto a curved manifold.
+
+<div class="sub-item">
+
+The price: the error is no longer quadratic in the weights, so training is a nonconvex optimization.
+
+</div>
+
+---
+layout: prism
+heading: Autoencoders (2/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- A linear autoencoder trained by gradient descent reaches the PCA reconstruction error and spans the same subspace.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(9)
+N, D, M = 400, 5, 2
+X = rng.standard_normal((N, M)) @ rng.standard_normal((M, D)) + 0.1*rng.standard_normal((N, D))
+X = X - X.mean(0)                                                  # data near a 2-D plane in 5-D
+lam, U = np.linalg.eigh(X.T @ X / N); Um = U[:, ::-1][:, :M]       # PCA: top-M eigenvectors
+err_pca = np.mean(np.sum((X - X @ Um @ Um.T)**2, 1))
+W1 = 0.1*rng.standard_normal((D, M)); W2 = 0.1*rng.standard_normal((M, D))   # encoder, decoder
+for it in range(3000):                                             # gradient descent on the squared error
+    Z = X @ W1; E = Z @ W2 - X
+    g2 = Z.T @ E / N; g1 = X.T @ (E @ W2.T) / N
+    W1 -= 0.05*g1; W2 -= 0.05*g2
+    if it in (0, 100, 1000, 2999): print(f"iter {it+1:4d}: error = {np.mean(np.sum(E**2, 1)):.4f}")
+Q = np.linalg.qr(W2.T)[0]                                          # orthonormal basis of the decoder subspace
+cosines = np.linalg.svd(Um.T @ Q, compute_uv=False)
+print(f"PCA (M={M}) reconstruction error = {err_pca:.4f}")
+print("cosines of the angles between the two subspaces:", np.round(cosines, 4).tolist())
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "Exercise: PCA by Hand"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- Centered two-dimensional data have the covariance matrix
+
+$$
+\mathbf{S}=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+$$
+
+- (a) Find the eigenvalues and the first principal direction $\mathbf{u}_1$.
+
+- (b) What fraction of the total variance does the first principal component retain?
+
+- (c) What is the mean squared reconstruction error $J$ when the data are projected onto $\mathbf{u}_1$?
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: PCA by Hand"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- (a) $\det(\mathbf{S}-\lambda\mathbf{I})=(2-\lambda)^2-1=0$ gives $\lambda_1=3$ and $\lambda_2=1$. For $\lambda_1=3$: $\mathbf{u}_1=\frac{1}{\sqrt{2}}(1,1)^{\top}$.
+
+- (b) The retained fraction is $\lambda_1/(\lambda_1+\lambda_2)=3/4=75\%$.
+
+- (c) The error is the sum of the discarded eigenvalues: $J=\lambda_2=1$.
+
+<div class="sub-item">
+
+Check: the total variance is $\mathrm{Tr}(\mathbf{S})=4=\lambda_1+\lambda_2$, split into retained variance $3$ and error $1$.
+
+</div>
 
 ---
 layout: center

@@ -87,6 +87,7 @@ heading: "이번 주 구성: 2회차"
   <div>
     <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">커널 주성분 분석</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">독립 성분 분석과 오토인코더</p>
   </div>
 </div>
 
@@ -115,6 +116,7 @@ heading: 목차
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">주성분 분석</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">확률적 주성분 분석</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">커널 주성분 분석</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">독립 성분 분석과 오토인코더</span></p>
 </div>
 </div>
 
@@ -221,6 +223,7 @@ heading: 목차
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">주성분 분석</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">확률적 주성분 분석</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">커널 주성분 분석</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">독립 성분 분석과 오토인코더</span></p>
 </div>
 </div>
 
@@ -354,7 +357,7 @@ heading: B회차
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
   <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">13주차 · 둘째 회차 (90분)</p>
-  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">커널 주성분 분석</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">커널 주성분 분석 · 독립 성분 분석과 오토인코더</p>
 </div>
 
 ---
@@ -367,6 +370,7 @@ heading: 목차
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">주성분 분석</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">확률적 주성분 분석</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">커널 주성분 분석</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">독립 성분 분석과 오토인코더</span></p>
 </div>
 </div>
 
@@ -443,6 +447,196 @@ print(f"separation accuracy from 1st component = {acc:.1%} (impossible for linea
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: 목차
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem">
+<div>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">주성분 분석</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">확률적 주성분 분석</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">커널 주성분 분석</span></p>
+    <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">독립 성분 분석과 오토인코더</span></p>
+</div>
+</div>
+
+---
+layout: prism
+heading: 독립 성분 분석 (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.3em; }
+</style>
+
+- 확률적 주성분 분석에서 잠재 공간은 회전을 제외하고만 결정됩니다. 가우시안 사전 분포가 회전 대칭이기 때문입니다:
+
+$$
+\mathbf{C}=\mathbf{W}\mathbf{W}^{\top}+\sigma^2\mathbf{I}=(\mathbf{W}\mathbf{R})(\mathbf{W}\mathbf{R})^{\top}+\sigma^2\mathbf{I}\qquad\text{임의의 회전 }\mathbf{R}
+$$
+
+- [독립 성분 분석(independent component analysis; ICA)]{.hl}은 선형 사상은 유지하되, 서로 독립이고 [가우시안이 아닌(non-Gaussian)]{.hl} 잠재 변수를 사용합니다:
+
+$$
+\mathbf{x}=\mathbf{W}\mathbf{z},\qquad p(\mathbf{z})=\prod_{j=1}^{M}p(z_j),\qquad\text{예: }\;p(z_j)=\frac{1}{\pi\cosh(z_j)}
+$$
+
+- 가우시안이 아닌 사전 분포는 회전 대칭이 아니므로, 개별 신호원을 (순서와 크기를 제외하고) 식별할 수 있습니다.
+
+<div class="sub-item">
+
+예: 두 개의 마이크로 녹음한 두 사람의 목소리 분리(블라인드 신호원 분리).
+
+</div>
+
+---
+layout: prism
+heading: 독립 성분 분석 (2/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- PCA 백색화는 상관을 제거하지만 회전은 결정하지 못합니다. 축이 가우시안에서 가장 멀어지는 회전을 고르면 신호원이 복원됩니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(8)
+N = 5000
+S = np.c_[rng.uniform(-1, 1, N), rng.laplace(0, 1, N)]            # two independent non-Gaussian sources
+S = (S - S.mean(0))/S.std(0)
+A = np.array([[1.0, 0.6], [0.4, 1.0]]); X = S @ A.T               # observed mixtures x = A s
+lam, U = np.linalg.eigh(np.cov(X.T)); Zw = (X - X.mean(0)) @ U / np.sqrt(lam)   # PCA whitening
+def match(Y): c = np.abs(np.corrcoef(Y.T, S.T)[:2, 2:]); return np.round(c.max(1), 3).tolist()
+print("whitened (PCA) components, |corr| with the true sources:", match(Zw))
+def kurt(y): return np.mean(y**4) - 3                             # zero for a Gaussian
+def R(a): return np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+angles = np.linspace(0, np.pi/2, 181)
+score = [sum(abs(kurt(y)) for y in (Zw @ R(a)).T) for a in angles]   # non-Gaussianity of the rotated axes
+a = angles[int(np.argmax(score))]; Y = Zw @ R(a)
+print(f"best rotation = {np.degrees(a):.1f} deg; ICA components, |corr| with the true sources:", match(Y))
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: 오토인코더 (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- [오토인코더(autoencoder)]{.hl}는 입력 $D$개, 은닉 유닛 $M<D$개, 출력 $D$개를 갖고 입력을 그대로 재현하도록 학습되는 신경망입니다:
+
+$$
+E(\mathbf{w})=\frac{1}{2}\sum_{n=1}^{N}\|\mathbf{y}(\mathbf{x}_n,\mathbf{w})-\mathbf{x}_n\|^2
+$$
+
+- 선형 유닛을 쓰면 최솟값은 $M$차원 주부분공간으로의 사영입니다. 즉 신경망이 PCA를 다시 찾아냅니다.
+
+<div class="sub-item">
+
+은닉층이 하나라면 비선형 유닛을 써도 주부분공간이 나오므로, 한 층만으로는 새로운 것이 없습니다.
+
+</div>
+
+- 병목 앞뒤에 비선형 층을 추가하면 인코더 $\mathbb{R}^D\to\mathbb{R}^M$와 디코더 $\mathbb{R}^M\to\mathbb{R}^D$가 모두 비선형이 되어, 데이터가 굽은 다양체 위로 사영됩니다.
+
+<div class="sub-item">
+
+그 대가로 오차가 더 이상 가중치의 2차 함수가 아니므로 학습은 비볼록 최적화가 됩니다.
+
+</div>
+
+---
+layout: prism
+heading: 오토인코더 (2/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 경사 하강법으로 학습한 선형 오토인코더는 PCA와 같은 재구성 오차에 도달하고 같은 부분공간을 생성합니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(9)
+N, D, M = 400, 5, 2
+X = rng.standard_normal((N, M)) @ rng.standard_normal((M, D)) + 0.1*rng.standard_normal((N, D))
+X = X - X.mean(0)                                                  # data near a 2-D plane in 5-D
+lam, U = np.linalg.eigh(X.T @ X / N); Um = U[:, ::-1][:, :M]       # PCA: top-M eigenvectors
+err_pca = np.mean(np.sum((X - X @ Um @ Um.T)**2, 1))
+W1 = 0.1*rng.standard_normal((D, M)); W2 = 0.1*rng.standard_normal((M, D))   # encoder, decoder
+for it in range(3000):                                             # gradient descent on the squared error
+    Z = X @ W1; E = Z @ W2 - X
+    g2 = Z.T @ E / N; g1 = X.T @ (E @ W2.T) / N
+    W1 -= 0.05*g1; W2 -= 0.05*g2
+    if it in (0, 100, 1000, 2999): print(f"iter {it+1:4d}: error = {np.mean(np.sum(E**2, 1)):.4f}")
+Q = np.linalg.qr(W2.T)[0]                                          # orthonormal basis of the decoder subspace
+cosines = np.linalg.svd(Um.T @ Q, compute_uv=False)
+print(f"PCA (M={M}) reconstruction error = {err_pca:.4f}")
+print("cosines of the angles between the two subspaces:", np.round(cosines, 4).tolist())
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "연습: 손으로 푸는 PCA"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- 중심화된 2차원 데이터의 공분산 행렬이 다음과 같습니다:
+
+$$
+\mathbf{S}=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+$$
+
+- (a) 고윳값과 첫째 주성분 방향 $\mathbf{u}_1$을 구하세요.
+
+- (b) 첫째 주성분은 전체 분산 중 얼마를 보존합니까?
+
+- (c) 데이터를 $\mathbf{u}_1$ 위로 사영할 때 평균 제곱 재구성 오차 $J$는 얼마입니까?
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 손으로 푸는 PCA"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- (a) $\det(\mathbf{S}-\lambda\mathbf{I})=(2-\lambda)^2-1=0$에서 $\lambda_1=3$, $\lambda_2=1$입니다. $\lambda_1=3$에 대해 $\mathbf{u}_1=\frac{1}{\sqrt{2}}(1,1)^{\top}$입니다.
+
+- (b) 보존되는 비율은 $\lambda_1/(\lambda_1+\lambda_2)=3/4=75\%$입니다.
+
+- (c) 오차는 버린 고윳값의 합입니다: $J=\lambda_2=1$.
+
+<div class="sub-item">
+
+확인: 전체 분산은 $\mathrm{Tr}(\mathbf{S})=4=\lambda_1+\lambda_2$이고, 보존된 분산 $3$과 오차 $1$로 나뉩니다.
+
+</div>
 
 ---
 layout: center
