@@ -618,6 +618,72 @@ heading: 조건부 독립 성질
 
 ---
 layout: prism
+heading: 인수분해와 포텐셜 함수
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- [클리크(clique)]{.hl}는 모든 노드가 서로 연결된 노드 집합입니다. 마르코프 무작위장의 결합 분포는 최대 클리크에 대한 [포텐셜 함수(potential function)]{.hl} $\psi_C\geqslant 0$의 곱입니다:
+
+$$
+p(\mathbf{x})=\frac{1}{Z}\prod_{C}\psi_C(\mathbf{x}_C),\qquad Z=\sum_{\mathbf{x}}\prod_{C}\psi_C(\mathbf{x}_C)
+$$
+
+- $Z$는 [분배 함수(partition function)]{.hl}입니다. 상태가 $K$개인 이산 노드 $M$개라면 $K^M$개 항을 더해야 하며, 이것이 무방향 모델의 주된 어려움입니다.
+
+- 포텐셜이 항상 양수이므로 [에너지 함수(energy function)]{.hl}로 쓰면 편리합니다:
+
+$$
+\psi_C(\mathbf{x}_C)=\exp\{-E(\mathbf{x}_C)\}
+$$
+
+<div class="sub-item">
+
+이때 결합 분포는 볼츠만 분포가 됩니다. 전체 에너지는 클리크 에너지의 합이고, 에너지가 낮을수록 확률이 높습니다.
+
+</div>
+
+---
+layout: prism
+heading: "예시: 이징 모형 잡음 제거"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 숨겨진 픽셀 $x_i\in\{-1,+1\}$은 이웃 픽셀, 그리고 잡음 섞인 관측값 $y_i$와 같은 값을 갖는 경향이 있습니다:
+
+$$
+E(\mathbf{x},\mathbf{y})=-\beta\sum_{\{i,j\}}x_ix_j-\eta\sum_i x_iy_i,\qquad p(\mathbf{x},\mathbf{y})=\frac{1}{Z}\exp\{-E(\mathbf{x},\mathbf{y})\}
+$$
+
+- [반복 조건부 모드(iterated conditional modes; ICM)]{.hl}: 픽셀을 하나씩 에너지가 더 낮은 상태로 바꿉니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(2)
+x_true = -np.ones((24, 24), int); x_true[6:18, 6:18] = 1            # clean image: a square
+y = np.where(rng.uniform(size=x_true.shape) < 0.1, -x_true, x_true)  # flip 10% of the pixels
+beta, eta = 1.0, 1.0                                                 # E = -beta*sum x_i x_j - eta*sum x_i y_i
+x = y.copy()
+print(f"noisy image: wrong pixels = {(y != x_true).sum()} of {x.size}")
+for sweep in range(3):                                               # iterated conditional modes (ICM)
+    for i in range(24):
+        for j in range(24):
+            nb = sum(x[a, b] for a, b in [(i-1,j), (i+1,j), (i,j-1), (i,j+1)] if 0 <= a < 24 and 0 <= b < 24)
+            x[i, j] = 1 if beta*nb + eta*y[i, j] > 0 else -1         # pick the lower-energy state
+    print(f"sweep {sweep+1}: wrong pixels = {(x != x_true).sum()}")
+```
+
+</PyRunner>
+
+---
+layout: prism
 heading: 그래프 모델에서의 추론 (1/2)
 ---
 
@@ -664,6 +730,138 @@ print("max error                  :", f"{np.abs(marg[node]-p_msg).max():.1e}")
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: 인자 그래프
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- 방향 그래프와 무방향 그래프는 모두 결합 분포를 변수 부분집합에 대한 인자들의 곱으로 표현합니다:
+
+$$
+p(\mathbf{x})=\prod_{s}f_s(\mathbf{x}_s)
+$$
+
+- [인자 그래프(factor graph)]{.hl}는 이를 명시적으로 나타냅니다. 변수마다 노드 하나, 인자 $f_s$마다 노드 하나를 두고, 인자와 그 인자가 의존하는 변수를 연결합니다.
+
+- 방향 그래프에서는 조건부 분포가 인자입니다. 무방향 그래프에서는 클리크 포텐셜이 인자이며, $1/Z$는 변수가 없는 인자로 봅니다.
+
+- 인자 그래프가 트리이면 국소적인 메시지 전달만으로 정확한 주변 분포를 구할 수 있습니다.
+
+---
+layout: prism
+heading: 합-곱 알고리즘 (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.7em; }
+</style>
+
+- [합-곱 알고리즘(sum-product algorithm)]{.hl}은 트리 구조의 인자 그래프에서 두 종류의 메시지로 주변 분포를 계산합니다:
+
+$$
+\mu_{f\to x}(x)=\sum_{x_1,\ldots,x_M}f(x,x_1,\ldots,x_M)\prod_{m\in\mathrm{ne}(f)\setminus x}\mu_{x_m\to f}(x_m),\qquad
+\mu_{x\to f}(x)=\prod_{l\in\mathrm{ne}(x)\setminus f}\mu_{f_l\to x}(x)
+$$
+
+<div class="sub-item">
+
+인자에서 변수로: 들어온 메시지에 인자를 곱하고 나머지 변수에 대해 합합니다. 변수에서 인자로: 들어온 메시지를 곱합니다.
+
+</div>
+
+- 재귀는 잎 노드에서 시작합니다. 잎 변수는 $\mu_{x\to f}(x)=1$을, 잎 인자는 $\mu_{f\to x}(x)=f(x)$를 보냅니다.
+
+- 주변 분포는 들어오는 모든 메시지의 곱입니다:
+
+$$
+p(x)\propto\prod_{s\in\mathrm{ne}(x)}\mu_{f_s\to x}(x)
+$$
+
+---
+layout: prism
+heading: 합-곱 알고리즘 (2/2)
+---
+
+<PyRunner>
+
+```python
+import numpy as np, itertools
+rng = np.random.default_rng(7)
+K = 3                                                           # tree: x1 - fa - x2 - fb - x3,  x2 - fc - x4
+fa, fb, fc = (rng.uniform(0.2, 1.8, (K, K)) for _ in range(3))  # fa[x1,x2], fb[x2,x3], fc[x2,x4]
+# brute force: sum the joint over all K^4 states
+joint = np.zeros((K,)*4)
+for x1, x2, x3, x4 in itertools.product(range(K), repeat=4):
+    joint[x1, x2, x3, x4] = fa[x1, x2]*fb[x2, x3]*fc[x2, x4]
+Z = joint.sum(); p2_brute = joint.sum(axis=(0, 2, 3))/Z
+# sum-product: leaves send 1, each factor sums out its leaf variable
+mu_a = fa.sum(axis=0)                                           # mu_{fa -> x2}(x2) = sum_{x1} fa(x1, x2)
+mu_b = fb.sum(axis=1)                                           # mu_{fb -> x2}(x2) = sum_{x3} fb(x2, x3)
+mu_c = fc.sum(axis=1)                                           # mu_{fc -> x2}(x2) = sum_{x4} fc(x2, x4)
+p2 = mu_a*mu_b*mu_c
+print("Z brute force / messages :", f"{Z:.4f} / {p2.sum():.4f}")
+print("p(x2) brute force        :", np.round(p2_brute, 4).tolist())
+print("p(x2) sum-product        :", np.round(p2/p2.sum(), 4).tolist())
+# a non-leaf marginal needs a two-step message: x2 -> fb -> x3
+mu_2b = mu_a*mu_c                                               # mu_{x2 -> fb}(x2)
+p3 = mu_2b @ fb                                                 # mu_{fb -> x3}(x3): sum out x2
+p3_brute = joint.sum(axis=(0, 1, 3))/Z
+print("p(x3) brute force        :", np.round(p3_brute, 4).tolist())
+print("p(x3) sum-product        :", np.round(p3/p3.sum(), 4).tolist())
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "연습: 사슬에서의 메시지"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- 이진 변수의 무방향 사슬 $x_1 - x_2 - x_3$의 분포가 $p(\mathbf{x})=\frac{1}{Z}\psi_{1,2}(x_1,x_2)\,\psi_{2,3}(x_2,x_3)$이고
+
+$$
+\psi_{1,2}=\begin{pmatrix}3&1\\1&3\end{pmatrix},\qquad \psi_{2,3}=\begin{pmatrix}2&1\\1&1\end{pmatrix}\qquad(\text{행: 첫째 변수, 열: 둘째 변수})
+$$
+
+- (a) 순방향 메시지 $\mu_\alpha(x_2)=\sum_{x_1}\psi_{1,2}(x_1,x_2)$와 역방향 메시지 $\mu_\beta(x_2)=\sum_{x_3}\psi_{2,3}(x_2,x_3)$를 계산하세요.
+
+- (b) 분배 함수 $Z$와 주변 분포 $p(x_2)$를 구하세요.
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 사슬에서의 메시지"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.2em; }
+</style>
+
+- (a) $\psi_{1,2}$의 열을 합하면 $\mu_\alpha(x_2)=(4,\,4)$이고, $\psi_{2,3}$의 행을 합하면 $\mu_\beta(x_2)=(3,\,2)$입니다.
+
+- (b) 두 메시지의 곱은 $\mu_\alpha(x_2)\mu_\beta(x_2)=(12,\,8)$이므로 $Z=12+8=20$입니다.
+
+- 따라서 $p(x_2)=(12,\,8)/20=(0.6,\,0.4)$입니다.
+
+<div class="sub-item">
+
+어느 노드에서 계산해도 같은 $Z$가 나옵니다. 주변 분포를 정규화하면 분배 함수가 함께 얻어집니다.
+
+</div>
 
 ---
 layout: center
