@@ -75,6 +75,24 @@ heading: Course Schedule
 
 ---
 layout: prism
+heading: "This Week: Two Sessions"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Advance: Gaussian Distribution and Maximum Likelihood Estimation</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Linear Basis Function Model</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Bias–Variance Tradeoff</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Bayesian Linear Regression</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: Recap (1/3)
 ---
 
@@ -816,6 +834,16 @@ For sufficiently large $\lambda$, some parameters $w_j$ may become $0$, and the 
 
 ---
 layout: prism
+heading: Session B
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 04 · Second session (90 min)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Bias–Variance Tradeoff · Bayesian Linear Regression</p>
+</div>
+
+---
+layout: prism
 heading: Table of Contents
 ---
 
@@ -929,6 +957,13 @@ heading: "Bias–Variance Tradeoff (3/3)"
 
 ---
 layout: prism
+heading: "Playground: Bias–Variance Tradeoff"
+---
+
+<BiasVariancePlayground lang="en" />
+
+---
+layout: prism
 heading: Table of Contents
 ---
 
@@ -1011,6 +1046,186 @@ p(t | \boldsymbol{\mathsf{t}}, \alpha, \beta)&=\int p(t | \mathbf{w}, \beta)\, p
 \sigma_N^2(\mathbf{x})&=\frac{1}{\beta}+\phi(\mathbf{x})^{\top} \mathbf{S}_N \phi(\mathbf{x})
 \end{aligned}
 $$
+
+---
+layout: prism
+heading: Sequential Bayesian Learning
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- The posterior after $N$ points is the prior for point $N+1$. For a straight line $y=w_0+w_1x$, the posterior concentrates on the true parameters as data arrive.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(10)
+a0, a1, alpha, beta = -0.3, 0.5, 2.0, 25.0                        # true line t = a0 + a1 x, noise std 0.2
+x = rng.uniform(-1, 1, 20); t = a0 + a1*x + rng.normal(0, 0.2, 20)
+m = np.zeros(2); S = np.eye(2)/alpha                              # prior N(w | 0, alpha^-1 I)
+def show(n): print(f"N={n:2d}: mean = {np.round(m, 3).tolist()}, std = {np.round(np.sqrt(np.diag(S)), 3).tolist()}")
+show(0)
+for n in range(20):
+    phi = np.array([1.0, x[n]])                                   # basis functions (1, x)
+    S_new = np.linalg.inv(np.linalg.inv(S) + beta*np.outer(phi, phi))
+    m = S_new @ (np.linalg.inv(S) @ m + beta*phi*t[n]); S = S_new # posterior becomes the next prior
+    if n+1 in (1, 2, 5, 20): show(n+1)
+print(f"true parameters: [{a0:+.3f}, {a1:+.3f}]")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: Bayesian Model Comparison
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- To compare models $\mathcal{M}_i$, use the posterior $p(\mathcal{M}_i|\mathcal{D})\propto p(\mathcal{M}_i)\,p(\mathcal{D}|\mathcal{M}_i)$. The data enter through the [model evidence]{.hl}, or [marginal likelihood]{.hl}:
+
+$$
+p(\mathcal{D}|\mathcal{M}_i)=\int p(\mathcal{D}|\mathbf{w},\mathcal{M}_i)\,p(\mathbf{w}|\mathcal{M}_i)\,\mathrm{d}\mathbf{w}
+$$
+
+- For a single parameter with a flat prior of width $\Delta w_{\text{prior}}$ and a posterior of width $\Delta w_{\text{posterior}}$:
+
+$$
+\ln p(\mathcal{D})\simeq\ln p(\mathcal{D}|w_{\mathrm{MAP}})+\ln\Big(\frac{\Delta w_{\text{posterior}}}{\Delta w_{\text{prior}}}\Big)
+$$
+
+<div class="sub-item">
+
+The first term is the fit to the data. The second, the Occam factor, is negative and penalizes models that must tune their parameters finely.
+
+</div>
+
+- The evidence therefore favours models of intermediate complexity, without a validation set.
+
+---
+layout: prism
+heading: Evidence Approximation (1/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- A fully Bayesian treatment would also integrate over the hyperparameters $\alpha$ and $\beta$. The [evidence approximation]{.hl} instead sets them by maximizing the marginal likelihood $p(\boldsymbol{\mathsf{t}}|\alpha,\beta)=\int p(\boldsymbol{\mathsf{t}}|\mathbf{w},\beta)\,p(\mathbf{w}|\alpha)\,\mathrm{d}\mathbf{w}$.
+
+- For the linear basis function model, the integral is Gaussian and has a closed form:
+
+$$
+\ln p(\boldsymbol{\mathsf{t}}|\alpha,\beta)=\frac{M}{2}\ln\alpha+\frac{N}{2}\ln\beta-E(\mathbf{m}_N)-\frac{1}{2}\ln|\mathbf{A}|-\frac{N}{2}\ln(2\pi)
+$$
+
+$$
+\mathbf{A}=\alpha\mathbf{I}+\beta\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi},\qquad E(\mathbf{m}_N)=\frac{\beta}{2}\|\boldsymbol{\mathsf{t}}-\boldsymbol{\Phi}\mathbf{m}_N\|^2+\frac{\alpha}{2}\mathbf{m}_N^{\top}\mathbf{m}_N
+$$
+
+---
+layout: prism
+heading: Evidence Approximation (2/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- Let $\lambda_i$ be the eigenvalues of $\beta\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi}$. Setting the derivatives of the log evidence to zero gives the re-estimation equations:
+
+$$
+\gamma=\sum_i\frac{\lambda_i}{\alpha+\lambda_i},\qquad \alpha=\frac{\gamma}{\mathbf{m}_N^{\top}\mathbf{m}_N},\qquad \frac{1}{\beta}=\frac{1}{N-\gamma}\sum_{n=1}^{N}\{t_n-\mathbf{m}_N^{\top}\boldsymbol{\phi}(\mathbf{x}_n)\}^2
+$$
+
+- $\gamma$ is the [effective number of parameters]{.hl}: directions with $\lambda_i\gg\alpha$ are determined by the data, directions with $\lambda_i\ll\alpha$ are set by the prior.
+
+- The equations are implicit, so iterate: compute $\mathbf{m}_N$ and $\gamma$, update $\alpha$ and $\beta$, repeat until convergence.
+
+<div class="sub-item">
+
+The factor $N-\gamma$ corrects the bias of the maximum likelihood noise estimate, like $N-1$ for the variance of a Gaussian.
+
+</div>
+
+---
+layout: prism
+heading: Evidence Approximation (3/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- Log evidence of polynomial models of order $M$ fitted to noisy samples of $\sin(2\pi x)$.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(11)
+N, alpha, beta = 30, 5e-3, 11.1
+x = rng.uniform(0, 1, N); t = np.sin(2*np.pi*x) + rng.normal(0, 0.3, N)
+def log_evidence(M):                                              # polynomial of order M
+    Phi = np.vander(x, M+1, increasing=True); P = M+1
+    A = alpha*np.eye(P) + beta*Phi.T @ Phi
+    mN = beta*np.linalg.solve(A, Phi.T @ t)
+    E = beta/2*np.sum((t - Phi @ mN)**2) + alpha/2*mN @ mN
+    return P/2*np.log(alpha) + N/2*np.log(beta) - E - 0.5*np.linalg.slogdet(A)[1] - N/2*np.log(2*np.pi)
+ev = [log_evidence(M) for M in range(9)]
+for M, e in enumerate(ev): print(f"M={M}: log evidence = {e:8.2f}" + ("   <- best" if e == max(ev) else ""))
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "Exercise: A Bayesian Update by Hand"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- Consider the one-parameter model $y(x,w)=wx$ with prior $p(w)=\mathcal{N}(w|0,1)$ and noise precision $\beta=1$. One data point is observed: $x=2$, $t=3$.
+
+- (a) Find the posterior $p(w|t)=\mathcal{N}(w|m_N,S_N)$.
+
+- (b) Compare $m_N$ with the maximum likelihood estimate of $w$.
+
+- \(c\) Find the predictive variance at a new input $x=1$.
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: A Bayesian Update by Hand"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- (a) $S_N^{-1}=S_0^{-1}+\beta x^2=1+4=5$, so $S_N=0.2$. Then $m_N=S_N\,\beta\,x\,t=0.2\times 6=1.2$.
+
+- (b) Maximum likelihood gives $w_{\mathrm{ML}}=t/x=1.5$. The posterior mean $1.2$ is pulled toward the prior mean $0$.
+
+- \(c\) $\sigma_N^2(x)=\dfrac{1}{\beta}+x^2S_N=1+0.2=1.2$.
+
+<div class="sub-item">
+
+The predictive variance is the noise variance plus the uncertainty that remains in $w$.
+
+</div>
 
 ---
 layout: center

@@ -75,6 +75,24 @@ heading: 강좌 일정
 
 ---
 layout: prism
+heading: "이번 주 구성: 2회차"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">쌍대 표현</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">커널 구성</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">가우시안 과정</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">최대 마진 분류기</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: 복습 (1/4)
 ---
 
@@ -573,6 +591,109 @@ print(f"corr(y at far inputs)      = {c_far:.3f}  (nearly independent)")
 
 ---
 layout: prism
+heading: 가우시안 과정 회귀 (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- 관측된 목표값에는 잡음이 있습니다: $t_n=y_n+\epsilon_n$, $\epsilon_n\sim\mathcal{N}(0,\beta^{-1})$. $\boldsymbol{\mathsf{y}}$에 대해 주변화하면:
+
+$$
+p(\boldsymbol{\mathsf{t}})=\mathcal{N}(\boldsymbol{\mathsf{t}}|\mathbf{0},\mathbf{C}_N),\qquad \mathbf{C}_N=\mathbf{K}+\beta^{-1}\mathbf{I}_N
+$$
+
+- 새 입력 $\mathbf{x}_{N+1}$에 대해 $(\boldsymbol{\mathsf{t}},t_{N+1})$의 결합 가우시안을 관측된 $\boldsymbol{\mathsf{t}}$로 조건화하면, 다음을 갖는 가우시안 예측 분포를 얻습니다:
+
+$$
+m(\mathbf{x}_{N+1})=\mathbf{k}^{\top}\mathbf{C}_N^{-1}\boldsymbol{\mathsf{t}},\qquad \sigma^2(\mathbf{x}_{N+1})=c-\mathbf{k}^{\top}\mathbf{C}_N^{-1}\mathbf{k}
+$$
+
+<div class="sub-item">
+
+$\mathbf{k}$의 원소는 $k(\mathbf{x}_n,\mathbf{x}_{N+1})$이고 $c=k(\mathbf{x}_{N+1},\mathbf{x}_{N+1})+\beta^{-1}$입니다.
+
+</div>
+
+- 평균은 훈련 입력에 중심을 둔 커널들의 가중합입니다. 가중치 벡터 $\mathbf{w}$는 어디에도 나타나지 않습니다.
+
+---
+layout: prism
+heading: 가우시안 과정 회귀 (2/2)
+---
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(12)
+def k(a, b, s=0.2): return np.exp(-(a[:, None]-b[None, :])**2/(2*s**2))   # Gaussian kernel
+X = rng.uniform(0, 0.6, 12); beta = 25.0                          # training inputs only in [0, 0.6]
+t = np.sin(2*np.pi*X) + rng.normal(0, 0.2, 12)
+C = k(X, X) + np.eye(12)/beta                                      # C_N = K + beta^-1 I
+xs = np.array([0.1, 0.3, 0.5, 0.7, 0.9, 1.2])                     # test inputs
+ks = k(X, xs)                                                     # k(x_n, x*)
+mean = ks.T @ np.linalg.solve(C, t)                               # m(x*) = k^T C_N^-1 t
+var = 1 + 1/beta - np.sum(ks*np.linalg.solve(C, ks), 0)           # sigma^2(x*) = c - k^T C_N^-1 k
+print("   x*   sin(2 pi x*)   GP mean   GP std")
+for a, m_, v in zip(xs, mean, var):
+    print(f"  {a:.1f}   {np.sin(2*np.pi*a):+10.3f}   {m_:+7.3f}   {np.sqrt(v):6.3f}")
+print("The predictive std grows as x* moves away from the training inputs.")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: 초매개변수 학습
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 길이 척도와 같은 커널 매개변수 $\boldsymbol{\theta}$는 로그 주변 가능도를 최대화하여 정합니다:
+
+$$
+\ln p(\boldsymbol{\mathsf{t}}|\boldsymbol{\theta})=-\frac{1}{2}\ln|\mathbf{C}_N|-\frac{1}{2}\boldsymbol{\mathsf{t}}^{\top}\mathbf{C}_N^{-1}\boldsymbol{\mathsf{t}}-\frac{N}{2}\ln(2\pi)
+$$
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(12)
+X = rng.uniform(0, 1, 25); beta = 25.0; t = np.sin(2*np.pi*X) + rng.normal(0, 0.2, 25)
+def log_ml(s):                                                    # ln p(t | theta) for length scale s
+    C = np.exp(-(X[:, None]-X[None, :])**2/(2*s**2)) + np.eye(25)/beta
+    return -0.5*np.linalg.slogdet(C)[1] - 0.5*t @ np.linalg.solve(C, t) - 25/2*np.log(2*np.pi)
+scales = [0.01, 0.03, 0.1, 0.2, 0.5, 2.0]; vals = [log_ml(s) for s in scales]
+for s, v in zip(scales, vals):
+    print(f"length scale {s:4.2f}: ln p(t|theta) = {v:7.2f}" + ("   <- best" if v == max(vals) else ""))
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "플레이그라운드: 가우시안 과정 회귀"
+---
+
+<GpPlayground lang="ko" />
+
+---
+layout: prism
+heading: B회차
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">6주차 · 둘째 회차 (90분)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">최대 마진 분류기</p>
+</div>
+
+---
+layout: prism
 heading: 목차
 ---
 
@@ -868,6 +989,115 @@ print("\nSmall C -> wider margin, more support vectors; large C -> narrower marg
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: 로지스틱 회귀와의 관계
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 소프트 마진 SVM은 정규화된 [힌지 손실(hinge loss)]{.hl}을 최소화합니다. $[\cdot]_+$는 양의 부분을 뜻합니다:
+
+$$
+\sum_{n=1}^{N}E_{\mathrm{SV}}(y_nt_n)+\lambda\|\mathbf{w}\|^2,\qquad E_{\mathrm{SV}}(y_nt_n)=[1-y_nt_n]_+
+$$
+
+<PyRunner>
+
+```python
+import numpy as np
+print("    z=yt   0-1 loss   hinge   logistic   squared")
+for z in [-2.0, -1.0, 0.0, 0.5, 1.0, 2.0, 3.0]:
+    zero_one = float(z < 0)
+    hinge = max(0.0, 1 - z)                                       # SVM: [1 - yt]_+
+    logistic = np.log(1 + np.exp(-z))/np.log(2)                   # rescaled to pass through (0, 1)
+    squared = (1 - z)**2                                          # least squares: (y - t)^2
+    print(f"  {z:+6.1f}   {zero_one:8.0f}   {hinge:5.2f}   {logistic:8.3f}   {squared:7.2f}")
+print("Hinge loss is exactly zero for z >= 1 (sparse solutions); squared loss punishes z > 1.")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: 회귀를 위한 SVM
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- 회귀에서도 희소성을 유지하기 위해 제곱 오차를 [$\epsilon$-둔감 오차($\epsilon$-insensitive error)]{.hl}로 바꿉니다:
+
+$$
+C\sum_{n=1}^{N}E_\epsilon(y(\mathbf{x}_n)-t_n)+\frac{1}{2}\|\mathbf{w}\|^2,\qquad
+E_\epsilon(y-t)=\begin{cases}0 & |y-t|<\epsilon\\ |y-t|-\epsilon & \text{그 외}\end{cases}
+$$
+
+- [$\epsilon$-튜브]{.hl} 안의 오차에는 비용이 없습니다. 여유 변수 $\xi_n,\widehat{\xi}_n\geqslant 0$은 점이 튜브 위 또는 아래로 얼마나 벗어났는지를 나타냅니다.
+
+- 쌍대 해는 이번에도 커널을 통해서만 데이터에 의존합니다:
+
+$$
+y(\mathbf{x})=\sum_{n=1}^{N}(a_n-\widehat{a}_n)\,k(\mathbf{x},\mathbf{x}_n)+b
+$$
+
+<div class="sub-item">
+
+서포트 벡터는 튜브 위 또는 바깥에 있는 점입니다. 튜브 안쪽의 점은 $a_n=\widehat{a}_n=0$입니다.
+
+</div>
+
+---
+layout: prism
+heading: "연습: 마진과 여유 변수"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- 선형 분류기가 $y(\mathbf{x})=x_1+x_2-1$, 즉 $\mathbf{w}=(1,1)^{\top}$, $b=-1$입니다. 훈련 데이터 세 점은 다음과 같습니다:
+
+$$
+\mathbf{x}_1=(2,1),\;t_1=+1\qquad \mathbf{x}_2=(1,0.5),\;t_2=+1\qquad \mathbf{x}_3=(1,1),\;t_3=-1
+$$
+
+- (a) 각 점에 대해 $t_ny(\mathbf{x}_n)$과 여유 변수 $\xi_n=[1-t_ny(\mathbf{x}_n)]_+$를 계산하세요.
+
+- (b) 어느 점이 올바르게 분류됩니까? 어느 점이 마진 안에 있습니까?
+
+- \(c\) 마진 $1/\|\mathbf{w}\|$은 얼마입니까?
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 마진과 여유 변수"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- (a) $y(\mathbf{x}_1)=2$이므로 $t_1y_1=2$, $\xi_1=0$. $y(\mathbf{x}_2)=0.5$이므로 $t_2y_2=0.5$, $\xi_2=0.5$. $y(\mathbf{x}_3)=1$이므로 $t_3y_3=-1$, $\xi_3=2$.
+
+- (b) 점 1과 2는 올바르게 분류됩니다($t_ny_n>0$). 점 2는 마진 안에 있습니다($0<\xi_2<1$). 점 3은 오분류됩니다($\xi_3>1$).
+
+- \(c\) $\|\mathbf{w}\|=\sqrt{2}$이므로 마진은 $1/\sqrt{2}\approx 0.707$입니다.
+
+<div class="sub-item">
+
+여유 변수의 합 $\sum_n\xi_n=2.5$가 매개변수 $C$가 벌점을 주는 양입니다.
+
+</div>
 
 ---
 layout: center

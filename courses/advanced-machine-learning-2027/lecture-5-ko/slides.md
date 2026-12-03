@@ -75,6 +75,25 @@ heading: 강좌 일정
 
 ---
 layout: prism
+heading: "이번 주 구성: 2회차"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">판별 함수</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">확률적 생성 모델</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">확률적 판별 모델</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">라플라스 근사</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">베이지안 로지스틱 회귀</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: 복습 (1/3)
 ---
 
@@ -462,6 +481,13 @@ print("\nLeast squares is NOT robust: correct-but-far outliers still drag the bo
 
 ---
 layout: prism
+heading: "플레이그라운드: 이상치 민감도"
+---
+
+<OutlierPlayground lang="ko" />
+
+---
+layout: prism
 heading: 피셔 선형 판별 (1/6)
 ---
 
@@ -729,6 +755,16 @@ print(f"Training accuracy = {np.mean(pred == t):.3f}")
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: B회차
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">5주차 · 둘째 회차 (90분)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">확률적 생성 모델 · 확률적 판별 모델 · 라플라스 근사 · 베이지안 로지스틱 회귀</p>
+</div>
 
 ---
 layout: prism

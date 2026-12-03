@@ -75,6 +75,25 @@ heading: 강좌 일정
 
 ---
 layout: prism
+heading: "이번 주 구성: 2회차"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">변분 추론</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">변분 가우시안 혼합</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">변분 선형 회귀</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">변분 로지스틱 회귀</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">기대 전파</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: 복습
 ---
 
@@ -99,6 +118,7 @@ heading: 목차
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 가우시안 혼합</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 선형 회귀</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 로지스틱 회귀</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">기대 전파</span></p>
 </div>
 </div>
 
@@ -215,6 +235,7 @@ heading: 목차
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">변분 가우시안 혼합</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 선형 회귀</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 로지스틱 회귀</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">기대 전파</span></p>
 </div>
 </div>
 
@@ -271,6 +292,16 @@ $r_{nk}=\mathbb{E}[z_{nk}]$가 책임값 역할을 합니다.
 
 ---
 layout: prism
+heading: B회차
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">11주차 · 둘째 회차 (90분)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">변분 선형 회귀 · 변분 로지스틱 회귀 · 기대 전파</p>
+</div>
+
+---
+layout: prism
 heading: 목차
 ---
 
@@ -280,6 +311,7 @@ heading: 목차
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 가우시안 혼합</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">변분 선형 회귀</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 로지스틱 회귀</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">기대 전파</span></p>
 </div>
 </div>
 
@@ -354,6 +386,7 @@ heading: 목차
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 가우시안 혼합</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 선형 회귀</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">변분 로지스틱 회귀</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">기대 전파</span></p>
 </div>
 </div>
 
@@ -422,6 +455,187 @@ for z in [-3, -2, -1, 0, 1, 2, 3]:
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: 목차
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem">
+<div>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 추론</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 가우시안 혼합</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 선형 회귀</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">변분 로지스틱 회귀</span></p>
+    <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">기대 전파</span></p>
+</div>
+</div>
+
+---
+layout: prism
+heading: "복습: 자유에너지로 보는 ELBO"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- 에너지를 $E(\mathbf{Z})=-\ln p(\mathbf{X},\mathbf{Z})$로 정의하면, 하한 $\mathcal{L}(q)=\mathbb{E}_q[\ln p(\mathbf{X},\mathbf{Z})]+\mathrm{H}[q]$는 다음과 같이 쓸 수 있습니다:
+
+$$
+-\mathcal{L}(q)=\underbrace{\mathbb{E}_q[E(\mathbf{Z})]}_{\text{평균 에너지}}-\underbrace{\mathrm{H}[q]}_{\text{엔트로피}}\;\geqslant\;-\ln p(\mathbf{X})
+$$
+
+- $-\mathcal{L}(q)$는 $T=1$에서의 [변분 자유에너지(variational free energy)]{.hl} $F=U-TS$입니다. 데이터를 잘 맞출수록 에너지가 낮아지고, 넓게 퍼질수록 엔트로피가 커집니다.
+
+- 최솟값은 볼츠만 분포 $q(\mathbf{Z})\propto e^{-E(\mathbf{Z})}$, 즉 사후 분포 $p(\mathbf{Z}|\mathbf{X})$에서 얻어지며 그 값은 $-\ln p(\mathbf{X})$입니다.
+
+<div class="sub-item">
+
+변분 추론은 $\mathrm{KL}(q\|p)$를 최소화합니다. 이제 반대 방향인 $\mathrm{KL}(p\|q)$를 최소화하면 무엇이 달라지는지 살펴봅니다.
+
+</div>
+
+---
+layout: prism
+heading: 기대 전파 (1/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- [기대 전파(expectation propagation; EP)]{.hl}는 반대 방향의 발산 $\mathrm{KL}(p\|q)$를 지수족 $q(\mathbf{z})=h(\mathbf{z})g(\boldsymbol{\eta})\exp\{\boldsymbol{\eta}^{\top}\mathbf{u}(\mathbf{z})\}$ 안에서 최소화하는 데 기반합니다.
+
+- $\boldsymbol{\eta}$에 대한 기울기를 0으로 두면 [모멘트 정합(moment matching)]{.hl}이 됩니다:
+
+$$
+\mathbb{E}_{q}[\mathbf{u}(\mathbf{z})]=\mathbb{E}_{p}[\mathbf{u}(\mathbf{z})]
+$$
+
+- 가우시안 $q$의 경우 $p$의 평균과 공분산을 맞추는 것을 뜻합니다.
+
+<div class="sub-item">
+
+$\mathrm{KL}(q\|p)$와 달리 이 형태는 질량을 덮습니다(mass-covering). $p$가 확률을 두는 곳에는 $q$도 확률을 두어야 합니다.
+
+</div>
+
+---
+layout: prism
+heading: 기대 전파 (2/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.0em; }
+</style>
+
+- 결합 분포는 인자들의 곱이며, 각 인자를 지수족의 인자로 근사합니다:
+
+$$
+p(\mathcal{D},\boldsymbol{\theta})=\prod_i f_i(\boldsymbol{\theta}),\qquad q(\boldsymbol{\theta})=\frac{1}{Z}\prod_i\widetilde{f}_i(\boldsymbol{\theta})
+$$
+
+- 모든 인자에 대해 $\mathrm{KL}(p\|q)$를 한꺼번에 최소화하기는 어려우므로, EP는 나머지 인자가 주어진 상황에서 인자 $\widetilde{f}_j$를 하나씩 개선합니다:
+
+$$
+q^{\setminus j}(\boldsymbol{\theta})=\frac{q(\boldsymbol{\theta})}{\widetilde{f}_j(\boldsymbol{\theta})},\qquad
+q^{\mathrm{new}}(\boldsymbol{\theta})\;\leftarrow\;\text{모멘트 정합}:\;\;\frac{1}{Z_j}f_j(\boldsymbol{\theta})\,q^{\setminus j}(\boldsymbol{\theta}),\qquad
+\widetilde{f}_j(\boldsymbol{\theta})=Z_j\frac{q^{\mathrm{new}}(\boldsymbol{\theta})}{q^{\setminus j}(\boldsymbol{\theta})}
+$$
+
+<div class="sub-item">
+
+$\widetilde{f}_j$를 제거해 공동(cavity) 분포를 만들고, 정확한 인자 $f_j$를 다시 넣어 모멘트를 맞춘 뒤, 새로운 $\widetilde{f}_j$를 읽어냅니다.
+
+</div>
+
+- 인자들이 더 이상 변하지 않을 때까지 반복합니다. 수렴은 보장되지 않지만 로지스틱 계열 모델에서 매우 정확한 경우가 많습니다.
+
+---
+layout: prism
+heading: 기대 전파 (3/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 두 발산은 쌍봉 목표 분포에 대해 매우 다른 가우시안 근사를 줍니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+z = np.linspace(-8, 8, 3201); dz = z[1]-z[0]
+def N(z, m, s): return np.exp(-(z-m)**2/(2*s**2))/np.sqrt(2*np.pi*s**2)
+p = 0.3*N(z, -2, 0.6) + 0.7*N(z, 2, 0.6)                           # bimodal target
+def KL(a, b): return np.sum(a*(np.log(a+1e-300)-np.log(b+1e-300)))*dz
+# KL(p||q): moment matching (what EP does) -- closed form
+m_pq = np.sum(z*p)*dz; s_pq = np.sqrt(np.sum((z-m_pq)**2*p)*dz)
+# KL(q||p): what variational inference does -- grid search over (m, s)
+best = min(((KL(N(z, m, s), p), m, s) for m in np.linspace(-3, 3, 121) for s in np.linspace(0.2, 3, 57)))
+_, m_qp, s_qp = best
+print(f"min KL(p||q): mean={m_pq:+.2f}, std={s_pq:.2f}  -> covers both modes (mass-covering)")
+print(f"min KL(q||p): mean={m_qp:+.2f}, std={s_qp:.2f}  -> locks onto one mode (mode-seeking)")
+for name, m, s in [("moment-matched q", m_pq, s_pq), ("variational q   ", m_qp, s_qp)]:
+    q = N(z, m, s); print(f"{name}: KL(p||q)={KL(p, q):.3f}, KL(q||p)={KL(q, p):.3f}")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "플레이그라운드: KL 발산의 두 방향"
+---
+
+<KlPlayground lang="ko" />
+
+---
+layout: prism
+heading: "연습: 모멘트 정합"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- 목표 분포가 다음 혼합 분포입니다:
+
+$$
+p(z)=\tfrac{1}{2}\,\mathcal{N}(z\,|\,{-1},\,1)+\tfrac{1}{2}\,\mathcal{N}(z\,|\,3,\,1)
+$$
+
+- (a) $\mathrm{KL}(p\|q)$를 최소화하는 가우시안 $q(z)=\mathcal{N}(z|m,s^2)$를 구하세요.
+
+- (b) $\mathrm{KL}(q\|p)$를 최소화해도 비슷한 답이 나올까요? 한 문장으로 설명하세요.
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 모멘트 정합"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- (a) 모멘트를 맞춥니다. 평균: $m=\tfrac{1}{2}(-1)+\tfrac{1}{2}(3)=1$.
+
+- 2차 모멘트: $\mathbb{E}[z^2]=\tfrac{1}{2}(1+1)+\tfrac{1}{2}(1+9)=6$이므로 $s^2=6-1^2=5$, 즉 $q(z)=\mathcal{N}(z|1,5)$입니다.
+
+- (b) 아닙니다. $\mathrm{KL}(q\|p)$는 $p$가 작은 곳($z=1$의 골짜기 등)에 $q$가 질량을 두면 벌점을 주므로 한쪽 봉우리에 고정됩니다. 대략 $\mathcal{N}(z|{-1},1)$ 또는 $\mathcal{N}(z|3,1)$입니다.
+
+<div class="sub-item">
+
+분산 $5$는 봉우리 내부 분산 $1$과 봉우리 사이 분산 $2^2=4$의 합입니다.
+
+</div>
 
 ---
 layout: center

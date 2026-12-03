@@ -75,6 +75,23 @@ heading: Course Schedule
 
 ---
 layout: prism
+heading: "This Week: Two Sessions"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Bayesian Network</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Conditional Independence</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Markov Random Field</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: Table of Contents
 ---
 
@@ -491,6 +508,13 @@ heading: Examples (3/3) — Head-to-Head
 
 ---
 layout: prism
+heading: "Playground: Explaining Away"
+---
+
+<ExplainingAwayPlayground lang="en" />
+
+---
+layout: prism
 heading: D-Separation
 ---
 
@@ -536,6 +560,16 @@ print("corr(a,b | c=1)           =", f"{corr_ab(joint[:,:,1]):+.3f}  (explaining
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: Session B
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 09 · Second session (90 min)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Markov Random Field</p>
+</div>
 
 ---
 layout: prism
@@ -591,6 +625,72 @@ heading: Conditional Independence Property
 
 ---
 layout: prism
+heading: Factorization and Potentials
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- A [clique]{.hl} is a set of nodes that are all linked to each other. The joint distribution of a Markov random field is a product of [potential functions]{.hl} $\psi_C\geqslant 0$ over its maximal cliques:
+
+$$
+p(\mathbf{x})=\frac{1}{Z}\prod_{C}\psi_C(\mathbf{x}_C),\qquad Z=\sum_{\mathbf{x}}\prod_{C}\psi_C(\mathbf{x}_C)
+$$
+
+- $Z$ is the [partition function]{.hl}. For $M$ discrete nodes with $K$ states it sums $K^M$ terms, which is the main difficulty of undirected models.
+
+- Since the potentials are strictly positive, it is convenient to write them through an [energy function]{.hl}:
+
+$$
+\psi_C(\mathbf{x}_C)=\exp\{-E(\mathbf{x}_C)\}
+$$
+
+<div class="sub-item">
+
+The joint is then a Boltzmann distribution: the total energy is the sum of the clique energies, and low energy means high probability.
+
+</div>
+
+---
+layout: prism
+heading: "Example: Ising Model Denoising"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- Hidden pixels $x_i\in\{-1,+1\}$ tend to agree with their neighbours and with their noisy observations $y_i$:
+
+$$
+E(\mathbf{x},\mathbf{y})=-\beta\sum_{\{i,j\}}x_ix_j-\eta\sum_i x_iy_i,\qquad p(\mathbf{x},\mathbf{y})=\frac{1}{Z}\exp\{-E(\mathbf{x},\mathbf{y})\}
+$$
+
+- [Iterated conditional modes; ICM]{.hl}: set each pixel in turn to its lower-energy state.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(2)
+x_true = -np.ones((24, 24), int); x_true[6:18, 6:18] = 1            # clean image: a square
+y = np.where(rng.uniform(size=x_true.shape) < 0.1, -x_true, x_true)  # flip 10% of the pixels
+beta, eta = 1.0, 1.0                                                 # E = -beta*sum x_i x_j - eta*sum x_i y_i
+x = y.copy()
+print(f"noisy image: wrong pixels = {(y != x_true).sum()} of {x.size}")
+for sweep in range(3):                                               # iterated conditional modes (ICM)
+    for i in range(24):
+        for j in range(24):
+            nb = sum(x[a, b] for a, b in [(i-1,j), (i+1,j), (i,j-1), (i,j+1)] if 0 <= a < 24 and 0 <= b < 24)
+            x[i, j] = 1 if beta*nb + eta*y[i, j] > 0 else -1         # pick the lower-energy state
+    print(f"sweep {sweep+1}: wrong pixels = {(x != x_true).sum()}")
+```
+
+</PyRunner>
+
+---
+layout: prism
 heading: Inference in Graphical Model (1/2)
 ---
 
@@ -637,6 +737,138 @@ print("max error                  :", f"{np.abs(marg[node]-p_msg).max():.1e}")
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: Factor Graphs
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- Directed and undirected graphs both express the joint distribution as a product of factors over subsets of variables:
+
+$$
+p(\mathbf{x})=\prod_{s}f_s(\mathbf{x}_s)
+$$
+
+- A [factor graph]{.hl} makes this explicit: one node for every variable, one node for every factor $f_s$, and a link between a factor and each variable it depends on.
+
+- Directed graph: the factors are the conditional distributions. Undirected graph: the factors are the clique potentials, with $1/Z$ as a factor over no variables.
+
+- If the factor graph is a tree, exact marginals follow from local message passing.
+
+---
+layout: prism
+heading: Sum-Product Algorithm (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.7em; }
+</style>
+
+- The [sum-product algorithm]{.hl} computes marginals on a tree-structured factor graph with two kinds of messages:
+
+$$
+\mu_{f\to x}(x)=\sum_{x_1,\ldots,x_M}f(x,x_1,\ldots,x_M)\prod_{m\in\mathrm{ne}(f)\setminus x}\mu_{x_m\to f}(x_m),\qquad
+\mu_{x\to f}(x)=\prod_{l\in\mathrm{ne}(x)\setminus f}\mu_{f_l\to x}(x)
+$$
+
+<div class="sub-item">
+
+Factor to variable: multiply the incoming messages by the factor and sum out the other variables. Variable to factor: multiply the incoming messages.
+
+</div>
+
+- Leaves start the recursion: a leaf variable sends $\mu_{x\to f}(x)=1$ and a leaf factor sends $\mu_{f\to x}(x)=f(x)$.
+
+- The marginal is the product of all incoming messages:
+
+$$
+p(x)\propto\prod_{s\in\mathrm{ne}(x)}\mu_{f_s\to x}(x)
+$$
+
+---
+layout: prism
+heading: Sum-Product Algorithm (2/2)
+---
+
+<PyRunner>
+
+```python
+import numpy as np, itertools
+rng = np.random.default_rng(7)
+K = 3                                                           # tree: x1 - fa - x2 - fb - x3,  x2 - fc - x4
+fa, fb, fc = (rng.uniform(0.2, 1.8, (K, K)) for _ in range(3))  # fa[x1,x2], fb[x2,x3], fc[x2,x4]
+# brute force: sum the joint over all K^4 states
+joint = np.zeros((K,)*4)
+for x1, x2, x3, x4 in itertools.product(range(K), repeat=4):
+    joint[x1, x2, x3, x4] = fa[x1, x2]*fb[x2, x3]*fc[x2, x4]
+Z = joint.sum(); p2_brute = joint.sum(axis=(0, 2, 3))/Z
+# sum-product: leaves send 1, each factor sums out its leaf variable
+mu_a = fa.sum(axis=0)                                           # mu_{fa -> x2}(x2) = sum_{x1} fa(x1, x2)
+mu_b = fb.sum(axis=1)                                           # mu_{fb -> x2}(x2) = sum_{x3} fb(x2, x3)
+mu_c = fc.sum(axis=1)                                           # mu_{fc -> x2}(x2) = sum_{x4} fc(x2, x4)
+p2 = mu_a*mu_b*mu_c
+print("Z brute force / messages :", f"{Z:.4f} / {p2.sum():.4f}")
+print("p(x2) brute force        :", np.round(p2_brute, 4).tolist())
+print("p(x2) sum-product        :", np.round(p2/p2.sum(), 4).tolist())
+# a non-leaf marginal needs a two-step message: x2 -> fb -> x3
+mu_2b = mu_a*mu_c                                               # mu_{x2 -> fb}(x2)
+p3 = mu_2b @ fb                                                 # mu_{fb -> x3}(x3): sum out x2
+p3_brute = joint.sum(axis=(0, 1, 3))/Z
+print("p(x3) brute force        :", np.round(p3_brute, 4).tolist())
+print("p(x3) sum-product        :", np.round(p3/p3.sum(), 4).tolist())
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "Exercise: Messages on a Chain"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- An undirected chain $x_1 - x_2 - x_3$ of binary variables has $p(\mathbf{x})=\frac{1}{Z}\psi_{1,2}(x_1,x_2)\,\psi_{2,3}(x_2,x_3)$ with
+
+$$
+\psi_{1,2}=\begin{pmatrix}3&1\\1&3\end{pmatrix},\qquad \psi_{2,3}=\begin{pmatrix}2&1\\1&1\end{pmatrix}\qquad(\text{rows: first variable, columns: second variable})
+$$
+
+- (a) Compute the forward message $\mu_\alpha(x_2)=\sum_{x_1}\psi_{1,2}(x_1,x_2)$ and the backward message $\mu_\beta(x_2)=\sum_{x_3}\psi_{2,3}(x_2,x_3)$.
+
+- (b) Find the partition function $Z$ and the marginal $p(x_2)$.
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: Messages on a Chain"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.2em; }
+</style>
+
+- (a) Summing the columns of $\psi_{1,2}$ gives $\mu_\alpha(x_2)=(4,\,4)$. Summing the rows of $\psi_{2,3}$ gives $\mu_\beta(x_2)=(3,\,2)$.
+
+- (b) The product of the messages is $\mu_\alpha(x_2)\mu_\beta(x_2)=(12,\,8)$, so $Z=12+8=20$.
+
+- Therefore $p(x_2)=(12,\,8)/20=(0.6,\,0.4)$.
+
+<div class="sub-item">
+
+The same $Z$ comes out at every node: normalizing any marginal gives the partition function for free.
+
+</div>
 
 ---
 layout: center

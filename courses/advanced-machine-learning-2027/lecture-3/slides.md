@@ -75,6 +75,23 @@ heading: Course Schedule
 
 ---
 layout: prism
+heading: "This Week: Two Sessions"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Discrete Random Variables</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Multinomial Variables</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Gaussian Distribution</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: Recap (1/2)
 ---
 
@@ -471,6 +488,13 @@ print(f"\ntrue mu = {true_mu}, final posterior mean = {post_mean:.4f}")
 
 ---
 layout: prism
+heading: "Playground: Beta Posterior"
+---
+
+<BetaPlayground lang="en" />
+
+---
+layout: prism
 heading: Table of Contents
 ---
 
@@ -695,6 +719,16 @@ $$
 $$
 
 <img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aml/aml-2027/Figure2.4.png" class="img-center" style="width: 14rem;" />
+
+---
+layout: prism
+heading: Session B
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 03 · Second session (90 min)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Gaussian Distribution</p>
+</div>
 
 ---
 layout: prism

@@ -75,6 +75,24 @@ heading: Course Schedule
 
 ---
 layout: prism
+heading: "This Week: Two Sessions"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Dual Representation</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Constructing Kernels</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Gaussian Processes</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Maximum Margin Classifier</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: Recap (1/4)
 ---
 
@@ -573,6 +591,109 @@ print(f"corr(y at far inputs)      = {c_far:.3f}  (nearly independent)")
 
 ---
 layout: prism
+heading: Gaussian Processes for Regression (1/2)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- Observed targets include noise: $t_n=y_n+\epsilon_n$ with $\epsilon_n\sim\mathcal{N}(0,\beta^{-1})$. Marginalizing over $\boldsymbol{\mathsf{y}}$ gives:
+
+$$
+p(\boldsymbol{\mathsf{t}})=\mathcal{N}(\boldsymbol{\mathsf{t}}|\mathbf{0},\mathbf{C}_N),\qquad \mathbf{C}_N=\mathbf{K}+\beta^{-1}\mathbf{I}_N
+$$
+
+- For a new input $\mathbf{x}_{N+1}$, conditioning the joint Gaussian over $(\boldsymbol{\mathsf{t}},t_{N+1})$ on the observed $\boldsymbol{\mathsf{t}}$ gives a Gaussian predictive distribution with:
+
+$$
+m(\mathbf{x}_{N+1})=\mathbf{k}^{\top}\mathbf{C}_N^{-1}\boldsymbol{\mathsf{t}},\qquad \sigma^2(\mathbf{x}_{N+1})=c-\mathbf{k}^{\top}\mathbf{C}_N^{-1}\mathbf{k}
+$$
+
+<div class="sub-item">
+
+$\mathbf{k}$ has elements $k(\mathbf{x}_n,\mathbf{x}_{N+1})$ and $c=k(\mathbf{x}_{N+1},\mathbf{x}_{N+1})+\beta^{-1}$.
+
+</div>
+
+- The mean is a weighted sum of kernels centred on the training inputs. No weight vector $\mathbf{w}$ appears anywhere.
+
+---
+layout: prism
+heading: Gaussian Processes for Regression (2/2)
+---
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(12)
+def k(a, b, s=0.2): return np.exp(-(a[:, None]-b[None, :])**2/(2*s**2))   # Gaussian kernel
+X = rng.uniform(0, 0.6, 12); beta = 25.0                          # training inputs only in [0, 0.6]
+t = np.sin(2*np.pi*X) + rng.normal(0, 0.2, 12)
+C = k(X, X) + np.eye(12)/beta                                      # C_N = K + beta^-1 I
+xs = np.array([0.1, 0.3, 0.5, 0.7, 0.9, 1.2])                     # test inputs
+ks = k(X, xs)                                                     # k(x_n, x*)
+mean = ks.T @ np.linalg.solve(C, t)                               # m(x*) = k^T C_N^-1 t
+var = 1 + 1/beta - np.sum(ks*np.linalg.solve(C, ks), 0)           # sigma^2(x*) = c - k^T C_N^-1 k
+print("   x*   sin(2 pi x*)   GP mean   GP std")
+for a, m_, v in zip(xs, mean, var):
+    print(f"  {a:.1f}   {np.sin(2*np.pi*a):+10.3f}   {m_:+7.3f}   {np.sqrt(v):6.3f}")
+print("The predictive std grows as x* moves away from the training inputs.")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: Learning the Hyperparameters
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- Kernel parameters $\boldsymbol{\theta}$, such as the length scale, are set by maximizing the log marginal likelihood:
+
+$$
+\ln p(\boldsymbol{\mathsf{t}}|\boldsymbol{\theta})=-\frac{1}{2}\ln|\mathbf{C}_N|-\frac{1}{2}\boldsymbol{\mathsf{t}}^{\top}\mathbf{C}_N^{-1}\boldsymbol{\mathsf{t}}-\frac{N}{2}\ln(2\pi)
+$$
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(12)
+X = rng.uniform(0, 1, 25); beta = 25.0; t = np.sin(2*np.pi*X) + rng.normal(0, 0.2, 25)
+def log_ml(s):                                                    # ln p(t | theta) for length scale s
+    C = np.exp(-(X[:, None]-X[None, :])**2/(2*s**2)) + np.eye(25)/beta
+    return -0.5*np.linalg.slogdet(C)[1] - 0.5*t @ np.linalg.solve(C, t) - 25/2*np.log(2*np.pi)
+scales = [0.01, 0.03, 0.1, 0.2, 0.5, 2.0]; vals = [log_ml(s) for s in scales]
+for s, v in zip(scales, vals):
+    print(f"length scale {s:4.2f}: ln p(t|theta) = {v:7.2f}" + ("   <- best" if v == max(vals) else ""))
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "Playground: Gaussian Process Regression"
+---
+
+<GpPlayground lang="en" />
+
+---
+layout: prism
+heading: Session B
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 06 · Second session (90 min)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Maximum Margin Classifier</p>
+</div>
+
+---
+layout: prism
 heading: Table of Contents
 ---
 
@@ -868,6 +989,115 @@ print("\nSmall C -> wider margin, more support vectors; large C -> narrower marg
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: Relation to Logistic Regression
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- The soft-margin SVM minimizes a regularized [hinge loss]{.hl}, where $[\cdot]_+$ denotes the positive part:
+
+$$
+\sum_{n=1}^{N}E_{\mathrm{SV}}(y_nt_n)+\lambda\|\mathbf{w}\|^2,\qquad E_{\mathrm{SV}}(y_nt_n)=[1-y_nt_n]_+
+$$
+
+<PyRunner>
+
+```python
+import numpy as np
+print("    z=yt   0-1 loss   hinge   logistic   squared")
+for z in [-2.0, -1.0, 0.0, 0.5, 1.0, 2.0, 3.0]:
+    zero_one = float(z < 0)
+    hinge = max(0.0, 1 - z)                                       # SVM: [1 - yt]_+
+    logistic = np.log(1 + np.exp(-z))/np.log(2)                   # rescaled to pass through (0, 1)
+    squared = (1 - z)**2                                          # least squares: (y - t)^2
+    print(f"  {z:+6.1f}   {zero_one:8.0f}   {hinge:5.2f}   {logistic:8.3f}   {squared:7.2f}")
+print("Hinge loss is exactly zero for z >= 1 (sparse solutions); squared loss punishes z > 1.")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: SVM for Regression
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- To keep sparsity in regression, replace the squared error by the [$\epsilon$-insensitive error]{.hl}:
+
+$$
+C\sum_{n=1}^{N}E_\epsilon(y(\mathbf{x}_n)-t_n)+\frac{1}{2}\|\mathbf{w}\|^2,\qquad
+E_\epsilon(y-t)=\begin{cases}0 & |y-t|<\epsilon\\ |y-t|-\epsilon & \text{otherwise}\end{cases}
+$$
+
+- Errors inside the [$\epsilon$-tube]{.hl} cost nothing. Slack variables $\xi_n,\widehat{\xi}_n\geqslant 0$ measure how far a point lies above or below the tube.
+
+- The dual solution again depends on the data only through the kernel:
+
+$$
+y(\mathbf{x})=\sum_{n=1}^{N}(a_n-\widehat{a}_n)\,k(\mathbf{x},\mathbf{x}_n)+b
+$$
+
+<div class="sub-item">
+
+Support vectors are the points on or outside the tube. Points strictly inside have $a_n=\widehat{a}_n=0$.
+
+</div>
+
+---
+layout: prism
+heading: "Exercise: Margins and Slack"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- A linear classifier is $y(\mathbf{x})=x_1+x_2-1$, so $\mathbf{w}=(1,1)^{\top}$ and $b=-1$. Three training points are:
+
+$$
+\mathbf{x}_1=(2,1),\;t_1=+1\qquad \mathbf{x}_2=(1,0.5),\;t_2=+1\qquad \mathbf{x}_3=(1,1),\;t_3=-1
+$$
+
+- (a) Compute $t_ny(\mathbf{x}_n)$ and the slack $\xi_n=[1-t_ny(\mathbf{x}_n)]_+$ for each point.
+
+- (b) Which points are correctly classified? Which lie inside the margin?
+
+- \(c\) What is the margin $1/\|\mathbf{w}\|$?
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: Margins and Slack"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.6em; }
+</style>
+
+- (a) $y(\mathbf{x}_1)=2$, so $t_1y_1=2$ and $\xi_1=0$. $y(\mathbf{x}_2)=0.5$, so $t_2y_2=0.5$ and $\xi_2=0.5$. $y(\mathbf{x}_3)=1$, so $t_3y_3=-1$ and $\xi_3=2$.
+
+- (b) Points 1 and 2 are correctly classified ($t_ny_n>0$). Point 2 lies inside the margin ($0<\xi_2<1$). Point 3 is misclassified ($\xi_3>1$).
+
+- \(c\) $\|\mathbf{w}\|=\sqrt{2}$, so the margin is $1/\sqrt{2}\approx 0.707$.
+
+<div class="sub-item">
+
+The total slack $\sum_n\xi_n=2.5$ is the quantity that the parameter $C$ penalizes.
+
+</div>
 
 ---
 layout: center

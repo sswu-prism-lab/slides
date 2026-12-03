@@ -75,6 +75,25 @@ heading: Course Schedule
 
 ---
 layout: prism
+heading: "This Week: Two Sessions"
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Variational Inference</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Variational Mixture of Gaussians</p>
+  </div>
+  <div>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Variational Linear Regression</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Variational Logistic Regression</p>
+    <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Expectation Propagation</p>
+  </div>
+</div>
+
+---
+layout: prism
 heading: Recap
 ---
 
@@ -99,6 +118,7 @@ heading: Table of Contents
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Mixture of Gaussians</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Linear Regression</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Logistic Regression</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Expectation Propagation</span></p>
 </div>
 </div>
 
@@ -215,6 +235,7 @@ heading: Table of Contents
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Variational Mixture of Gaussians</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Linear Regression</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Logistic Regression</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Expectation Propagation</span></p>
 </div>
 </div>
 
@@ -271,6 +292,16 @@ $r_{nk}=\mathbb{E}[z_{nk}]$ plays the role of a responsibility.
 
 ---
 layout: prism
+heading: Session B
+---
+
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 11 · Second session (90 min)</p>
+  <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Variational Linear Regression · Variational Logistic Regression · Expectation Propagation</p>
+</div>
+
+---
+layout: prism
 heading: Table of Contents
 ---
 
@@ -280,6 +311,7 @@ heading: Table of Contents
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Mixture of Gaussians</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Variational Linear Regression</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Logistic Regression</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Expectation Propagation</span></p>
 </div>
 </div>
 
@@ -354,6 +386,7 @@ heading: Table of Contents
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Mixture of Gaussians</span></p>
     <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Linear Regression</span></p>
     <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Variational Logistic Regression</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Expectation Propagation</span></p>
 </div>
 </div>
 
@@ -422,6 +455,187 @@ for z in [-3, -2, -1, 0, 1, 2, 3]:
 ```
 
 </PyRunner>
+
+---
+layout: prism
+heading: Table of Contents
+---
+
+<div style="margin-top: 1.5rem; margin-left: 3rem">
+<div>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Inference</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Mixture of Gaussians</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Linear Regression</span></p>
+    <p style="margin: 0.8rem 0; font-size: 1.3rem;"><span style="color:#DBE3EA; font-weight:bold;">Variational Logistic Regression</span></p>
+    <p style="margin: 0 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Expectation Propagation</span></p>
+</div>
+</div>
+
+---
+layout: prism
+heading: "Recap: The ELBO as a Free Energy"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- Define an energy $E(\mathbf{Z})=-\ln p(\mathbf{X},\mathbf{Z})$. The lower bound $\mathcal{L}(q)=\mathbb{E}_q[\ln p(\mathbf{X},\mathbf{Z})]+\mathrm{H}[q]$ then reads:
+
+$$
+-\mathcal{L}(q)=\underbrace{\mathbb{E}_q[E(\mathbf{Z})]}_{\text{average energy}}-\underbrace{\mathrm{H}[q]}_{\text{entropy}}\;\geqslant\;-\ln p(\mathbf{X})
+$$
+
+- $-\mathcal{L}(q)$ is a [variational free energy]{.hl} $F=U-TS$ at $T=1$: fitting the data lowers the energy, spreading out raises the entropy.
+
+- The minimum is reached by the Boltzmann distribution $q(\mathbf{Z})\propto e^{-E(\mathbf{Z})}$, which is the posterior $p(\mathbf{Z}|\mathbf{X})$, and the minimum value is $-\ln p(\mathbf{X})$.
+
+<div class="sub-item">
+
+Variational inference minimizes $\mathrm{KL}(q\|p)$. Next we ask what changes if we minimize the reverse form $\mathrm{KL}(p\|q)$ instead.
+
+</div>
+
+---
+layout: prism
+heading: Expectation Propagation (1/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- [Expectation propagation; EP]{.hl} is based on the reverse divergence $\mathrm{KL}(p\|q)$, minimized over $q$ in an exponential family $q(\mathbf{z})=h(\mathbf{z})g(\boldsymbol{\eta})\exp\{\boldsymbol{\eta}^{\top}\mathbf{u}(\mathbf{z})\}$.
+
+- Setting the gradient with respect to $\boldsymbol{\eta}$ to zero gives [moment matching]{.hl}:
+
+$$
+\mathbb{E}_{q}[\mathbf{u}(\mathbf{z})]=\mathbb{E}_{p}[\mathbf{u}(\mathbf{z})]
+$$
+
+- For a Gaussian $q$, this means matching the mean and the covariance of $p$.
+
+<div class="sub-item">
+
+Unlike $\mathrm{KL}(q\|p)$, this form is mass-covering: $q$ must put probability wherever $p$ does.
+
+</div>
+
+---
+layout: prism
+heading: Expectation Propagation (2/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.0em; }
+</style>
+
+- The joint is a product of factors, and each is approximated by a factor from the exponential family:
+
+$$
+p(\mathcal{D},\boldsymbol{\theta})=\prod_i f_i(\boldsymbol{\theta}),\qquad q(\boldsymbol{\theta})=\frac{1}{Z}\prod_i\widetilde{f}_i(\boldsymbol{\theta})
+$$
+
+- Minimizing $\mathrm{KL}(p\|q)$ over all factors at once is intractable, so EP refines one factor $\widetilde{f}_j$ at a time, in the context of all the others:
+
+$$
+q^{\setminus j}(\boldsymbol{\theta})=\frac{q(\boldsymbol{\theta})}{\widetilde{f}_j(\boldsymbol{\theta})},\qquad
+q^{\mathrm{new}}(\boldsymbol{\theta})\;\leftarrow\;\text{moment match to}\;\;\frac{1}{Z_j}f_j(\boldsymbol{\theta})\,q^{\setminus j}(\boldsymbol{\theta}),\qquad
+\widetilde{f}_j(\boldsymbol{\theta})=Z_j\frac{q^{\mathrm{new}}(\boldsymbol{\theta})}{q^{\setminus j}(\boldsymbol{\theta})}
+$$
+
+<div class="sub-item">
+
+Remove $\widetilde{f}_j$ to get the cavity distribution, put the exact factor $f_j$ back in, moment match, then read off the new $\widetilde{f}_j$.
+
+</div>
+
+- Sweep over the factors until they stop changing. Convergence is not guaranteed, but EP is often very accurate for logistic-type models.
+
+---
+layout: prism
+heading: Expectation Propagation (3/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- The two divergences give very different Gaussian fits to a bimodal target.
+
+<PyRunner>
+
+```python
+import numpy as np
+z = np.linspace(-8, 8, 3201); dz = z[1]-z[0]
+def N(z, m, s): return np.exp(-(z-m)**2/(2*s**2))/np.sqrt(2*np.pi*s**2)
+p = 0.3*N(z, -2, 0.6) + 0.7*N(z, 2, 0.6)                           # bimodal target
+def KL(a, b): return np.sum(a*(np.log(a+1e-300)-np.log(b+1e-300)))*dz
+# KL(p||q): moment matching (what EP does) -- closed form
+m_pq = np.sum(z*p)*dz; s_pq = np.sqrt(np.sum((z-m_pq)**2*p)*dz)
+# KL(q||p): what variational inference does -- grid search over (m, s)
+best = min(((KL(N(z, m, s), p), m, s) for m in np.linspace(-3, 3, 121) for s in np.linspace(0.2, 3, 57)))
+_, m_qp, s_qp = best
+print(f"min KL(p||q): mean={m_pq:+.2f}, std={s_pq:.2f}  -> covers both modes (mass-covering)")
+print(f"min KL(q||p): mean={m_qp:+.2f}, std={s_qp:.2f}  -> locks onto one mode (mode-seeking)")
+for name, m, s in [("moment-matched q", m_pq, s_pq), ("variational q   ", m_qp, s_qp)]:
+    q = N(z, m, s); print(f"{name}: KL(p||q)={KL(p, q):.3f}, KL(q||p)={KL(q, p):.3f}")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "Playground: Two Directions of KL"
+---
+
+<KlPlayground lang="en" />
+
+---
+layout: prism
+heading: "Exercise: Moment Matching"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- A target distribution is the mixture
+
+$$
+p(z)=\tfrac{1}{2}\,\mathcal{N}(z\,|\,{-1},\,1)+\tfrac{1}{2}\,\mathcal{N}(z\,|\,3,\,1)
+$$
+
+- (a) Find the Gaussian $q(z)=\mathcal{N}(z|m,s^2)$ that minimizes $\mathrm{KL}(p\|q)$.
+
+- (b) Would minimizing $\mathrm{KL}(q\|p)$ give a similar answer? Explain in one sentence.
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: Moment Matching"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- (a) Match the moments. Mean: $m=\tfrac{1}{2}(-1)+\tfrac{1}{2}(3)=1$.
+
+- Second moment: $\mathbb{E}[z^2]=\tfrac{1}{2}(1+1)+\tfrac{1}{2}(1+9)=6$, so $s^2=6-1^2=5$ and $q(z)=\mathcal{N}(z|1,5)$.
+
+- (b) No. $\mathrm{KL}(q\|p)$ penalizes $q$ for putting mass where $p$ is small, such as the valley at $z=1$, so it locks onto one mode: roughly $\mathcal{N}(z|{-1},1)$ or $\mathcal{N}(z|3,1)$.
+
+<div class="sub-item">
+
+The variance $5$ is the within-mode variance $1$ plus the between-mode variance $2^2=4$.
+
+</div>
 
 ---
 layout: center
