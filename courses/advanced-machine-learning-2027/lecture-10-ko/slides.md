@@ -421,6 +421,13 @@ print("estimated pi:", np.round(pi,3).tolist(), " means:", np.round(mu,2).tolist
 
 ---
 layout: prism
+heading: "플레이그라운드: 가우시안 혼합을 위한 EM"
+---
+
+<EmPlayground lang="ko" />
+
+---
+layout: prism
 heading: B회차
 ---
 

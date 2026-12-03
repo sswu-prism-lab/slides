@@ -508,6 +508,13 @@ heading: 예시 (3/3) — 머리 대 머리
 
 ---
 layout: prism
+heading: "플레이그라운드: Explaining Away"
+---
+
+<ExplainingAwayPlayground lang="ko" />
+
+---
+layout: prism
 heading: d 분리
 ---
 

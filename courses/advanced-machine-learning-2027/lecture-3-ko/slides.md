@@ -488,6 +488,13 @@ print(f"\ntrue mu = {true_mu}, final posterior mean = {post_mean:.4f}")
 
 ---
 layout: prism
+heading: "플레이그라운드: 베타 사후 분포"
+---
+
+<BetaPlayground lang="ko" />
+
+---
+layout: prism
 heading: 목차
 ---
 

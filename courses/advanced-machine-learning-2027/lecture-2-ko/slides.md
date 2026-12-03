@@ -234,6 +234,13 @@ $\|\mathbf{w}\|^2 \equiv \mathbf{w}^\top \mathbf{w} = w_0^2 + w_1^2 + \cdots + w
 
 ---
 layout: prism
+heading: "플레이그라운드: 다항식 곡선 피팅"
+---
+
+<PolyFitPlayground lang="ko" />
+
+---
+layout: prism
 heading: 목차
 ---
 <div style="margin-top: 0rem; margin-left: 3rem">

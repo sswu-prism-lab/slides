@@ -677,6 +677,13 @@ for s, v in zip(scales, vals):
 
 ---
 layout: prism
+heading: "Playground: Gaussian Process Regression"
+---
+
+<GpPlayground lang="en" />
+
+---
+layout: prism
 heading: Session B
 ---
 

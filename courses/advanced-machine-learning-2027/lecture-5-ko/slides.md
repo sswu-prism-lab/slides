@@ -481,6 +481,13 @@ print("\nLeast squares is NOT robust: correct-but-far outliers still drag the bo
 
 ---
 layout: prism
+heading: "플레이그라운드: 이상치 민감도"
+---
+
+<OutlierPlayground lang="ko" />
+
+---
+layout: prism
 heading: 피셔 선형 판별 (1/6)
 ---
 

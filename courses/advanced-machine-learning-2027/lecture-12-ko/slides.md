@@ -569,6 +569,13 @@ print(f"sample cov: [[{c[0,0]:.2f}, {c[0,1]:.2f}], [{c[1,0]:.2f}, {c[1,1]:.2f}]]
 
 ---
 layout: prism
+heading: "플레이그라운드: 무작위 걸음과 HMC"
+---
+
+<MetropolisPlayground lang="ko" />
+
+---
+layout: prism
 heading: "연습: 메트로폴리스 승인 확률"
 ---
 

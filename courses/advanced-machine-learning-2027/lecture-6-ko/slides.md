@@ -677,6 +677,13 @@ for s, v in zip(scales, vals):
 
 ---
 layout: prism
+heading: "플레이그라운드: 가우시안 과정 회귀"
+---
+
+<GpPlayground lang="ko" />
+
+---
+layout: prism
 heading: B회차
 ---
 

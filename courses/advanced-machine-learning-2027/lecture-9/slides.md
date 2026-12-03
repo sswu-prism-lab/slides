@@ -508,6 +508,13 @@ heading: Examples (3/3) — Head-to-Head
 
 ---
 layout: prism
+heading: "Playground: Explaining Away"
+---
+
+<ExplainingAwayPlayground lang="en" />
+
+---
+layout: prism
 heading: D-Separation
 ---
 

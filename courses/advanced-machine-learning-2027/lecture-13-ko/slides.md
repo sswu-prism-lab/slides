@@ -215,6 +215,13 @@ print(f"variance explained = {w[0]/w.sum():.3f}")
 
 ---
 layout: prism
+heading: "플레이그라운드: 사영으로 보는 PCA"
+---
+
+<PcaPlayground lang="ko" />
+
+---
+layout: prism
 heading: 목차
 ---
 

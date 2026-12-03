@@ -957,6 +957,13 @@ heading: "편향–분산 트레이드오프 (3/3)"
 
 ---
 layout: prism
+heading: "플레이그라운드: 편향–분산 트레이드오프"
+---
+
+<BiasVariancePlayground lang="ko" />
+
+---
+layout: prism
 heading: 목차
 ---
 

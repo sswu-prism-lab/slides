@@ -957,6 +957,13 @@ heading: "Bias–Variance Tradeoff (3/3)"
 
 ---
 layout: prism
+heading: "Playground: Bias–Variance Tradeoff"
+---
+
+<BiasVariancePlayground lang="en" />
+
+---
+layout: prism
 heading: Table of Contents
 ---
 

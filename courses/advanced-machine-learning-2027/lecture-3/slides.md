@@ -488,6 +488,13 @@ print(f"\ntrue mu = {true_mu}, final posterior mean = {post_mean:.4f}")
 
 ---
 layout: prism
+heading: "Playground: Beta Posterior"
+---
+
+<BetaPlayground lang="en" />
+
+---
+layout: prism
 heading: Table of Contents
 ---
 

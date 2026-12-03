@@ -481,6 +481,13 @@ print("\nLeast squares is NOT robust: correct-but-far outliers still drag the bo
 
 ---
 layout: prism
+heading: "Playground: Outlier Sensitivity"
+---
+
+<OutlierPlayground lang="en" />
+
+---
+layout: prism
 heading: Fisher's Linear Discriminant (1/6)
 ---
 

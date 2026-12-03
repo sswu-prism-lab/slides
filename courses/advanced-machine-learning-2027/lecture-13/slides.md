@@ -215,6 +215,13 @@ print(f"variance explained = {w[0]/w.sum():.3f}")
 
 ---
 layout: prism
+heading: "Playground: PCA as Projection"
+---
+
+<PcaPlayground lang="en" />
+
+---
+layout: prism
 heading: Table of Contents
 ---
 

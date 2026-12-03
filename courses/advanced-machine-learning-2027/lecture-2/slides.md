@@ -234,6 +234,13 @@ In the viewpoint of the neural network, it is called [weight decay]{.hl}.
 
 ---
 layout: prism
+heading: "Playground: Polynomial Curve Fitting"
+---
+
+<PolyFitPlayground lang="en" />
+
+---
+layout: prism
 heading: Table of Contents
 ---
 <div style="margin-top: 0rem; margin-left: 3rem">

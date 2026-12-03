@@ -586,6 +586,13 @@ for name, m, s in [("moment-matched q", m_pq, s_pq), ("variational q   ", m_qp, 
 
 ---
 layout: prism
+heading: "플레이그라운드: KL 발산의 두 방향"
+---
+
+<KlPlayground lang="ko" />
+
+---
+layout: prism
 heading: "연습: 모멘트 정합"
 ---
 

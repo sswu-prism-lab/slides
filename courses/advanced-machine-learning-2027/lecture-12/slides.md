@@ -569,6 +569,13 @@ print(f"sample cov: [[{c[0,0]:.2f}, {c[0,1]:.2f}], [{c[1,0]:.2f}, {c[1,1]:.2f}]]
 
 ---
 layout: prism
+heading: "Playground: Random Walk vs. HMC"
+---
+
+<MetropolisPlayground lang="en" />
+
+---
+layout: prism
 heading: "Exercise: Metropolis Acceptance"
 ---
 

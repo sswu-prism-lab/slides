@@ -586,6 +586,13 @@ for name, m, s in [("moment-matched q", m_pq, s_pq), ("variational q   ", m_qp, 
 
 ---
 layout: prism
+heading: "Playground: Two Directions of KL"
+---
+
+<KlPlayground lang="en" />
+
+---
+layout: prism
 heading: "Exercise: Moment Matching"
 ---
 

@@ -421,6 +421,13 @@ print("estimated pi:", np.round(pi,3).tolist(), " means:", np.round(mu,2).tolist
 
 ---
 layout: prism
+heading: "Playground: EM for a Mixture of Gaussians"
+---
+
+<EmPlayground lang="en" />
+
+---
+layout: prism
 heading: Session B
 ---
 
