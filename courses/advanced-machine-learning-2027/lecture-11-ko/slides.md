@@ -376,7 +376,7 @@ $$
 
 ---
 layout: prism
-heading: 변분 로지스틱 회귀 (2/2)
+heading: 변분 로지스틱 회귀 (2/3)
 ---
 
 <style>

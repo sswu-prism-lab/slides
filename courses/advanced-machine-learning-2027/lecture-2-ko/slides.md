@@ -3,7 +3,7 @@ theme: seriph
 themeConfig:
   primary: '#5c60a8'
 background: '#ffffff' # Sets a custom hex background color
-title: AML - Lecture 2
+title: AML - Lecture 2 (KO)
 download: true
 info: |
   ## Advanced Machine Learning Lecture Slides

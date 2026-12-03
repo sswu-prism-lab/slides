@@ -371,7 +371,7 @@ heading: EM for Mixture of Gaussians (2/3)
 
 ---
 layout: prism
-heading: Mixture of Gaussians — (3/3)
+heading: EM for Mixture of Gaussians (3/3)
 ---
 
 <PyRunner>

@@ -20,7 +20,7 @@ def posterior(n):           # n번 연속 양성일 때 P(D | n개 양성)
 
 print(f"검사 1회 양성 -> P(D|+)   = {posterior(1):.4f}")
 print(f"검사 4회 양성 -> P(D|4+)  = {posterior(4):.4f}")
-print("\n반복 검사가 위양성을 걸러내며 사후확률이 4.6% -> 97.6%로 상승합니다.")
+print(f"\n반복 검사가 위양성을 걸러내며 사후확률이 {posterior(1):.1%} -> {posterior(4):.1%}로 상승합니다.")
 ```
 
 </PyRunner>

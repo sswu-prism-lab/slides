@@ -422,7 +422,7 @@ Note that the least squares method is related to the maximum likelihood estimati
 
 ---
 layout: prism
-heading: Linear Squares for Classification (3/3)
+heading: Least Squares for Classification (3/3)
 ---
 
 <PyRunner>

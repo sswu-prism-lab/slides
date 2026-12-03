@@ -371,7 +371,7 @@ heading: 가우시안 혼합을 위한 EM (2/3)
 
 ---
 layout: prism
-heading: 가우시안 혼합 — (3/3)
+heading: 가우시안 혼합을 위한 EM (3/3)
 ---
 
 <PyRunner>
