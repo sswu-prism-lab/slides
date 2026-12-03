@@ -582,7 +582,7 @@ heading: "연습: 메트로폴리스 승인 확률"
 
 - (b) 후보가 $z^{\star}=0.5$일 때 승인 확률은 얼마입니까?
 
-- (c) $\widetilde{p}(z)=e^{-E(z)}$로 쓰고, 승인 규칙을 에너지 변화 $\Delta E=E(z^{\star})-E(z^{(\tau)})$로 표현하세요.
+- \(c\) $\widetilde{p}(z)=e^{-E(z)}$로 쓰고, 승인 규칙을 에너지 변화 $\Delta E=E(z^{\star})-E(z^{(\tau)})$로 표현하세요.
 
 <div class="sub-item">
 
@@ -603,7 +603,7 @@ heading: "풀이: 메트로폴리스 승인 확률"
 
 - (b) $A=\min\big(1,\,e^{-(0.5^2-1^2)/2}\big)=\min(1,e^{0.375})=1$. 확률이 높은 쪽으로의 이동이므로 항상 승인됩니다.
 
-- (c) $E(z)=z^2/2$이고 $A=\min(1,e^{-\Delta E})$입니다.
+- \(c\) $E(z)=z^2/2$이고 $A=\min(1,e^{-\Delta E})$입니다.
 
 <div class="sub-item">
 

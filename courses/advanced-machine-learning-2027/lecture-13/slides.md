@@ -609,7 +609,7 @@ $$
 
 - (b) What fraction of the total variance does the first principal component retain?
 
-- (c) What is the mean squared reconstruction error $J$ when the data are projected onto $\mathbf{u}_1$?
+- \(c\) What is the mean squared reconstruction error $J$ when the data are projected onto $\mathbf{u}_1$?
 
 <div class="sub-item">
 
@@ -630,7 +630,7 @@ heading: "Solution: PCA by Hand"
 
 - (b) The retained fraction is $\lambda_1/(\lambda_1+\lambda_2)=3/4=75\%$.
 
-- (c) The error is the sum of the discarded eigenvalues: $J=\lambda_2=1$.
+- \(c\) The error is the sum of the discarded eigenvalues: $J=\lambda_2=1$.
 
 <div class="sub-item">
 

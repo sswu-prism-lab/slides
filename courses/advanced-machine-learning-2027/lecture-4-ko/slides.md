@@ -1041,6 +1041,186 @@ p(t | \boldsymbol{\mathsf{t}}, \alpha, \beta)&=\int p(t | \mathbf{w}, \beta)\, p
 $$
 
 ---
+layout: prism
+heading: 순차적 베이지안 학습
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- $N$개의 데이터를 본 뒤의 사후 분포는 $N+1$번째 데이터의 사전 분포가 됩니다. 직선 $y=w_0+w_1x$에서 데이터가 들어올수록 사후 분포가 실제 매개변수 주변으로 모입니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(10)
+a0, a1, alpha, beta = -0.3, 0.5, 2.0, 25.0                        # true line t = a0 + a1 x, noise std 0.2
+x = rng.uniform(-1, 1, 20); t = a0 + a1*x + rng.normal(0, 0.2, 20)
+m = np.zeros(2); S = np.eye(2)/alpha                              # prior N(w | 0, alpha^-1 I)
+def show(n): print(f"N={n:2d}: mean = {np.round(m, 3).tolist()}, std = {np.round(np.sqrt(np.diag(S)), 3).tolist()}")
+show(0)
+for n in range(20):
+    phi = np.array([1.0, x[n]])                                   # basis functions (1, x)
+    S_new = np.linalg.inv(np.linalg.inv(S) + beta*np.outer(phi, phi))
+    m = S_new @ (np.linalg.inv(S) @ m + beta*phi*t[n]); S = S_new # posterior becomes the next prior
+    if n+1 in (1, 2, 5, 20): show(n+1)
+print(f"true parameters: [{a0:+.3f}, {a1:+.3f}]")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: 베이지안 모델 비교
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- 모델 $\mathcal{M}_i$를 비교할 때는 사후 확률 $p(\mathcal{M}_i|\mathcal{D})\propto p(\mathcal{M}_i)\,p(\mathcal{D}|\mathcal{M}_i)$를 씁니다. 데이터는 [모델 증거(model evidence)]{.hl}, 즉 [주변 가능도(marginal likelihood)]{.hl}를 통해 반영됩니다:
+
+$$
+p(\mathcal{D}|\mathcal{M}_i)=\int p(\mathcal{D}|\mathbf{w},\mathcal{M}_i)\,p(\mathbf{w}|\mathcal{M}_i)\,\mathrm{d}\mathbf{w}
+$$
+
+- 매개변수가 하나이고, 사전 분포의 폭이 $\Delta w_{\text{prior}}$, 사후 분포의 폭이 $\Delta w_{\text{posterior}}$인 경우:
+
+$$
+\ln p(\mathcal{D})\simeq\ln p(\mathcal{D}|w_{\mathrm{MAP}})+\ln\Big(\frac{\Delta w_{\text{posterior}}}{\Delta w_{\text{prior}}}\Big)
+$$
+
+<div class="sub-item">
+
+첫째 항은 데이터 적합도입니다. 둘째 항인 오컴 인자(Occam factor)는 음수이며, 매개변수를 세밀하게 맞춰야 하는 모델에 벌점을 줍니다.
+
+</div>
+
+- 따라서 증거는 검증 집합 없이도 중간 정도 복잡도의 모델을 선호합니다.
+
+---
+layout: prism
+heading: 증거 근사 (1/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- 완전한 베이지안 접근이라면 초매개변수 $\alpha$, $\beta$에 대해서도 적분해야 합니다. [증거 근사(evidence approximation)]{.hl}는 그 대신 주변 가능도 $p(\boldsymbol{\mathsf{t}}|\alpha,\beta)=\int p(\boldsymbol{\mathsf{t}}|\mathbf{w},\beta)\,p(\mathbf{w}|\alpha)\,\mathrm{d}\mathbf{w}$를 최대화하여 값을 정합니다.
+
+- 선형 기저 함수 모델에서는 이 적분이 가우시안이므로 닫힌 형태로 구해집니다:
+
+$$
+\ln p(\boldsymbol{\mathsf{t}}|\alpha,\beta)=\frac{M}{2}\ln\alpha+\frac{N}{2}\ln\beta-E(\mathbf{m}_N)-\frac{1}{2}\ln|\mathbf{A}|-\frac{N}{2}\ln(2\pi)
+$$
+
+$$
+\mathbf{A}=\alpha\mathbf{I}+\beta\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi},\qquad E(\mathbf{m}_N)=\frac{\beta}{2}\|\boldsymbol{\mathsf{t}}-\boldsymbol{\Phi}\mathbf{m}_N\|^2+\frac{\alpha}{2}\mathbf{m}_N^{\top}\mathbf{m}_N
+$$
+
+---
+layout: prism
+heading: 증거 근사 (2/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- $\lambda_i$를 $\beta\boldsymbol{\Phi}^{\top}\boldsymbol{\Phi}$의 고윳값이라 하면, 로그 증거의 도함수를 0으로 두어 재추정 식을 얻습니다:
+
+$$
+\gamma=\sum_i\frac{\lambda_i}{\alpha+\lambda_i},\qquad \alpha=\frac{\gamma}{\mathbf{m}_N^{\top}\mathbf{m}_N},\qquad \frac{1}{\beta}=\frac{1}{N-\gamma}\sum_{n=1}^{N}\{t_n-\mathbf{m}_N^{\top}\boldsymbol{\phi}(\mathbf{x}_n)\}^2
+$$
+
+- $\gamma$는 [유효 매개변수 개수(effective number of parameters)]{.hl}입니다. $\lambda_i\gg\alpha$인 방향은 데이터가 결정하고, $\lambda_i\ll\alpha$인 방향은 사전 분포가 결정합니다.
+
+- 식이 음함수 형태이므로 반복합니다: $\mathbf{m}_N$과 $\gamma$를 계산하고, $\alpha$와 $\beta$를 갱신하는 과정을 수렴할 때까지 되풀이합니다.
+
+<div class="sub-item">
+
+$N-\gamma$는 최대 가능도 잡음 추정의 편향을 보정합니다. 가우시안 분산 추정에서의 $N-1$과 같은 역할입니다.
+
+</div>
+
+---
+layout: prism
+heading: 증거 근사 (3/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 잡음이 섞인 $\sin(2\pi x)$ 표본에 차수 $M$의 다항식 모델을 맞추었을 때의 로그 증거입니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(11)
+N, alpha, beta = 30, 5e-3, 11.1
+x = rng.uniform(0, 1, N); t = np.sin(2*np.pi*x) + rng.normal(0, 0.3, N)
+def log_evidence(M):                                              # polynomial of order M
+    Phi = np.vander(x, M+1, increasing=True); P = M+1
+    A = alpha*np.eye(P) + beta*Phi.T @ Phi
+    mN = beta*np.linalg.solve(A, Phi.T @ t)
+    E = beta/2*np.sum((t - Phi @ mN)**2) + alpha/2*mN @ mN
+    return P/2*np.log(alpha) + N/2*np.log(beta) - E - 0.5*np.linalg.slogdet(A)[1] - N/2*np.log(2*np.pi)
+ev = [log_evidence(M) for M in range(9)]
+for M, e in enumerate(ev): print(f"M={M}: log evidence = {e:8.2f}" + ("   <- best" if e == max(ev) else ""))
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "연습: 손으로 하는 베이지안 갱신"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- 매개변수가 하나인 모델 $y(x,w)=wx$를 생각합니다. 사전 분포는 $p(w)=\mathcal{N}(w|0,1)$, 잡음 정밀도는 $\beta=1$이고, 데이터 한 점 $x=2$, $t=3$이 관측되었습니다.
+
+- (a) 사후 분포 $p(w|t)=\mathcal{N}(w|m_N,S_N)$를 구하세요.
+
+- (b) $m_N$을 $w$의 최대 가능도 추정값과 비교하세요.
+
+- \(c\) 새 입력 $x=1$에서의 예측 분산을 구하세요.
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 손으로 하는 베이지안 갱신"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.0em; }
+</style>
+
+- (a) $S_N^{-1}=S_0^{-1}+\beta x^2=1+4=5$이므로 $S_N=0.2$입니다. 따라서 $m_N=S_N\,\beta\,x\,t=0.2\times 6=1.2$입니다.
+
+- (b) 최대 가능도 추정값은 $w_{\mathrm{ML}}=t/x=1.5$입니다. 사후 평균 $1.2$는 사전 평균 $0$ 쪽으로 당겨집니다.
+
+- \(c\) $\sigma_N^2(x)=\dfrac{1}{\beta}+x^2S_N=1+0.2=1.2$.
+
+<div class="sub-item">
+
+예측 분산은 잡음 분산과 $w$에 남아 있는 불확실성의 합입니다.
+
+</div>
+
+---
 layout: center
 class: text-center
 ---

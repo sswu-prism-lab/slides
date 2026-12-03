@@ -582,7 +582,7 @@ heading: "Exercise: Metropolis Acceptance"
 
 - (b) The candidate is $z^{\star}=0.5$. What is the acceptance probability?
 
-- (c) Writing $\widetilde{p}(z)=e^{-E(z)}$, express the rule in terms of the energy change $\Delta E=E(z^{\star})-E(z^{(\tau)})$.
+- \(c\) Writing $\widetilde{p}(z)=e^{-E(z)}$, express the rule in terms of the energy change $\Delta E=E(z^{\star})-E(z^{(\tau)})$.
 
 <div class="sub-item">
 
@@ -603,7 +603,7 @@ heading: "Solution: Metropolis Acceptance"
 
 - (b) $A=\min\big(1,\,e^{-(0.5^2-1^2)/2}\big)=\min(1,e^{0.375})=1$. The move goes to higher probability, so it is always accepted.
 
-- (c) $A=\min(1,e^{-\Delta E})$ with $E(z)=z^2/2$.
+- \(c\) $A=\min(1,e^{-\Delta E})$ with $E(z)=z^2/2$.
 
 <div class="sub-item">
 
