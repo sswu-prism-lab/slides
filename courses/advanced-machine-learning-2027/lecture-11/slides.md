@@ -376,7 +376,7 @@ $$
 
 ---
 layout: prism
-heading: Variational Logistic Regression (2/2)
+heading: Variational Logistic Regression (2/3)
 ---
 
 <style>
