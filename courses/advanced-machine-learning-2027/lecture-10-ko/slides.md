@@ -535,6 +535,139 @@ print(f"q=posterior : L={Lg:.3f}, KL={KLg:.3f}, L+KL={Lg+KLg:.3f}  (KL~0)")
 </PyRunner>
 
 ---
+layout: prism
+heading: 좌표 상승법으로 보는 EM
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 두 단계 모두 같은 함수 $\mathcal{L}(q,\boldsymbol{\theta})$를 키웁니다. E 단계는 $q$에 대해, M 단계는 $\boldsymbol{\theta}$에 대해서입니다. 따라서 로그 가능도는 감소하지 않습니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(13)
+x = np.r_[rng.normal(-2, 1, 60), rng.normal(2, 1, 60)]              # 1-D data from two Gaussians
+mu = np.array([-0.5, 0.5]); var = np.array([1.0, 1.0]); pi = np.array([0.5, 0.5])
+def joint(): return pi*np.exp(-(x[:, None]-mu)**2/(2*var))/np.sqrt(2*np.pi*var)   # p(x_n, z_n = k)
+def bound(q): return np.sum(q*(np.log(joint()) - np.log(q)))        # L(q, theta)
+def loglik(): return np.log(joint().sum(1)).sum()                   # ln p(X | theta)
+print("step     L(q,theta)   ln p(X|theta)   gap = KL(q||p)")
+for it in range(1, 5):
+    q = joint(); q = q/q.sum(1, keepdims=True)                      # E step: q <- posterior, gap closes
+    print(f"E{it}     {bound(q):10.3f}   {loglik():10.3f}   {loglik()-bound(q):8.3f}")
+    Nk = q.sum(0); mu = (q*x[:, None]).sum(0)/Nk                    # M step: theta <- argmax L(q, theta)
+    var = (q*(x[:, None]-mu)**2).sum(0)/Nk; pi = Nk/len(x)
+    print(f"M{it}     {bound(q):10.3f}   {loglik():10.3f}   {loglik()-bound(q):8.3f}")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: K-평균과의 관계
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.9em; }
+</style>
+
+- 모든 성분의 공분산이 $\epsilon\mathbf{I}$인 가우시안 혼합을 생각합니다. $\epsilon\to 0$이면 책임값은 가장 가까운 평균으로의 단단한(hard) 할당이 됩니다:
+
+$$
+\gamma(z_{nk})=\frac{\pi_k\exp\{-\|\mathbf{x}_n-\boldsymbol{\mu}_k\|^2/2\epsilon\}}{\sum_j\pi_j\exp\{-\|\mathbf{x}_n-\boldsymbol{\mu}_j\|^2/2\epsilon\}}\;\xrightarrow{\;\epsilon\to 0\;}\;r_{nk}\in\{0,1\}
+$$
+
+- 같은 극한에서 완전 데이터 로그 가능도의 기댓값은 부호를 뒤집은 K-평균 왜곡 척도가 됩니다:
+
+$$
+\mathbb{E}_{\mathbf{Z}}[\ln p(\mathbf{X},\mathbf{Z}|\boldsymbol{\mu},\boldsymbol{\Sigma},\boldsymbol{\pi})]\;\to\;-\frac{1}{2}\sum_{n=1}^{N}\sum_{k=1}^{K}r_{nk}\|\mathbf{x}_n-\boldsymbol{\mu}_k\|^2+\text{const}
+$$
+
+- 따라서 K-평균은 EM의 단단한 할당 극한입니다. 번갈아 수행하는 두 단계가 각각 E 단계와 M 단계입니다.
+
+<div class="sub-item">
+
+K-평균은 공분산을 추정하지 않고 평균만 추정합니다.
+
+</div>
+
+---
+layout: prism
+heading: 베르누이 분포의 혼합
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.1em; }
+</style>
+
+- EM은 가우시안에만 쓰이는 것이 아닙니다. 이진 벡터 $\mathbf{x}\in\{0,1\}^D$에는 베르누이 분포 곱의 혼합을 사용합니다:
+
+$$
+p(\mathbf{x}|\boldsymbol{\mu},\boldsymbol{\pi})=\sum_{k=1}^{K}\pi_k\prod_{i=1}^{D}\mu_{ki}^{x_i}(1-\mu_{ki})^{1-x_i}
+$$
+
+- E 단계와 M 단계는 성분 밀도만 바뀔 뿐 앞과 같은 형태입니다:
+
+$$
+\gamma(z_{nk})=\frac{\pi_k\,p(\mathbf{x}_n|\boldsymbol{\mu}_k)}{\sum_j\pi_j\,p(\mathbf{x}_n|\boldsymbol{\mu}_j)},\qquad
+\boldsymbol{\mu}_k=\frac{1}{N_k}\sum_{n=1}^{N}\gamma(z_{nk})\,\mathbf{x}_n,\qquad \pi_k=\frac{N_k}{N}
+$$
+
+<div class="sub-item">
+
+$N_k=\sum_n\gamma(z_{nk})$는 성분 $k$에 할당된 유효 데이터 개수입니다.
+
+</div>
+
+- 베르누이 곱 하나와 달리, 혼합은 변수들 사이의 상관을 표현할 수 있습니다.
+
+---
+layout: prism
+heading: "연습: 손으로 하는 EM 한 번"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- 1차원 혼합 모델에 두 성분 $\mathcal{N}(x|\mu_1,1)$, $\mathcal{N}(x|\mu_2,1)$이 있고 $\mu_1=0$, $\mu_2=2$, $\pi_1=\pi_2=0.5$입니다. 데이터는 $x_1=0$, $x_2=1$입니다.
+
+- (a) E 단계: 두 점에 대해 성분 1의 책임값 $\gamma(z_{n1})$을 계산하세요.
+
+- (b) M 단계: 새로운 평균 $\mu_1$, $\mu_2$를 계산하세요(분산은 고정).
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 손으로 하는 EM 한 번"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- (a) $x_1=0$: $\gamma(z_{11})=\dfrac{e^{0}}{e^{0}+e^{-2}}\approx 0.881$. $x_2=1$은 두 성분에서 같은 거리에 있으므로 $\gamma(z_{21})=0.5$입니다.
+
+- (b) $N_1=0.881+0.5=1.381$이므로 $\mu_1=\dfrac{0.881\times 0+0.5\times 1}{1.381}\approx 0.36$입니다.
+
+- $N_2=0.119+0.5=0.619$이므로 $\mu_2=\dfrac{0.119\times 0+0.5\times 1}{0.619}\approx 0.81$입니다.
+
+<div class="sub-item">
+
+각 평균은 책임값으로 가중한 데이터 평균으로 이동하므로, 둘 다 데이터 범위 $[0,1]$ 안으로 당겨집니다.
+
+</div>
+
+---
 layout: center
 class: text-center
 ---

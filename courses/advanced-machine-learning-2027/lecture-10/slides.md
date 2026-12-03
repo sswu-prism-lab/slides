@@ -535,6 +535,139 @@ print(f"q=posterior : L={Lg:.3f}, KL={KLg:.3f}, L+KL={Lg+KLg:.3f}  (KL~0)")
 </PyRunner>
 
 ---
+layout: prism
+heading: EM as Coordinate Ascent
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- Both steps raise the same function $\mathcal{L}(q,\boldsymbol{\theta})$: the E step over $q$, the M step over $\boldsymbol{\theta}$. The log-likelihood therefore never decreases.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(13)
+x = np.r_[rng.normal(-2, 1, 60), rng.normal(2, 1, 60)]              # 1-D data from two Gaussians
+mu = np.array([-0.5, 0.5]); var = np.array([1.0, 1.0]); pi = np.array([0.5, 0.5])
+def joint(): return pi*np.exp(-(x[:, None]-mu)**2/(2*var))/np.sqrt(2*np.pi*var)   # p(x_n, z_n = k)
+def bound(q): return np.sum(q*(np.log(joint()) - np.log(q)))        # L(q, theta)
+def loglik(): return np.log(joint().sum(1)).sum()                   # ln p(X | theta)
+print("step     L(q,theta)   ln p(X|theta)   gap = KL(q||p)")
+for it in range(1, 5):
+    q = joint(); q = q/q.sum(1, keepdims=True)                      # E step: q <- posterior, gap closes
+    print(f"E{it}     {bound(q):10.3f}   {loglik():10.3f}   {loglik()-bound(q):8.3f}")
+    Nk = q.sum(0); mu = (q*x[:, None]).sum(0)/Nk                    # M step: theta <- argmax L(q, theta)
+    var = (q*(x[:, None]-mu)**2).sum(0)/Nk; pi = Nk/len(x)
+    print(f"M{it}     {bound(q):10.3f}   {loglik():10.3f}   {loglik()-bound(q):8.3f}")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: Relation to K-Means
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.9em; }
+</style>
+
+- Take a Gaussian mixture whose components all have the covariance $\epsilon\mathbf{I}$. As $\epsilon\to 0$ the responsibilities become hard assignments to the nearest mean:
+
+$$
+\gamma(z_{nk})=\frac{\pi_k\exp\{-\|\mathbf{x}_n-\boldsymbol{\mu}_k\|^2/2\epsilon\}}{\sum_j\pi_j\exp\{-\|\mathbf{x}_n-\boldsymbol{\mu}_j\|^2/2\epsilon\}}\;\xrightarrow{\;\epsilon\to 0\;}\;r_{nk}\in\{0,1\}
+$$
+
+- In the same limit the expected complete-data log-likelihood becomes the K-means distortion with its sign reversed:
+
+$$
+\mathbb{E}_{\mathbf{Z}}[\ln p(\mathbf{X},\mathbf{Z}|\boldsymbol{\mu},\boldsymbol{\Sigma},\boldsymbol{\pi})]\;\to\;-\frac{1}{2}\sum_{n=1}^{N}\sum_{k=1}^{K}r_{nk}\|\mathbf{x}_n-\boldsymbol{\mu}_k\|^2+\text{const}
+$$
+
+- K-means is therefore the hard-assignment limit of EM: its two alternating steps are the E step and the M step.
+
+<div class="sub-item">
+
+K-means does not estimate the covariances, only the means.
+
+</div>
+
+---
+layout: prism
+heading: Mixtures of Bernoulli Distributions
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.1em; }
+</style>
+
+- EM is not tied to Gaussians. For binary vectors $\mathbf{x}\in\{0,1\}^D$, use a mixture of products of Bernoulli distributions:
+
+$$
+p(\mathbf{x}|\boldsymbol{\mu},\boldsymbol{\pi})=\sum_{k=1}^{K}\pi_k\prod_{i=1}^{D}\mu_{ki}^{x_i}(1-\mu_{ki})^{1-x_i}
+$$
+
+- The E step and the M step have the same form as before, with the component density replaced:
+
+$$
+\gamma(z_{nk})=\frac{\pi_k\,p(\mathbf{x}_n|\boldsymbol{\mu}_k)}{\sum_j\pi_j\,p(\mathbf{x}_n|\boldsymbol{\mu}_j)},\qquad
+\boldsymbol{\mu}_k=\frac{1}{N_k}\sum_{n=1}^{N}\gamma(z_{nk})\,\mathbf{x}_n,\qquad \pi_k=\frac{N_k}{N}
+$$
+
+<div class="sub-item">
+
+$N_k=\sum_n\gamma(z_{nk})$ is the effective number of points assigned to component $k$.
+
+</div>
+
+- Unlike a single product of Bernoullis, the mixture captures correlations between the variables.
+
+---
+layout: prism
+heading: "Exercise: One EM Iteration by Hand"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- A one-dimensional mixture has two components $\mathcal{N}(x|\mu_1,1)$ and $\mathcal{N}(x|\mu_2,1)$ with $\mu_1=0$, $\mu_2=2$ and $\pi_1=\pi_2=0.5$. The data are $x_1=0$ and $x_2=1$.
+
+- (a) E step: compute the responsibilities $\gamma(z_{n1})$ of component 1 for both points.
+
+- (b) M step: compute the new means $\mu_1$ and $\mu_2$ (keep the variances fixed).
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: One EM Iteration by Hand"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.8em; }
+</style>
+
+- (a) For $x_1=0$: $\gamma(z_{11})=\dfrac{e^{0}}{e^{0}+e^{-2}}\approx 0.881$. For $x_2=1$, both components are equally far, so $\gamma(z_{21})=0.5$.
+
+- (b) $N_1=0.881+0.5=1.381$, so $\mu_1=\dfrac{0.881\times 0+0.5\times 1}{1.381}\approx 0.36$.
+
+- $N_2=0.119+0.5=0.619$, so $\mu_2=\dfrac{0.119\times 0+0.5\times 1}{0.619}\approx 0.81$.
+
+<div class="sub-item">
+
+Each mean moves to the responsibility-weighted average of the data, so both are pulled into the range of the data $[0,1]$.
+
+</div>
+
+---
 layout: center
 class: text-center
 ---
