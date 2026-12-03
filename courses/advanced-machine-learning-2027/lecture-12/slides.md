@@ -500,7 +500,7 @@ heading: Hamiltonian Monte Carlo (2/3)
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 1.0em; }
+.slidev-layout ul > li { margin-top: 0.4em; }
 </style>
 
 - Integrate numerically with the [leapfrog]{.hl} scheme of step size $\epsilon$:

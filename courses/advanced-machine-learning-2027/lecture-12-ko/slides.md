@@ -500,7 +500,7 @@ heading: 해밀토니안 몬테카를로 (2/3)
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 1.0em; }
+.slidev-layout ul > li { margin-top: 0.4em; }
 </style>
 
 - 단계 크기 $\epsilon$의 [립프로그(leapfrog)]{.hl} 방법으로 수치 적분합니다:
