@@ -340,6 +340,37 @@ heading: 목차
 
 ---
 layout: prism
+heading: "MCMC가 작동하는 이유: 상세 균형"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.2em; }
+</style>
+
+- $\mathbf{z}$에서 $\mathbf{z}'$으로의 전이 확률이 $T(\mathbf{z},\mathbf{z}')$인 연쇄가 장기적으로 $p^{\star}$에서 표집하려면, $p^{\star}$가 $T$에 대해 [불변(invariant)]{.hl}이어야 합니다.
+
+- 충분조건은 [상세 균형(detailed balance)]{.hl}입니다:
+
+$$
+p^{\star}(\mathbf{z})\,T(\mathbf{z},\mathbf{z}')=p^{\star}(\mathbf{z}')\,T(\mathbf{z}',\mathbf{z})
+$$
+
+<div class="sub-item">
+
+양변을 $\mathbf{z}$에 대해 합하면 $\sum_{\mathbf{z}}p^{\star}(\mathbf{z})T(\mathbf{z},\mathbf{z}')=p^{\star}(\mathbf{z}')$, 즉 불변성이 나옵니다.
+
+</div>
+
+- 메트로폴리스–헤이스팅스는 이를 만족합니다. 아래 식의 우변이 $\mathbf{z}\leftrightarrow\mathbf{z}'$ 교환에 대해 대칭이기 때문입니다:
+
+$$
+p(\mathbf{z})\,q(\mathbf{z}'|\mathbf{z})\,A(\mathbf{z}',\mathbf{z})=\min\big(p(\mathbf{z})\,q(\mathbf{z}'|\mathbf{z}),\;p(\mathbf{z}')\,q(\mathbf{z}|\mathbf{z}')\big)
+$$
+
+- 물리적 관점: $p\propto e^{-E}$일 때 이는 평형 조건으로, 모든 상태 쌍 사이의 확률 흐름이 서로 상쇄됩니다.
+
+---
+layout: prism
 heading: 기브스 샘플링
 ---
 
@@ -402,6 +433,182 @@ $$
 <img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aml/aml-2027/Figure11.13b.png"/>
 </div>
 </div>
+</div>
+
+---
+layout: prism
+heading: 단계 크기와 혼합
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 무작위 걸음(random walk) 제안은 확산으로 공간을 탐색합니다. $\tau$단계 후의 전형적인 이동 거리는 $\sqrt{\tau}$로만 증가합니다.
+
+- 단계가 너무 작으면 거의 항상 승인되지만 거의 움직이지 않고, 너무 크면 거의 항상 거부됩니다. 어느 쪽이든 연속한 표본 사이의 상관이 큽니다.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(5)
+rho = 0.95; P = np.linalg.inv(np.array([[1, rho], [rho, 1]]))      # precision matrix
+def E(z): return 0.5*z @ P @ z                                      # energy E(z) = -ln p~(z)
+def ac1(x): x = x - x.mean(); return (x[:-1]*x[1:]).sum()/(x*x).sum()
+L = 20000
+for step in [0.05, 0.5, 5.0]:
+    z = np.zeros(2); S = np.empty((L, 2)); nacc = 0
+    for t in range(L):
+        zs = z + rng.normal(0, step, 2)                             # random-walk proposal
+        if np.log(rng.uniform()) < E(z) - E(zs):                    # accept w.p. min(1, e^{-dE})
+            z = zs; nacc += 1
+        S[t] = z
+    print(f"step={step:4.2f}: accept={nacc/L:.2f}, lag-1 autocorr={ac1(S[:,0]):.3f}")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: 해밀토니안 몬테카를로 (1/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- [해밀토니안 몬테카를로(Hamiltonian Monte Carlo; HMC)]{.hl}는 무작위 걸음을 물리적 궤적으로 대체합니다. $p(\mathbf{z})=\frac{1}{Z_p}\exp(-E(\mathbf{z}))$로 쓰고 $E$를 위치 에너지로 해석합니다.
+
+- 운동 에너지 $K(\mathbf{r})=\frac{1}{2}\|\mathbf{r}\|^2$을 갖는 운동량 $\mathbf{r}$을 도입합니다. 전체 에너지 $H(\mathbf{z},\mathbf{r})=E(\mathbf{z})+K(\mathbf{r})$가 동역학을 정합니다:
+
+$$
+\frac{dz_i}{d\tau}=\frac{\partial H}{\partial r_i}=r_i,\qquad \frac{dr_i}{d\tau}=-\frac{\partial H}{\partial z_i}=-\frac{\partial E}{\partial z_i}
+$$
+
+- 결합 분포 $p(\mathbf{z},\mathbf{r})=\frac{1}{Z_H}\exp(-H(\mathbf{z},\mathbf{r}))$는 인수분해되므로, $\mathbf{r}$을 버리면 $p(\mathbf{z})$의 표본이 남습니다.
+
+<div class="sub-item">
+
+이 동역학은 $H$와 위상 공간 부피를 보존하므로(리우빌 정리) $p(\mathbf{z},\mathbf{r})$를 불변으로 유지합니다.
+
+</div>
+
+---
+layout: prism
+heading: 해밀토니안 몬테카를로 (2/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.0em; }
+</style>
+
+- 단계 크기 $\epsilon$의 [립프로그(leapfrog)]{.hl} 방법으로 수치 적분합니다:
+
+$$
+\begin{aligned}
+\widehat{r}_i(\tau+\epsilon/2)&=\widehat{r}_i(\tau)-\frac{\epsilon}{2}\frac{\partial E}{\partial z_i}\big(\widehat{\mathbf{z}}(\tau)\big)\\
+\widehat{z}_i(\tau+\epsilon)&=\widehat{z}_i(\tau)+\epsilon\,\widehat{r}_i(\tau+\epsilon/2)\\
+\widehat{r}_i(\tau+\epsilon)&=\widehat{r}_i(\tau+\epsilon/2)-\frac{\epsilon}{2}\frac{\partial E}{\partial z_i}\big(\widehat{\mathbf{z}}(\tau+\epsilon)\big)
+\end{aligned}
+$$
+
+- 립프로그는 시간 가역적이고 부피를 보존하지만 $H$는 근사적으로만 보존합니다. 메트로폴리스 단계로 오차를 제거하며, $(\mathbf{z}^{\star},\mathbf{r}^{\star})$를 다음 확률로 승인합니다:
+
+$$
+\min\Big(1,\exp\big(H(\mathbf{z},\mathbf{r})-H(\mathbf{z}^{\star},\mathbf{r}^{\star})\big)\Big)
+$$
+
+- 한 번의 반복: $\mathbf{r}\sim\mathcal{N}(\mathbf{0},\mathbf{I})$를 다시 뽑고, 립프로그를 $L$단계 진행한 뒤, 승인 또는 거부합니다.
+
+<div class="sub-item">
+
+이동 거리가 궤적 길이의 제곱근이 아니라 길이에 비례해 증가합니다. 그 대가로 $E$의 기울기가 필요합니다.
+
+</div>
+
+---
+layout: prism
+heading: 해밀토니안 몬테카를로 (3/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- 앞과 같은 상관된 가우시안입니다. 승인율과 자기상관을 무작위 걸음 메트로폴리스와 비교해 보세요.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(6)
+rho = 0.95; P = np.linalg.inv(np.array([[1, rho], [rho, 1]]))
+def E(z): return 0.5*z @ P @ z                                      # potential energy
+def gradE(z): return P @ z
+def ac1(x): x = x - x.mean(); return (x[:-1]*x[1:]).sum()/(x*x).sum()
+eps, nstep, L = 0.15, 15, 5000
+z = np.zeros(2); S = np.empty((L, 2)); nacc = 0
+for t in range(L):
+    r = rng.normal(0, 1, 2)                                         # resample momentum
+    H0 = E(z) + 0.5*r @ r
+    zs, rs = z.copy(), r - 0.5*eps*gradE(z)                         # leapfrog: half step in r
+    for i in range(nstep):
+        zs = zs + eps*rs                                            # full step in z
+        rs = rs - (eps if i < nstep-1 else 0.5*eps)*gradE(zs)       # full (last: half) step in r
+    H1 = E(zs) + 0.5*rs @ rs
+    if np.log(rng.uniform()) < H0 - H1:                             # accept w.p. min(1, e^{H0-H1})
+        z = zs; nacc += 1
+    S[t] = z
+c = np.cov(S.T)
+print(f"HMC: acceptance={nacc/L:.2f}, lag-1 autocorr={ac1(S[:,0]):.3f}")
+print(f"sample cov: [[{c[0,0]:.2f}, {c[0,1]:.2f}], [{c[1,0]:.2f}, {c[1,1]:.2f}]]  (true off-diag {rho})")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "연습: 메트로폴리스 승인 확률"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.2em; }
+</style>
+
+- 대칭 제안 분포를 쓰는 메트로폴리스 연쇄의 목표 분포가 $\widetilde{p}(z)=\exp(-z^2/2)$입니다. 현재 상태는 $z^{(\tau)}=1$입니다.
+
+- (a) 후보가 $z^{\star}=2$일 때 승인 확률은 얼마입니까?
+
+- (b) 후보가 $z^{\star}=0.5$일 때 승인 확률은 얼마입니까?
+
+- (c) $\widetilde{p}(z)=e^{-E(z)}$로 쓰고, 승인 규칙을 에너지 변화 $\Delta E=E(z^{\star})-E(z^{(\tau)})$로 표현하세요.
+
+<div class="sub-item">
+
+3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+
+</div>
+
+---
+layout: prism
+heading: "풀이: 메트로폴리스 승인 확률"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.2em; }
+</style>
+
+- (a) $A=\min\big(1,\,e^{-(2^2-1^2)/2}\big)=e^{-1.5}\approx 0.223$. 확률이 낮은 쪽으로의 이동이므로 가끔만 승인됩니다.
+
+- (b) $A=\min\big(1,\,e^{-(0.5^2-1^2)/2}\big)=\min(1,e^{0.375})=1$. 확률이 높은 쪽으로의 이동이므로 항상 승인됩니다.
+
+- (c) $E(z)=z^2/2$이고 $A=\min(1,e^{-\Delta E})$입니다.
+
+<div class="sub-item">
+
+에너지가 낮아지는 이동은 항상 승인되고, 높아지는 이동은 볼츠만 인자 $e^{-\Delta E}$의 확률로 승인됩니다.
+
 </div>
 
 ---

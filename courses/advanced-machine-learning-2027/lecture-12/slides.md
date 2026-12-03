@@ -340,6 +340,37 @@ heading: Table of Contents
 
 ---
 layout: prism
+heading: "Why MCMC Works: Detailed Balance"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.2em; }
+</style>
+
+- A chain with transition probability $T(\mathbf{z},\mathbf{z}')$ from $\mathbf{z}$ to $\mathbf{z}'$ samples from $p^{\star}$ in the long run only if $p^{\star}$ is [invariant]{.hl} under $T$.
+
+- A sufficient condition is [detailed balance]{.hl}:
+
+$$
+p^{\star}(\mathbf{z})\,T(\mathbf{z},\mathbf{z}')=p^{\star}(\mathbf{z}')\,T(\mathbf{z}',\mathbf{z})
+$$
+
+<div class="sub-item">
+
+Summing both sides over $\mathbf{z}$ gives $\sum_{\mathbf{z}}p^{\star}(\mathbf{z})T(\mathbf{z},\mathbf{z}')=p^{\star}(\mathbf{z}')$, which is invariance.
+
+</div>
+
+- Metropolis–Hastings satisfies it, because the right-hand side below is symmetric in $\mathbf{z}\leftrightarrow\mathbf{z}'$:
+
+$$
+p(\mathbf{z})\,q(\mathbf{z}'|\mathbf{z})\,A(\mathbf{z}',\mathbf{z})=\min\big(p(\mathbf{z})\,q(\mathbf{z}'|\mathbf{z}),\;p(\mathbf{z}')\,q(\mathbf{z}|\mathbf{z}')\big)
+$$
+
+- Physical view: with $p\propto e^{-E}$ this is the equilibrium condition, where the probability flow between every pair of states cancels.
+
+---
+layout: prism
 heading: Gibbs Sampling
 ---
 
@@ -402,6 +433,182 @@ $$
 <img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aml/aml-2027/Figure11.13b.png"/>
 </div>
 </div>
+</div>
+
+---
+layout: prism
+heading: Step Size and Mixing
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- A random-walk proposal explores by diffusion: after $\tau$ steps the typical distance travelled grows only as $\sqrt{\tau}$.
+
+- Too small a step is almost always accepted but barely moves; too large a step is almost always rejected. Either way, successive samples are strongly correlated.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(5)
+rho = 0.95; P = np.linalg.inv(np.array([[1, rho], [rho, 1]]))      # precision matrix
+def E(z): return 0.5*z @ P @ z                                      # energy E(z) = -ln p~(z)
+def ac1(x): x = x - x.mean(); return (x[:-1]*x[1:]).sum()/(x*x).sum()
+L = 20000
+for step in [0.05, 0.5, 5.0]:
+    z = np.zeros(2); S = np.empty((L, 2)); nacc = 0
+    for t in range(L):
+        zs = z + rng.normal(0, step, 2)                             # random-walk proposal
+        if np.log(rng.uniform()) < E(z) - E(zs):                    # accept w.p. min(1, e^{-dE})
+            z = zs; nacc += 1
+        S[t] = z
+    print(f"step={step:4.2f}: accept={nacc/L:.2f}, lag-1 autocorr={ac1(S[:,0]):.3f}")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: Hamiltonian Monte Carlo (1/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.5em; }
+</style>
+
+- [Hamiltonian Monte Carlo; HMC]{.hl} replaces the random walk by a physical trajectory. Write $p(\mathbf{z})=\frac{1}{Z_p}\exp(-E(\mathbf{z}))$ and read $E$ as a potential energy.
+
+- Add a momentum $\mathbf{r}$ with kinetic energy $K(\mathbf{r})=\frac{1}{2}\|\mathbf{r}\|^2$. The total energy $H(\mathbf{z},\mathbf{r})=E(\mathbf{z})+K(\mathbf{r})$ generates the dynamics:
+
+$$
+\frac{dz_i}{d\tau}=\frac{\partial H}{\partial r_i}=r_i,\qquad \frac{dr_i}{d\tau}=-\frac{\partial H}{\partial z_i}=-\frac{\partial E}{\partial z_i}
+$$
+
+- The joint distribution $p(\mathbf{z},\mathbf{r})=\frac{1}{Z_H}\exp(-H(\mathbf{z},\mathbf{r}))$ factorizes, so discarding $\mathbf{r}$ leaves samples from $p(\mathbf{z})$.
+
+<div class="sub-item">
+
+The dynamics conserve $H$ and phase-space volume (Liouville's theorem), so they leave $p(\mathbf{z},\mathbf{r})$ invariant.
+
+</div>
+
+---
+layout: prism
+heading: Hamiltonian Monte Carlo (2/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 1.0em; }
+</style>
+
+- Integrate numerically with the [leapfrog]{.hl} scheme of step size $\epsilon$:
+
+$$
+\begin{aligned}
+\widehat{r}_i(\tau+\epsilon/2)&=\widehat{r}_i(\tau)-\frac{\epsilon}{2}\frac{\partial E}{\partial z_i}\big(\widehat{\mathbf{z}}(\tau)\big)\\
+\widehat{z}_i(\tau+\epsilon)&=\widehat{z}_i(\tau)+\epsilon\,\widehat{r}_i(\tau+\epsilon/2)\\
+\widehat{r}_i(\tau+\epsilon)&=\widehat{r}_i(\tau+\epsilon/2)-\frac{\epsilon}{2}\frac{\partial E}{\partial z_i}\big(\widehat{\mathbf{z}}(\tau+\epsilon)\big)
+\end{aligned}
+$$
+
+- Leapfrog is time-reversible and volume-preserving, but it conserves $H$ only approximately. A Metropolis step removes the error, accepting $(\mathbf{z}^{\star},\mathbf{r}^{\star})$ with probability:
+
+$$
+\min\Big(1,\exp\big(H(\mathbf{z},\mathbf{r})-H(\mathbf{z}^{\star},\mathbf{r}^{\star})\big)\Big)
+$$
+
+- One iteration: resample $\mathbf{r}\sim\mathcal{N}(\mathbf{0},\mathbf{I})$, run $L$ leapfrog steps, then accept or reject.
+
+<div class="sub-item">
+
+The distance travelled grows linearly with the trajectory length, not as its square root. The price is the gradient of $E$.
+
+</div>
+
+---
+layout: prism
+heading: Hamiltonian Monte Carlo (3/3)
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 0.6em; }
+</style>
+
+- The same correlated Gaussian as before. Compare the acceptance rate and the autocorrelation with random-walk Metropolis.
+
+<PyRunner>
+
+```python
+import numpy as np
+rng = np.random.default_rng(6)
+rho = 0.95; P = np.linalg.inv(np.array([[1, rho], [rho, 1]]))
+def E(z): return 0.5*z @ P @ z                                      # potential energy
+def gradE(z): return P @ z
+def ac1(x): x = x - x.mean(); return (x[:-1]*x[1:]).sum()/(x*x).sum()
+eps, nstep, L = 0.15, 15, 5000
+z = np.zeros(2); S = np.empty((L, 2)); nacc = 0
+for t in range(L):
+    r = rng.normal(0, 1, 2)                                         # resample momentum
+    H0 = E(z) + 0.5*r @ r
+    zs, rs = z.copy(), r - 0.5*eps*gradE(z)                         # leapfrog: half step in r
+    for i in range(nstep):
+        zs = zs + eps*rs                                            # full step in z
+        rs = rs - (eps if i < nstep-1 else 0.5*eps)*gradE(zs)       # full (last: half) step in r
+    H1 = E(zs) + 0.5*rs @ rs
+    if np.log(rng.uniform()) < H0 - H1:                             # accept w.p. min(1, e^{H0-H1})
+        z = zs; nacc += 1
+    S[t] = z
+c = np.cov(S.T)
+print(f"HMC: acceptance={nacc/L:.2f}, lag-1 autocorr={ac1(S[:,0]):.3f}")
+print(f"sample cov: [[{c[0,0]:.2f}, {c[0,1]:.2f}], [{c[1,0]:.2f}, {c[1,1]:.2f}]]  (true off-diag {rho})")
+```
+
+</PyRunner>
+
+---
+layout: prism
+heading: "Exercise: Metropolis Acceptance"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.2em; }
+</style>
+
+- A Metropolis chain with a symmetric proposal targets $\widetilde{p}(z)=\exp(-z^2/2)$. The current state is $z^{(\tau)}=1$.
+
+- (a) The candidate is $z^{\star}=2$. What is the acceptance probability?
+
+- (b) The candidate is $z^{\star}=0.5$. What is the acceptance probability?
+
+- (c) Writing $\widetilde{p}(z)=e^{-E(z)}$, express the rule in terms of the energy change $\Delta E=E(z^{\star})-E(z^{(\tau)})$.
+
+<div class="sub-item">
+
+Take 3–5 minutes. The solution is on the next slide.
+
+</div>
+
+---
+layout: prism
+heading: "Solution: Metropolis Acceptance"
+---
+
+<style>
+.slidev-layout ul > li { margin-top: 2.2em; }
+</style>
+
+- (a) $A=\min\big(1,\,e^{-(2^2-1^2)/2}\big)=e^{-1.5}\approx 0.223$. The move goes to lower probability, so it is accepted only sometimes.
+
+- (b) $A=\min\big(1,\,e^{-(0.5^2-1^2)/2}\big)=\min(1,e^{0.375})=1$. The move goes to higher probability, so it is always accepted.
+
+- (c) $A=\min(1,e^{-\Delta E})$ with $E(z)=z^2/2$.
+
+<div class="sub-item">
+
+Downhill moves in energy are always accepted; uphill moves are accepted with the Boltzmann factor $e^{-\Delta E}$.
+
 </div>
 
 ---
