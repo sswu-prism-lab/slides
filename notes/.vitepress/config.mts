@@ -638,6 +638,7 @@ export default defineConfig({
             { text: '6장 · 논리 추론과 1차 논리', link: '/artificial-intelligence-2027/lecture-notes/chapter-06' },
             { text: '7장 · 지식 표현, 계획, 불확실성', link: '/artificial-intelligence-2027/lecture-notes/chapter-07' },
             { text: '9장 · 베이즈 네트워크', link: '/artificial-intelligence-2027/lecture-notes/chapter-09' },
+            { text: '10장 · 시간적 추론과 의사결정', link: '/artificial-intelligence-2027/lecture-notes/chapter-10' },
           ],
         },
         {
@@ -653,6 +654,7 @@ export default defineConfig({
             { text: 'Ch. 6 · Logical Inference and First-Order Logic', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-06' },
             { text: 'Ch. 7 · Knowledge Representation, Planning, Uncertainty', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-07' },
             { text: 'Ch. 9 · Bayesian Networks', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-09' },
+            { text: 'Ch. 10 · Temporal Models and Decisions', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-10' },
           ],
         },
       ],

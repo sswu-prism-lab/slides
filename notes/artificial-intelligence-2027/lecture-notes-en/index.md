@@ -19,6 +19,7 @@ Lecture notes for the Artificial Intelligence course, following Russell & Norvig
 | [7](./chapter-07) | Knowledge Representation, Planning, and Uncertainty | W07 | Sections 10.1–10.2, 11.1–11.2, and 12.1–12.6 |
 | – | Midterm exam (no notes for Week 8) | W08 | – |
 | [9](./chapter-09) | Bayesian Networks | W09 | Sections 13.1–13.4 |
+| [10](./chapter-10) | Temporal Models and Decisions | W10 | Sections 14.1–14.3, 16.1–16.2, and 17.1–17.2 |
 
 Notes for later weeks are added as the slides are published.
 
