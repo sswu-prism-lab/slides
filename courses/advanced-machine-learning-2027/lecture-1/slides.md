@@ -11,6 +11,7 @@ info: |
 class: text-center
 transition: slide-left
 mdc: true
+otherLangUrl: /slides/advanced-machine-learning-2027/lecture-1-ko/
 ---
 
 <style>
