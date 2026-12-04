@@ -23,6 +23,7 @@ export default defineConfig({
       { text: 'Data Structures', link: '/data-structure-2027/' },
       { text: 'C++ Programming', link: '/cpp-programming-2027/' },
       { text: 'Data Structures & Applications', link: '/data-structures-and-applications-2027/' },
+      { text: 'Artificial Intelligence', link: '/artificial-intelligence-2027/' },
     ],
     sidebar: {
       '/advanced-machine-learning-2027/': [
@@ -613,6 +614,23 @@ export default defineConfig({
             { text: '문제 10 실습', link: '/data-structures-and-applications-2027/lecture-15/lab-10' },
             { text: '문제 11 실습', link: '/data-structures-and-applications-2027/lecture-15/lab-11' },
             { text: '문제 12 실습', link: '/data-structures-and-applications-2027/lecture-15/lab-12' },
+          ],
+        },
+      ],
+      '/artificial-intelligence-2027/': [
+        {
+          text: '인공지능',
+          items: [
+            { text: '개요', link: '/artificial-intelligence-2027/' },
+          ],
+        },
+        {
+          text: '📖 강의노트 (교재)',
+          collapsed: false,
+          items: [
+            { text: '소개', link: '/artificial-intelligence-2027/lecture-notes/' },
+            { text: '1장 · 서론과 지능형 에이전트', link: '/artificial-intelligence-2027/lecture-notes/chapter-01' },
+            { text: '2장 · 탐색에 의한 문제 해결', link: '/artificial-intelligence-2027/lecture-notes/chapter-02' },
           ],
         },
       ],
