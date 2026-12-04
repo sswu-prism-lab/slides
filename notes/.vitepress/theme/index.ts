@@ -18,6 +18,11 @@ import SoftmaxPlay from './playground/SoftmaxPlay.vue'
 import NextWordPlay from './playground/NextWordPlay.vue'
 import McpNeuron from './playground/McpNeuron.vue'
 import AiMapPlay from './playground/AiMapPlay.vue'
+import BanditPlay from './playground/BanditPlay.vue'
+import RpePlay from './playground/RpePlay.vue'
+import PerceptronPlay from './playground/PerceptronPlay.vue'
+import OverfitPlay from './playground/OverfitPlay.vue'
+import WordMapPlay from './playground/WordMapPlay.vue'
 
 export default {
   extends: DefaultTheme,
@@ -45,5 +50,10 @@ export default {
     app.component('NextWordPlay', NextWordPlay)
     app.component('McpNeuron', McpNeuron)
     app.component('AiMapPlay', AiMapPlay)
+    app.component('BanditPlay', BanditPlay)
+    app.component('RpePlay', RpePlay)
+    app.component('PerceptronPlay', PerceptronPlay)
+    app.component('OverfitPlay', OverfitPlay)
+    app.component('WordMapPlay', WordMapPlay)
   },
 } satisfies Theme

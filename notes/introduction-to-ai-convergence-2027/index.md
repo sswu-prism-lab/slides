@@ -11,6 +11,10 @@
 | W01 | [인공지능이란 무엇이고, 우리는 어디로 가는가](./lecture-1/) ([English](./lecture-1-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 | W02 | [대학에서 AI 잘 쓰기](./lecture-2/) ([English](./lecture-2-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 | W03 | [뇌와 컴퓨터](./lecture-3/) ([English](./lecture-3-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W04 | [지능의 진화: 왜 학습하는가](./lecture-4/) ([English](./lecture-4-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W05 | [뇌의 학습](./lecture-5/) ([English](./lecture-5-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W06 | [기계의 학습](./lecture-6/) ([English](./lecture-6-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W07 | [시각과 언어](./lecture-7/) ([English](./lecture-7-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 
 ::: tip 사용법
 - **강의 노트**: 화요일 강의 전후에 읽습니다. 각 주차의 개요 페이지에 "오늘의 질문"과 진행 순서, 이번 주 용어의 한/영 대조표가 있습니다.
