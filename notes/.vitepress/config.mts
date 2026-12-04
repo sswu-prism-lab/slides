@@ -656,6 +656,28 @@ export default defineConfig({
           ],
         },
         {
+          text: 'W01 · 인공지능이란 무엇인가',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-1/' },
+            { text: '1. 이 과목 안내', link: '/introduction-to-ai-convergence-2027/lecture-1/course' },
+            { text: '2. 인공지능이란 무엇인가', link: '/introduction-to-ai-convergence-2027/lecture-1/what-is-ai' },
+            { text: '3. AI융합, 그리고 앞으로의 길', link: '/introduction-to-ai-convergence-2027/lecture-1/convergence' },
+            { text: '실습 · 환경 준비와 첫 대화', link: '/introduction-to-ai-convergence-2027/lecture-1/lab' },
+          ],
+        },
+        {
+          text: 'W01 · What Is AI? (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-1-en/' },
+            { text: '1. About this course', link: '/introduction-to-ai-convergence-2027/lecture-1-en/course' },
+            { text: '2. What is artificial intelligence?', link: '/introduction-to-ai-convergence-2027/lecture-1-en/what-is-ai' },
+            { text: '3. AI convergence and the road ahead', link: '/introduction-to-ai-convergence-2027/lecture-1-en/convergence' },
+            { text: 'Lab · Getting set up', link: '/introduction-to-ai-convergence-2027/lecture-1-en/lab' },
+          ],
+        },
+        {
           text: 'W02 · 대학에서 AI 잘 쓰기',
           collapsed: false,
           items: [

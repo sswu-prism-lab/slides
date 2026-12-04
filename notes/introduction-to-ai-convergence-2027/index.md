@@ -8,6 +8,7 @@
 
 | 주차 | 제목 | 형태 |
 | --- | --- | --- |
+| W01 | [인공지능이란 무엇이고, 우리는 어디로 가는가](./lecture-1/) ([English](./lecture-1-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 | W02 | [대학에서 AI 잘 쓰기](./lecture-2/) ([English](./lecture-2-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 | W03 | [뇌와 컴퓨터](./lecture-3/) ([English](./lecture-3-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 
