@@ -632,6 +632,7 @@ export default defineConfig({
             { text: '1장 · 서론과 지능형 에이전트', link: '/artificial-intelligence-2027/lecture-notes/chapter-01' },
             { text: '2장 · 탐색에 의한 문제 해결', link: '/artificial-intelligence-2027/lecture-notes/chapter-02' },
             { text: '3장 · 국소 탐색과 게임', link: '/artificial-intelligence-2027/lecture-notes/chapter-03' },
+            { text: '4장 · 게임 탐색과 제약 충족', link: '/artificial-intelligence-2027/lecture-notes/chapter-04' },
           ],
         },
         {
@@ -642,6 +643,7 @@ export default defineConfig({
             { text: 'Ch. 1 · Introduction and Intelligent Agents', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-01' },
             { text: 'Ch. 2 · Solving Problems by Searching', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-02' },
             { text: 'Ch. 3 · Local Search and Games', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-03' },
+            { text: 'Ch. 4 · Game Search and Constraint Satisfaction', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-04' },
           ],
         },
       ],
