@@ -171,7 +171,7 @@ $$
 
 <div class="theorem-box">
 
-<div class="theorem-box-title">Homework!</div>
+<div class="theorem-box-title">Exercise!</div>
 
 <div class="theorem-box-body">
 
