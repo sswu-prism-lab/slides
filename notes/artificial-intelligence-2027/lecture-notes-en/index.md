@@ -16,6 +16,7 @@ Lecture notes for the Artificial Intelligence course, following Russell & Norvig
 | [4](./chapter-04) | Game Search and Constraint Satisfaction | W04 | Sections 5.4–5.5 and 6.1–6.2 |
 | [5](./chapter-05) | CSP Search and Propositional Logic | W05 | Section 6.3 and Sections 7.1–7.4 |
 | [6](./chapter-06) | Logical Inference and First-Order Logic | W06 | Section 7.5, Sections 8.1–8.3 and 9.1–9.2 |
+| [7](./chapter-07) | Knowledge Representation, Planning, and Uncertainty | W07 | Sections 10.1–10.2, 11.1–11.2, and 12.1–12.6 |
 
 Notes for later weeks are added as the slides are published.
 
