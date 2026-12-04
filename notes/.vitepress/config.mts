@@ -10,6 +10,9 @@ export default defineConfig({
   base: '/slides/notes/',
   cleanUrls: true,
   ignoreDeadLinks: true,
+  // Render few pages at a time: the pages carry a lot of SVG math, and the
+  // default of 64 runs the build out of memory.
+  buildConcurrency: 4,
   markdown: {
     math: true,
   },
@@ -639,6 +642,7 @@ export default defineConfig({
             { text: '7장 · 지식 표현, 계획, 불확실성', link: '/artificial-intelligence-2027/lecture-notes/chapter-07' },
             { text: '9장 · 베이즈 네트워크', link: '/artificial-intelligence-2027/lecture-notes/chapter-09' },
             { text: '10장 · 시간적 추론과 의사결정', link: '/artificial-intelligence-2027/lecture-notes/chapter-10' },
+            { text: '11장 · 예제로부터의 학습', link: '/artificial-intelligence-2027/lecture-notes/chapter-11' },
           ],
         },
         {
@@ -655,6 +659,7 @@ export default defineConfig({
             { text: 'Ch. 7 · Knowledge Representation, Planning, Uncertainty', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-07' },
             { text: 'Ch. 9 · Bayesian Networks', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-09' },
             { text: 'Ch. 10 · Temporal Models and Decisions', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-10' },
+            { text: 'Ch. 11 · Learning from Examples', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-11' },
           ],
         },
       ],
