@@ -181,8 +181,7 @@ heading: 강좌 개요
 <img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aml/aml-2027/PRML_bookcover.jpg" style="float: right; width: 10rem; margin: 0 2rem 0 1.5rem;" />
 
 - 성적은 주로 다음을 기준으로 평가합니다:
-  - 시험 2회 (중간고사 35%, 기말고사 45%)
-  - 과제 4회 (각 5%)
+  - 시험 2회 (중간고사 40%, 기말고사 60%)
   - 출석 (0%, 단 4회 이상 결석하면 자동으로 F 학점 처리)
   - 교재: Bishop, Christoper. _Pattern Recognition and Machine Learning_, 2008. 
     - [무료 온라인 PDF 제공](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)

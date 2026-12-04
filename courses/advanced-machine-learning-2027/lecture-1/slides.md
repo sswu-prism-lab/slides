@@ -181,8 +181,7 @@ heading: The Course in a Nutshell
 <img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aml/aml-2027/PRML_bookcover.jpg" style="float: right; width: 10rem; margin: 0 2rem 0 1.5rem;" />
 
 - Grading will be mainly based on:
-  - Two exams (35% for the midterm and 45% for the final exam)
-  - Four homeworks (5% for each)
+  - Two exams (40% for the midterm and 60% for the final exam)
   - Attendance (0%, Note that four or more times absence will automatically result in the F grade)
   - Text: Bishop, Christoper. _Pattern Recognition and Machine Learning_, 2008. 
     - [Free Online PDF Available](https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf)
