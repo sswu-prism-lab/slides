@@ -20,4 +20,7 @@ hero:
     - theme: alt
       text: Data Structures & Applications - Notes
       link: /data-structures-and-applications-2027/
+    - theme: alt
+      text: Artificial Intelligence - Notes
+      link: /artificial-intelligence-2027/
 ---
