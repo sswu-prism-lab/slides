@@ -625,12 +625,21 @@ export default defineConfig({
           ],
         },
         {
-          text: '📖 강의노트 (교재)',
+          text: '📖 강의노트 (한국어)',
           collapsed: false,
           items: [
             { text: '소개', link: '/artificial-intelligence-2027/lecture-notes/' },
             { text: '1장 · 서론과 지능형 에이전트', link: '/artificial-intelligence-2027/lecture-notes/chapter-01' },
             { text: '2장 · 탐색에 의한 문제 해결', link: '/artificial-intelligence-2027/lecture-notes/chapter-02' },
+          ],
+        },
+        {
+          text: '📖 Lecture Notes (English)',
+          collapsed: false,
+          items: [
+            { text: 'Overview', link: '/artificial-intelligence-2027/lecture-notes-en/' },
+            { text: 'Ch. 1 · Introduction and Intelligent Agents', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-01' },
+            { text: 'Ch. 2 · Solving Problems by Searching', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-02' },
           ],
         },
       ],

@@ -1,0 +1,20 @@
+# Artificial Intelligence · Lecture Notes
+
+> 🌐 [한국어판](../lecture-notes/)
+
+Lecture notes for the Artificial Intelligence course, following Russell & Norvig, *Artificial Intelligence: A Modern Approach* (4th Edition). Each week is one page, and the **outline** on the right jumps to its sections. The key algorithms come with runnable **Python labs**.
+
+> Author: Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+
+## Contents
+
+| Chapter | Title | Week | Textbook |
+| :---: | --- | :---: | --- |
+| [1](./chapter-01) | Introduction and Intelligent Agents | W01 | Chapters 1 and 2 |
+| [2](./chapter-02) | Solving Problems by Searching | W02 | Chapter 3 (3.1–3.6) |
+
+Notes for later weeks are added as the slides are published.
+
+::: tip How to read
+The notes restate the slides in full sentences. Lab code runs in the browser with `▶ Run` (the Python runtime loads once). The interactive playgrounds are in the slides.
+:::

@@ -2,7 +2,7 @@
 
 > 올바른 행동이 분명하지 않을 때 에이전트는 목표에 이르는 행동열을 미리 찾아야 한다. 탐색 알고리즘은 프런티어의 어느 노드를 다음에 확장하는가에서만 서로 다르다.
 
-슬라이드: [W02 (English)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-2/) · [W02 (한국어)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-2-ko/) · 교재 3장 (3.1–3.6)
+🌐 [English notes](../lecture-notes-en/chapter-02) · 슬라이드: [W02 (English)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-2/) · [W02 (한국어)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-2-ko/) · 교재 3장 (3.1–3.6)
 
 ## 2.1 문제 해결 에이전트
 

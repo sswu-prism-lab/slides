@@ -4,7 +4,7 @@
 
 ## 📖 강의노트 (교재)
 
-Russell & Norvig의 *Artificial Intelligence: A Modern Approach* (4판) 구성을 따르는 주차별 강의노트입니다. → **[강의노트 바로가기](./lecture-notes/)**
+Russell & Norvig의 *Artificial Intelligence: A Modern Approach* (4판) 구성을 따르는 주차별 강의노트입니다. → **[강의노트 (한국어)](./lecture-notes/)** · **[Lecture notes (English)](./lecture-notes-en/)**
 
 ## 과목 정보
 
@@ -36,5 +36,5 @@ Russell & Norvig의 *Artificial Intelligence: A Modern Approach* (4판) 구성�
 | W15 | 기말고사 | 시험 해설 및 피드백 |
 
 ::: tip 사용법
-강의노트는 슬라이드의 내용을 문장으로 풀어 쓴 것입니다. 수업 전에 읽어 두면 영어 강의를 따라가기 쉽습니다. 실습 코드는 `▶ Run` 버튼으로 브라우저에서 바로 실행할 수 있고, 인터랙티브 playground는 슬라이드에 있습니다.
+강의노트는 슬라이드의 내용을 문장으로 풀어 쓴 것입니다. 한국어판과 영어판이 같은 구성으로 제공됩니다. 실습 코드는 `▶ Run` 버튼으로 브라우저에서 바로 실행할 수 있고, 인터랙티브 playground는 슬라이드에 있습니다.
 :::
