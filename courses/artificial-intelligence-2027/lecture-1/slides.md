@@ -350,7 +350,7 @@ heading: "Exercise: Four Approaches"
 
 - (b) A chatbot built so that people cannot tell it apart from a human in a text conversation.
 
-- (c) A program that reproduces the response times and the errors of people in a memory experiment.
+- &#40;c&#41; A program that reproduces the response times and the errors of people in a memory experiment.
 
 - (d) A theorem prover that derives conclusions from axioms with logical inference rules.
 
@@ -378,7 +378,7 @@ heading: "Solution: Four Approaches"
 
 - (b) <span class="hl">Acting humanly</span>. The goal is behavior that looks human, which is the Turing test.
 
-- (c) <span class="hl">Thinking humanly</span>. The program is judged by how well its internal process matches human data, including the mistakes.
+- &#40;c&#41; <span class="hl">Thinking humanly</span>. The program is judged by how well its internal process matches human data, including the mistakes.
 
 - (d) <span class="hl">Thinking rationally</span>. The program follows the laws of thought and does not act in an environment.
 
@@ -1116,7 +1116,7 @@ heading: "Exercise: PEAS and Properties"
 
 - (b) Classify its task environment along six properties: observable, agents, deterministic, episodic, static, discrete.
 
-- (c) Compare with the two-square vacuum world. Which properties changed?
+- &#40;c&#41; Compare with the two-square vacuum world. Which properties changed?
 
 <div class="sub-item">
 
@@ -1144,7 +1144,7 @@ heading: "Solution: PEAS and Properties"
 
 - (b) <span class="hl">Partially observable</span> (it senses only its surroundings), <span class="hl">single-agent</span> (people and pets can be treated as part of the environment), <span class="hl">nondeterministic</span> (wheels slip, dirt appears), <span class="hl">sequential</span>, <span class="hl">dynamic</span>, <span class="hl">continuous</span>
 
-- (c) The two-square world with a location sensor is deterministic, static, and discrete, and the agent needs no map. In the apartment the robot must estimate where it is and remember where it has cleaned.
+- &#40;c&#41; The two-square world with a location sensor is deterministic, static, and discrete, and the agent needs no map. In the apartment the robot must estimate where it is and remember where it has cleaned.
 
 <div class="sub-item">
 
