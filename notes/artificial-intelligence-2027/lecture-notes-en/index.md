@@ -12,6 +12,7 @@ Lecture notes for the Artificial Intelligence course, following Russell & Norvig
 | :---: | --- | :---: | --- |
 | [1](./chapter-01) | Introduction and Intelligent Agents | W01 | Chapters 1 and 2 |
 | [2](./chapter-02) | Solving Problems by Searching | W02 | Chapter 3 (3.1–3.6) |
+| [3](./chapter-03) | Local Search and Games | W03 | Sections 4.1 and 5.1–5.3 |
 
 Notes for later weeks are added as the slides are published.
 
