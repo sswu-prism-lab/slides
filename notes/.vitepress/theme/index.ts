@@ -17,6 +17,12 @@ import SoftmaxPlay from './playground/SoftmaxPlay.vue'
 // AI융합개론 강의 노트: playground components.
 import NextWordPlay from './playground/NextWordPlay.vue'
 import McpNeuron from './playground/McpNeuron.vue'
+import AiMapPlay from './playground/AiMapPlay.vue'
+import BanditPlay from './playground/BanditPlay.vue'
+import RpePlay from './playground/RpePlay.vue'
+import PerceptronPlay from './playground/PerceptronPlay.vue'
+import OverfitPlay from './playground/OverfitPlay.vue'
+import WordMapPlay from './playground/WordMapPlay.vue'
 
 export default {
   extends: DefaultTheme,
@@ -43,5 +49,11 @@ export default {
     // 인터랙티브 Playground (AI융합개론 W2 · 다음 말 고르기, W3 · 문턱값 뉴런).
     app.component('NextWordPlay', NextWordPlay)
     app.component('McpNeuron', McpNeuron)
+    app.component('AiMapPlay', AiMapPlay)
+    app.component('BanditPlay', BanditPlay)
+    app.component('RpePlay', RpePlay)
+    app.component('PerceptronPlay', PerceptronPlay)
+    app.component('OverfitPlay', OverfitPlay)
+    app.component('WordMapPlay', WordMapPlay)
   },
 } satisfies Theme
