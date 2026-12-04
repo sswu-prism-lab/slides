@@ -23,4 +23,7 @@ hero:
     - theme: alt
       text: Artificial Intelligence - Notes
       link: /artificial-intelligence-2027/
+    - theme: alt
+      text: Intro to AI Convergence - Notes
+      link: /introduction-to-ai-convergence-2027/
 ---
