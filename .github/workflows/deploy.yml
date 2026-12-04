@@ -167,6 +167,10 @@ jobs:
       # Slidev 덱과 별개로 notes/ 아래 VitePress 사이트를 빌드하여 dist/notes/ 로 복사합니다.
       # 최종 URL: https://<user>.github.io/slides/notes/
       - name: Build lecture notes (VitePress)
+        # 노트가 늘어나면서 빌드가 Node의 기본 힙 한도를 넘습니다 (JavaScript heap out of memory).
+        # 현재 약 4GB가 필요하므로 한도를 넉넉히 올립니다 (GitHub 공개 저장소 러너의 메모리는 16GB).
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
         run: |
           set -e
           npx vitepress build notes
