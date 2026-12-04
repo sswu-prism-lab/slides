@@ -14,6 +14,9 @@ import CompGraphPlay from './playground/CompGraphPlay.vue'
 import BackpropPlay from './playground/BackpropPlay.vue'
 import GdPlay from './playground/GdPlay.vue'
 import SoftmaxPlay from './playground/SoftmaxPlay.vue'
+// AI융합개론 강의 노트: playground components.
+import NextWordPlay from './playground/NextWordPlay.vue'
+import McpNeuron from './playground/McpNeuron.vue'
 
 export default {
   extends: DefaultTheme,
@@ -37,5 +40,8 @@ export default {
     app.component('BackpropPlay', BackpropPlay)
     app.component('GdPlay', GdPlay)
     app.component('SoftmaxPlay', SoftmaxPlay)
+    // 인터랙티브 Playground (AI융합개론 W2 · 다음 말 고르기, W3 · 문턱값 뉴런).
+    app.component('NextWordPlay', NextWordPlay)
+    app.component('McpNeuron', McpNeuron)
   },
 } satisfies Theme

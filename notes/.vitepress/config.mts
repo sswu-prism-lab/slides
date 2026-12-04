@@ -24,6 +24,7 @@ export default defineConfig({
       { text: 'C++ Programming', link: '/cpp-programming-2027/' },
       { text: 'Data Structures & Applications', link: '/data-structures-and-applications-2027/' },
       { text: 'Artificial Intelligence', link: '/artificial-intelligence-2027/' },
+      { text: 'Intro to AI Convergence', link: '/introduction-to-ai-convergence-2027/' },
     ],
     sidebar: {
       '/advanced-machine-learning-2027/': [
@@ -631,6 +632,58 @@ export default defineConfig({
             { text: '소개', link: '/artificial-intelligence-2027/lecture-notes/' },
             { text: '1장 · 서론과 지능형 에이전트', link: '/artificial-intelligence-2027/lecture-notes/chapter-01' },
             { text: '2장 · 탐색에 의한 문제 해결', link: '/artificial-intelligence-2027/lecture-notes/chapter-02' },
+          ],
+        },
+      ],
+      '/introduction-to-ai-convergence-2027/': [
+        {
+          text: 'AI융합개론',
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/' },
+          ],
+        },
+        {
+          text: 'W02 · 대학에서 AI 잘 쓰기',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-2/' },
+            { text: '1. AI는 어떻게 답하는가', link: '/introduction-to-ai-convergence-2027/lecture-2/how-ai-answers' },
+            { text: '2. AI와 함께 배우기', link: '/introduction-to-ai-convergence-2027/lecture-2/learning-with-ai' },
+            { text: '3. 정직하게 쓰기', link: '/introduction-to-ai-convergence-2027/lecture-2/integrity' },
+            { text: '실습 · 좋은 질문 만들기와 환각 찾기', link: '/introduction-to-ai-convergence-2027/lecture-2/lab' },
+          ],
+        },
+        {
+          text: 'W02 · Using AI Well at University (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-2-en/' },
+            { text: '1. How AI produces an answer', link: '/introduction-to-ai-convergence-2027/lecture-2-en/how-ai-answers' },
+            { text: '2. Learning with AI', link: '/introduction-to-ai-convergence-2027/lecture-2-en/learning-with-ai' },
+            { text: '3. Using AI honestly', link: '/introduction-to-ai-convergence-2027/lecture-2-en/integrity' },
+            { text: 'Lab · Good questions and hallucinations', link: '/introduction-to-ai-convergence-2027/lecture-2-en/lab' },
+          ],
+        },
+        {
+          text: 'W03 · 뇌와 컴퓨터',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-3/' },
+            { text: '1. 뉴런과 시냅스', link: '/introduction-to-ai-convergence-2027/lecture-3/neuron' },
+            { text: '2. McCulloch–Pitts 뉴런', link: '/introduction-to-ai-convergence-2027/lecture-3/mcculloch-pitts' },
+            { text: '3. 튜링, 컴퓨터, 인공지능의 탄생', link: '/introduction-to-ai-convergence-2027/lecture-3/turing-and-ai' },
+            { text: '실습 · AI로 공부하기', link: '/introduction-to-ai-convergence-2027/lecture-3/lab' },
+          ],
+        },
+        {
+          text: 'W03 · Brain and Computer (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-3-en/' },
+            { text: '1. Neurons and synapses', link: '/introduction-to-ai-convergence-2027/lecture-3-en/neuron' },
+            { text: '2. The McCulloch–Pitts neuron', link: '/introduction-to-ai-convergence-2027/lecture-3-en/mcculloch-pitts' },
+            { text: '3. Turing, computers, and the birth of AI', link: '/introduction-to-ai-convergence-2027/lecture-3-en/turing-and-ai' },
+            { text: 'Lab · Studying with AI', link: '/introduction-to-ai-convergence-2027/lecture-3-en/lab' },
           ],
         },
       ],
