@@ -524,13 +524,11 @@ heading: 순환 신경망
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 0.8em; }
+.slidev-layout ul > li { margin-top: 1.0em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
-
-<div style="font-size: 0.916em;">
 
 <div style="display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 1.5rem; align-items: start;">
 <div>
@@ -571,8 +569,6 @@ $$\mathbf{z}_t = g(\mathbf{W}_{z} \mathbf{z}_{t-1} + \mathbf{W}_{x} \mathbf{x}_t
 </svg>
 
 </div>
-</div>
-
 </div>
 
 ---
@@ -842,13 +838,13 @@ heading: 시간차 학습
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 0.8em; }
+.slidev-layout ul > li { margin-top: 1.0em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.865em;">
 
 - <span class="hl">시간차 학습</span>(temporal-difference learning, TD)은 기다리지 않습니다. 보상 $r$을 받는 걸음 $s \to s'$ 하나마다 갱신합니다.
 

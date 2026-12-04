@@ -152,13 +152,13 @@ heading: Convolution in Two Dimensions
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 1.0em; }
+.slidev-layout ul > li { margin-top: 0.9em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.857em;">
 
 <div style="display: grid; grid-template-columns: 1.5fr 1fr; column-gap: 1.5rem; align-items: start;">
 <div>
@@ -289,13 +289,13 @@ heading: Pooling and the Architecture of a CNN
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 1.0em; }
+.slidev-layout ul > li { margin-top: 0.8em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.937em;">
 
 - <span class="hl">Pooling</span> shrinks a feature map. <span class="hl">Max pooling</span> keeps only the largest value of every 2 × 2 block.
   - The width and height are halved, and the output hardly changes when a feature moves by a pixel.
@@ -492,7 +492,7 @@ heading: Generalization in Deep Networks
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.862em;">
 
 - A deep network has millions of weights and can fit almost any training set perfectly, even one with random labels. The training loss alone says little. What counts is the validation loss.
 
@@ -536,13 +536,13 @@ heading: Recurrent Neural Networks
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 0.8em; }
+.slidev-layout ul > li { margin-top: 0.9em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.84em;">
 
 <div style="display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 1.5rem; align-items: start;">
 <div>
@@ -731,7 +731,7 @@ heading: Learning from Rewards
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 0.8em; }
+.slidev-layout ul > li { margin-top: 0.9em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
@@ -816,13 +816,13 @@ heading: Learning from Complete Episodes
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 1.0em; }
+.slidev-layout ul > li { margin-top: 0.9em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.89em;">
 
 - <span class="hl">Passive</span> reinforcement learning: the policy $\pi$ is fixed, and the agent learns the utility $U^\pi(s)$ of every state: the policy evaluation of W10 without a model.
 
@@ -858,13 +858,13 @@ heading: Temporal-Difference Learning
 ---
 
 <style>
-.slidev-layout ul > li { margin-top: 1.0em; }
+.slidev-layout ul > li { margin-top: 0.9em; }
 .slidev-layout ul ul > li { margin-top: 0; }
 .slidev-layout table th, .slidev-layout table td { padding: 0.28em 0.7em; }
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.841em;">
 
 - <span class="hl">Temporal-difference learning</span> (TD) does not wait. After every single step $s \to s'$ with the reward $r$, it updates
 
@@ -918,7 +918,7 @@ heading: Exploration and Q-Learning
 .slidev-layout table th { font-weight: 700; }
 </style>
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.935em;">
 
 - An <span class="hl">active</span> agent also chooses its actions. Utilities of states are not enough for that: to pick an action from $U$, the agent would need the model. So it learns the value of <span class="hl">actions</span>.
 
@@ -1071,7 +1071,7 @@ layout: prism
 heading: "Lab: Q-Learning on the Grid"
 ---
 
-<div style="font-size: 0.82em;">
+<div style="font-size: 0.839em;">
 
 <PyRunner>
 

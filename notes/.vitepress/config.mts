@@ -645,6 +645,7 @@ export default defineConfig({
             { text: '11장 · 예제로부터의 학습', link: '/artificial-intelligence-2027/lecture-notes/chapter-11' },
             { text: '12장 · 비모수 모델, 앙상블, 신경망', link: '/artificial-intelligence-2027/lecture-notes/chapter-12' },
             { text: '13장 · 심층 학습의 실제와 강화학습', link: '/artificial-intelligence-2027/lecture-notes/chapter-13' },
+            { text: '14장 · 언어, 시각, 그리고 AI 윤리', link: '/artificial-intelligence-2027/lecture-notes/chapter-14' },
           ],
         },
         {
@@ -664,6 +665,7 @@ export default defineConfig({
             { text: 'Ch. 11 · Learning from Examples', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-11' },
             { text: 'Ch. 12 · Nonparametric Models, Ensembles, and Neural Networks', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-12' },
             { text: 'Ch. 13 · Deep Learning in Practice and Reinforcement Learning', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-13' },
+            { text: 'Ch. 14 · Language, Vision, and the Ethics of AI', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-14' },
           ],
         },
       ],
