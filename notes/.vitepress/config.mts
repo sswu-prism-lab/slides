@@ -643,6 +643,7 @@ export default defineConfig({
             { text: '9장 · 베이즈 네트워크', link: '/artificial-intelligence-2027/lecture-notes/chapter-09' },
             { text: '10장 · 시간적 추론과 의사결정', link: '/artificial-intelligence-2027/lecture-notes/chapter-10' },
             { text: '11장 · 예제로부터의 학습', link: '/artificial-intelligence-2027/lecture-notes/chapter-11' },
+            { text: '12장 · 비모수 모델, 앙상블, 신경망', link: '/artificial-intelligence-2027/lecture-notes/chapter-12' },
           ],
         },
         {
@@ -660,6 +661,7 @@ export default defineConfig({
             { text: 'Ch. 9 · Bayesian Networks', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-09' },
             { text: 'Ch. 10 · Temporal Models and Decisions', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-10' },
             { text: 'Ch. 11 · Learning from Examples', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-11' },
+            { text: 'Ch. 12 · Nonparametric Models, Ensembles, and Neural Networks', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-12' },
           ],
         },
       ],

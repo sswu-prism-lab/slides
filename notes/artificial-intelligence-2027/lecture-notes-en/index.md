@@ -21,6 +21,7 @@ Lecture notes for the Artificial Intelligence course, following Russell & Norvig
 | [9](./chapter-09) | Bayesian Networks | W09 | Sections 13.1–13.4 |
 | [10](./chapter-10) | Temporal Models and Decisions | W10 | Sections 14.1–14.3, 16.1–16.2, and 17.1–17.2 |
 | [11](./chapter-11) | Learning from Examples | W11 | Sections 19.1–19.4 and 19.6 |
+| [12](./chapter-12) | Nonparametric Models, Ensembles, and Neural Networks | W12 | Sections 19.7–19.8, 21.1–21.2, and 21.4 |
 
 Notes for later weeks are added as the slides are published.
 

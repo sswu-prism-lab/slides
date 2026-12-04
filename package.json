@@ -46,6 +46,8 @@
     "dev:ai-lec10-ko": "slidev courses/artificial-intelligence-2027/lecture-10-ko/slides.md --open",
     "dev:ai-lec11": "slidev courses/artificial-intelligence-2027/lecture-11/slides.md --open",
     "dev:ai-lec11-ko": "slidev courses/artificial-intelligence-2027/lecture-11-ko/slides.md --open",
+    "dev:ai-lec12": "slidev courses/artificial-intelligence-2027/lecture-12/slides.md --open",
+    "dev:ai-lec12-ko": "slidev courses/artificial-intelligence-2027/lecture-12-ko/slides.md --open",
     "dev:mai-lec2": "slidev courses/mathematics-for-artificial-intelligence-2027/lecture-2/slides.md --open",
     "dev:mai-lec3": "slidev courses/mathematics-for-artificial-intelligence-2027/lecture-3/slides.md --open",
     "dev:mai-lec4": "slidev courses/mathematics-for-artificial-intelligence-2027/lecture-4/slides.md --open",
