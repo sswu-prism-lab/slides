@@ -2,7 +2,7 @@
 
 > 인공지능은 주어진 지각을 바탕으로 가장 좋은 결과가 기대되는 행동을 선택하는 합리적 에이전트를 연구한다. 이 장은 그 관점이 어디서 왔는지와, 에이전트와 환경을 기술하는 어휘를 정리한다.
 
-슬라이드: [W01 (English)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-1/) · [W01 (한국어)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-1-ko/) · 교재 1장, 2장
+🌐 [English notes](../lecture-notes-en/chapter-01) · 슬라이드: [W01 (English)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-1/) · [W01 (한국어)](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/lecture-1-ko/) · 교재 1장, 2장
 
 ## 1.1 인공지능이란 무엇인가
 
