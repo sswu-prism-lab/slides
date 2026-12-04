@@ -635,6 +635,7 @@ export default defineConfig({
             { text: '4장 · 게임 탐색과 제약 충족', link: '/artificial-intelligence-2027/lecture-notes/chapter-04' },
             { text: '5장 · CSP 탐색과 명제 논리', link: '/artificial-intelligence-2027/lecture-notes/chapter-05' },
             { text: '6장 · 논리 추론과 1차 논리', link: '/artificial-intelligence-2027/lecture-notes/chapter-06' },
+            { text: '7장 · 지식 표현, 계획, 불확실성', link: '/artificial-intelligence-2027/lecture-notes/chapter-07' },
           ],
         },
         {
@@ -648,6 +649,7 @@ export default defineConfig({
             { text: 'Ch. 4 · Game Search and Constraint Satisfaction', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-04' },
             { text: 'Ch. 5 · CSP Search and Propositional Logic', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-05' },
             { text: 'Ch. 6 · Logical Inference and First-Order Logic', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-06' },
+            { text: 'Ch. 7 · Knowledge Representation, Planning, Uncertainty', link: '/artificial-intelligence-2027/lecture-notes-en/chapter-07' },
           ],
         },
       ],
