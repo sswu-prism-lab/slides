@@ -102,6 +102,10 @@
   display: table;
   width: auto;
 }
+/* On narrow screens let a wide table scroll inside itself instead of widening the page */
+@media (max-width: 640px) {
+  .vp-doc table { display: block; overflow-x: auto; }
+}
 
 /* Figures (converted from the LaTeX lecture notes) — always centered */
 .fig { text-align: center; margin: 1.3rem 0; }

@@ -874,6 +874,72 @@ export default defineConfig({
             { text: 'Lab · A web page made by talking', link: '/introduction-to-ai-convergence-2027/lecture-10-en/lab' },
           ],
         },
+        {
+          text: 'W11 · 공개 모델과 생태계',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-11/' },
+            { text: '1. 공개 모델과 비공개 모델', link: '/introduction-to-ai-convergence-2027/lecture-11/open-closed' },
+            { text: '2. 모델 허브와 모델 카드', link: '/introduction-to-ai-convergence-2027/lecture-11/hub' },
+            { text: '3. 크기, 비용, 순위표', link: '/introduction-to-ai-convergence-2027/lecture-11/size-and-benchmarks' },
+            { text: '실습 · 공개 모델 써 보기', link: '/introduction-to-ai-convergence-2027/lecture-11/lab' },
+          ],
+        },
+        {
+          text: 'W11 · Open Models and the Ecosystem (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-11-en/' },
+            { text: '1. Open and closed models', link: '/introduction-to-ai-convergence-2027/lecture-11-en/open-closed' },
+            { text: '2. Model hubs and model cards', link: '/introduction-to-ai-convergence-2027/lecture-11-en/hub' },
+            { text: '3. Size, cost, and leaderboards', link: '/introduction-to-ai-convergence-2027/lecture-11-en/size-and-benchmarks' },
+            { text: 'Lab · Trying open models', link: '/introduction-to-ai-convergence-2027/lecture-11-en/lab' },
+          ],
+        },
+        {
+          text: 'W12 · 한계와 책임',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-12/' },
+            { text: '1. 무엇이 잘못될 수 있는가', link: '/introduction-to-ai-convergence-2027/lecture-12/harms' },
+            { text: '2. 기계는 이해하는가', link: '/introduction-to-ai-convergence-2027/lecture-12/understanding' },
+            { text: '3. 무엇을 맡길 것인가', link: '/introduction-to-ai-convergence-2027/lecture-12/decisions' },
+            { text: '실습 · 에이전트와 자동화', link: '/introduction-to-ai-convergence-2027/lecture-12/lab' },
+          ],
+        },
+        {
+          text: 'W12 · Limits and Responsibility (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-12-en/' },
+            { text: '1. What can go wrong', link: '/introduction-to-ai-convergence-2027/lecture-12-en/harms' },
+            { text: '2. Does a machine understand?', link: '/introduction-to-ai-convergence-2027/lecture-12-en/understanding' },
+            { text: '3. What to hand over', link: '/introduction-to-ai-convergence-2027/lecture-12-en/decisions' },
+            { text: 'Lab · Agents and automation', link: '/introduction-to-ai-convergence-2027/lecture-12-en/lab' },
+          ],
+        },
+        {
+          text: 'W13 · AI융합의 실제와 앞으로의 길',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-13/' },
+            { text: '1. AI융합의 실제', link: '/introduction-to-ai-convergence-2027/lecture-13/cases' },
+            { text: '2. 뇌와 컴퓨터를 잇다', link: '/introduction-to-ai-convergence-2027/lecture-13/bci' },
+            { text: '3. 앞으로의 길', link: '/introduction-to-ai-convergence-2027/lecture-13/path' },
+            { text: '실습 · 프로젝트 워크숍', link: '/introduction-to-ai-convergence-2027/lecture-13/lab' },
+          ],
+        },
+        {
+          text: 'W13 · AI Convergence in Practice (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-13-en/' },
+            { text: '1. AI convergence in practice', link: '/introduction-to-ai-convergence-2027/lecture-13-en/cases' },
+            { text: '2. Connecting brain and computer', link: '/introduction-to-ai-convergence-2027/lecture-13-en/bci' },
+            { text: '3. The road ahead', link: '/introduction-to-ai-convergence-2027/lecture-13-en/path' },
+            { text: 'Lab · Project workshop', link: '/introduction-to-ai-convergence-2027/lecture-13-en/lab' },
+          ],
+        },
       ],
     },
     socialLinks: [

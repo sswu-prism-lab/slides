@@ -17,6 +17,9 @@
 | W07 | [시각과 언어](./lecture-7/) ([English](./lecture-7-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 | W09 | [거대 언어 모델은 어떻게 작동하는가](./lecture-9/) ([English](./lecture-9-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 | W10 | [AI와 함께 만들기](./lecture-10/) ([English](./lecture-10-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W11 | [공개 모델과 생태계](./lecture-11/) ([English](./lecture-11-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W12 | [한계와 책임](./lecture-12/) ([English](./lecture-12-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
+| W13 | [AI융합의 실제와 앞으로의 길](./lecture-13/) ([English](./lecture-13-en/)) | 강의 노트 · Playground · 생각해 보기 · 실습 안내 |
 
 ::: tip 사용법
 - **강의 노트**: 화요일 강의 전후에 읽습니다. 각 주차의 개요 페이지에 "오늘의 질문"과 진행 순서, 이번 주 용어의 한/영 대조표가 있습니다.
