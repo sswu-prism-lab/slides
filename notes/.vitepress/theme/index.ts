@@ -23,6 +23,10 @@ import RpePlay from './playground/RpePlay.vue'
 import PerceptronPlay from './playground/PerceptronPlay.vue'
 import OverfitPlay from './playground/OverfitPlay.vue'
 import WordMapPlay from './playground/WordMapPlay.vue'
+import TokenPlay from './playground/TokenPlay.vue'
+import AttentionPlay from './playground/AttentionPlay.vue'
+import TempPlay from './playground/TempPlay.vue'
+import HtmlLayersPlay from './playground/HtmlLayersPlay.vue'
 
 export default {
   extends: DefaultTheme,
@@ -55,5 +59,9 @@ export default {
     app.component('PerceptronPlay', PerceptronPlay)
     app.component('OverfitPlay', OverfitPlay)
     app.component('WordMapPlay', WordMapPlay)
+    app.component('TokenPlay', TokenPlay)
+    app.component('AttentionPlay', AttentionPlay)
+    app.component('TempPlay', TempPlay)
+    app.component('HtmlLayersPlay', HtmlLayersPlay)
   },
 } satisfies Theme

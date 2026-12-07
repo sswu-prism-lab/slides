@@ -830,6 +830,50 @@ export default defineConfig({
             { text: 'Lab · Multimodal tools', link: '/introduction-to-ai-convergence-2027/lecture-7-en/lab' },
           ],
         },
+        {
+          text: 'W09 · 거대 언어 모델은 어떻게 작동하는가',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-9/' },
+            { text: '1. 토큰과 다음 토큰 예측', link: '/introduction-to-ai-convergence-2027/lecture-9/tokens' },
+            { text: '2. 문맥을 읽는 법: 어텐션', link: '/introduction-to-ai-convergence-2027/lecture-9/attention' },
+            { text: '3. 학습에서 대화까지', link: '/introduction-to-ai-convergence-2027/lecture-9/training' },
+            { text: '실습 · 프롬프트 설계 심화', link: '/introduction-to-ai-convergence-2027/lecture-9/lab' },
+          ],
+        },
+        {
+          text: 'W09 · How LLMs Work (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-9-en/' },
+            { text: '1. Tokens and next-token prediction', link: '/introduction-to-ai-convergence-2027/lecture-9-en/tokens' },
+            { text: '2. Reading context: attention', link: '/introduction-to-ai-convergence-2027/lecture-9-en/attention' },
+            { text: '3. From training to conversation', link: '/introduction-to-ai-convergence-2027/lecture-9-en/training' },
+            { text: 'Lab · Prompt design in depth', link: '/introduction-to-ai-convergence-2027/lecture-9-en/lab' },
+          ],
+        },
+        {
+          text: 'W10 · AI와 함께 만들기',
+          collapsed: false,
+          items: [
+            { text: '개요', link: '/introduction-to-ai-convergence-2027/lecture-10/' },
+            { text: '1. 소프트웨어는 어떻게 만들어지는가', link: '/introduction-to-ai-convergence-2027/lecture-10/software' },
+            { text: '2. AI와 함께 코드 쓰기', link: '/introduction-to-ai-convergence-2027/lecture-10/ai-coding' },
+            { text: '3. 팀 프로젝트 기획하기', link: '/introduction-to-ai-convergence-2027/lecture-10/project' },
+            { text: '실습 · 말로 만드는 웹페이지', link: '/introduction-to-ai-convergence-2027/lecture-10/lab' },
+          ],
+        },
+        {
+          text: 'W10 · Building with AI (EN)',
+          collapsed: true,
+          items: [
+            { text: 'Overview', link: '/introduction-to-ai-convergence-2027/lecture-10-en/' },
+            { text: '1. How software gets made', link: '/introduction-to-ai-convergence-2027/lecture-10-en/software' },
+            { text: '2. Writing code with AI', link: '/introduction-to-ai-convergence-2027/lecture-10-en/ai-coding' },
+            { text: '3. Planning the team project', link: '/introduction-to-ai-convergence-2027/lecture-10-en/project' },
+            { text: 'Lab · A web page made by talking', link: '/introduction-to-ai-convergence-2027/lecture-10-en/lab' },
+          ],
+        },
       ],
     },
     socialLinks: [
