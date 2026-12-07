@@ -27,6 +27,11 @@ import TokenPlay from './playground/TokenPlay.vue'
 import AttentionPlay from './playground/AttentionPlay.vue'
 import TempPlay from './playground/TempPlay.vue'
 import HtmlLayersPlay from './playground/HtmlLayersPlay.vue'
+import ModelCardPlay from './playground/ModelCardPlay.vue'
+import SizePlay from './playground/SizePlay.vue'
+import ChineseRoomPlay from './playground/ChineseRoomPlay.vue'
+import DelegatePlay from './playground/DelegatePlay.vue'
+import AveragePlay from './playground/AveragePlay.vue'
 
 export default {
   extends: DefaultTheme,
@@ -63,5 +68,10 @@ export default {
     app.component('AttentionPlay', AttentionPlay)
     app.component('TempPlay', TempPlay)
     app.component('HtmlLayersPlay', HtmlLayersPlay)
+    app.component('ModelCardPlay', ModelCardPlay)
+    app.component('SizePlay', SizePlay)
+    app.component('ChineseRoomPlay', ChineseRoomPlay)
+    app.component('DelegatePlay', DelegatePlay)
+    app.component('AveragePlay', AveragePlay)
   },
 } satisfies Theme
