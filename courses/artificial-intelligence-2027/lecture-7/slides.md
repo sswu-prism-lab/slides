@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-7-ko/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">Assistant Professor</p>
-    <p style="margin: 0;">School of AI Convergence</p>
+    <p style="margin: 0;">Department of AI Convergence</p>
     <p style="margin: 0;">Sungshin Women's University</p>
   </div>
 
@@ -80,13 +80,13 @@ heading: "This Week: Two Sessions"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(75 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Knowledge Representation</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Classical Planning</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Planning as Search</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(75 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Acting under Uncertainty</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Probability</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Bayes' Rule</p>
@@ -403,7 +403,7 @@ $$s_0 = \textit{At}(\textit{Robot}, \textit{Hall}) \land \textit{HandEmpty} \lan
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 
@@ -616,7 +616,7 @@ heading: Session B
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 07 · Second session (90 min)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 07 · Second session (75 min)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Acting under Uncertainty · Probability · Bayes' Rule</p>
 </div>
 
@@ -822,7 +822,7 @@ heading: "Exercise: Inference with a Joint Table"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 
@@ -969,7 +969,7 @@ heading: "Exercise: Bayes' Rule by Hand"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 

@@ -4,7 +4,7 @@ Russell & Norvig의 *Artificial Intelligence: A Modern Approach* (4판) 구성�
 
 > 🌐 [English notes](../lecture-notes-en/)
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 목차
 

@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-1-ko/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">Assistant Professor</p>
-    <p style="margin: 0;">School of AI Convergence</p>
+    <p style="margin: 0;">Department of AI Convergence</p>
     <p style="margin: 0;">Sungshin Women's University</p>
   </div>
 
@@ -80,14 +80,14 @@ heading: "This Week: Two Sessions"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(75 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">What Is AI?</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Foundations and Turing Machines</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">History of AI</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">State of the Art, Risks and Benefits</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(75 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Agents and Environments</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Rationality</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Task Environments</p>
@@ -113,7 +113,7 @@ heading: Who am I?
   - Data Scientist (Aug. 2022 ~ Aug. 2023)
     - Senior researcher, R&D/M&T Data Analytics, Data Intelligence, SK hynix Inc.
   - Assistant Professor (Sep. 2023 ~ Current)
-    - School of AI Convergence, Sungshin Women's University
+    - Department of AI Convergence, Sungshin Women's University
     - 수정관 A-704; [e-mail](mailto:wjko@sungshin.ac.kr){style="color:#c2410c;"} | [Website](https://sswu-prism-lab.github.io/){style="background: linear-gradient(90deg, rgb(188,90,93), rgb(242,221,134), rgb(111,142,114), rgb(75,85,210), rgb(119,94,145)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-decoration: underline;"}
   
 - Research Interests
@@ -235,7 +235,7 @@ heading: "Course Schedule: Two Sessions per Week"
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W13</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; CNNs, RNNs, Generalization</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; Reinforcement Learning: TD, Q-Learning</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W14</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; NLP and Large Language Models</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; Computer Vision, AI Ethics and Safety</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W15</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; Final Exam</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; Exam Solutions &amp; Feedback</span></span></div>
-    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">Each week has two 90-minute sessions (A and B).</p>
+    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">Each week has two 75-minute sessions (A and B).</p>
   </div>
 </div>
 
@@ -358,7 +358,7 @@ heading: "Exercise: Four Approaches"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 
@@ -797,7 +797,7 @@ heading: Session B
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 01 · Second session (90 min)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 01 · Second session (75 min)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Agents and Environments · Rationality · Task Environments · Agent Structures</p>
 </div>
 
@@ -1120,7 +1120,7 @@ heading: "Exercise: PEAS and Properties"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 

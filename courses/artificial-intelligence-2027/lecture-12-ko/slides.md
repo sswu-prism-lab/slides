@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-12/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">조교수</p>
-    <p style="margin: 0;">인공지능융합학부</p>
+    <p style="margin: 0;">AI융합학과</p>
     <p style="margin: 0;">성신여자대학교</p>
   </div>
 
@@ -80,13 +80,13 @@ heading: "이번 주 구성: 2회차"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">비모수 모델</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">서포트 벡터 머신</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">앙상블 학습</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">신경망</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">역전파</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">신경망의 훈련</p>
@@ -360,7 +360,7 @@ heading: "연습: 손으로 하는 k-NN"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
@@ -723,7 +723,7 @@ heading: B회차
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">12주차 · 두 번째 회차 (90분)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">12주차 · 두 번째 회차 (75분)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">신경망 · 역전파 · 신경망의 훈련</p>
 </div>
 
@@ -1074,7 +1074,7 @@ $$h = \operatorname{ReLU}(w_1 x + b_1), \qquad \hat{y} = w_2 h + b_2, \qquad L =
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 

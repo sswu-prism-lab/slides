@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-2/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">조교수</p>
-    <p style="margin: 0;">인공지능융합학부</p>
+    <p style="margin: 0;">AI융합학과</p>
     <p style="margin: 0;">성신여자대학교</p>
   </div>
 
@@ -80,13 +80,13 @@ heading: "이번 주 구성: 2회차"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">문제 해결 에이전트</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">탐색 알고리즘</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">비정보 탐색</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">정보 탐색</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">A*의 성질</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">휴리스틱 함수</p>
@@ -325,7 +325,7 @@ heading: "연습: 문제 정식화"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
@@ -608,7 +608,7 @@ heading: "연습: 손으로 하는 BFS와 UCS"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
@@ -805,7 +805,7 @@ heading: B회차
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">2주차 · 두 번째 회차 (90분)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">2주차 · 두 번째 회차 (75분)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">정보 탐색 · A*의 성질 · 휴리스틱 함수</p>
 </div>
 
@@ -1205,7 +1205,7 @@ heading: "연습: 허용적이지 않은 휴리스틱"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
