@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-12/lab)
 
-This is the guide for Session B (Thu, 90 min). The AI you have used so far answered what it was asked. An **agent**, given a goal, carries out several steps by itself. In this lab you see how an agent works and design a workflow yourself, deciding **where it can go wrong and where a person must check**.
+This is the guide for Session B (Thu, 75 min). The AI you have used so far answered what it was asked. An **agent**, given a goal, carries out several steps by itself. In this lab you see how an agent works and design a workflow yourself, deciding **where it can go wrong and where a person must check**.
 
 ## Goals
 
@@ -27,9 +27,9 @@ This is the guide for Session B (Thu, 90 min). The AI you have used so far answe
 | Time | Activity |
 | :---: | --- |
 | 10 min | Goals, the structure of an agent |
-| 20 min | Activity 1: watching an agent at work |
-| 25 min | Activity 2: designing a workflow |
-| 15 min | Activity 3: marking failure points and checkpoints |
+| 15 min | Activity 1: watching an agent at work |
+| 20 min | Activity 2: designing a workflow |
+| 10 min | Activity 3: marking failure points and checkpoints |
 | 15 min | Activity 4: where can our project go wrong? |
 | 5 min | Preparing the submission |
 
@@ -49,7 +49,7 @@ This is the guide for Session B (Thu, 90 min). The AI you have used so far answe
   5. It judges whether the goal has been reached. If not, it goes back to 2.
 - "Once wrong, everything after is wrong" from Week 9 shows up more strongly here, because a wrong result from an earlier step becomes the basis for the next.
 
-## Activity 1: watching an agent at work (20 min)
+## Activity 1: watching an agent at work (15 min)
 
 Try it yourself, within the scope written under "What you need". If you run out of free usage, work together on your partner's account or watch the instructor's demonstration.
 
@@ -69,7 +69,7 @@ Try it yourself, within the scope written under "What you need". If you run out 
    - Is there a place where it **asked a person**?
 4. Check the final result against the lecture notes. Are any events missing or any years wrong?
 
-## Activity 2: designing a workflow (25 min)
+## Activity 2: designing a workflow (20 min)
 
 Choose one job to hand to an agent, and draw its flow **as a flowchart on paper**.
 
@@ -91,7 +91,7 @@ Choose one job to hand to an agent, and draw its flow **as a flowchart on paper*
 This is the first principle of Section 3.5 from Tuesday. Do not grant a permission "just in case it is needed". A step that only needs to read gets read permission only.
 :::
 
-## Activity 3: marking failure points and checkpoints (15 min)
+## Activity 3: marking failure points and checkpoints (10 min)
 
 Mark two things in two colors on the flowchart from Activity 2.
 

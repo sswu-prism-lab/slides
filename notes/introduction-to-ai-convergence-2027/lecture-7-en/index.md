@@ -14,21 +14,21 @@ This is the last week of Part 2. So far we have looked at neurons, learning, and
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 6 review, today's questions | 5 min |
-| 1 | [The seeing brain](./vision) | Visual pathway, Hubel and Wiesel, hierarchical processing | 25 min |
-| 2 | [From visual cortex to convolutional networks](./cnn) | Filters, convolution, pooling, stacking layers | 30 min |
-| 3 | [Language: the meaning of words as numbers](./language) | Language areas, distributional hypothesis, word vectors, a preview of transformers | 25 min |
+| 1 | [The seeing brain](./vision) | Visual pathway, Hubel and Wiesel, hierarchical processing | 20 min |
+| 2 | [From visual cortex to convolutional networks](./cnn) | Filters, convolution, pooling, stacking layers | 25 min |
+| 3 | [Language: the meaning of words as numbers](./language) | Language areas, distributional hypothesis, word vectors, a preview of transformers | 20 min |
 | - | Wrap-up | Midterm information, preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: multimodal tools](./lab) | 90 min |
+| 1 | [Lab: multimodal tools](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.

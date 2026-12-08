@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-4/lab)
 
-This is the guide for Session B (Thu, 90 min). You research a topic with AI tools and verify for yourself the content and sources the AI gives.
+This is the guide for Session B (Thu, 75 min). You research a topic with AI tools and verify for yourself the content and sources the AI gives.
 
 ## Goals
 
@@ -19,11 +19,11 @@ This is the guide for Session B (Thu, 90 min). You research a topic with AI tool
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
+| 5 min | Goals and demonstration |
 | 15 min | Activity 1: answering from memory vs. answering by looking things up |
-| 35 min | Activity 2: researching a topic and verifying sources |
+| 30 min | Activity 2: researching a topic and verifying sources |
 | 15 min | Sharing results (2–3 pairs present) |
-| 15 min | Preparing the submission |
+| 10 min | Preparing the submission |
 
 ## Two ways of answering
 
@@ -53,7 +53,7 @@ This is the guide for Session B (Thu, 90 min). You research a topic with AI tool
    - Do the scores and dates agree?
    - Do the sources given actually open?
 
-## Activity 2: researching a topic and verifying sources (35 min)
+## Activity 2: researching a topic and verifying sources (30 min)
 
 1. Choose one of the topics below. Each is a scene from the history of AI and connects to the lectures of Weeks 6–7.
    - The controversy caused by the 1969 book *Perceptrons*

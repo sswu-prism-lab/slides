@@ -14,21 +14,21 @@ Last week we saw how a large language model works. From this week on we **build 
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 9 review, today's questions | 5 min |
-| 1 | [How software gets made](./software) | The process, the three ingredients of a web page | 25 min |
-| 2 | [Writing code with AI](./ai-coding) | Three forms of AI coding assistant, specs, small steps, checking, risks | 30 min |
-| 3 | [Planning the team project](./project) | Choosing a topic, cutting scope, the proposal | 25 min |
+| 1 | [How software gets made](./software) | The process, the three ingredients of a web page | 20 min |
+| 2 | [Writing code with AI](./ai-coding) | Three forms of AI coding assistant, specs, small steps, checking, risks | 25 min |
+| 3 | [Planning the team project](./project) | Choosing a topic, cutting scope, the proposal | 20 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: a web page made by talking](./lab) | 90 min |
+| 1 | [Lab: a web page made by talking](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: tick and untick the boxes, and edit the code yourself.

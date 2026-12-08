@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-5/lab)
 
-This is the guide for Session B (Thu, 90 min). This course is taught in English, and you will write in English in many classes to come. You practice using AI as a **writing teacher**, not as **someone who writes for you**.
+This is the guide for Session B (Thu, 75 min). This course is taught in English, and you will write in English in many classes to come. You practice using AI as a **writing teacher**, not as **someone who writes for you**.
 
 ## Goals
 
@@ -21,12 +21,12 @@ This is the guide for Session B (Thu, 90 min). This course is taught in English,
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
+| 5 min | Goals and demonstration |
 | 20 min | Activity 1: writing a draft on your own |
-| 25 min | Activity 2: corrections with reasons |
+| 20 min | Activity 2: corrections with reasons |
 | 10 min | Activity 3: comparing with a translation tool |
 | 15 min | Activity 4: swapping with your partner |
-| 10 min | Preparing the submission |
+| 5 min | Preparing the submission |
 
 ## The line between help and ghostwriting
 
@@ -49,7 +49,7 @@ Applying the distinction from Week 2 to writing:
    - Use the table of terms on this week's overview page.
 4. **Save this draft as it is.** You will compare it with the revised text later.
 
-## Activity 2: corrections with reasons (25 min)
+## Activity 2: corrections with reasons (20 min)
 
 1. Give the draft to the AI with a request like this:
    - "Below is an English paragraph I wrote. **Do not rewrite it.** Point out, one by one, the places where the grammar is wrong or the phrasing is awkward. For each, give (1) the original sentence, (2) the corrected sentence, and (3) the reason, in a table."

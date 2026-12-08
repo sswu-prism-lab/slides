@@ -14,21 +14,21 @@ This is the last week with a lecture. In Week 1 we first met the term "AI conver
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 12 review, today's questions | 5 min |
-| 1 | [AI convergence in practice](./cases) | Cases from science, medicine, and industry, and the process they share | 30 min |
-| 2 | [Connecting brain and computer](./bci) | Reading brain signals, brain–computer interfaces | 25 min |
-| 3 | [The road ahead](./path) | Careers, what to prepare, the whole course in review | 25 min |
+| 1 | [AI convergence in practice](./cases) | Cases from science, medicine, and industry, and the process they share | 25 min |
+| 2 | [Connecting brain and computer](./bci) | Reading brain signals, brain–computer interfaces | 20 min |
+| 3 | [The road ahead](./path) | Careers, what to prepare, the whole course in review | 20 min |
 | - | Wrap-up | Presentation information, preview of Thursday's workshop | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: project workshop](./lab) | 90 min |
+| 1 | [Lab: project workshop](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: move the slider and experiment.

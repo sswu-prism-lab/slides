@@ -14,21 +14,21 @@ Week 4 asked "why learn?" This week asks "**how** do we learn?" We follow the la
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 4 review, today's questions | 5 min |
-| 1 | [Conditioning: learning connections](./conditioning) | Classical conditioning, operant conditioning | 25 min |
-| 2 | [Synapses change](./synapse) | Hebb's rule, synaptic plasticity, memory | 25 min |
-| 3 | [Reward and prediction error](./reward) | Prediction error, dopamine, reinforcement learning, three kinds of learning | 30 min |
+| 1 | [Conditioning: learning connections](./conditioning) | Classical conditioning, operant conditioning | 20 min |
+| 2 | [Synapses change](./synapse) | Hebb's rule, synaptic plasticity, memory | 20 min |
+| 3 | [Reward and prediction error](./reward) | Prediction error, dopamine, reinforcement learning, three kinds of learning | 25 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: writing in English with AI](./lab) | 90 min |
+| 1 | [Lab: writing in English with AI](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.

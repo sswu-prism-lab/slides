@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-3/lab)
 
-This is the guide for Session B (Thu, 90 min). Read this week's lecture notes, [Section 1](./neuron), [Section 2](./mcculloch-pitts), and [Section 3](./turing-and-ai), once before you come.
+This is the guide for Session B (Thu, 75 min). Read this week's lecture notes, [Section 1](./neuron), [Section 2](./mcculloch-pitts), and [Section 3](./turing-and-ai), once before you come.
 
 ## Goals
 
@@ -22,11 +22,11 @@ Remember the distinction from Week 2. Every activity in this lab is practice in 
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
+| 5 min | Goals and demonstration |
 | 15 min | Activity 1: asking with and without material |
 | 15 min | Activity 2: explanations at three levels |
-| 25 min | Activity 3: making and solving a quiz |
-| 15 min | Sharing results (2–3 pairs present) |
+| 20 min | Activity 3: making and solving a quiz |
+| 10 min | Sharing results (2–3 pairs present) |
 | 10 min | Preparing the submission |
 
 ## Activity 1: asking with and without material (15 min)
@@ -57,7 +57,7 @@ With the material, the AI answers from **the text in front of it** rather than f
 4. Now switch roles. Explain the concept to your partner in your own words for one minute, then ask the AI:
    - "I'll explain this concept. Point out only what is wrong or missing. [your explanation]"
 
-## Activity 3: making and solving a quiz (25 min)
+## Activity 3: making and solving a quiz (20 min)
 
 1. With the lecture-note text provided, ask:
    - "From this material, write 4 multiple-choice questions and 3 short-answer questions. Tell me the answers only after I respond. Ask about understanding rather than memorization."

@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-1/lab)
 
-This is the guide for Session B (Thu, 90 min). You prepare the tools for the semester, get used to the lecture-notes site, and have a first conversation with AI tools.
+This is the guide for Session B (Thu, 75 min). You prepare the tools for the semester, get used to the lecture-notes site, and have a first conversation with AI tools.
 
 ## Goals
 
@@ -22,14 +22,14 @@ This is the guide for Session B (Thu, 90 min). You prepare the tools for the sem
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals, forming pairs |
-| 25 min | Activity 1: creating accounts and checking settings |
+| 5 min | Goals, forming pairs |
+| 20 min | Activity 1: creating accounts and checking settings |
 | 15 min | Activity 2: touring the lecture-notes site |
 | 20 min | Activity 3: a first conversation, comparing two tools |
-| 15 min | Activity 4: pre-course survey |
+| 10 min | Activity 4: pre-course survey |
 | 5 min | Preview of next week |
 
-## Activity 1: creating accounts and checking settings (25 min)
+## Activity 1: creating accounts and checking settings (20 min)
 
 1. Choose **two conversational AI tools** and sign up for them. One is your main tool; the other is for comparison.
 2. While signing up, check the following.
@@ -69,7 +69,7 @@ This is the guide for Session B (Thu, 90 min). You prepare the tools for the sem
 With only one tool's answer, it is hard to judge whether it is right. **Where the two answers diverge** is exactly where you need to check for yourself. You will use this habit all semester.
 :::
 
-## Activity 4: pre-course survey (15 min)
+## Activity 4: pre-course survey (10 min)
 
 The survey is used to adjust the pace of the class and the difficulty of the labs. It does not count toward your grade.
 

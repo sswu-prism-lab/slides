@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-11/lab)
 
-This is the guide for Session B (Thu, 90 min). You look around a model hub, run an open model yourself, and read and summarize a model card. In the second half you test and choose the tools for your project.
+This is the guide for Session B (Thu, 75 min). You look around a model hub, run an open model yourself, and read and summarize a model card. In the second half you test and choose the tools for your project.
 
 ## Goals
 
@@ -26,14 +26,14 @@ This is the guide for Session B (Thu, 90 min). You look around a model hub, run 
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
-| 20 min | Activity 1: looking around a model hub and trying demos |
+| 5 min | Goals and demonstration |
+| 15 min | Activity 1: looking around a model hub and trying demos |
 | 20 min | Activity 2: running a small model yourself |
 | 15 min | Activity 3: reading and summarizing a model card |
-| 20 min | Activity 4: testing and choosing project tools |
+| 15 min | Activity 4: testing and choosing project tools |
 | 5 min | Preparing the submission |
 
-## Activity 1: looking around a model hub and trying demos (20 min)
+## Activity 1: looking around a model hub and trying demos (15 min)
 
 1. Open [Models](https://huggingface.co/models) on Hugging Face. In the list of models, find the following.
    - How to filter models **by task** (translation, summarization, image classification, speech recognition, and so on)
@@ -104,7 +104,7 @@ This model ran not as a company's service but **inside a computer you borrowed**
    - What information is **missing from this card that you wish were there**?
 4. You may have AI translate or summarize the card. But **check the license item in the original text yourself**.
 
-## Activity 4: testing and choosing project tools (20 min)
+## Activity 4: testing and choosing project tools (15 min)
 
 Meet in project teams and apply the method of Think about it 11-3 from Tuesday to your own project.
 
