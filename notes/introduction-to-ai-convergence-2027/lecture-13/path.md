@@ -87,7 +87,6 @@
 | 과목과의 연결 | 6주차의 일반화, 이번 주 [1.2절](./cases)과 [2절](./bci) |
 | 학부 연구생 | 작은 주제를 맡아 실험하고, 결과를 학회나 논문으로 발표한다. 학부 연구생이 국내외 학회에서 발표한 사례가 있다 |
 | 준비 | Python과 PyTorch |
-| 참여 방법 | 2–3학년 때 이메일로 문의한다. 모집 여부는 홈페이지에 공지한다 |
 | 연락처 | <a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>, 수정관 A-704, [sswu-prism-lab.github.io](https://sswu-prism-lab.github.io/) |
 :::
 

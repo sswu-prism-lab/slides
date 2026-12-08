@@ -87,7 +87,6 @@ For information about careers after graduation, see the notices of the universit
 | Link to this course | Generalization in Week 6; [Section 1.2](./cases) and [Section 2](./bci) of this week |
 | Undergraduates | Take on a small topic, run experiments, and present the results at a conference or in a paper. Undergraduate researchers from the lab have presented at domestic and international conferences |
 | Prepare | Python and PyTorch |
-| How to join | Ask by email in your second or third year. Openings are announced on the website |
 | Contact | <a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>, Sujeong Hall A-704, [sswu-prism-lab.github.io](https://sswu-prism-lab.github.io/) |
 :::
 
