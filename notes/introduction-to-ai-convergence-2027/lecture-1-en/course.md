@@ -95,6 +95,11 @@ By the end of the semester you should be able to do four things.
 - Research area: developing deep representation learning algorithms for the analysis of biomedical data
 - Lab: [PRISM Lab](https://sswu-prism-lab.github.io/). The research is introduced in [Week 13, Section 1](../lecture-13-en/cases).
 
+<div class="fig">
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aic/prism-research-overview.png" alt="Overview of the PRISM Lab research: biomedical data, deep representation learning, downstream tasks" />
+<div class="cap">Overview of the PRISM Lab research. From left: biomedical data, deep representation learning, downstream tasks.</div>
+</div>
+
 ## 1.8 Rules for using AI in this course
 
 - This course **assumes** that you use AI tools. There is nothing to hide; instead, **disclose how you used them.**

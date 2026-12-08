@@ -95,6 +95,11 @@ AI융합개론은 AI융합학과에 들어온 1학년이 처음 듣는 전공 �
 - 연구 분야: 의생명과학 데이터 분석을 위한 심층 표현 학습 알고리즘 개발
 - 연구실: [PRISM Lab](https://sswu-prism-lab.github.io/). 연구 소개는 [13주차 1절](../lecture-13/cases)에서 한다.
 
+<div class="fig">
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aic/prism-research-overview.png" alt="PRISM 연구실의 연구 개요: 의생명 데이터, 심층 표현 학습, 활용 과제" />
+<div class="cap">PRISM 연구실의 연구 개요. 왼쪽부터 의생명 데이터, 심층 표현 학습, 활용 과제.</div>
+</div>
+
 ## 1.8 이 과목에서 AI를 쓰는 규칙
 
 - 이 과목은 AI 도구 사용을 **전제로** 한다. 숨길 필요가 없고, 대신 **어떻게 썼는지 밝힌다.**

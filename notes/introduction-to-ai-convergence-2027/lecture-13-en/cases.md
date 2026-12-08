@@ -42,6 +42,11 @@ This success does not belong to AI alone. Without the experimental scientists wh
 
 The instructor's lab (PRISM Lab) studies **deep representation learning algorithms for the analysis of biomedical data**. A few of the studies listed on the lab website that connect to this course:
 
+<div class="fig">
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aic/prism-research-overview.png" alt="Overview of the PRISM Lab research: biomedical data, deep representation learning, downstream tasks" />
+<div class="cap">Overview of the PRISM Lab research. From left: biomedical data, deep representation learning, downstream tasks.</div>
+</div>
+
 | Topic | What is done | Connection to this course |
 | --- | --- | --- |
 | **Representation learning for EEG** | Building methods that learn useful features by themselves, even from EEG with no labels | Learning from data with few labels (Week 6; pretraining in Week 9) |

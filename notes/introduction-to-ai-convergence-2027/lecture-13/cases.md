@@ -42,6 +42,11 @@
 
 교수자의 연구실(PRISM Lab)은 **의생명과학 데이터 분석을 위한 심층 표현 학습 알고리즘**을 연구한다. 연구실 홈페이지에 실린 연구 가운데 이 과목과 이어지는 것을 몇 가지 고르면 다음과 같다.
 
+<div class="fig">
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/aic/prism-research-overview.png" alt="PRISM 연구실의 연구 개요: 의생명 데이터, 심층 표현 학습, 활용 과제" />
+<div class="cap">PRISM 연구실의 연구 개요. 왼쪽부터 의생명 데이터, 심층 표현 학습, 활용 과제.</div>
+</div>
+
 | 주제 | 무엇을 하는가 | 이 과목과의 연결 |
 | --- | --- | --- |
 | **뇌파의 표현 학습** | 정답 표시가 없는 뇌파에서도 쓸모 있는 특징을 스스로 배우는 방법을 만든다 | 정답이 드문 데이터로 배우기 (6주차, 9주차의 사전학습) |
