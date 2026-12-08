@@ -39,7 +39,7 @@ otherLangUrl: /slides/advanced-machine-learning-2027/lecture-1/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">조교수</p>
-    <p style="margin: 0;">인공지능융합학부</p>
+    <p style="margin: 0;">AI융합학과</p>
     <p style="margin: 0;">성신여자대학교</p>
   </div>
 
@@ -91,7 +91,7 @@ heading: 강의자 소개
   - 데이터 사이언티스트 (2022. 8 ~ 2023. 8)
     - 선임연구원, R&D/M&T Data Analytics, Data Intelligence, SK hynix Inc.
   - 조교수 (2023. 9 ~ 현재)
-    - 성신여자대학교 인공지능융합학부
+    - 성신여자대학교 AI융합학과
     - 수정관 A-704; [이메일](mailto:wjko@sungshin.ac.kr){style="color:#c2410c;"} | [웹사이트](https://sswu-prism-lab.github.io/){style="background: linear-gradient(90deg, rgb(188,90,93), rgb(242,221,134), rgb(111,142,114), rgb(75,85,210), rgb(119,94,145)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-decoration: underline;"}
   
 - 연구 관심사
@@ -216,7 +216,7 @@ heading: "강좌 일정: 주 2회 수업"
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W13</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; PCA, 확률적 PCA</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; 커널 PCA, ICA, 오토인코더</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W14</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; 기말고사 복습 I</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; 기말고사 복습 II</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W15</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; 기말고사</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; 시험 해설과 피드백</span></span></div>
-    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">매주 90분 수업이 두 번(A, B) 있습니다.</p>
+    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">매주 75분 수업이 두 번(A, B) 있습니다.</p>
   </div>
 </div>
 
@@ -226,7 +226,7 @@ heading: B회차
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">1주차 · 둘째 회차 (90분)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">1주차 · 둘째 회차 (75분)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">진단 퀴즈 · 수학 복습</p>
 </div>
 
@@ -241,7 +241,7 @@ heading: 진단 퀴즈
 
 - 이 강좌에서 매주 쓰는 수학에 대한 짧은 문제 10개입니다: 선형대수, 확률, 미적분.
 
-- 시간은 [15분]{.hl}입니다. 자료 없이 혼자 종이에 풀어 보세요. 성적에는 반영되지 않습니다.
+- 시간은 [12분]{.hl}입니다. 자료 없이 혼자 종이에 풀어 보세요. 성적에는 반영되지 않습니다.
 
 - 풀이 시간이 끝나면 모든 문항을 함께 풀면서 그 뒤에 있는 개념을 복습합니다.
 
