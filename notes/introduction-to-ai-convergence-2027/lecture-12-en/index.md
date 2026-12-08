@@ -14,21 +14,21 @@ So far we have mostly learned what AI can do. This week we look at the other sid
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 11 review, today's questions | 5 min |
-| 1 | [What can go wrong](./harms) | Hallucination, bias, privacy, copyright, cost, misaligned goals, regulation | 30 min |
-| 2 | [Does a machine understand?](./understanding) | Theory of mind, the Chinese room, anthropomorphism, consciousness | 25 min |
-| 3 | [What to hand over](./decisions) | Automation bias, human checking, criteria for delegating, debate | 25 min |
+| 1 | [What can go wrong](./harms) | Hallucination, bias, privacy, copyright, cost, misaligned goals, regulation | 25 min |
+| 2 | [Does a machine understand?](./understanding) | Theory of mind, the Chinese room, anthropomorphism, consciousness | 20 min |
+| 3 | [What to hand over](./decisions) | Automation bias, human checking, criteria for delegating, debate | 20 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: agents and automation](./lab) | 90 min |
+| 1 | [Lab: agents and automation](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.

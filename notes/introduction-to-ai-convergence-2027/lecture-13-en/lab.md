@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-13/lab)
 
-This is the guide for Session B (Thu, 90 min). It is the last session before the presentations. You learn nothing new; in teams you check your project, have another team use it, and prepare the presentation. The session is run **in project teams**.
+This is the guide for Session B (Thu, 75 min). It is the last session before the presentations. You learn nothing new; in teams you check your project, have another team use it, and prepare the presentation. The session is run **in project teams**.
 
 ## Goals
 
@@ -22,13 +22,13 @@ This is the guide for Session B (Thu, 90 min). It is the last session before the
 | Time | Activity |
 | :---: | --- |
 | 5 min | About the workshop |
-| 15 min | Activity 1: checking yourselves |
-| 25 min | Activity 2: swapping with another team |
+| 10 min | Activity 1: checking yourselves |
+| 20 min | Activity 2: swapping with another team |
 | 15 min | Activity 3: deciding what to fix and fixing it |
-| 25 min | Activity 4: building the presentation skeleton and trying it |
+| 20 min | Activity 4: building the presentation skeleton and trying it |
 | 5 min | Dividing the remaining work |
 
-## Activity 1: checking yourselves (15 min)
+## Activity 1: checking yourselves (10 min)
 
 Lay out the proposal and fill in the table below. Write **honestly**. Writing that something is not done when it is not done is the purpose of this activity.
 
@@ -46,11 +46,11 @@ Lay out the proposal and fill in the table below. Write **honestly**. Writing th
 
 - If anything is "partly" or "not done", sort it into **what to fix** before the presentation and **what to state as a limit**. Do not try to fix everything.
 
-## Activity 2: swapping with another team (25 min)
+## Activity 2: swapping with another team (20 min)
 
 As you learned in Week 10, the people who made a thing use it only in the ways that work.
 
-1. Pair up with the team next to you. One team is the **user** first and the other the **observer**. Swap after 12 minutes.
+1. Pair up with the team next to you. One team is the **user** first and the other the **observer**. Swap after 9 minutes.
 2. The **user team** uses the result without hearing any explanation, **saying aloud** whatever comes to mind as they go. ("What happens if I press this button?")
 3. The **observer team** (the makers) **does not help.** Hold back even if you want to explain. Only write down the following.
 
@@ -81,7 +81,7 @@ With someone explaining at their side, the user does not get stuck. But after th
 3. Decide on **at most two things to fix**. Fixing a lot just before the presentation breaks things that worked.
 4. **Save the current version** before fixing. After fixing, go through the acceptance criteria again from the start.
 
-## Activity 4: building the presentation skeleton and trying it (25 min)
+## Activity 4: building the presentation skeleton and trying it (20 min)
 
 The presentation is not for **showing off the result** but for conveying **how you solved the problem and what you checked**.
 
@@ -94,9 +94,9 @@ The presentation is not for **showing off the result** but for conveying **how y
 | 5 | Limits | What does not work? Where can it go wrong? Who is affected? | 15% |
 | 6 | What you learned | What would you do differently if you did it again? | 5% |
 
-1. Write **one sentence** for each of the six boxes. (10 min)
-2. With those sentences alone, **present once** within the team. Time it. (8 min)
-3. Each listening member asks one question. Write down the questions you could not answer. (5 min)
+1. Write **one sentence** for each of the six boxes. (8 min)
+2. With those sentences alone, **present once** within the team. Time it. (6 min)
+3. Each listening member asks one question. Write down the questions you could not answer. (4 min)
 4. Divide up who presents which part. (2 min)
 
 ::: tip Prepare for the demonstration failing

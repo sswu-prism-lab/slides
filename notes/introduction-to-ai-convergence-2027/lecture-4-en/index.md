@@ -14,21 +14,21 @@ In Week 3 we saw what a neuron computes. This week we step back and ask a more b
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 3 review, today's questions | 5 min |
-| 1 | [Life, genes, and the brain](./life-and-brain) | Defining intelligence, intelligence without a brain, what genes delegated to the brain | 25 min |
-| 2 | [From reflex to learning](./reflex-to-learning) | Reflex, instinct, learning, the trade-off between instinct and learning | 30 min |
-| 3 | [Exploration and exploitation](./explore-exploit) | The two-armed bandit, the exploration–exploitation dilemma | 25 min |
+| 1 | [Life, genes, and the brain](./life-and-brain) | Defining intelligence, intelligence without a brain, what genes delegated to the brain | 20 min |
+| 2 | [From reflex to learning](./reflex-to-learning) | Reflex, instinct, learning, the trade-off between instinct and learning | 25 min |
+| 3 | [Exploration and exploitation](./explore-exploit) | The two-armed bandit, the exploration–exploitation dilemma | 20 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: researching with AI](./lab) | 90 min |
+| 1 | [Lab: researching with AI](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.

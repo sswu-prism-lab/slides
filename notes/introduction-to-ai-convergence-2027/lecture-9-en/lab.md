@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-9/lab)
 
-This is the guide for Session B (Thu, 90 min). In Week 2 you learned the four elements of a good question (context, goal, format, constraints). This time, building on the principle from Tuesday, you practice **designing, comparing, and revising** prompts.
+This is the guide for Session B (Thu, 75 min). In Week 2 you learned the four elements of a good question (context, goal, format, constraints). This time, building on the principle from Tuesday, you practice **designing, comparing, and revising** prompts.
 
 ## Goals
 
@@ -21,10 +21,10 @@ This is the guide for Session B (Thu, 90 min). In Week 2 you learned the four el
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
-| 25 min | Activity 1: trying the four techniques |
+| 5 min | Goals and demonstration |
+| 20 min | Activity 1: trying the four techniques |
 | 15 min | Activity 2: changing one thing and comparing |
-| 25 min | Activity 3: revising three times |
+| 20 min | Activity 3: revising three times |
 | 10 min | Sharing results |
 | 5 min | Preparing the submission |
 
@@ -39,7 +39,7 @@ This is the guide for Session B (Thu, 90 min). In Week 2 you learned the four el
 
 - These techniques are not magic words. They all follow from one principle: "the model continues the text before it".
 
-## Activity 1: trying the four techniques (25 min)
+## Activity 1: trying the four techniques (20 min)
 
 Keep the task fixed: **"write an explanation of this week's 'attention' for a high-school student."**
 
@@ -77,7 +77,7 @@ If you change several places at once when revising a prompt, you cannot tell wha
 The same prompt gives a different answer each time it is run. Comparing single runs, you cannot tell whether the answer changed because the prompt changed or by chance. It is the same problem as "the accidental wobble of the training data" in Week 6.
 :::
 
-## Activity 3: revising three times (25 min)
+## Activity 3: revising three times (20 min)
 
 1. Choose one of the tasks below.
    - Make **five review quiz questions** on the content of one week from Weeks 3–7

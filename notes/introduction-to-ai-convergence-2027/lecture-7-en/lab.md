@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-7/lab)
 
-This is the guide for Session B (Thu, 90 min). You try AI tools that handle both the "seeing" and the "speaking" from this week's lecture. Handling several kinds of information together, such as text, images, and sound, is called **multimodal**.
+This is the guide for Session B (Thu, 75 min). You try AI tools that handle both the "seeing" and the "speaking" from this week's lecture. Handling several kinds of information together, such as text, images, and sound, is called **multimodal**.
 
 ## Goals
 
@@ -24,9 +24,9 @@ This is the guide for Session B (Thu, 90 min). You try AI tools that handle both
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
-| 20 min | Activity 1: reading images |
-| 25 min | Activity 2: making a concept picture |
+| 5 min | Goals and demonstration |
+| 15 min | Activity 1: reading images |
+| 20 min | Activity 2: making a concept picture |
 | 10 min | Activity 3: speech recognition |
 | 15 min | Activity 4: telling real from generated, setting rules |
 | 10 min | Preparing the submission |
@@ -40,7 +40,7 @@ This is the guide for Session B (Thu, 90 min). You try AI tools that handle both
 - Always label generated images as **made with AI**.
 :::
 
-## Activity 1: reading images (20 min)
+## Activity 1: reading images (15 min)
 
 1. Prepare the following three kinds of image and upload them to the AI. Choose ones with no faces.
    - A **photo** of the classroom or a desk
@@ -55,7 +55,7 @@ This is the guide for Session B (Thu, 90 min). You try AI tools that handle both
    - Overall description / number of objects / small letters and digits / positional relations such as left and right
 4. Pick one error and discuss with your partner why that kind of thing might be easy to get wrong.
 
-## Activity 2: making a concept picture (25 min)
+## Activity 2: making a concept picture (20 min)
 
 Make one picture that explains a concept from Weeks 3–7.
 

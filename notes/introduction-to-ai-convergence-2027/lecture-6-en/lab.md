@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-6/lab)
 
-This is the guide for Session B (Thu, 90 min). You experience first-hand what Tuesday covered: "learning from data", "training and test", and "data bias". You will not write a single line of code.
+This is the guide for Session B (Thu, 75 min). You experience first-hand what Tuesday covered: "learning from data", "training and test", and "data bias". You will not write a single line of code.
 
 ## Goals
 
@@ -24,14 +24,14 @@ This is the guide for Session B (Thu, 90 min). You experience first-hand what Tu
 
 | Time | Activity |
 | :---: | --- |
-| 10 min | Goals and demonstration |
-| 25 min | Activity 1: training a classifier |
+| 5 min | Goals and demonstration |
+| 20 min | Activity 1: training a classifier |
 | 20 min | Activity 2: making it fail on purpose |
-| 20 min | Activity 3: analyzing tabular data with AI and checking it |
+| 15 min | Activity 3: analyzing tabular data with AI and checking it |
 | 10 min | Sharing results |
 | 5 min | Preparing the submission |
 
-## Activity 1: training a classifier (25 min)
+## Activity 1: training a classifier (20 min)
 
 1. Open the tool and create two classes, for example "pen" and "eraser".
 2. **Collect data**: take about 30 webcam photos for each class. Turn the object, move it nearer and farther, and vary the shots.
@@ -63,7 +63,7 @@ You reproduce the wolf-and-husky experiment from Tuesday.
 Make sure nobody's face ends up in the photos. Point the webcam at the object and the background only.
 :::
 
-## Activity 3: analyzing tabular data with AI and checking it (20 min)
+## Activity 3: analyzing tabular data with AI and checking it (15 min)
 
 1. Upload the tabular data file from this week's materials on the LMS to a conversational AI. (If your tool cannot accept uploads, paste in the contents of the table.)
 2. Ask for the following.

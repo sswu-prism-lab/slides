@@ -14,21 +14,21 @@ So far we have used conversational AI services run by companies. But many AI mod
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 10 review, today's questions | 5 min |
-| 1 | [Open and closed models](./open-closed) | What is released, gains and losses of openness, licenses | 25 min |
-| 2 | [Model hubs and model cards](./hub) | Model hubs, reading a model's name, model cards | 25 min |
-| 3 | [Size, cost, and leaderboards](./size-and-benchmarks) | Size and memory, large and small models, reading benchmarks | 30 min |
+| 1 | [Open and closed models](./open-closed) | What is released, gains and losses of openness, licenses | 20 min |
+| 2 | [Model hubs and model cards](./hub) | Model hubs, reading a model's name, model cards | 20 min |
+| 3 | [Size, cost, and leaderboards](./size-and-benchmarks) | Size and memory, large and small models, reading benchmarks | 25 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: trying open models](./lab) | 90 min |
+| 1 | [Lab: trying open models](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.

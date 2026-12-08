@@ -14,21 +14,21 @@ The history of artificial intelligence does not begin with computers. It begins 
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 2 review, today's questions | 5 min |
-| 1 | [Neurons and synapses](./neuron) | Structure of a neuron, action potential, synapse | 25 min |
-| 2 | [The McCulloch–Pitts neuron](./mcculloch-pitts) | Threshold neuron, logic gates, the XOR limit | 30 min |
-| 3 | [Turing, computers, and the birth of AI](./turing-and-ai) | Computation, brain vs. computer, Turing test, Dartmouth | 25 min |
+| 1 | [Neurons and synapses](./neuron) | Structure of a neuron, action potential, synapse | 20 min |
+| 2 | [The McCulloch–Pitts neuron](./mcculloch-pitts) | Threshold neuron, logic gates, the XOR limit | 25 min |
+| 3 | [Turing, computers, and the birth of AI](./turing-and-ai) | Computation, brain vs. computer, Turing test, Dartmouth | 20 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: studying with AI](./lab) | 90 min |
+| 1 | [Lab: studying with AI](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: change values with the sliders and buttons and experiment.

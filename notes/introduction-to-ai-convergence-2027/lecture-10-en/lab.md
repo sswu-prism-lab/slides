@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-10/lab)
 
-This is the guide for Session B (Thu, 90 min). You describe something in words to a conversational AI and get a web page that actually works. You do not write code yourself, but you have to use everything from Tuesday: **writing a spec, taking small steps, feeding errors back, and checking**. In the second half of the lab you write a draft proposal for the team project.
+This is the guide for Session B (Thu, 75 min). You describe something in words to a conversational AI and get a web page that actually works. You do not write code yourself, but you have to use everything from Tuesday: **writing a spec, taking small steps, feeding errors back, and checking**. In the second half of the lab you write a draft proposal for the team project.
 
 ## Goals
 
@@ -24,9 +24,9 @@ This is the guide for Session B (Thu, 90 min). You describe something in words t
 | :---: | --- |
 | 5 min | Goals and demonstration |
 | 10 min | Activity 1: writing the spec |
-| 30 min | Activity 2: build, add, check |
-| 15 min | Activity 3: trying to break it |
-| 25 min | Activity 4: draft proposal for the team project |
+| 25 min | Activity 2: build, add, check |
+| 10 min | Activity 3: trying to break it |
+| 20 min | Activity 4: draft proposal for the team project |
 | 5 min | Preparing the submission |
 
 ## How to create and open the file
@@ -68,7 +68,7 @@ You submit **a link to the web page**, not a file.
 
 3. Choose the questions or words **directly from the lecture notes** and prepare at least five. Do not have the AI make them up.
 
-## Activity 2: build, add, check (30 min)
+## Activity 2: build, add, check (25 min)
 
 1. The **first request** contains **one feature only**. Along with the purpose, users, and constraints from the spec, ask for feature ① alone.
    - Example: "I want to make a quiz page that first-year AI majors use to memorize lecture terms. Make it as a single-file HTML page with no connection to outside services. For now make only this: show one Korean meaning, and when I type the English term and press 'Check', tell me whether it is right or wrong. Use these five items. [list of items]"
@@ -87,7 +87,7 @@ Record each step in the table.
 | 2 | | | | |
 | 3 | | | | |
 
-## Activity 3: trying to break it (15 min)
+## Activity 3: trying to break it (10 min)
 
 The person who made a thing uses it only in the ways that work. This time use it **trying to make it fail**.
 
@@ -106,7 +106,7 @@ The person who made a thing uses it only in the ways that work. This time use it
 - If the AI suggests code that connects to an outside service, do not accept it. The constraint for this lab is "one file, no connections".
 :::
 
-## Activity 4: draft proposal for the team project (25 min)
+## Activity 4: draft proposal for the team project (20 min)
 
 Meet in project teams and write a draft proposal using the form in [Section 3.4](./project) from Tuesday.
 
@@ -114,7 +114,7 @@ Meet in project teams and write a draft proposal using the form in [Section 3.4]
 2. Choose one of them and answer **the three questions**: whose problem is it, when does it arise, what do they do now? (5 min)
 3. **Cut the scope.** Write at most three core features and at least two things you will not do. (5 min)
 4. Write the **verification method**: how will you check that the result is right? (5 min)
-5. Fill in the remaining items of the proposal. Blanks are fine; you will revise and finalize it by next week. (5 min)
+5. Fill in the remaining items of the proposal. Blanks are fine; you will revise and finalize it by next week. (if time remains)
 
 ::: tip If you use AI in planning
 Do not ask the AI to pick your topic. Use it as a **reviewer** instead: "In the draft proposal below, point out with three questions where the scope is too large and where the verification method has gaps." That is a "question that supports learning" from Week 2.

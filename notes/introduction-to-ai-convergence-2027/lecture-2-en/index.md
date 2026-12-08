@@ -14,21 +14,21 @@ Conversational AI is now a tool that everyone uses. This week we build a one-pic
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 1 review, today's questions | 5 min |
-| 1 | [How AI produces an answer](./how-ai-answers) | Next-word prediction, hallucination, verification habits | 30 min |
-| 2 | [Learning with AI](./learning-with-ai) | Performance vs. learning, getting answers vs. getting explanations | 30 min |
-| 3 | [Using AI honestly](./integrity) | Course rules, AI use statement, citation, personal data | 20 min |
+| 1 | [How AI produces an answer](./how-ai-answers) | Next-word prediction, hallucination, verification habits | 25 min |
+| 2 | [Learning with AI](./learning-with-ai) | Performance vs. learning, getting answers vs. getting explanations | 25 min |
+| 3 | [Using AI honestly](./integrity) | Course rules, AI use statement, citation, personal data | 15 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: writing good questions and hunting hallucinations](./lab) | 90 min |
+| 1 | [Lab: writing good questions and hunting hallucinations](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: press the buttons and experiment.

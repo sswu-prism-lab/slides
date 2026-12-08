@@ -14,21 +14,21 @@ In the first week we explain what this course covers over the semester and how, 
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Greetings, today's questions | 5 min |
-| 1 | [About this course](./course) | Goals, semester map, how classes run, using the notes, grading | 25 min |
-| 2 | [What is artificial intelligence?](./what-is-ai) | Defining intelligence, four views, the map of terms | 30 min |
-| 3 | [AI convergence and the road ahead](./convergence) | Meaning of AI convergence, examples, curriculum roadmap | 25 min |
+| 1 | [About this course](./course) | Goals, semester map, how classes run, using the notes, grading | 20 min |
+| 2 | [What is artificial intelligence?](./what-is-ai) | Defining intelligence, four views, the map of terms | 25 min |
+| 3 | [AI convergence and the road ahead](./convergence) | Meaning of AI convergence, examples, curriculum roadmap | 20 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: getting set up and a first conversation](./lab) | 90 min |
+| 1 | [Lab: getting set up and a first conversation](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: press the buttons and experiment.

@@ -14,21 +14,21 @@ This is the first week of Part 3. In Week 2 we started from one sentence: "a lan
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Looking back at the midterm, Part 3 overview, today's questions | 5 min |
-| 1 | [Tokens and next-token prediction](./tokens) | Tokens, vocabulary, generating one token at a time | 25 min |
-| 2 | [Reading context: attention](./attention) | Meaning in context, attention, the transformer | 25 min |
-| 3 | [From training to conversation](./training) | Pretraining, following instructions, temperature, context window, hallucination revisited | 30 min |
+| 1 | [Tokens and next-token prediction](./tokens) | Tokens, vocabulary, generating one token at a time | 20 min |
+| 2 | [Reading context: attention](./attention) | Meaning in context, attention, the transformer | 20 min |
+| 3 | [From training to conversation](./training) | Pretraining, following instructions, temperature, context window, hallucination revisited | 25 min |
 | - | Wrap-up | Team formation, preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: prompt design in depth](./lab) | 90 min |
+| 1 | [Lab: prompt design in depth](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.

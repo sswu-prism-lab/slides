@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-2/lab)
 
-This is the guide for Session B (Thu, 90 min). Read [Section 1](./how-ai-answers) and [Section 3](./integrity) of Tuesday's lecture before you come.
+This is the guide for Session B (Thu, 75 min). Read [Section 1](./how-ai-answers) and [Section 3](./integrity) of Tuesday's lecture before you come.
 
 ## Goals
 
@@ -21,9 +21,9 @@ This is the guide for Session B (Thu, 90 min). Read [Section 1](./how-ai-answers
 | Time | Activity |
 | :---: | --- |
 | 10 min | Goals and demonstration |
-| 25 min | Activity 1: rewriting a question |
-| 30 min | Activity 2: hunting hallucinations |
-| 15 min | Sharing results (2–3 pairs present) |
+| 20 min | Activity 1: rewriting a question |
+| 25 min | Activity 2: hunting hallucinations |
+| 10 min | Sharing results (2–3 pairs present) |
 | 10 min | Preparing the submission |
 
 ## Four elements of a good question
@@ -35,7 +35,7 @@ This is the guide for Session B (Thu, 90 min). Read [Section 1](./how-ai-answers
 | Format | What shape should the answer take? | "In at most five sentences, with one analogy." |
 | Constraints | What must or must not be done? | "Use technical terms but explain each one the first time. If you don't know, say so." |
 
-## Activity 1: rewriting a question (25 min)
+## Activity 1: rewriting a question (20 min)
 
 1. Choose one of the "poor questions" below.
    - "Explain artificial intelligence."
@@ -51,7 +51,7 @@ This is the guide for Session B (Thu, 90 min). Read [Section 1](./how-ai-answers
 Within one conversation, earlier content affects later answers. To see the effect of the question alone, start a fresh conversation.
 :::
 
-## Activity 2: hunting hallucinations (30 min)
+## Activity 2: hunting hallucinations (25 min)
 
 1. Choose **a topic you know well**: your high school, your neighborhood, a singer or athlete you like, a hobby. Something you can check directly works best.
 2. Write five questions that ask for specific facts about it. Questions about numbers, dates, names, and order work well.

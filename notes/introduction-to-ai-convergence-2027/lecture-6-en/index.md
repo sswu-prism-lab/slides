@@ -14,21 +14,21 @@ In Week 5 we saw that the brain learns by "adjusting by the amount it was wrong"
 
 ## Schedule
 
-### Session A (Tue, 90 min): lecture
+### Session A (Tue, 75 min): lecture
 
 | # | Topic | Key ideas | Time |
 | :---: | --- | --- | :---: |
 | 0 | Opening | Week 5 review, today's questions | 5 min |
-| 1 | [The perceptron: a neuron that learns by itself](./perceptron) | Learning rule, decision boundary, XOR | 30 min |
-| 2 | [Two winters and a revival](./winters) | AI winters, backpropagation, expert systems, 2012 | 25 min |
-| 3 | [Memorizing and generalizing](./generalization) | Training and test, overfitting, biased data | 25 min |
+| 1 | [The perceptron: a neuron that learns by itself](./perceptron) | Learning rule, decision boundary, XOR | 25 min |
+| 2 | [Two winters and a revival](./winters) | AI winters, backpropagation, expert systems, 2012 | 20 min |
+| 3 | [Memorizing and generalizing](./generalization) | Training and test, overfitting, biased data | 20 min |
 | - | Wrap-up | Preview of Thursday's lab | 5 min |
 
-### Session B (Thu, 90 min): lab
+### Session B (Thu, 75 min): lab
 
 | # | Topic | Time |
 | :---: | --- | :---: |
-| 1 | [Lab: training a model without code](./lab) | 90 min |
+| 1 | [Lab: training a model without code](./lab) | 75 min |
 
 ::: tip How to use these notes
 - **Playground**: experiment with the buttons and sliders.
