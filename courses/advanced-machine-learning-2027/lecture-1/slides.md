@@ -39,7 +39,7 @@ otherLangUrl: /slides/advanced-machine-learning-2027/lecture-1-ko/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">Assistant Professor</p>
-    <p style="margin: 0;">School of AI Convergence</p>
+    <p style="margin: 0;">Department of AI Convergence</p>
     <p style="margin: 0;">Sungshin Women's University</p>
   </div>
 
@@ -91,7 +91,7 @@ heading: Who am I?
   - Data Scientist (Aug. 2022 ~ Aug. 2023)
     - Senior researcher, R&D/M&T Data Analytics, Data Intelligence, SK hynix Inc.
   - Assistant Professor (Sep. 2023 ~ Current)
-    - School of AI Convergence, Sungshin Women's University
+    - Department of AI Convergence, Sungshin Women's University
     - 수정관 A-704; [e-mail](mailto:wjko@sungshin.ac.kr){style="color:#c2410c;"} | [Website](https://sswu-prism-lab.github.io/){style="background: linear-gradient(90deg, rgb(188,90,93), rgb(242,221,134), rgb(111,142,114), rgb(75,85,210), rgb(119,94,145)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; text-decoration: underline;"}
   
 - Research Interests
@@ -216,7 +216,7 @@ heading: "Course Schedule: Two Sessions per Week"
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W13</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; PCA, Probabilistic PCA</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; Kernel PCA, ICA, Autoencoders</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W14</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; Final Review I</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; Final Review II</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W15</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; Final Exam</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; Exam Solutions & Feedback</span></span></div>
-    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">Each week has two 90-minute sessions (A and B).</p>
+    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">Each week has two 75-minute sessions (A and B).</p>
   </div>
 </div>
 
@@ -226,7 +226,7 @@ heading: Session B
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 01 · Second session (90 min)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 01 · Second session (75 min)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Diagnostic Quiz · Math Review</p>
 </div>
 
@@ -241,7 +241,7 @@ heading: Diagnostic Quiz
 
 - Ten short questions on the mathematics this course uses every week: linear algebra, probability, and calculus.
 
-- You have [15 minutes]{.hl}. Work alone, on paper, without notes. The quiz is not graded.
+- You have [12 minutes]{.hl}. Work alone, on paper, without notes. The quiz is not graded.
 
 - Afterwards we solve every question together and review the concept behind it.
 
