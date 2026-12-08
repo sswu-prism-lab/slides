@@ -4,7 +4,7 @@
 
 지금까지 AI가 무엇을 할 수 있는지를 주로 배웠습니다. 이번 주에는 반대쪽을 봅니다. AI가 무엇을 잘못할 수 있는지, 그 잘못의 책임은 누구에게 있는지, 그리고 여러 주에 걸쳐 미뤄 둔 질문, "기계는 정말 이해하는가"를 다룹니다. 마지막으로 이 모든 것을 하나의 실용적인 질문으로 모읍니다. 어떤 일을 AI에게 맡기고, 어떤 일을 맡기지 않을 것인가.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 오늘의 질문
 

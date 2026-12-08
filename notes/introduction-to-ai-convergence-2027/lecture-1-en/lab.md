@@ -13,13 +13,9 @@ This is the guide for Session B (Thu, 90 min). You prepare the tools for the sem
 
 ## What you need
 
-::: warning To be confirmed
-- Whether to bring your own laptop or use the lab computers
-- The names of the AI tools to use (main tool and comparison tool)
-- The link to the pre-course survey and how to submit
-:::
-
-- A computer with an internet connection and a web browser
+- Bring **your own laptop**. All labs in this course are done on your own laptop.
+- You are free to choose which AI tools to use.
+- A web browser and an internet connection
 - A university or personal email account
 
 ## Schedule
@@ -35,7 +31,7 @@ This is the guide for Session B (Thu, 90 min). You prepare the tools for the sem
 
 ## Activity 1: creating accounts and checking settings (25 min)
 
-1. Sign up for the **two conversational AI tools** announced in class. One is your main tool; the other is for comparison.
+1. Choose **two conversational AI tools** and sign up for them. One is your main tool; the other is for comparison.
 2. While signing up, check the following.
    - **What you can use for free**: there are usage limits per day or per few hours. When you hit a limit, switch to the other tool.
    - **Sign-up conditions**: age limits, phone verification, and other conditions differ by tool. If you cannot sign up, raise your hand.
@@ -77,9 +73,7 @@ With only one tool's answer, it is hard to judge whether it is right. **Where th
 
 The survey is used to adjust the pace of the class and the difficulty of the labs. It does not count toward your grade.
 
-::: warning To be confirmed
-The questions below are a draft. The link will be added once the questions are finalized and the form is created.
-:::
+For the survey, see the survey link on the LMS. The questions are as follows.
 
 | No. | Question | Answer format |
 | :---: | --- | --- |

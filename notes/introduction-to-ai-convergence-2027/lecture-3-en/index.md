@@ -4,7 +4,7 @@
 
 The history of artificial intelligence does not begin with computers. It begins with **attempts to understand the brain**. This week we look at what a neuron, the cell the brain is made of, actually does; we play with the first mathematical model of a neuron, from 1943; and we follow the story to the birth of the computer and the moment the name "artificial intelligence" appeared.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

@@ -12,13 +12,10 @@ This is the guide for Session B (Thu, 90 min). You experience first-hand what Tu
 
 ## What you need
 
-::: warning To be confirmed
-- The name of the no-code classifier tool to use (a free tool that trains an image classifier from webcam photos in the web browser)
-- The alternative when there is no webcam (uploading photo files)
-- The tabular data file for Activity 3
-:::
-
-- A computer with a webcam (one per pair is enough)
+- **A no-code classifier tool**: a free tool that trains an image classifier in the web browser without writing code. Example: the "Image Project" of [Teachable Machine](https://teachablemachine.withgoogle.com/). It can be used without signing up.
+- If you have no webcam, upload photo files taken with your phone instead.
+- For the **tabular data file** of Activity 3, see the materials for this week on the LMS.
+- A laptop with a webcam (one per pair is enough)
 - Two objects to tell apart (for example a pen and an eraser, a cup and a bottle)
 - A conversational AI tool
 - Work in pairs.
@@ -68,7 +65,7 @@ Make sure nobody's face ends up in the photos. Point the webcam at the object an
 
 ## Activity 3: analyzing tabular data with AI and checking it (20 min)
 
-1. Upload the tabular data file announced in class to a conversational AI. (If your tool cannot accept uploads, paste in the contents of the table.)
+1. Upload the tabular data file from this week's materials on the LMS to a conversational AI. (If your tool cannot accept uploads, paste in the contents of the table.)
 2. Ask for the following.
    - "Explain what is in this table: what each column means and how many rows there are."
    - "Give me the mean, maximum, and minimum of [numeric column]."

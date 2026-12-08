@@ -13,13 +13,13 @@ This is the guide for Session B (Thu, 90 min). The AI you have used so far answe
 
 ## What you need
 
-::: warning To be confirmed
-- Whether there is a tool that lets you try agent features within a free tier will be checked just before the semester. If there is none, Activity 1 is run as **a demonstration by the instructor**.
-- The task for the demonstration, and the scope allowed to the agent (what it may read, what actions it may take)
-:::
-
-- Paper and pen (for drawing the flowchart)
-- A conversational AI tool
+- **The tool to try**: within a free tier, a conversational AI that **works in several steps while using tools**, such as web search and reading and creating files. Claude and similar tools are recommended. What a free tier includes changes often, so it is checked again just before class; if it does not work, Activity 1 is run as **a demonstration by the instructor**.
+- **The scope allowed**
+  - What it may read: the lecture notes of this course (save the pages of Weeks 3–7 with the `PDF` button and upload them)
+  - What it may do: read the uploaded material, search the web, make a table or a file
+  - What it does not do: **connect personal accounts** such as mail, calendar, or storage; receive personal data; or take **actions that cannot be undone**, such as paying or sending
+- Your own laptop, paper and pen (for drawing the flowchart)
+- PDF files of the lecture notes for Weeks 3–7
 - Work in pairs. Activity 4 is done in project teams.
 
 ## Schedule
@@ -51,7 +51,7 @@ This is the guide for Session B (Thu, 90 min). The AI you have used so far answe
 
 ## Activity 1: watching an agent at work (20 min)
 
-If there is a tool you can try, do it yourself; if not, watch the instructor's demonstration.
+Try it yourself, within the scope written under "What you need". If you run out of free usage, work together on your partner's account or watch the instructor's demonstration.
 
 1. Give it a task such as the following.
    - "From the lecture notes of Weeks 3–7, find every event that has a year, and make a table of them in order of year."

@@ -4,7 +4,7 @@
 
 This is the last week with a lecture. In Week 1 we first met the term "AI convergence", and over the eleven weeks since we have learned where intelligence came from, how machines learn, and how to use today's AI and what to watch out for. This week we see how all of that is put to work in real settings, return to the brain, where this course began, to close the circle, and talk about what to prepare over the next four years.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 
@@ -37,10 +37,11 @@ This is the last week with a lecture. In Week 1 we first met the term "AI conver
 
 ## About the presentations
 
-::: warning To be confirmed
-The order of presentations, the time for each team's talk and for questions, what to submit and by when, and how peer assessment works are still to be decided and filled in.
-:::
-
+- The order of presentations is decided **at random**.
+- Each team has **10 minutes**.
+- What you submit is **the presentation slides**, **before your own team's presentation time**.
+- Assessment is done **by the instructor**.
+- Teams that present early receive bonus points.
 - Team project presentations take place in Weeks 14 and 15.
 - How to structure the presentation is covered in [Thursday's workshop](./lab).
 

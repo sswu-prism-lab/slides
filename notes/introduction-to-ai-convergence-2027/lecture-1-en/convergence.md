@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-1/convergence)
 
-Our school is called the School of AI **Convergence**, not the "School of AI". This section looks at what convergence means, why being good at AI alone is not enough, and which courses lie ahead and how they connect.
+Our department is called the Department of AI **Convergence**, not the "Department of AI". This section looks at what convergence means, why being good at AI alone is not enough, and which courses lie ahead and how they connect.
 
 ## 3.1 What is AI convergence?
 
@@ -66,11 +66,11 @@ What you meet as a story in this course is deepened step by step in later course
 | Year 1, semester 1 | Python programming | Teaches the coding syntax this course leaves out |
 | Year 1, semester 2 | Mathematics for AI | Treats neural networks and learning with formulas |
 | Year 2, semester 1 | Artificial Intelligence | Search, logic, and learning algorithms, systematically |
-| Later | To be confirmed | To be confirmed |
+| Year 2, semester 2 | Machine Learning | The many ways of learning from data, with their principles. Takes up the learning, generalization, and overfitting of Week 6 in earnest |
+| Year 3, semester 1 | Advanced Machine Learning | Carries machine learning on into deeper theory and methods |
+| Year 3, semester 1 | Deep Learning | You design and train multi-layer neural networks yourself, including the convolutional networks and transformers of Weeks 7 and 9 |
 
-::: warning To be confirmed
-The table above contains only the courses mentioned in these lecture notes. The full list of major courses by year, their prerequisites, and the exact course names will be checked and filled in, and this notice removed.
-:::
+- The table lists only the courses that follow directly from this one. For the full curriculum, see the department website and the course catalog.
 
 ## 3.5 What this course covers and what it hands on
 

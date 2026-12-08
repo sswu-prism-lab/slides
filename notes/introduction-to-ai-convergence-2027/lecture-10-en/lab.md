@@ -13,13 +13,8 @@ This is the guide for Session B (Thu, 90 min). You describe something in words t
 
 ## What you need
 
-::: warning To be confirmed
-- The names of the conversational AI tool and its backup
-- How to save a file and open it in the browser on the lab computers (which text editor, where to save)
-- How to submit (where to upload the HTML file)
-:::
-
-- A conversational AI tool
+- Your own laptop
+- A conversational AI tool. Claude is recommended.
 - A plain text editor and a web browser
 - Work in pairs. Activity 4 is done in project teams.
 
@@ -45,6 +40,14 @@ This is the guide for Session B (Thu, 90 min). You describe something in words t
 ::: tip Keep versions
 When it reaches a working state, save a numbered copy such as `quiz-1.html`, `quiz-2.html`. If the next step breaks it, you can go back.
 :::
+
+## How to share it as a link
+
+You submit **a link to the web page**, not a file.
+
+- In Claude, the page you make opens right beside the conversation. Use the **share (publish) feature** of that page to create a link.
+- If you use another tool, use that tool's sharing feature. Its name and place differ by tool and may change.
+- After creating the link, open it in **a browser window where you are not logged in**, to check that it opens for other people too.
 
 ## Activity 1: writing the spec (10 min)
 
@@ -119,7 +122,7 @@ Do not ask the AI to pick your topic. Use it as a **reviewer** instead: "In the 
 
 ## What to submit
 
-1. **The web page file you made** (`.html`), one per pair
+1. **A link to the web page you made**, one per pair. Submit it in this week's submission box on the LMS.
 2. **Process record**, one per pair, at most one A4 page
    - The spec (the table from Activity 1)
    - The step-by-step record (the table from Activity 2)

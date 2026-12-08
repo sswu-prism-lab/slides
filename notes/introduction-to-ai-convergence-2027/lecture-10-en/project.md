@@ -13,9 +13,11 @@ The team project starts this week. This section covers how to decide what to bui
   - **Do not handle real personal data.**
   - **Disclose how you used AI.** Submit your process and verification record as well.
 
-::: warning To be confirmed
-Team size, any limits on the form of the result, presentation time, and the assessment criteria and their weights are still to be confirmed and filled in here. The criteria and schedule below are drafts.
-:::
+- What is fixed
+  - Teams have **four members**. (Formed in Week 9)
+  - The result is **presented with slides**. The presentation is **10 minutes**.
+  - Prepare any **video, such as a demonstration, at about 2 minutes**.
+  - Assessment follows [Section 3.5](#_3-5-assessment-criteria) and the schedule follows [Section 3.6](#_3-6-schedule). The team project is worth 40 points.
 
 ## 3.2 Choosing a topic: start from a problem
 
@@ -27,7 +29,7 @@ Three questions for finding a good problem:
 
 | Question | Poor example | Good example |
 | --- | --- | --- |
-| **Whose** problem is it? | "People" | "First-year students in our school taking a class in English for the first time" |
+| **Whose** problem is it? | "People" | "First-year students in our department taking a class in English for the first time" |
 | **When** does it arise? | "When studying" | "When trying to learn the week's English terms before class" |
 | What do they do **now**? | "They just do it" | "They skim the table of terms and cannot recall the terms in class" |
 
@@ -90,7 +92,7 @@ The proposal is one A4 page. It is the spec of Section 2 with a **verification m
   - Have three friends outside the team use it and record where they got stuck.
   - Pick ten factual claims from an AI-written summary and check them against the original.
 
-## 3.5 Assessment criteria (draft)
+## 3.5 Assessment criteria
 
 | Criterion | The question |
 | --- | --- |
@@ -102,7 +104,7 @@ The proposal is one A4 page. It is the spec of Section 2 with a **verification m
 
 - **A presentation that states its limits honestly** is rated above one that hides them.
 
-## 3.6 Schedule (draft)
+## 3.6 Schedule
 
 | Week | What to do |
 | :---: | --- |
@@ -111,7 +113,7 @@ The proposal is one A4 page. It is the spec of Section 2 with a **verification m
 | 11 | Finalize the proposal, build the smallest working version |
 | 12 | Add features, begin verification |
 | 13 | **Project workshop**: check-in, debugging, how to share, presentation prep |
-| 14–15 | **Presentations** |
+| 14–15 | **Presentations** (10 minutes per team, with slides) |
 
 ## 3.7 Working as a team
 

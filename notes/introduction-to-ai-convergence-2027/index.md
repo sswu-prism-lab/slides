@@ -2,7 +2,7 @@
 
 이 과목은 교과서 없이 **강의 노트**로 진행합니다. 매주 화요일 강의(A회차)의 읽기 자료와 목요일 실습(B회차)의 안내서를 이곳에 올립니다. 모든 노트는 한국어판과 영어판이 있으며, 각 페이지 맨 위의 링크로 오갈 수 있습니다.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 주차 목록
 

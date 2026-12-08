@@ -27,7 +27,7 @@ Reducing the twelve lines to three:
 2. **AI learns by predicting and adjusting by the amount it was wrong.** So it is a mirror of its data, and can be plausible but wrong.
 3. **So people define the problem, verify, and bear responsibility.**
 
-## 3.2 What graduates of the School of AI Convergence do
+## 3.2 What graduates of the Department of AI Convergence do
 
 | Path | What they do | What is especially needed |
 | --- | --- | --- |
@@ -40,8 +40,8 @@ Reducing the twelve lines to three:
 - The paths are not sharply separate, and many people move between them as they work.
 - Every path uses the three abilities of Week 1: **the ability to handle AI, the ability to understand a field, and the ability to define problems and verify results.**
 
-::: warning To be confirmed
-Statistics or examples of graduates' careers, and any career programs run by the school, will be placed here.
+::: tip Career information
+For information about careers after graduation, see the notices of the university and department websites, the Job Plus Center, and similar sources.
 :::
 
 ## 3.3 What to prepare over the next four years
@@ -73,7 +73,7 @@ Statistics or examples of graduates' careers, and any career programs run by the
 - Whether research suits you is hard to know before trying. If a topic interests you, asking a professor in that area is the way to start.
 
 ::: warning To be confirmed
-The school's arrangements for undergraduate research (undergraduate researchers, related courses, how to apply) and information about the PRISM Lab will be placed here.
+The department's arrangements for undergraduate research (undergraduate researchers, related courses, how to apply) and information about the PRISM Lab will be placed here.
 :::
 
 ## 3.5 What matters more as AI gets better

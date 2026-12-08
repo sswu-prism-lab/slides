@@ -13,14 +13,13 @@ This is the guide for Session B (Thu, 90 min). You look around a model hub, run 
 
 ## What you need
 
-::: warning To be confirmed
-- The model hub to look around and the addresses of the demos to try (one each for translation, summarization, and image classification, usable without logging in)
-- The **notebook file to run** in Activity 2 and the free notebook environment. Before class it must be checked with a real account that it runs through to the end.
-- The small open model to run in Activity 2 (of a size that downloads and runs within a few minutes in the free environment)
-:::
+- **Model hub**: [Hugging Face](https://huggingface.co/). The list of models is under [Models](https://huggingface.co/models) and the demos under [Spaces](https://huggingface.co/spaces). You can look around without signing up.
+- **Free notebook environment**: [Google Colab](https://colab.research.google.com/). A Google account is needed.
+- **Model to run**: `HuggingFaceTB/SmolLM2-360M-Instruct`, a small open language model with about 360 million parameters.
+- Demos and free environments change often. Check that they work again just before class.
 
 - A web browser
-- An account that can use the free notebook environment
+- Your own laptop and a Google account
 - Work in pairs. Activity 4 is done in project teams.
 
 ## Schedule
@@ -36,16 +35,16 @@ This is the guide for Session B (Thu, 90 min). You look around a model hub, run 
 
 ## Activity 1: looking around a model hub and trying demos (20 min)
 
-1. Open the model hub announced in class. In the list of models, find the following.
+1. Open [Models](https://huggingface.co/models) on Hugging Face. In the list of models, find the following.
    - How to filter models **by task** (translation, summarization, image classification, speech recognition, and so on)
    - How to filter models **by language**. How many models support Korean?
-2. Try the **three demos** announced in class, one after another.
+2. On [Spaces](https://huggingface.co/spaces), search with the words below, pick **three demos**, and try them one after another. Pick ones whose status is "Running".
 
-| Demo | What to try |
-| --- | --- |
-| Translation | Translate one sentence of this week's Korean lecture notes into English. Compare with the English version of the notes |
-| Summarization | Enter one paragraph of the lecture notes. Is anything missing or wrong? |
-| Image classification | Enter a photo of an object on your desk. How does it differ from the classifier you made in Week 6? |
+| Demo | Search word | What to try |
+| --- | --- | --- |
+| Translation | translation | Translate one sentence of this week's Korean lecture notes into English. Compare with the English version of the notes |
+| Summarization | summarization | Enter one paragraph of the lecture notes. Is anything missing or wrong? |
+| Image classification | image classification | Enter a photo of an object on your desk. How does it differ from the classifier you made in Week 6? |
 
 3. For each demo, write down **one thing it did well and one thing it got wrong**.
 4. In one sentence, write how it differs from the conversational AI services you have used so far. (Does it do one job or many? Is it fast or slow?)
@@ -56,12 +55,25 @@ Anyone can build and upload a demo page. Do not enter personal data or sensitive
 
 ## Activity 2: running a small model yourself (20 min)
 
-You do not write code. You only **run the cells of the prepared notebook in order from the top**.
+You do not write new code. You only **paste the two cells below as they are and run them in order**.
 
-1. Open the notebook file announced in class in the free notebook environment.
+```python
+# Cell 1: download the model
+from transformers import pipeline
+pipe = pipeline("text-generation", model="HuggingFaceTB/SmolLM2-360M-Instruct")
+```
+
+```python
+# Cell 2: feed in a sentence and get an answer
+messages = [{"role": "user", "content": "Explain what a neuron is in two sentences."}]
+out = pipe(messages, max_new_tokens=100)
+print(out[0]["generated_text"][-1]["content"])
+```
+
+1. Create a new notebook in Google Colab and paste the two cells above, one per cell.
 2. Run the first cell. It **downloads** the model. Note the size of the downloaded file.
 3. Run the second cell. It feeds a sentence to the model and gets the result.
-4. **Edit the input sentence yourself** and run again. Test three inputs.
+4. **Edit the input sentence yourself** and run again. Test three inputs. Make one of them **Korean**.
 5. Write down the following.
    - How large is the downloaded model? Does it match Tuesday's calculation (parameters × bits ÷ 8)?
    - How long did an answer take?

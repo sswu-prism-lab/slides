@@ -13,11 +13,8 @@ This is the guide for Session B (Thu, 90 min). You try AI tools that handle both
 
 ## What you need
 
-::: warning To be confirmed
-- The names of the tools to use (a conversational AI that can read images, an image generation tool, a speech recognition tool, and a backup for each)
-- Image generation often has a small free allowance. The number of images each pair can make will be checked and announced in advance.
-:::
-
+- The choice of tools is yours. Claude and similar tools are recommended.
+- Image generation has a small free allowance. With that in mind, make **only a few images**.
 - A conversational AI tool that accepts image uploads
 - A tool with image generation
 - A device with a microphone (a phone will do)
