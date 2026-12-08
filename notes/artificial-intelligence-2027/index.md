@@ -11,7 +11,7 @@ Russell & Norvig의 *Artificial Intelligence: A Modern Approach* (4판) 구성�
 | 항목 | 내용 |
 | --- | --- |
 | 대상 | 2학년 1학기 |
-| 수업 | 주 2회, 회당 90분 (A회차, B회차) |
+| 수업 | 주 2회, 회당 75분 (A회차, B회차) |
 | 평가 | 중간고사 40%, 기말고사 60% (과제 없음) |
 | 교재 | Russell, Stuart and Norvig, Peter. *Artificial Intelligence: A Modern Approach*, 4th Edition. Pearson Education, 2022. |
 

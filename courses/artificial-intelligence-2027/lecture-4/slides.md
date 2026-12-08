@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-4-ko/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">Assistant Professor</p>
-    <p style="margin: 0;">School of AI Convergence</p>
+    <p style="margin: 0;">Department of AI Convergence</p>
     <p style="margin: 0;">Sungshin Women's University</p>
   </div>
 
@@ -80,13 +80,13 @@ heading: "This Week: Two Sessions"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session A</span> <span style="color:#9aa0a6;">(75 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Monte Carlo Tree Search</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Selection Policy</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Stochastic Games</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(90 min)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">Session B</span> <span style="color:#9aa0a6;">(75 min)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Constraint Satisfaction Problems</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Formulating CSPs</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">Constraint Propagation</p>
@@ -295,7 +295,7 @@ heading: "Exercise: UCB1 by Hand"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 
@@ -615,7 +615,7 @@ heading: "Exercise: Expectiminimax by Hand"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 
@@ -735,7 +735,7 @@ heading: Session B
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 04 · Second session (90 min)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">Week 04 · Second session (75 min)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">Constraint Satisfaction Problems · Formulating CSPs · Constraint Propagation</p>
 </div>
 
@@ -1060,7 +1060,7 @@ heading: "Exercise: Formulating a CSP"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 
@@ -1250,7 +1250,7 @@ heading: "Exercise: AC-3 by Hand"
 
 <div class="sub-item">
 
-Take 3–5 minutes. The solution is on the next slide.
+Take 3–4 minutes. The solution is on the next slide.
 
 </div>
 

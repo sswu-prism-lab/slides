@@ -4,7 +4,7 @@
 
 Lecture notes for the Artificial Intelligence course, following Russell & Norvig, *Artificial Intelligence: A Modern Approach* (4th Edition). Each week is one page, and the **outline** on the right jumps to its sections. The key algorithms come with runnable **Python labs**.
 
-> Author: Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Author: Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Contents
 

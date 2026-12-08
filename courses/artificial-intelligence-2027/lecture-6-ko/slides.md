@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-6/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">조교수</p>
-    <p style="margin: 0;">인공지능융합학부</p>
+    <p style="margin: 0;">AI융합학과</p>
     <p style="margin: 0;">성신여자대학교</p>
   </div>
 
@@ -80,13 +80,13 @@ heading: "이번 주 구성: 2회차"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">정리 증명</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">분해</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">혼 절과 연쇄</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">왜 1차 논리인가</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">구문과 의미론</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">1차 논리의 추론</p>
@@ -362,7 +362,7 @@ heading: "연습: 손으로 하는 분해"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
@@ -612,7 +612,7 @@ heading: B회차
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">6주차 · 두 번째 회차 (90분)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">6주차 · 두 번째 회차 (75분)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">왜 1차 논리인가 · 구문과 의미론 · 1차 논리의 추론</p>
 </div>
 
@@ -867,7 +867,7 @@ $$\exists x\; \textit{Student}(x) \Rightarrow \textit{Takes}(x, \textit{AI})$$
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
@@ -1052,7 +1052,7 @@ heading: "연습: 손으로 하는 단일화"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 

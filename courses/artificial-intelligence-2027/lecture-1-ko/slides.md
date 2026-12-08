@@ -39,7 +39,7 @@ otherLangUrl: /slides/artificial-intelligence-2027/lecture-1/
 
   <div class="text-gray-800 dark:text-gray-100" style="margin-top: 1.5rem; line-height: 1.3;">
     <p style="margin: 0;">조교수</p>
-    <p style="margin: 0;">인공지능융합학부</p>
+    <p style="margin: 0;">AI융합학과</p>
     <p style="margin: 0;">성신여자대학교</p>
   </div>
 
@@ -80,14 +80,14 @@ heading: "이번 주 구성: 2회차"
 
 <div style="margin-top: 1.5rem; margin-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem;">
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">A회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">인공지능이란 무엇인가?</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">기반 학문과 튜링 기계</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">인공지능의 역사</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">현재 수준, 위험과 이점</p>
   </div>
   <div>
-    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(90분)</span></p>
+    <p style="margin: 0 0 1rem 0; font-size: 1.3rem;"><span style="color:#4a6fa5; font-weight:bold;">B회차</span> <span style="color:#9aa0a6;">(75분)</span></p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">에이전트와 환경</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">합리성</p>
     <p class="text-gray-900 dark:text-gray-100" style="margin: 0.6rem 0 0.6rem 1.5rem; font-size: 1.1rem;">과업 환경</p>
@@ -113,7 +113,7 @@ heading: 교수자
   - 데이터 과학자 (2022년 8월 ~ 2023년 8월)
     - SK하이닉스 Data Intelligence, 연구개발/제조기술 데이터분석 책임연구원
   - 조교수 (2023년 9월 ~ 현재)
-    - 성신여자대학교 인공지능융합학부
+    - 성신여자대학교 AI융합학과
     - 수정관 A-704; [e-mail](mailto:wjko@sungshin.ac.kr){style="color:#c2410c;"} | [Website](https://sswu-prism-lab.github.io/){style="color:#5c60a8; text-decoration: underline;"}
 
 - 연구 분야
@@ -235,7 +235,7 @@ heading: "과목 일정: 주 2회 수업"
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W13</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; CNN, RNN, 일반화</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; 강화학습: TD 학습, Q-학습</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W14</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; 자연어 처리와 대규모 언어 모델</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; 컴퓨터 비전, AI 윤리와 안전</span></span></div>
     <div style="display: grid; grid-template-columns: 2.8rem 1fr; margin: 0.42rem 0; font-size: 0.82rem; line-height: 1.3;"><span style="color:#4a6fa5; font-weight:bold;">W15</span><span><span class="text-gray-900 dark:text-gray-100"><b>A</b>&nbsp; 기말고사</span><br/><span style="color:#9aa0a6;"><b>B</b>&nbsp; 시험 해설 및 피드백</span></span></div>
-    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">매주 90분 수업 2회(A회차, B회차)로 진행합니다.</p>
+    <p style="margin: 1.2rem 0 0 0; font-size: 0.85rem; color:#9aa0a6;">매주 75분 수업 2회(A회차, B회차)로 진행합니다.</p>
   </div>
 </div>
 
@@ -358,7 +358,7 @@ heading: "연습: 네 가지 접근"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
@@ -797,7 +797,7 @@ heading: B회차
 ---
 
 <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
-  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">1주차 · 두 번째 회차 (90분)</p>
+  <p style="color:#9aa0a6; font-size: 1.3rem; margin: 0;">1주차 · 두 번째 회차 (75분)</p>
   <p style="color:#4a6fa5; font-size: 2rem; font-weight: bold; margin: 1rem 0 0 0;">에이전트와 환경 · 합리성 · 과업 환경 · 에이전트의 구조</p>
 </div>
 
@@ -1120,7 +1120,7 @@ heading: "연습: PEAS와 환경의 속성"
 
 <div class="sub-item">
 
-3–5분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
+3–4분 동안 풀어 보세요. 풀이는 다음 슬라이드에 있습니다.
 
 </div>
 
