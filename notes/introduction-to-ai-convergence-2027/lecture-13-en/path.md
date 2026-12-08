@@ -72,8 +72,22 @@ For information about careers after graduation, see the notices of the universit
 - Graduate school is where you learn **how to create new knowledge**. The path of AI research usually goes through it.
 - Whether research suits you is hard to know before trying. If a topic interests you, asking a professor in that area is the way to start.
 
-::: warning To be confirmed
-The department's arrangements for undergraduate research (undergraduate researchers, related courses, how to apply) and information about the PRISM Lab will be placed here.
+### Labs in the department
+
+- The labs of the department are introduced one by one. If one interests you, look at its website first, then ask the professor by email.
+
+::: info PRISM Lab · Prof. Wonjun Ko
+**Pattern Recognition and Intelligent System Modeling Lab**
+
+| Item | Details |
+| --- | --- |
+| In one line | Builds **deep representation learning** algorithms for analyzing biomedical data well |
+| Data | Biosignals such as EEG, brain images (MRI · fMRI), genetic information, health records |
+| Topics | Network architectures shaped by the nature of the data / learning algorithms grounded in Bayesian statistics, topology, and physics / biomedical AI such as brain disease diagnosis, sleep, and brain–computer interfaces |
+| Link to this course | Generalization in Week 6; [Section 1.2](./cases) and [Section 2](./bci) of this week |
+| Undergraduates | Take on a small topic, run experiments, and present the results at a conference or in a paper. Undergraduate researchers from the lab have presented at domestic and international conferences |
+| Prepare | Python and PyTorch |
+| Contact | <a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>, Sujeong Hall A-704, [sswu-prism-lab.github.io](https://sswu-prism-lab.github.io/) |
 :::
 
 ## 3.5 What matters more as AI gets better
