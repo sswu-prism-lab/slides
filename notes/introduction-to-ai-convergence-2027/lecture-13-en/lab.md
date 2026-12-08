@@ -13,12 +13,6 @@ This is the guide for Session B (Thu, 90 min). It is the last session before the
 
 ## What you need
 
-::: warning To be confirmed
-- How results are shared (submitting a file, or posting at an address anyone can open; if posting, which free service)
-- Presentation time and question time, and the format of presentation materials
-- The form for peer assessment, if there is one
-:::
-
 - What you have built so far (bring a separately saved version that works)
 - The proposal, the process record, and the verification record
 - The tool comparison table from Week 11 and the project limits table from Week 12

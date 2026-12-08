@@ -4,7 +4,7 @@
 
 This is the last week of Part 2. So far we have looked at neurons, learning, and neural networks in turn. This week we see what those ingredients actually achieve when put together, through two abilities: **seeing** and **speaking**. We follow how the way the brain sees the world became the blueprint for image-recognition networks, and how the idea of turning the meaning of words into numbers leads to today's conversational AI.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 
@@ -37,10 +37,7 @@ This is the last week of Part 2. So far we have looked at neurons, learning, and
 
 ## About the midterm exam
 
-::: warning To be confirmed
-The date, place, question format, and whether practice questions will be released are still to be decided and filled in.
-:::
-
+- Date and place: Tuesday, April 20, 09:00–10:00, in the classroom
 - Coverage: all of Part 2 (lecture notes for Weeks 3–7)
 - How to prepare: redo the "Summary" and "Think about it" items of each section without AI. As practiced in the Week 3 lab, giving the lecture notes to an AI and having it quiz you also works well.
 

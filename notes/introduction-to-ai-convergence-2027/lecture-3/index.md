@@ -4,7 +4,7 @@
 
 인공지능의 역사는 컴퓨터에서 시작하지 않고 **뇌를 이해하려는 시도**에서 시작합니다. 이번 주에는 뇌를 이루는 세포인 뉴런이 무엇을 하는지 살펴보고, 1943년에 그 뉴런을 수학으로 옮긴 첫 모형을 직접 만져 본 뒤, 같은 시기에 태어난 컴퓨터와 "인공지능"이라는 이름의 출발점까지 따라갑니다.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 오늘의 질문
 

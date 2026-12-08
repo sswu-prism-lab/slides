@@ -40,9 +40,18 @@ This success does not belong to AI alone. Without the experimental scientists wh
 - These signals carry information about the state of the brain. But they are too complex and subtle to read by eye.
 - Research applies deep learning to them, to find signs of brain disease early or to assist diagnosis. This is the instructor's research field.
 
-::: warning To be confirmed
-Specific content introducing the instructor's research (topics, figures, results) will be placed here.
-:::
+The instructor's lab (PRISM Lab) studies **deep representation learning algorithms for the analysis of biomedical data**. A few of the studies listed on the lab website that connect to this course:
+
+| Topic | What is done | Connection to this course |
+| --- | --- | --- |
+| **Representation learning for EEG** | Building methods that learn useful features by themselves, even from EEG with no labels | Learning from data with few labels (Week 6; pretraining in Week 9) |
+| **Brain–computer interfaces** | When reading a person's intention from EEG, selecting the useful signals and classifying them | [Section 2](./bci) of this week |
+| **Sleep and drowsiness** | Using EEG to divide sleep into stages and to find signs of sleep apnea or fatigue | Supervised and unsupervised learning that reads a state from a signal (Weeks 5 and 6) |
+| **Brain imaging and genes** | Using brain images and genetic information together to find signs of brain disease | Handling several kinds of information together (multimodal, Week 7) |
+| **Functional MRI** | Finding early signs of cognitive decline in the relations between brain regions | The fMRI above |
+
+- The subjects differ but the question is the same: **how can something reliable be learned from data that is scarce, noisy, and different for every person?**
+- The list of papers and recent news are on the [lab website](https://sswu-prism-lab.github.io/).
 
 **Why AI is especially hard in medicine**
 

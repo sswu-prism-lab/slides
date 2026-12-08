@@ -14,7 +14,7 @@ Remember the distinction from Week 2. Every activity in this lab is practice in 
 
 ## What you need
 
-- A conversational AI tool (one main tool, one backup)
+- A conversational AI tool (one main tool, one backup). The choice is yours; Claude is recommended.
 - This week's lecture notes. Copy the text of the Section 2 page, "The McCulloch–Pitts neuron", or, if your tool accepts file uploads, save the page with the `PDF` button.
 - Work in pairs.
 

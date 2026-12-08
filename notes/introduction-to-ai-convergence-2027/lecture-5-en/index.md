@@ -4,7 +4,7 @@
 
 Week 4 asked "why learn?" This week asks "**how** do we learn?" We follow the laws of learning that psychologists found in animal behavior, the traces of learning that neuroscientists found at the synapse, and the remarkable discovery that dopamine in the brain performs the same computation as a learning algorithm in AI.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

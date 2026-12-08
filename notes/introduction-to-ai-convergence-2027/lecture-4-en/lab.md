@@ -12,11 +12,7 @@ This is the guide for Session B (Thu, 90 min). You research a topic with AI tool
 
 ## What you need
 
-::: warning To be confirmed
-The names of the tools to use (a conversational AI tool with web search or a research feature, and a backup) will be decided and added just before the semester.
-:::
-
-- One conversational AI tool with web search, and one tool for comparison
+- One conversational AI tool with web search, and one tool for comparison. Claude and similar tools are recommended.
 - Work in pairs.
 
 ## Schedule

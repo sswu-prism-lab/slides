@@ -4,7 +4,7 @@
 
 5주차에 뇌가 "틀린 만큼 고치며" 배운다는 것을 보았습니다. 이번 주에는 같은 원리로 배우는 최초의 기계, 퍼셉트론을 직접 다뤄 봅니다. 그리고 큰 기대와 깊은 실망이 두 번 되풀이된 뒤 2012년에 신경망이 다시 무대의 중심에 서기까지의 역사를 따라가고, 기계가 "배웠다"는 것을 어떻게 확인하는지 살펴봅니다.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 오늘의 질문
 

@@ -4,7 +4,7 @@
 
 대화형 AI는 이제 누구나 쓰는 도구입니다. 이번 주에는 이 도구가 **어떻게 답을 만드는지**를 한 장의 그림으로 이해하고, 그 이해를 바탕으로 **배움에 도움이 되게 쓰는 법**과 **정직하게 쓰는 법**을 정합니다. 이번 주에 정한 습관과 규칙은 학기 내내 모든 실습에 적용됩니다.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 오늘의 질문
 

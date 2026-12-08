@@ -13,11 +13,7 @@ This is the guide for Session B (Thu, 90 min). In Week 2 you learned the four el
 
 ## What you need
 
-::: warning To be confirmed
-The names of the conversational AI tool and its backup will be decided and added just before the semester.
-:::
-
-- A conversational AI tool (one main tool, one backup)
+- A conversational AI tool (one main tool, one backup). Claude is recommended.
 - This week's lecture notes
 - Work in pairs.
 

@@ -2,7 +2,7 @@
 
 > 🌐 [한국어판](../lecture-1/course)
 
-Introduction to AI Convergence is the first major course that first-year students in the School of AI Convergence take. This section explains what you will learn this semester and how.
+Introduction to AI Convergence is the first major course that first-year students in the Department of AI Convergence take. This section explains what you will learn this semester and how.
 
 ## 1.1 Goals of the course
 
@@ -68,44 +68,32 @@ By the end of the semester you should be able to do four things.
 
 ## 1.5 Grading
 
-::: warning To be confirmed
-The weight of each item and the attendance rule have not been finalized. Once they are, the table below will be filled in and this notice removed.
-:::
-
-| Item | Description | Weight |
+| Item | Description | Points |
 | --- | --- | :---: |
-| Midterm exam | Written exam on the concepts of Part 2 (Weeks 3–7), based on the lecture notes | To be confirmed |
-| Weekly lab submissions | A small product each Thursday, with an AI use statement | To be confirmed |
-| Team project | Presentation of something built with AI tools, including the process and verification record | To be confirmed |
-| Attendance | To be confirmed | To be confirmed |
+| Midterm exam | Written exam on the concepts of Part 2 (Weeks 3–7), based on the lecture notes | 30 |
+| Weekly lab submissions | A small product each Thursday, with an AI use statement. 3 points each, 10 times | 30 |
+| Team project | Presentation of something built with AI tools, including the process and verification record | 40 |
+| Total | | 100 |
+
+- There are no points for attendance.
 
 ## 1.6 Class times and how to reach the instructor
 
-::: warning To be confirmed
-The items below will be filled in before the semester starts.
-:::
-
 | Item | Details |
 | --- | --- |
-| Class time | To be confirmed (twice a week, 90 minutes each) |
+| Class time | Tue and Thu, 09:00–10:15 |
 | Classroom | To be confirmed |
-| Sections | To be confirmed |
-| Dates by week, cancelled and make-up classes | To be confirmed |
-| Announcements and submissions | To be confirmed |
-| Questions, office hours | To be confirmed |
+| Announcements | Posted on the LMS |
+| Questions and requests for a meeting | By email (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>) |
 
 ## 1.7 Instructor
 
-::: warning To be confirmed
-The information below was carried over from the course materials of the first semester of 2025. It will be updated and this notice removed.
-:::
-
-- **Wonjun Ko**, Assistant Professor, School of AI Convergence, Sungshin Women's University (September 2023 – present)
+- **Wonjun Ko**, Assistant Professor, Department of AI Convergence, Sungshin Women's University (September 2023 – present)
 - Contact: <a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>, Sujeong Hall A-704
 - Education: B.S. (March 2013 – February 2017), Ph.D. in Engineering (September 2017 – August 2022)
 - Experience: Data Scientist, SK hynix (August 2022 – August 2023)
-- Research areas: to be confirmed
-- Figures introducing the research: to be confirmed
+- Research area: developing deep representation learning algorithms for the analysis of biomedical data
+- Lab: [PRISM Lab](https://sswu-prism-lab.github.io/). The research is introduced in [Week 13, Section 1](../lecture-13-en/cases).
 
 ## 1.8 Rules for using AI in this course
 

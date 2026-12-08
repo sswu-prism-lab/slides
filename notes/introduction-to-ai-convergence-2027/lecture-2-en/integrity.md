@@ -21,10 +21,6 @@ Using AI is not cheating in itself. The problems are **using it without saying s
 
 ## 3.3 AI rules for this course
 
-::: warning Draft
-The rules below are a draft and not yet final. This notice will be removed once they are confirmed.
-:::
-
 | Activity | AI use | Condition |
 | --- | --- | --- |
 | Thursday labs | Expected | Attach an **AI use statement** to what you submit |

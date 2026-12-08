@@ -4,7 +4,7 @@
 
 Conversational AI is now a tool that everyone uses. This week we build a one-picture understanding of **how such a tool produces an answer**, and use it to decide **how to use AI in a way that helps you learn** and **how to use it honestly**. The habits and rules we set this week apply to every lab for the rest of the semester.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

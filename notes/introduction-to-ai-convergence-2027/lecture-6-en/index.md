@@ -4,7 +4,7 @@
 
 In Week 5 we saw that the brain learns by "adjusting by the amount it was wrong". This week we work hands-on with the perceptron, the first machine to learn by the same principle. We then follow the history in which great expectation and deep disappointment came twice before neural networks returned to center stage in 2012, and we look at how to check that a machine has really "learned".
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

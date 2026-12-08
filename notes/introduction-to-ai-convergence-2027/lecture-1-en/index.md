@@ -2,9 +2,9 @@
 
 > 🌐 [한국어판](../lecture-1/)
 
-In the first week we explain what this course covers over the semester and how, and we sort out what the term "artificial intelligence" actually refers to. We draw a one-page map of how artificial intelligence, machine learning, deep learning, and generative AI, which the news uses interchangeably, relate to each other, and we look at what the "AI convergence" in our school's name means.
+In the first week we explain what this course covers over the semester and how, and we sort out what the term "artificial intelligence" actually refers to. We draw a one-page map of how artificial intelligence, machine learning, deep learning, and generative AI, which the news uses interchangeably, relate to each other, and we look at what the "AI convergence" in our department's name means.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

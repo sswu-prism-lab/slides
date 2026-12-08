@@ -13,11 +13,7 @@ This is the guide for Session B (Thu, 90 min). This course is taught in English,
 
 ## What you need
 
-::: warning To be confirmed
-The names of the tools to use (a conversational AI tool and a translation tool) will be decided and added just before the semester.
-:::
-
-- One conversational AI tool and one translation tool
+- One conversational AI tool and one translation tool. Claude and similar tools are recommended.
 - This week's lecture notes
 - Do Activities 1–3 **individually** and Activity 4 with your partner.
 

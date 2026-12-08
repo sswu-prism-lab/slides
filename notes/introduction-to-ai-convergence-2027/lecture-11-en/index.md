@@ -4,7 +4,7 @@
 
 So far we have used conversational AI services run by companies. But many AI models are released so that anyone can download them and run them on their own computer. This week we learn what it means for a model to be "open", what to read when choosing an open model, and how to read the leaderboards that claim to tell us "which model is best". It is a week for developing an eye for choosing the tools for your project.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

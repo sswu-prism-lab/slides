@@ -4,7 +4,7 @@
 
 In Week 3 we saw what a neuron computes. This week we step back and ask a more basic question. **Why** did life come to have brains, and **why** do brains learn? Answering it shows that the difference between AI with hand-written rules and AI that learns from data has exactly the same structure as the difference between instinct and learning in living things.
 
-> Prepared by Wonjun Ko, School of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> Prepared by Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## Today's questions
 

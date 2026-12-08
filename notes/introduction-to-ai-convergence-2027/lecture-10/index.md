@@ -4,7 +4,7 @@
 
 지난주에 거대 언어 모델이 어떻게 작동하는지 보았습니다. 이번 주부터는 그 모델로 **무언가를 만듭니다.** 대화형 AI는 글만 쓰는 것이 아니라 프로그램 코드도 씁니다. 코딩을 배운 적이 없어도 말로 설명해서 동작하는 웹페이지를 만들 수 있게 되었습니다. 이번 주에는 소프트웨어가 어떻게 만들어지는지, AI와 함께 만들 때 무엇이 달라지고 무엇이 그대로인지를 배우고, 팀 프로젝트의 기획을 시작합니다.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 오늘의 질문
 

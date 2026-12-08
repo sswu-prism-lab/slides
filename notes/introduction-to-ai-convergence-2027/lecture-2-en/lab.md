@@ -12,7 +12,7 @@ This is the guide for Session B (Thu, 90 min). Read [Section 1](./how-ai-answers
 
 ## What you need
 
-- The two conversational AI tools you signed up for in Week 1 (one main tool, one for comparison)
+- The two conversational AI tools you signed up for in Week 1 (one main tool, one for comparison). The choice is yours; Claude is recommended.
 - If you run out of free usage, switch to the other tool or work together on your partner's account.
 - Work in pairs.
 

@@ -4,7 +4,7 @@
 
 3주차에 뉴런이 무엇을 계산하는지 보았습니다. 이번 주에는 한 걸음 물러나 더 근본적인 질문을 던집니다. 생명은 **왜** 뇌를 갖게 되었고, 뇌는 **왜** 배우는가? 이 질문에 답하다 보면, 사람이 규칙을 써 넣는 AI와 데이터에서 배우는 AI의 차이가 생물의 본능과 학습의 차이와 똑같은 구조라는 것을 알게 됩니다.
 
-> 제작: 성신여자대학교 AI융합학부 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ## 오늘의 질문
 
