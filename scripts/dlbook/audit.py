@@ -124,7 +124,7 @@ checks = [
     ('여백 주석', n(r'\\marginnote'), st.get('marginnote', 0)),
     ('인용(키 단위)', sum(len(k.split(',')) for k in re.findall(r'\\(?:sidecite|cite|footcite|parencite|textcite)\{([^}]*)\}', tex)), st.get('cite', 0)),
     ('색인어', n(r'\\index\{'), st.get('index', 0)),
-    ('영문 병기(\\mycmt)', n(r'\\mycmt\{'), st.get('gloss', 0)),
+    ('영문 병기(\\mycmt)', n(r'\\mycmt\{', notikz), st.get('gloss', 0)),
     ('URL', n(r'\\url\{'), st.get('url', 0)),
 ]
 for env, (name, _) in T.THM.items():
@@ -132,7 +132,7 @@ for env, (name, _) in T.THM.items():
     if c or st.get('env:' + env):
         checks.append((name, c, st.get('env:' + env, 0)))
 caps = ' '.join(opt or '' for opt, _ in conv.listings)
-xr = n(r'\\(ref[a-z]+|ref\*?|eqref)\{') + n(r'\\(ref[a-z]+|ref\*?|eqref)\{', caps)
+xr = n(r'\\(ref[a-z]+|ref\*?|eqref)\{', notikz) + n(r'\\(ref[a-z]+|ref\*?|eqref)\{', caps)
 checks.append(('상호참조', xr, st.get('xref', 0)))
 # 제목 속 수식은 장 목차에도 한 번 더 실리므로 웹 쪽이 더 많을 수 있다 (누락 여부는 위 2번이 본다).
 AT_LEAST = {'인라인 수식 (TikZ 밖)'}

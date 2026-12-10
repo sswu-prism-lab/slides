@@ -179,7 +179,7 @@ def load_labels(src):
 
 def load_lists(aux_path):
     """그 장의 .aux 에서 정리류·그림·표·리스팅의 '출현 순서대로의 번호'를 읽는다."""
-    txt = aux_path.read_text(encoding='utf-8', errors='replace')
+    txt = aux_path.read_text(encoding='utf-8', errors='replace') if aux_path.exists() else ''
     thm = [(m.group(1), m.group(2)) for m in re.finditer(
         r'\\@writefile\{loe\}\{\\contentsline \{(\w+)\}\{\\ifthmt@listswap [^~]+~([0-9A-Z.]+)\\else', txt)]
     def nums(ext, kind):
@@ -264,6 +264,7 @@ def detex_plain(t):
         return unicodedata.normalize('NFC', m.group(2) + ACCENTS[m.group(1)])
     t = re.sub(r"\\(['`\"^~=.]|[cvuHk](?![a-zA-Z]))\s*\{?\\?([a-zA-Zı])\}?", acc, t)
     t = re.sub(r'\\(ss|o|O|l|L|ae|AE|aa|AA|i|&|_|%|\$|#)(?![a-zA-Z])\s*', lambda m: SPECIAL[m.group(1)], t)
+    t = re.sub(r'\\url\s*\{([^}]*)\}', r'\1', t)
     t = t.replace('~', ' ').replace('--', '–')
     t = re.sub(r'\\(emph|textit|textbf|textsc|mathrm|text)\s*', '', t)
     t = t.replace('{', '').replace('}', '')
@@ -381,6 +382,29 @@ class Converter:
 
     # ── 수식 ──
     def mathfix(self, m):
+        # 수식 안의 인용: 번호만 글자로 싣고 (말풍선은 달 수 없다) 쪽 끝 참고문헌에는 올린다.
+        def mcite(keys, wrap):
+            nums = []
+            for k in [t.strip() for t in keys.split(',') if t.strip()]:
+                if k not in self.bib or k not in self.bibnum:
+                    raise KeyError(f'참고문헌 키 없음: {k}')
+                if k not in self.page_cites:
+                    self.page_cites.append(k)
+                self.count('cite')
+                nums.append(str(self.bibnum[k]))
+            t = '[' + ', '.join(nums) + ']'
+            return f'\\text{{{t}}}' if wrap else t
+        if '\\mycmt' in m:                          # 수식 안의 영문 병기 → 위첨자 글자
+            def gl(x):
+                self.count('gloss')
+                return x.group(1) + '}^{\\text{' + x.group(2) + '}}\\text{'
+            m = re.sub(r'(\\text\{[^{}]*)\\mycmt\{([^}]*)\}', gl, m)
+            m = m.replace('\\text{}', '')
+            m = re.sub(r'\\mycmt\{([^}]*)\}', lambda x: (self.count('gloss'), '^{\\text{' + x.group(1) + '}}')[1], m)
+        if 'cite{' in m:
+            CITE = r'\\(?:sidecite|cite|footcite)\{([^}]*)\}'
+            m = re.sub(r'(\\text\{[^{}]*)' + CITE, lambda x: x.group(1) + mcite(x.group(2), False), m)   # \text{…} 안
+            m = re.sub(CITE, lambda x: mcite(x.group(1), True), m)                                        # 그 밖
         for _ in range(3):
             m = re.sub(r'\\([A-Za-z]+)(?![A-Za-z])',
                        lambda x: self.macros[x.group(1)] if x.group(1) in self.macros else x.group(0), m)
@@ -681,6 +705,9 @@ class Converter:
             _, i = read_opt(s, i); a, i = read_arg(s, i); b, i = read_arg(s, i)
             a = re.sub(r'\\color\{[^}]*\}', '', a)
             return f'<span class="dl-lettrine">{self.conv(a)}</span>{self.conv(b)}', i
+        if name == 'prism':
+            cols = ['188,90,93', '242,221,134', '111,142,114', '75,85,210', '119,94,145']
+            return ''.join(f'<span style="color:rgb({c})">{ch}</span>' for c, ch in zip(cols, 'PRISM')), i
         if name == 'qedhere':
             return '<span class="dl-qed">□</span>', i
         if name == 'decorule':
@@ -1006,6 +1033,15 @@ class Converter:
         """본문 TikZ 를 독립 문서로 조판해 SVG 로 만든다."""
         self.img.mkdir(parents=True, exist_ok=True)
         self.tikz_n += 1
+        # 그림 안의 상호참조(\refsec{…} 등)는 독립 조판에서 풀 수 없으므로 번호 문구로 미리 바꾼다.
+        def tikz_ref(m):
+            name, key = m.group(1), m.group(2)
+            if name in REFS:
+                pre, fmt = REFS[name]
+                return fmt.format(n=self.labels[f'{pre}:{key}']).replace('&nbsp;', '~')
+            return self.labels[key] if name.startswith('ref') else f'({self.labels[key]})'
+        body = re.sub(r'\\(ref[a-z]*\*?|eqref)\{([^}]*)\}', tikz_ref, body)
+        body = re.sub(r'\\mycmt\{([^}]*)\}', r'\\textsuperscript{\1}', body)
         name = f'tikz_{self.slug}_{self.tikz_n:02d}'
         kao = (self.src / 'kao.sty').read_text(encoding='utf-8')
         colors = '\n'.join(re.findall(r'^\\definecolor\{(?:ok\w+|swviolet)\}.*$', kao, re.M))
@@ -1123,24 +1159,47 @@ class Converter:
         cols = re.findall(r'[lcrpX]', flat)
         vbar = {len(re.findall(r'[lcrpX]', flat[:m.start()])) - 1 for m in re.finditer(r'\|', flat)}   # 세로줄이 뒤따르는 열
         align = {'l': 'left', 'c': 'center', 'r': 'right'}
-        rows, head, in_head = [], [], '\\midrule' in body
+        rows, in_head = [], '\\midrule' in body      # rows: (머리줄 여부, [칸…]); 칸 = dict(col, span, align, html, cls)
         body = body[j:]
         for raw in split_top(body, '\\\\'):
             if '\\midrule' in raw:
                 in_head = False
-            row = re.sub(r'\\(toprule|midrule|bottomrule|hline)\b', '', raw).strip()
+            # \cmidrule(lr){a-b}: 바로 윗줄의 a–b 열 아래에 가는 줄
+            for m in re.finditer(r'\\cmidrule\s*(?:\([^)]*\))?\s*\{(\d+)-(\d+)\}', raw):
+                lo, hi = int(m.group(1)) - 1, int(m.group(2)) - 1
+                if rows:
+                    for cell in rows[-1][1]:
+                        if cell['col'] >= lo and cell['col'] + cell['span'] - 1 <= hi:
+                            cell['cls'].add('dl-cmid')
+            row = re.sub(r'\\cmidrule\s*(?:\([^)]*\))?\s*\{[^}]*\}|\\(toprule|midrule|bottomrule|hline)\b', '', raw).strip()
             if not row:
                 continue
-            if '\\multicolumn' in row or '\\cmidrule' in row:
-                raise NotImplementedError('multicolumn/cmidrule 표는 아직 지원하지 않는다')
-            cells = split_top(row, '&')
-            tag = 'th' if in_head else 'td'
-            tr = '<tr>' + ''.join(
-                f'<{tag}{" class=\"dl-vbar\"" if k in vbar else ""} style="text-align:{align.get(cols[k] if k < len(cols) else "l", "left")}">\n\n{self.conv(c.strip()).strip()}\n\n</{tag}>'
-                for k, c in enumerate(cells)) + '</tr>'
-            (head if in_head else rows).append(tr)
+            cells, col = [], 0
+            for c in split_top(row, '&'):
+                c = c.strip()
+                span, al = 1, align.get(cols[col] if col < len(cols) else 'l', 'left')
+                m = re.match(r'\\multicolumn\s*\{(\d+)\}\s*\{([^}]*)\}\s*(?=\{)', c)
+                if m:
+                    span = int(m.group(1))
+                    al = align.get((re.findall(r'[lcr]', m.group(2)) or ['l'])[0], 'left')
+                    c, k = read_group(c, m.end())
+                    self.count('multicolumn')
+                cls = {'dl-vbar'} if (col + span - 1) in vbar else set()
+                cells.append({'col': col, 'span': span, 'align': al, 'html': self.conv(c).strip(), 'cls': cls})
+                col += span
+            rows.append((in_head, cells))
+        def tr(head, cells):
+            tag = 'th' if head else 'td'
+            out = ''
+            for c in cells:
+                cls = f' class="{" ".join(sorted(c["cls"]))}"' if c['cls'] else ''
+                sp = f' colspan="{c["span"]}"' if c['span'] > 1 else ''
+                out += f'<{tag}{cls}{sp} style="text-align:{c["align"]}">\n\n{c["html"]}\n\n</{tag}>'
+            return '<tr>' + out + '</tr>'
+        head = [tr(True, c) for h, c in rows if h]
+        rest = [tr(False, c) for h, c in rows if not h]
         thead = '<thead>\n' + '\n'.join(head) + '\n</thead>\n' if head else ''
-        return f'\n\n<table class="dl-tabular">\n{thead}<tbody>\n' + '\n'.join(rows) + '\n</tbody>\n</table>\n\n'
+        return f'\n\n<table class="dl-tabular">\n{thead}<tbody>\n' + '\n'.join(rest) + '\n</tbody>\n</table>\n\n'
 
     # ── 코드 리스팅 ──
     def listing(self, k, cap=''):
@@ -1328,19 +1387,63 @@ def plain(t):
     return t.strip()
 
 
-def build_sidebar():
-    """notes/dlbook/ch*/meta.json 을 모아 사이드바 JSON 을 만든다 (config.mts 가 import)."""
-    items = [{'text': '책 소개', 'link': '/dlbook/'}]
+def book_parts(src):
+    """main.tex 에서 부(部)와 그에 속한 장 번호를 읽는다: [(부 번호, 제목, [장 번호…])]."""
+    main = (src / 'main.tex').read_text(encoding='utf-8')
+    parts = []
+    for m in re.finditer(r'^\s*\\(dlpart|dlch)\{([^}]*)\}(?:\{([^}]*)\})?', main, re.M):
+        kind, a, b = m.groups()
+        if kind == 'dlpart':
+            parts.append((int(a), b, []))
+        elif parts:
+            parts[-1][2].append(int(a))
+    return parts
+
+
+def build_preface(src):
+    """머리말 CH00.tex (\\chapter*{들어가며}) → notes/dlbook/preface.md"""
+    p = src / 'chapters' / 'CH00.tex'
+    if not p.exists():
+        return None
+    c = Converter(src, 'CH00', False)
+    tex = c.preprocess(p.read_text(encoding='utf-8'))
+    m = re.search(r'\\chapter\*?\{', tex)
+    title, k = read_group(tex, m.end() - 1)
+    body = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}', '', tex[k:])
+    c.page, c.toc = 'preface', []
+    html = c.conv(body) + c.page_tail()
+    fm = f'---\ntitle: "{plain(title)}"\npdf: false\n---\n\n'
+    bar = f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](./index.md)\n\n</div>\n\n'
+    (OUT_ROOT / 'preface.md').write_text(
+        fm + '<div class="dlbook">\n\n' + c.finish(bar + f'# {c.conv(title)} {{#top}}\n\n' + html) + '\n</div>\n', encoding='utf-8')
+    return plain(title)
+
+
+def build_sidebar(src, preface=None):
+    """notes/dlbook/ch*/meta.json 을 모아 사이드바 JSON 을 만든다 (config.mts 가 import).
+    부 → 장 → 절의 3단. 장 묶음은 접어 두고, 지금 읽는 장만 VitePress 가 펼친다."""
+    done = {}
     for mp in sorted(OUT_ROOT.glob('ch*/meta.json')):
         m = json.loads(mp.read_text(encoding='utf-8'))
-        items.append({'text': f"{m['chapter']}장 · {m['title']}", 'collapsed': False,
-                      'items': [{'text': '장 머리말', 'link': f"/dlbook/{m['slug']}/"}] +
-                               [{'text': f"{s['num']} {s['title']}", 'link': s['link']} for s in m['sections']]})
+        done[m['chapter']] = m
+    items = [{'text': '책 소개', 'link': '/dlbook/'}]
+    if preface:
+        items.append({'text': preface, 'link': '/dlbook/preface'})
+    for n, title, chapters in book_parts(src):
+        group = []
+        for ch in chapters:
+            if ch in done:
+                m = done[ch]
+                group.append({'text': f"{m['chapter']}장 · {m['title']}", 'collapsed': True,
+                              'items': [{'text': '장 머리말', 'link': f"/dlbook/{m['slug']}/"}] +
+                                       [{'text': f"{s['num']} {s['title']}", 'link': s['link']} for s in m['sections']]})
+        if group:
+            items.append({'text': f'{n}부 · {title}', 'collapsed': False, 'items': group})
     p = REPO / 'notes' / '.vitepress' / 'dlbook.sidebar.json'
     p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_landing(src):
+def build_landing(src, preface=None):
     """책 첫 쪽(notes/dlbook/index.md): 전체 목차를 main.tex 에서 읽어 싣고, 올라온 장만 링크한다."""
     main = (src / 'main.tex').read_text(encoding='utf-8')
     done = {json.loads(p.read_text(encoding='utf-8'))['chapter']: json.loads(p.read_text(encoding='utf-8'))
@@ -1385,7 +1488,7 @@ pdf: false
 :::
 
 ## 목차
-{chr(10).join(rows)}
+{('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}
 
 ## 실습 노트북
 
@@ -1414,5 +1517,6 @@ if __name__ == '__main__':
             meta = Converter(a.src, ch, pdf).run()
             if rnd == 2:
                 print(ch, json.dumps(meta['stats'], ensure_ascii=False))
-    build_sidebar()
-    build_landing(a.src)
+    preface = build_preface(a.src)
+    build_sidebar(a.src, preface)
+    build_landing(a.src, preface)

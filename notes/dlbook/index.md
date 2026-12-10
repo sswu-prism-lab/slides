@@ -12,10 +12,11 @@ pdf: false
 고원준 · 성신여자대학교 AI융합학부
 
 ::: warning 시범 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. 지금은 변환 방식을 검토하기 위해 **11개 장**만 올라와 있습니다. 장·절·식·그림·정리 번호는 PDF 조판본과 같습니다. 다른 장을 가리키는 참조는 그 장이 올라오면 링크로 바뀝니다.
+이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. 지금은 변환 방식을 검토하기 위해 **18개 장**만 올라와 있습니다. 장·절·식·그림·정리 번호는 PDF 조판본과 같습니다. 다른 장을 가리키는 참조는 그 장이 올라오면 링크로 바뀝니다.
 :::
 
 ## 목차
+- **[들어가며](./preface.md)**
 
 ### 1부 · 학습이라는 문제 <span class="dl-vol">1권</span>
 
@@ -36,13 +37,13 @@ pdf: false
 ### 3부 · 구조가 만드는 귀납 편향 <span class="dl-vol">2권</span>
 
 - **[11장 · 합성곱](./ch11/index.md)**
-- <span class="dl-todo">12장 · 순환과 상태</span>
-- <span class="dl-todo">13장 · 어텐션과 트랜스포머</span>
-- <span class="dl-todo">14장 · 상태공간 모델</span>
-- <span class="dl-todo">15장 · 그래프</span>
-- <span class="dl-todo">16장 · 좌표 기반 표현과 스펙트럼 편향</span>
-- <span class="dl-todo">17장 · 조건부 계산</span>
-- <span class="dl-todo">18장 · 대칭과 등변 신경망</span>
+- **[12장 · 순환과 상태](./ch12/index.md)**
+- **[13장 · 어텐션과 트랜스포머](./ch13/index.md)**
+- **[14장 · 상태공간 모델](./ch14/index.md)**
+- **[15장 · 그래프](./ch15/index.md)**
+- **[16장 · 좌표 기반 표현과 스펙트럼 편향](./ch16/index.md)**
+- **[17장 · 조건부 계산](./ch17/index.md)**
+- **[18장 · 대칭과 등변 신경망](./ch18/index.md)**
 
 ### 4부 · 표현 <span class="dl-vol">3권</span>
 

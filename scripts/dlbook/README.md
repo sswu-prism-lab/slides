@@ -56,6 +56,10 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 | `\footnote` | 쪽 끝의 각주 (장 단위 번호) |
 | `\index` | 보이지 않는 위치 표시 + 장 첫 쪽의 색인어 목록 |
 | `\mycmt{…}` | 기존 노트의 `.gloss` (위첨자 영문 병기) |
+| 머리말 `CH00.tex` | `notes/dlbook/preface.md` (변환할 때마다 함께 만든다) |
+| 표의 `\multicolumn`·`\cmidrule` | `colspan` 과 부분 밑줄 |
+| 수식 안의 `\sidecite`·`\mycmt` | 번호 글자 `[n]` · 위첨자 글자 (인용은 쪽 끝 참고문헌에도 오른다) |
+| TikZ 안의 `\refsec` 등 | 조판 전에 번호 문구로 바꾼다 |
 | `algorithm`(algorithm2e) | 글자로 옮긴 HTML (입력·출력, 줄 번호, 들여쓴 블록, `//` 주석). 줄 번호는 PDF 와 같다 |
 | 정리류·증명·`kaobox`·`dlcaution` 등 | 같은 이름·번호의 상자 (`notes/.vitepress/theme/dlbook.css`) |
 | `\clearpage` `\vfill` 등 조판 전용 명령 | 버린다. 개수는 `meta.json` 의 `dropped_layout_commands` 에 남는다 |
@@ -66,7 +70,7 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 모르는 명령이나 환경을 만나면 변환기는 **건너뛰지 않고 실패한다**. 새 장을 돌리다 멈추면
 `tex2vitepress.py` 의 `cmd()` / `env()` 에 처리를 추가한다.
 
-## 아직 지원하지 않는 것 (1–11장에 없어서 만들지 않았다)
+## 아직 지원하지 않는 것 (1–18장에 없어서 만들지 않았다)
 
-- `\multicolumn`·`\cmidrule` 이 있는 표, `longtable`
-- 부록(APX_*)과 부 마무리(P*_closing)
+- `longtable`
+- 부록(APX_*)과 부 마무리(P*_closing), 맺음말(CH99)

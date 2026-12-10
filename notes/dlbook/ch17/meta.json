@@ -1,0 +1,74 @@
+{
+  "chapter": 17,
+  "slug": "ch17",
+  "title": "조건부 계산",
+  "sections": [
+    {
+      "num": "17.1",
+      "title": "전문가 혼합과 라우팅",
+      "link": "/dlbook/ch17/17-1"
+    },
+    {
+      "num": "17.2",
+      "title": "라우팅 붕괴와 부하 균형 손실",
+      "link": "/dlbook/ch17/17-2"
+    },
+    {
+      "num": "17.3",
+      "title": "상위 k 라우팅의 미분 불가능성 우회",
+      "link": "/dlbook/ch17/17-3"
+    },
+    {
+      "num": "17.4",
+      "title": "용량 계수와 토큰 낙오",
+      "link": "/dlbook/ch17/17-4"
+    },
+    {
+      "num": "17.5",
+      "title": "조기 종료와 적응 계산 시간",
+      "link": "/dlbook/ch17/17-5"
+    },
+    {
+      "num": "17.6",
+      "title": "희소 활성화와 실제 처리량의 괴리",
+      "link": "/dlbook/ch17/17-6"
+    }
+  ],
+  "stats": {
+    "cite": 9,
+    "display_math": 7,
+    "display_math_numbered": 4,
+    "env:definition": 1,
+    "env:enumerate": 10,
+    "env:equation": 4,
+    "env:equation*": 7,
+    "env:example": 6,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 2,
+    "env:proposition": 1,
+    "env:remark": 1,
+    "env:theorem": 1,
+    "figure": 12,
+    "footnote": 6,
+    "gloss": 20,
+    "graphic": 7,
+    "index": 3,
+    "inline_math": 403,
+    "section": 6,
+    "subsection": 46,
+    "tikz": 5,
+    "url": 6,
+    "xref": 100,
+    "xref_other_chapter": 8
+  },
+  "dropped_layout_commands": {
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

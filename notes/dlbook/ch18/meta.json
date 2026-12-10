@@ -1,0 +1,92 @@
+{
+  "chapter": 18,
+  "slug": "ch18",
+  "title": "대칭과 등변 신경망",
+  "sections": [
+    {
+      "num": "18.1",
+      "title": "군·작용·궤도·안정자",
+      "link": "/dlbook/ch18/18-1"
+    },
+    {
+      "num": "18.2",
+      "title": "불변과 등변을 혼동하지 않기",
+      "link": "/dlbook/ch18/18-2"
+    },
+    {
+      "num": "18.3",
+      "title": "집합에 대한 신경망과 순열 불변 보편 표현",
+      "link": "/dlbook/ch18/18-3"
+    },
+    {
+      "num": "18.4",
+      "title": "군 평균과 풀링",
+      "link": "/dlbook/ch18/18-4"
+    },
+    {
+      "num": "18.5",
+      "title": "군 표현론 최소 지식",
+      "link": "/dlbook/ch18/18-5"
+    },
+    {
+      "num": "18.6",
+      "title": "스티어러블 CNN과 구면 CNN",
+      "link": "/dlbook/ch18/18-6"
+    },
+    {
+      "num": "18.7",
+      "title": "연속군에서의 근사",
+      "link": "/dlbook/ch18/18-7"
+    },
+    {
+      "num": "18.8",
+      "title": "기하 딥러닝의 통합 관점",
+      "link": "/dlbook/ch18/18-8"
+    }
+  ],
+  "stats": {
+    "cite": 10,
+    "display_math": 8,
+    "display_math_numbered": 2,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:definition": 2,
+    "env:enumerate": 12,
+    "env:equation": 2,
+    "env:equation*": 7,
+    "env:example": 8,
+    "env:exercise": 4,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:table*": 2,
+    "env:tabular": 2,
+    "env:theorem": 3,
+    "figure": 14,
+    "footnote": 7,
+    "gloss": 27,
+    "graphic": 8,
+    "index": 5,
+    "inline_math": 667,
+    "listing": 1,
+    "marginnote": 1,
+    "section": 8,
+    "subsection": 60,
+    "table": 2,
+    "tikz": 6,
+    "url": 7,
+    "xref": 172,
+    "xref_external": 1,
+    "xref_other_chapter": 31
+  },
+  "dropped_layout_commands": {
+    "clearpage": 6,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

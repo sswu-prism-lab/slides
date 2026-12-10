@@ -1,0 +1,90 @@
+{
+  "chapter": 14,
+  "slug": "ch14",
+  "title": "상태공간 모델",
+  "sections": [
+    {
+      "num": "14.1",
+      "title": "연속 시간 SSM과 이산화",
+      "link": "/dlbook/ch14/14-1"
+    },
+    {
+      "num": "14.2",
+      "title": "HiPPO: 과거를 다항식으로 압축하기",
+      "link": "/dlbook/ch14/14-2"
+    },
+    {
+      "num": "14.3",
+      "title": "대각·저계수 구조와 계산 가능한 커널",
+      "link": "/dlbook/ch14/14-3"
+    },
+    {
+      "num": "14.4",
+      "title": "선택적 훑기",
+      "link": "/dlbook/ch14/14-4"
+    },
+    {
+      "num": "14.5",
+      "title": "병렬 접두 훑기",
+      "link": "/dlbook/ch14/14-5"
+    },
+    {
+      "num": "14.6",
+      "title": "선형 어텐션과 SSM의 동치",
+      "link": "/dlbook/ch14/14-6"
+    },
+    {
+      "num": "14.7",
+      "title": "어텐션 대 SSM",
+      "link": "/dlbook/ch14/14-7"
+    }
+  ],
+  "stats": {
+    "cite": 20,
+    "display_math": 19,
+    "display_math_numbered": 8,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:center": 1,
+    "env:definition": 3,
+    "env:enumerate": 11,
+    "env:equation": 6,
+    "env:equation*": 18,
+    "env:example": 7,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 9,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 5,
+    "env:table": 3,
+    "env:table*": 2,
+    "env:tabular": 5,
+    "env:theorem": 3,
+    "env_numbered_multiline": 1,
+    "figure": 13,
+    "footnote": 8,
+    "gloss": 15,
+    "graphic": 8,
+    "index": 8,
+    "inline_math": 617,
+    "listing": 2,
+    "marginnote": 6,
+    "section": 7,
+    "subsection": 53,
+    "table": 5,
+    "tikz": 5,
+    "url": 7,
+    "xref": 148,
+    "xref_other_chapter": 34
+  },
+  "dropped_layout_commands": {
+    "clearpage": 7,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 4,
+    "vfill": 1
+  }
+}
