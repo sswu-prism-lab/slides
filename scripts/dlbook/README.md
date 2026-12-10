@@ -8,16 +8,37 @@ LaTeX(kaobook) 원고를 VitePress 노트 사이트(`notes/dlbook/`)의 페이�
 
 ```bash
 # 1) 변환 (원고 디렉터리 = main.tex 가 있는 곳, 통합본을 한 번 빌드해 .aux/.bcf 가 있어야 한다)
-python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --chapter CH05 CH06 CH07 --pdf-dir /path/to/pdfs   # pdfs/ch05.pdf …
+#    이미 올라온 장도 함께 넘긴다: 두 번 돌면서 장 사이 참조를 서로 링크로 잇는다.
+python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --chapter CH05 CH06 CH07 CH08 CH09
 
 # 2) 누락 검사 (하나라도 어긋나면 종료 코드 1)
-python3 scripts/dlbook/audit.py --src /path/to/Neumann --chapter CH06
+python3 scripts/dlbook/audit.py --src /path/to/Neumann --chapter CH08
 
 # 3) 미리 보기
 npm run notes:dev
 ```
 
 필요한 도구: Python 3, `pdftocairo`(poppler), `xelatex` + TikZ, 글꼴 TeX Gyre Pagella · Noto Serif CJK KR.
+
+## 장 PDF
+
+장 PDF 는 한 장에 8 MB 안팎이라 `main` 에 넣지 않는다. 이력이 분리된 `dlbook-pdf` 브랜치에 `chNN.pdf` 로 두고,
+배포 워크플로가 사이트의 `notes/dlbook/pdf/` 로 복사한다. 쪽 머리의 "장 PDF 내려받기"가 그 파일을 가리킨다.
+(`notes:dev` 로 미리 볼 때는 이 링크가 404 다.)
+
+```bash
+# 통합본 PDF 에서 장별 PDF 를 잘라 낸다 (pip install pymupdf)
+python3 scripts/dlbook/split_pdf.py --pdf /path/to/main.pdf --out /tmp/pdfs 5 6 7 8 9
+
+# dlbook-pdf 브랜치에 올린다
+git fetch origin dlbook-pdf && git worktree add -b dlbook-pdf /tmp/dlbook-pdf FETCH_HEAD
+cp /tmp/pdfs/ch*.pdf /tmp/dlbook-pdf/ && cd /tmp/dlbook-pdf
+git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
+```
+
+통합본을 다시 조판할 때마다 브랜치가 그만큼 커진다. 부담이 되면 그 브랜치를 새 고아 커밋으로
+덮어쓰거나(강제 푸시), GitHub 릴리스 첨부로 옮기고 워크플로의 해당 단계를 `gh release download` 로 바꾼다.
+아직 PDF 를 올리지 않은 장은 변환할 때 `--no-pdf` 를 주면 링크가 달리지 않는다.
 
 ## 무엇을 어떻게 옮기는가
 
@@ -35,6 +56,7 @@ npm run notes:dev
 | `\footnote` | 쪽 끝의 각주 (장 단위 번호) |
 | `\index` | 보이지 않는 위치 표시 + 장 첫 쪽의 색인어 목록 |
 | `\mycmt{…}` | 기존 노트의 `.gloss` (위첨자 영문 병기) |
+| `algorithm`(algorithm2e) | 글자로 옮긴 HTML (입력·출력, 줄 번호, 들여쓴 블록, `//` 주석). 줄 번호는 PDF 와 같다 |
 | 정리류·증명·`kaobox`·`dlcaution` 등 | 같은 이름·번호의 상자 (`notes/.vitepress/theme/dlbook.css`) |
 | `\clearpage` `\vfill` 등 조판 전용 명령 | 버린다. 개수는 `meta.json` 의 `dropped_layout_commands` 에 남는다 |
 
@@ -44,8 +66,7 @@ npm run notes:dev
 모르는 명령이나 환경을 만나면 변환기는 **건너뛰지 않고 실패한다**. 새 장을 돌리다 멈추면
 `tex2vitepress.py` 의 `cmd()` / `env()` 에 처리를 추가한다.
 
-## 아직 지원하지 않는 것 (5–7장에 없어서 만들지 않았다)
+## 아직 지원하지 않는 것 (5–9장에 없어서 만들지 않았다)
 
-- `algorithm`(algorithm2e) 환경
 - `\multicolumn`·`\cmidrule` 이 있는 표, `longtable`
 - 부록(APX_*)과 부 마무리(P*_closing)

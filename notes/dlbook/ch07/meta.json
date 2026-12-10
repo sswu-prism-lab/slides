@@ -69,8 +69,8 @@
     "tikz": 4,
     "url": 7,
     "xref": 146,
-    "xref_external": 10,
-    "xref_other_chapter": 20
+    "xref_external": 5,
+    "xref_other_chapter": 25
   },
   "dropped_layout_commands": {
     "clearpage": 5,

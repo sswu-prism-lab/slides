@@ -177,6 +177,20 @@ jobs:
           mkdir -p dist/notes
           cp -r notes/.vitepress/dist/. dist/notes/
 
+      # ---- 『딥러닝의 이론적 배경』 장별 PDF ----
+      # 장 PDF 는 한 장에 8MB 안팎이라 main 에 넣지 않고 dlbook-pdf 브랜치(이력 분리)에 둡니다.
+      # 그 브랜치의 ch*.pdf 를 dist/notes/dlbook/pdf/ 로 복사합니다 (웹판의 "장 PDF 내려받기"가 가리키는 곳).
+      # 브랜치가 없거나 가져오지 못해도 배포는 계속합니다 (그 경우 PDF 링크만 404).
+      - name: Fetch DLBook chapter PDFs (dlbook-pdf branch)
+        run: |
+          mkdir -p dist/notes/dlbook/pdf
+          if git fetch --depth=1 origin dlbook-pdf; then
+            git archive FETCH_HEAD | tar -x -C dist/notes/dlbook/pdf --wildcards 'ch*.pdf'
+            ls -la dist/notes/dlbook/pdf
+          else
+            echo "::warning::dlbook-pdf 브랜치를 가져오지 못했습니다. 장 PDF 없이 배포합니다."
+          fi
+
       # ---- CV 사이트 빌드 (RenderCV -> PDF, cv/index.html 웹 뷰) ----
       # cv/Wonjun_Ko_CV.yaml 를 RenderCV로 PDF 렌더한 뒤, 웹 뷰(index.html)와 함께
       # dist/cv/ 로 복사합니다. 최종 URL: https://<user>.github.io/slides/cv/

@@ -49,7 +49,7 @@ miss_disp, numbered_rows = [], 0
 for env, body in disp:
     body = re.sub(r'\\labeq\{[^}]*\}', '', body)
     if env in ('align', 'gather'):               # 번호 있는 여러 줄 식: 줄마다 번호, 줄 단위로 대조
-        rows = [r for r in re.split(r'\\\\(?![a-zA-Z])', body) if r.strip()]
+        rows = [r for r in T.split_rows(body) if r.strip()]
         numbered_rows += sum(1 for r in rows if not re.search(r'\\(nonumber|notag)\b', r))
         parts = rows
     else:
@@ -111,6 +111,8 @@ checks = [
     ('외부 그림 파일', n(r'\\includegraphics'), st.get('graphic', 0)),
     ('표', n(r'\\begin\{table\*?\}'), st.get('table', 0)),
     ('코드 리스팅', len(conv.listings), st.get('listing', 0)),
+    ('알고리즘', n(r'\\begin\{algorithm\}'), st.get('algorithm', 0)),
+    ('알고리즘 주석(\\tcp)', n(r'\\tcp\b'), st.get('alg_comment', 0)),
     ('목록(enumerate/itemize)', n(r'\\begin\{(enumerate|itemize)\}'), st.get('env:enumerate', 0) + st.get('env:itemize', 0)),
     ('증명', n(r'\\begin\{proof\}'), st.get('env:proof', 0)),
     ('상자(kaobox 등)', n(r'\\begin\{(kaobox|dlcaution|dlconvention|dlnote)\}'), sum(st.get('env:' + e, 0) for e in ('kaobox', 'dlcaution', 'dlconvention', 'dlnote'))),
