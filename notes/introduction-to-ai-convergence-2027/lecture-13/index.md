@@ -1,6 +1,6 @@
 # W13 · AI융합의 실제와 앞으로의 길
 
-> 🌐 [English version](../lecture-13-en/)
+> 🌐 [English version](../lecture-13-en/) · 슬라이드: [W13 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-13/) · [W13 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-13-ko/)
 
 강의가 있는 마지막 주입니다. 1주차에 "AI융합"이라는 말을 처음 만났고, 그 뒤 열한 주 동안 지능이 어디서 왔는지, 기계가 어떻게 배우는지, 오늘의 AI를 어떻게 쓰고 무엇을 조심해야 하는지를 배웠습니다. 이번 주에는 그 모든 것이 실제 현장에서 어떻게 쓰이는지를 보고, 이 과목이 출발한 곳인 뇌로 돌아가 원을 닫은 뒤, 앞으로 4년 동안 무엇을 준비할지를 이야기합니다.
 
