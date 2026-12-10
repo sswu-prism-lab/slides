@@ -3,11 +3,15 @@ title: "9부 마무리"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[딥러닝의 이론적 배경](../index.md)
+[딥러닝의 이론적 배경](../index.md) · <a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>
 
 </div>
 

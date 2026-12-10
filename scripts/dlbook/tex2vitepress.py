@@ -19,6 +19,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 OUT_ROOT = REPO / 'notes' / 'dlbook'
 BOOK_TITLE = '딥러닝의 이론적 배경'
+# 책 전체 PDF 하나만 둔다 (장별 PDF 는 같은 글꼴을 파일마다 되풀이해 담아 66개에 529 MB 였다).
+# 파일은 dlbook-book-pdf 브랜치에 있고, 배포 워크플로가 사이트의 이 경로에 싣는다.
+BOOK_PDF = '/dlbook/pdf/DLBook.pdf'
+BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>')
 
 # ───────────────────────── 낮은 수준 읽기 도구 ─────────────────────────
 
@@ -1585,8 +1589,7 @@ class Converter:
         script = ''
         if self.pdf:
             script = "<script setup>\nimport { withBase } from 'vitepress'\n</script>\n\n"
-            pdfbar = (f' · <a :href="withBase(\'/dlbook/pdf/{self.slug}.pdf\')" target="_blank" '
-                      f'download="DLBook-{self.slug}.pdf">{self.unit["label"]} PDF 내려받기</a>')
+            pdfbar = ' · ' + BOOK_PDF_LINK
         for n, (page, num, title, body) in enumerate(pages):
             self.page = page
             fm = f'---\ntitle: "{num} {plain(title)}"\npdf: false\n---\n\n'
@@ -1757,16 +1760,26 @@ def build_landing(src, preface=None, afterword=None):
     n_done = len(done)
     about = Path(__file__).with_name('about.md').read_text(encoding='utf-8').strip()   # 일러두기·저작권·제작 방식·버전 (손으로 고치는 글)
     n_extra = len(extra)
+    pdf_note = ''                                # 통합본이 원고 폴더에 있으면 쪽수와 크기를 적는다
+    if (src / 'main.pdf').exists():
+        info = subprocess.run(['pdfinfo', str(src / 'main.pdf')], capture_output=True, text=True).stdout
+        pm = re.search(r'Pages:\s+(\d+)', info)
+        mb = round((src / 'main.pdf').stat().st_size / 1e6)
+        pdf_note = f' <span class="dl-bookpdf-note">({int(pm.group(1)):,}쪽, 약 {mb} MB)</span>' if pm else ''
     if any('dl-todo' in r for r in rows):
         notice = ('::: info 순차 공개\n이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. '
                   f'지금은 **{n_done}개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.\n:::')
     else:                                        # 모든 장이 올라온 뒤
         notice = ('::: info 웹판 안내\n이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. '
-                  f'**{n_done}개 장**과 부 마무리, 부록이 모두 올라와 있으며, 각 장과 부록의 첫 쪽에서 PDF를 내려받을 수 있습니다.\n:::')
+                  f'**{n_done}개 장**과 부 마무리, 부록이 모두 올라와 있습니다.\n:::')
     md = f"""---
 title: "{BOOK_TITLE}"
 pdf: false
 ---
+
+<script setup>
+import {{ withBase }} from 'vitepress'
+</script>
 
 <div class="dlbook">
 
@@ -1777,6 +1790,8 @@ pdf: false
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 {notice}
+
+<p class="dl-bookpdf">{BOOK_PDF_LINK}{pdf_note}</p>
 
 ## 목차
 {('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}
@@ -1796,14 +1811,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True, type=Path, help='원고 디렉터리 (main.tex 가 있는 곳)')
     ap.add_argument('--chapter', required=True, nargs='+', help='예: CH05 CH06 CH07')
-    ap.add_argument('--no-pdf', action='store_true', help='장 PDF 내려받기 링크를 달지 않는다 (dlbook-pdf 브랜치에 그 장의 PDF 가 없을 때)')
+    ap.add_argument('--no-pdf', action='store_true', help='책 전체 PDF 내려받기 링크를 달지 않는다')
     a = ap.parse_args()
     # 두 번 돈다: 첫 번째에서 각 장의 라벨 위치(labels.json)를 만들고, 두 번째에서 장 사이 참조를 링크로 잇는다.
     for rnd in (1, 2):
         for ch in a.chapter:
             slug = unit_info(ch)['slug']
-            pdf = (not a.no_pdf) and unit_info(ch)['kind'] != 'closing'   # 부 마무리는 장 PDF 를 따로 두지 않는다
-            # PDF 자체는 dlbook-pdf 브랜치에 있고, 배포 워크플로가 사이트에 싣는다
+            pdf = not a.no_pdf
             if (OUT_ROOT / slug / 'img').exists():
                 shutil.rmtree(OUT_ROOT / slug / 'img')
             for old in (OUT_ROOT / slug).glob('*.md'):
