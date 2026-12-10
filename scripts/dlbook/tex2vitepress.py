@@ -127,12 +127,34 @@ def load_lists(aux_path):
 def load_bib_order(src):
     """참고문헌 번호. kaobiblio 는 sorting=none 이므로 번호는 '책 전체에서 처음 인용된 순서'다.
     그 순서는 main.bcf 의 citekey 목록에 그대로 적혀 있다 (biber 가 읽는 입력).
-    main.bbl 은 biber 를 다시 돌리지 않으면 낡은 채로 남으므로 쓰지 않는다."""
+    main.bbl 은 biber 를 다시 돌리지 않으면 낡은 채로 남으므로 쓰지 않는다.
+    audit.py 가 원고에서 직접 센 순서(source_cite_order)와 이 값이 같은지 대조한다."""
     txt = (src / 'main.bcf').read_text(encoding='utf-8', errors='replace')
     order = {}
     for k in re.findall(r'<bcf:citekey order="\d+"[^>]*>([^<]+)</bcf:citekey>', txt):
         if k not in order:
             order[k] = len(order) + 1
+    return order
+
+
+def source_cite_order(src):
+    """main.tex 가 싣는 순서대로 원고를 읽어 인용 키의 첫 등장 순서를 직접 센다 (biber·bcf 없이)."""
+    main = re.sub(r'(?<!\\)%.*', '', (src / 'main.tex').read_text(encoding='utf-8'))
+    files = []
+    for m in re.finditer(r'\\(dlch|dlplain|dlapx|include|input)\{([^}]*)\}(?:\{([^}]*)\})?', main):
+        k, a, b = m.groups()
+        f = {'dlch': f'chapters/CH{a}', 'dlplain': f'chapters/{a}', 'dlapx': f'chapters/{b}'}.get(k, a)
+        p = src / (f if f.endswith('.tex') else f + '.tex')
+        if p.exists() and 'bookconfig' not in f:
+            files.append(p)
+    pat = re.compile(r'\\(?:sidecite|cite|parencite|textcite|footcite|citeauthor\*?|nocite)(?:\[[^\]]*\])*\{([^}]*)\}')
+    order = {}
+    for p in files:
+        t = re.sub(r'(?<!\\)%.*', '', p.read_text(encoding='utf-8'))
+        for m in pat.finditer(t):
+            for k in m.group(1).split(','):
+                if k.strip() and k.strip() not in order:
+                    order[k.strip()] = len(order) + 1
     return order
 
 
@@ -899,7 +921,7 @@ class Converter:
                 t += f'<div class="dl-fn" id="fn-{k}">\n\n<a class="dl-fn-num" href="#fnref-{k}">{esc(fnmark(k))}</a> {txt}\n\n</div>\n'
             t += '</div>\n'
         if self.page_cites:
-            t += '\n\n<div class="dl-refs">\n<div class="dl-tail-title">이 절의 참고문헌</div>\n<ul>\n'
+            t += '\n\n<div class="dl-refs">\n<div class="dl-tail-title">참고문헌</div>\n<ul>\n'
             for k in sorted(self.page_cites, key=lambda x: self.bibnum[x]):
                 t += self.bib_entry_html(k) + '\n'
             t += '</ul>\n</div>\n'
