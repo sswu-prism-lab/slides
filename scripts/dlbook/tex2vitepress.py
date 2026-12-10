@@ -795,6 +795,8 @@ class Converter:
             head = self.conv(opt) if opt else '증명'
             qed = '' if '\\qedhere' in body else ' <span class="dl-qed">□</span>'
             inner = after_head(f'<span class="dl-proof-head">{head}</span>', self.conv(body[j:]))
+            if qed and re.search(r'</(div|ol|ul|figure|table)>\s*$', inner):   # 증명이 블록으로 끝나면 □ 를 제 줄에 둔다
+                qed = '\n\n<div class="dl-qed-row">□</div>'
             return f'\n\n<div class="dl-proof">\n\n{inner}{qed}\n\n</div>\n\n'
         if env in ('figure', 'figure*', 'marginfigure'):
             return self.figure(env, body)
@@ -806,6 +808,17 @@ class Converter:
             return f'\n\n<div class="dl-fig">{self.tikz(body)}</div>\n\n'
         if env == 'algorithm':
             return self.algorithm(body)
+        if env == 'marginlisting':                   # 여백 리스팅: 캡션이 환경 쪽에 있다. 코드는 좁은 여백보다 본문 폭이 읽기 좋다.
+            _, j = read_opt(body, 0)
+            body = body[j:]
+            cm = re.search(r'\\caption\s*(?=[\[{])', body)
+            _, k1 = read_opt(body, cm.end())
+            cap, k2 = read_arg(body, k1)
+            body = body[:cm.start()] + body[k2:]
+            lm = re.fullmatch(r'\s*\\LSTBLOCK\{(\d+)\}\s*', body)
+            if not lm:
+                raise ValueError('marginlisting 안에 리스팅 하나 말고 다른 내용이 있다: ' + body[:80])
+            return self.listing(int(lm.group(1)), cap)
         if env == 'center':
             return f'\n\n<div class="dl-center">\n\n{self.conv(body).strip()}\n\n</div>\n\n'
         if env == 'quote':
@@ -1130,19 +1143,19 @@ class Converter:
         return f'\n\n<table class="dl-tabular">\n{thead}<tbody>\n' + '\n'.join(rows) + '\n</tbody>\n</table>\n\n'
 
     # ── 코드 리스팅 ──
-    def listing(self, k):
+    def listing(self, k, cap=''):
         opt, code = self.listings[k]
-        num = self.lstq.pop(0)
-        cap = ''
         m = re.search(r'caption\s*=\s*\{', opt or '')
         if m:
             cap, _ = read_group(opt, m.end() - 1)
+        num = self.lstq.pop(0) if cap else ''       # 캡션이 있는 리스팅만 번호를 받는다
         lang = (re.search(r'language\s*=\s*(\w+)', opt or '') or [None, 'python'])[1].lower()
         self.code.append(f'```{lang}\n{code.rstrip()}\n```')
         self.count('listing')
         caph = (f'<div class="dl-lst-cap">\n\n<span class="dl-cap-label">리스팅 {num}</span> {self.conv(cap).strip()}\n\n</div>\n'
                 if cap else '')
-        return f'\n\n<div class="dl-lst" id="lst-{anchor(num)}">\n{caph}\n@@C{len(self.code)-1}@@\n\n</div>\n\n'
+        aid = f' id="lst-{anchor(num)}"' if num else ''
+        return f'\n\n<div class="dl-lst"{aid}>\n{caph}\n@@C{len(self.code)-1}@@\n\n</div>\n\n'
 
     # ── 전처리 ──
     def preprocess(self, tex):
@@ -1303,7 +1316,12 @@ class Converter:
 def plain(t):
     """제목을 사이드바·<title> 용 평문으로."""
     t = t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' ')
-    t = re.sub(r'\$([^$]*)\$', lambda m: re.sub(r'\\[a-zA-Z]+\s*|[{}]', '', m.group(1)), t)
+    t = re.sub(r'\\(boldmath|unboldmath)\s*', '', t)
+    sym = {'times': '×', 'cdot': '·', 'to': '→', 'infty': '∞', 'ell': 'ℓ', 'leq': '≤', 'geq': '≥', 'neq': '≠', 'pm': '±'}
+    def m2t(m):
+        x = re.sub(r'\\([a-zA-Z]+)\s*', lambda k: sym.get(k.group(1), ''), m.group(1))
+        return re.sub(r'[{}]', '', x)
+    t = re.sub(r'\$([^$]*)\$', m2t, t)
     t = re.sub(r'\\(emph|textbf|texttt|mathrm)\{([^}]*)\}', r'\2', t)
     if '\\' in t:
         raise ValueError('제목에 평문으로 바꾸지 못한 명령: ' + t)

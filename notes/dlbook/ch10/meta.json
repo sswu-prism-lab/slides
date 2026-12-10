@@ -1,0 +1,97 @@
+{
+  "chapter": 10,
+  "slug": "ch10",
+  "title": "정칙화",
+  "sections": [
+    {
+      "num": "10.1",
+      "title": "드롭아웃과 추론 시 스케일 보정",
+      "link": "/dlbook/ch10/10-1"
+    },
+    {
+      "num": "10.2",
+      "title": "드롭아웃을 베이지안 근사로 읽기",
+      "link": "/dlbook/ch10/10-2"
+    },
+    {
+      "num": "10.3",
+      "title": "가중치 감쇠, L2, 그리고 AdamW의 분리",
+      "link": "/dlbook/ch10/10-3"
+    },
+    {
+      "num": "10.4",
+      "title": "데이터 증강이 정칙화인 이유",
+      "link": "/dlbook/ch10/10-4"
+    },
+    {
+      "num": "10.5",
+      "title": "Mixup·CutMix와 그 이론적 해석",
+      "link": "/dlbook/ch10/10-5"
+    },
+    {
+      "num": "10.6",
+      "title": "잡음 주입: 입력·가중치·기울기·레이블",
+      "link": "/dlbook/ch10/10-6"
+    },
+    {
+      "num": "10.7",
+      "title": "조기 종료의 암묵적 정칙화",
+      "link": "/dlbook/ch10/10-7"
+    },
+    {
+      "num": "10.8",
+      "title": "정칙화 항이 아니라 최적화 궤적이 만드는 정칙화",
+      "link": "/dlbook/ch10/10-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 16,
+    "alg_line": 59,
+    "algorithm": 6,
+    "cite": 16,
+    "display_math": 8,
+    "display_math_numbered": 10,
+    "env:algorithm": 6,
+    "env:center": 2,
+    "env:enumerate": 12,
+    "env:equation": 10,
+    "env:equation*": 8,
+    "env:example": 4,
+    "env:exercise": 4,
+    "env:figure*": 9,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:quote": 3,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 1,
+    "figure": 14,
+    "footnote": 8,
+    "gloss": 12,
+    "graphic": 9,
+    "index": 4,
+    "inline_math": 562,
+    "listing": 3,
+    "marginnote": 4,
+    "section": 8,
+    "subsection": 54,
+    "table": 2,
+    "tikz": 5,
+    "url": 8,
+    "xref": 150,
+    "xref_external": 1,
+    "xref_other_chapter": 18
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 6,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 2,
+    "vfill": 1
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "chapter": 11,
+  "slug": "ch11",
+  "title": "합성곱",
+  "sections": [
+    {
+      "num": "11.1",
+      "title": "지역성·가중치 공유·평행이동 등변",
+      "link": "/dlbook/ch11/11-1"
+    },
+    {
+      "num": "11.2",
+      "title": "수용장의 성장과 팽창 합성곱",
+      "link": "/dlbook/ch11/11-2"
+    },
+    {
+      "num": "11.3",
+      "title": "스트라이드·풀링·다운샘플링이 버리는 것",
+      "link": "/dlbook/ch11/11-3"
+    },
+    {
+      "num": "11.4",
+      "title": "1×1 합성곱과 채널 혼합",
+      "link": "/dlbook/ch11/11-4"
+    },
+    {
+      "num": "11.5",
+      "title": "분리 가능 합성곱과 계산 효율",
+      "link": "/dlbook/ch11/11-5"
+    },
+    {
+      "num": "11.6",
+      "title": "전치 합성곱과 업샘플링",
+      "link": "/dlbook/ch11/11-6"
+    },
+    {
+      "num": "11.7",
+      "title": "평행이동 등변은 어디까지 참인가",
+      "link": "/dlbook/ch11/11-7"
+    },
+    {
+      "num": "11.8",
+      "title": "합성곱을 어텐션의 특수 경우로 보기",
+      "link": "/dlbook/ch11/11-8"
+    },
+    {
+      "num": "11.9",
+      "title": "CNN 설계 계보와 그 안의 원칙",
+      "link": "/dlbook/ch11/11-9"
+    }
+  ],
+  "stats": {
+    "cite": 36,
+    "display_math": 19,
+    "display_math_numbered": 4,
+    "env:align*": 3,
+    "env:center": 6,
+    "env:definition": 6,
+    "env:enumerate": 12,
+    "env:equation": 4,
+    "env:equation*": 16,
+    "env:example": 8,
+    "env:exercise": 7,
+    "env:figure": 5,
+    "env:figure*": 8,
+    "env:itemize": 2,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:marginlisting": 2,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:table*": 2,
+    "env:tabular": 4,
+    "env:theorem": 6,
+    "figure": 14,
+    "footnote": 12,
+    "gloss": 60,
+    "graphic": 11,
+    "index": 18,
+    "inline_math": 565,
+    "listing": 3,
+    "marginnote": 14,
+    "section": 9,
+    "subsection": 57,
+    "table": 2,
+    "tikz": 4,
+    "url": 9,
+    "xref": 125,
+    "xref_external": 21,
+    "xref_other_chapter": 19
+  },
+  "dropped_layout_commands": {
+    "clearpage": 5,
+    "medskip": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}
