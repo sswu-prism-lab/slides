@@ -1,0 +1,88 @@
+{
+  "chapter": 49,
+  "kind": "ch",
+  "label": "49장",
+  "part": null,
+  "slug": "ch49",
+  "title": "분포 변화와 일반화 실패",
+  "sections": [
+    {
+      "num": "49.1",
+      "title": "공변량·레이블·개념 변화의 구분",
+      "link": "/dlbook/ch49/49-1"
+    },
+    {
+      "num": "49.2",
+      "title": "중요도 가중과 그 분산 폭발",
+      "link": "/dlbook/ch49/49-2"
+    },
+    {
+      "num": "49.3",
+      "title": "지름길 학습과 가짜 상관",
+      "link": "/dlbook/ch49/49-3"
+    },
+    {
+      "num": "49.4",
+      "title": "분포 밖 탐지의 방법과 평가",
+      "link": "/dlbook/ch49/49-4"
+    },
+    {
+      "num": "49.5",
+      "title": "도메인 적응·도메인 일반화·불변 위험 최소화",
+      "link": "/dlbook/ch49/49-5"
+    },
+    {
+      "num": "49.6",
+      "title": "레이블 없이 성능 저하를 탐지하기",
+      "link": "/dlbook/ch49/49-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 38,
+    "algorithm": 5,
+    "cite": 23,
+    "display_math_numbered": 6,
+    "env:algorithm": 5,
+    "env:center": 2,
+    "env:definition": 4,
+    "env:enumerate": 6,
+    "env:equation": 6,
+    "env:exercise": 6,
+    "env:figure": 6,
+    "env:figure*": 6,
+    "env:kaobox": 15,
+    "env:marginfigure": 1,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:table": 17,
+    "env:tabular": 19,
+    "env:theorem": 1,
+    "figure": 13,
+    "footnote": 6,
+    "gloss": 7,
+    "graphic": 7,
+    "index": 13,
+    "inline_math": 681,
+    "section": 6,
+    "section*": 1,
+    "subsection": 42,
+    "table": 19,
+    "tikz": 6,
+    "xref": 53,
+    "xref_in_math": 0,
+    "xref_other_chapter": 3
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 1,
+    "centering": 17,
+    "clearpage": 6,
+    "marginpar": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 7,
+    "small": 7,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

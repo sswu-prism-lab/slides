@@ -72,9 +72,8 @@
     "tikz": 2,
     "url": 6,
     "xref": 51,
-    "xref_external": 1,
     "xref_in_math": 0,
-    "xref_other_chapter": 10
+    "xref_other_chapter": 11
   },
   "dropped_layout_commands": {
     "centering": 1,

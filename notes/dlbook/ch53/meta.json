@@ -1,0 +1,101 @@
+{
+  "chapter": 53,
+  "kind": "ch",
+  "label": "53장",
+  "part": null,
+  "slug": "ch53",
+  "title": "대규모 학습의 공학",
+  "sections": [
+    {
+      "num": "53.1",
+      "title": "부동소수점과 수치 안정성",
+      "link": "/dlbook/ch53/53-1"
+    },
+    {
+      "num": "53.2",
+      "title": "혼합 정밀도·손실 스케일링·bf16",
+      "link": "/dlbook/ch53/53-2"
+    },
+    {
+      "num": "53.3",
+      "title": "연산 강도와 루프라인 모델",
+      "link": "/dlbook/ch53/53-3"
+    },
+    {
+      "num": "53.4",
+      "title": "데이터·텐서·파이프라인 병렬",
+      "link": "/dlbook/ch53/53-4"
+    },
+    {
+      "num": "53.5",
+      "title": "ZeRO와 옵티마이저 상태 분할",
+      "link": "/dlbook/ch53/53-5"
+    },
+    {
+      "num": "53.6",
+      "title": "통신과 계산 겹치기",
+      "link": "/dlbook/ch53/53-6"
+    },
+    {
+      "num": "53.7",
+      "title": "활성 재계산과 메모리 예산 설계",
+      "link": "/dlbook/ch53/53-7"
+    },
+    {
+      "num": "53.8",
+      "title": "재현성과 비결정적 커널",
+      "link": "/dlbook/ch53/53-8"
+    },
+    {
+      "num": "53.9",
+      "title": "학습 실패와 복구",
+      "link": "/dlbook/ch53/53-9"
+    }
+  ],
+  "stats": {
+    "alg_comment": 23,
+    "alg_line": 56,
+    "algorithm": 6,
+    "cite": 20,
+    "display_math": 9,
+    "display_math_numbered": 13,
+    "env:algorithm": 6,
+    "env:enumerate": 13,
+    "env:equation": 13,
+    "env:equation*": 9,
+    "env:example": 9,
+    "env:exercise": 4,
+    "env:figure*": 9,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:quote": 4,
+    "env:table": 6,
+    "env:tabular": 6,
+    "figure": 13,
+    "footnote": 9,
+    "gloss": 12,
+    "graphic": 10,
+    "index": 8,
+    "inline_math": 689,
+    "listing": 5,
+    "section": 9,
+    "subsection": 69,
+    "table": 6,
+    "tikz": 3,
+    "url": 9,
+    "xref": 177,
+    "xref_in_math": 0,
+    "xref_other_chapter": 15
+  },
+  "dropped_layout_commands": {
+    "centering": 6,
+    "clearpage": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 6,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

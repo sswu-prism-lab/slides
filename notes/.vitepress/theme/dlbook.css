@@ -89,6 +89,7 @@
   background: var(--vp-c-bg-soft); border-top: 3px solid var(--dl-violet);
 }
 .dlbook .dl-box-title { font-weight: 700; margin: 0.6rem 0 0.2rem; color: var(--dl-violet); }
+.dlbook .dl-box-title > p { margin: 0; line-height: inherit; }   /* 수식이 든 제목 */
 .dlbook .dl-dlcaution { border-top-color: #D55E00; background: rgba(213, 94, 0, 0.07); }
 .dlbook .dl-dlcaution .dl-box-title { color: #D55E00; }
 .dlbook .dl-dlnote { border-top-color: #56B4E9; background: var(--dl-sky-soft); }

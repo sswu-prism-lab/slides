@@ -1760,6 +1760,490 @@
     ]
   },
   {
+    "text": "8부 · 믿을 수 있는가",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "46장 · 귀속과 설명",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch46/"
+          },
+          {
+            "text": "46.1 기울기와 기울기×입력",
+            "link": "/dlbook/ch46/46-1"
+          },
+          {
+            "text": "46.2 통합 기울기와 그것이 만족하는 공리",
+            "link": "/dlbook/ch46/46-2"
+          },
+          {
+            "text": "46.3 기준점 선택이 결과를 바꾼다",
+            "link": "/dlbook/ch46/46-3"
+          },
+          {
+            "text": "46.4 SHAP 과 섀플리 값",
+            "link": "/dlbook/ch46/46-4"
+          },
+          {
+            "text": "46.5 LRP·Grad-CAM·어텐션 롤아웃",
+            "link": "/dlbook/ch46/46-5"
+          },
+          {
+            "text": "46.6 반사실 설명",
+            "link": "/dlbook/ch46/46-6"
+          },
+          {
+            "text": "46.7 충실성 검사: 삭제·삽입 곡선",
+            "link": "/dlbook/ch46/46-7"
+          },
+          {
+            "text": "46.8 위생 검사와 지어낸 설명 잡아내기",
+            "link": "/dlbook/ch46/46-8"
+          }
+        ]
+      },
+      {
+        "text": "47장 · 기계적 해석가능성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch47/"
+          },
+          {
+            "text": "47.1 회로 관점 — 가중치를 알고리즘으로 읽기",
+            "link": "/dlbook/ch47/47-1"
+          },
+          {
+            "text": "47.2 중첩과 다의 뉴런",
+            "link": "/dlbook/ch47/47-2"
+          },
+          {
+            "text": "47.3 희소 오토인코더와 특징 사전",
+            "link": "/dlbook/ch47/47-3"
+          },
+          {
+            "text": "47.4 인과 개입 — 활성 패치와 경로 절제",
+            "link": "/dlbook/ch47/47-4"
+          },
+          {
+            "text": "47.5 유도 헤드와 문맥 내 학습의 기제",
+            "link": "/dlbook/ch47/47-5"
+          },
+          {
+            "text": "47.6 해석 결과를 어떻게 반증 가능하게 만들 것인가",
+            "link": "/dlbook/ch47/47-6"
+          }
+        ]
+      },
+      {
+        "text": "48장 · 적대적 강건성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch48/"
+          },
+          {
+            "text": "48.1 적대적 예제의 존재",
+            "link": "/dlbook/ch48/48-1"
+          },
+          {
+            "text": "48.2 고차원 선형성 가설",
+            "link": "/dlbook/ch48/48-2"
+          },
+          {
+            "text": "48.3 FGSM·PGD와 위협 모델의 정의",
+            "link": "/dlbook/ch48/48-3"
+          },
+          {
+            "text": "48.4 적대적 학습과 강건성–정확도 트레이드오프",
+            "link": "/dlbook/ch48/48-4"
+          },
+          {
+            "text": "48.5 인증된 방어와 무작위 평활",
+            "link": "/dlbook/ch48/48-5"
+          },
+          {
+            "text": "48.6 기울기 가림이라는 착시 — 방어 평가의 함정",
+            "link": "/dlbook/ch48/48-6"
+          },
+          {
+            "text": "48.7 강건성의 표본 복잡도와 이론적 한계",
+            "link": "/dlbook/ch48/48-7"
+          },
+          {
+            "text": "48.8 자연 분포에서의 강건성",
+            "link": "/dlbook/ch48/48-8"
+          }
+        ]
+      },
+      {
+        "text": "49장 · 분포 변화와 일반화 실패",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch49/"
+          },
+          {
+            "text": "49.1 공변량·레이블·개념 변화의 구분",
+            "link": "/dlbook/ch49/49-1"
+          },
+          {
+            "text": "49.2 중요도 가중과 그 분산 폭발",
+            "link": "/dlbook/ch49/49-2"
+          },
+          {
+            "text": "49.3 지름길 학습과 가짜 상관",
+            "link": "/dlbook/ch49/49-3"
+          },
+          {
+            "text": "49.4 분포 밖 탐지의 방법과 평가",
+            "link": "/dlbook/ch49/49-4"
+          },
+          {
+            "text": "49.5 도메인 적응·도메인 일반화·불변 위험 최소화",
+            "link": "/dlbook/ch49/49-5"
+          },
+          {
+            "text": "49.6 레이블 없이 성능 저하를 탐지하기",
+            "link": "/dlbook/ch49/49-6"
+          }
+        ]
+      },
+      {
+        "text": "50장 · 불확실성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch50/"
+          },
+          {
+            "text": "50.1 인식적 불확실성과 우연적 불확실성",
+            "link": "/dlbook/ch50/50-1"
+          },
+          {
+            "text": "50.2 베이지안 신경망과 변분 근사",
+            "link": "/dlbook/ch50/50-2"
+          },
+          {
+            "text": "50.3 라플라스 근사와 SWAG",
+            "link": "/dlbook/ch50/50-3"
+          },
+          {
+            "text": "50.4 딥 앙상블이 강한 이유",
+            "link": "/dlbook/ch50/50-4"
+          },
+          {
+            "text": "50.5 MC 드롭아웃의 실체",
+            "link": "/dlbook/ch50/50-5"
+          },
+          {
+            "text": "50.6 보정과 온도 스케일링",
+            "link": "/dlbook/ch50/50-6"
+          },
+          {
+            "text": "50.7 적합성 예측",
+            "link": "/dlbook/ch50/50-7"
+          },
+          {
+            "text": "50.8 선택적 예측과 위험–포괄 곡선",
+            "link": "/dlbook/ch50/50-8"
+          },
+          {
+            "text": "50.9 불확실성을 의사결정에 연결하기",
+            "link": "/dlbook/ch50/50-9"
+          }
+        ]
+      },
+      {
+        "text": "51장 · 공정성과 편향",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch51/"
+          },
+          {
+            "text": "51.1 무엇을 공정이라 부를 것인가",
+            "link": "/dlbook/ch51/51-1"
+          },
+          {
+            "text": "51.2 상충 불가능성 정리",
+            "link": "/dlbook/ch51/51-2"
+          },
+          {
+            "text": "51.3 편향의 원천 추적",
+            "link": "/dlbook/ch51/51-3"
+          },
+          {
+            "text": "51.4 완화 기법의 세 단계",
+            "link": "/dlbook/ch51/51-4"
+          },
+          {
+            "text": "51.5 부분군 성능과 최악 집단 최적화",
+            "link": "/dlbook/ch51/51-5"
+          },
+          {
+            "text": "51.6 공정성과 다른 목표의 충돌",
+            "link": "/dlbook/ch51/51-6"
+          }
+        ]
+      },
+      {
+        "text": "52장 · 프라이버시와 기억",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch52/"
+          },
+          {
+            "text": "52.1 멤버십 추론 공격",
+            "link": "/dlbook/ch52/52-1"
+          },
+          {
+            "text": "52.2 학습 데이터 추출",
+            "link": "/dlbook/ch52/52-2"
+          },
+          {
+            "text": "52.3 차등 프라이버시의 정의와 해석",
+            "link": "/dlbook/ch52/52-3"
+          },
+          {
+            "text": "52.4 DP-SGD와 그 대가",
+            "link": "/dlbook/ch52/52-4"
+          },
+          {
+            "text": "52.5 프라이버시·효용·공정성의 실제 설계",
+            "link": "/dlbook/ch52/52-5"
+          }
+        ]
+      },
+      {
+        "text": "8부 마무리",
+        "link": "/dlbook/part8-closing/"
+      }
+    ]
+  },
+  {
+    "text": "9부 · 규모, 시스템, 정렬",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "53장 · 대규모 학습의 공학",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch53/"
+          },
+          {
+            "text": "53.1 부동소수점과 수치 안정성",
+            "link": "/dlbook/ch53/53-1"
+          },
+          {
+            "text": "53.2 혼합 정밀도·손실 스케일링·bf16",
+            "link": "/dlbook/ch53/53-2"
+          },
+          {
+            "text": "53.3 연산 강도와 루프라인 모델",
+            "link": "/dlbook/ch53/53-3"
+          },
+          {
+            "text": "53.4 데이터·텐서·파이프라인 병렬",
+            "link": "/dlbook/ch53/53-4"
+          },
+          {
+            "text": "53.5 ZeRO와 옵티마이저 상태 분할",
+            "link": "/dlbook/ch53/53-5"
+          },
+          {
+            "text": "53.6 통신과 계산 겹치기",
+            "link": "/dlbook/ch53/53-6"
+          },
+          {
+            "text": "53.7 활성 재계산과 메모리 예산 설계",
+            "link": "/dlbook/ch53/53-7"
+          },
+          {
+            "text": "53.8 재현성과 비결정적 커널",
+            "link": "/dlbook/ch53/53-8"
+          },
+          {
+            "text": "53.9 학습 실패와 복구",
+            "link": "/dlbook/ch53/53-9"
+          }
+        ]
+      },
+      {
+        "text": "54장 · 효율",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch54/"
+          },
+          {
+            "text": "54.1 양자화: 학습 후 양자화와 양자화 인식 학습",
+            "link": "/dlbook/ch54/54-1"
+          },
+          {
+            "text": "54.2 가지치기와 복권 가설",
+            "link": "/dlbook/ch54/54-2"
+          },
+          {
+            "text": "54.3 구조적 희소성과 하드웨어 지원",
+            "link": "/dlbook/ch54/54-3"
+          },
+          {
+            "text": "54.4 지식 증류 — 무엇이 전달되는가",
+            "link": "/dlbook/ch54/54-4"
+          },
+          {
+            "text": "54.5 저계수 적응과 PEFT 계열",
+            "link": "/dlbook/ch54/54-5"
+          },
+          {
+            "text": "54.6 KV 캐시와 추론 최적화",
+            "link": "/dlbook/ch54/54-6"
+          },
+          {
+            "text": "54.7 추측 디코딩과 서빙 시스템",
+            "link": "/dlbook/ch54/54-7"
+          },
+          {
+            "text": "54.8 배치·스루풋·지연의 균형",
+            "link": "/dlbook/ch54/54-8"
+          }
+        ]
+      },
+      {
+        "text": "55장 · 적응과 정렬",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch55/"
+          },
+          {
+            "text": "55.1 사전학습–미세조정 패러다임",
+            "link": "/dlbook/ch55/55-1"
+          },
+          {
+            "text": "55.2 지시 조정과 데이터 품질",
+            "link": "/dlbook/ch55/55-2"
+          },
+          {
+            "text": "55.3 선호 학습과 RLHF",
+            "link": "/dlbook/ch55/55-3"
+          },
+          {
+            "text": "55.4 브래들리–테리 모델과 보상 모델 학습",
+            "link": "/dlbook/ch55/55-4"
+          },
+          {
+            "text": "55.5 RLHF의 알고리즘: PPO와 그 변형",
+            "link": "/dlbook/ch55/55-5"
+          },
+          {
+            "text": "55.6 KL 제약이 실제로 하는 일",
+            "link": "/dlbook/ch55/55-6"
+          },
+          {
+            "text": "55.7 AI 피드백과 헌법적 방법",
+            "link": "/dlbook/ch55/55-7"
+          },
+          {
+            "text": "55.8 보상 모델의 굿하트 문제와 보상 해킹",
+            "link": "/dlbook/ch55/55-8"
+          },
+          {
+            "text": "55.9 DPO와 직접 선호 최적화",
+            "link": "/dlbook/ch55/55-9"
+          },
+          {
+            "text": "55.10 추론 시간 정렬 — best-of-n·재순위·검증자",
+            "link": "/dlbook/ch55/55-10"
+          },
+          {
+            "text": "55.11 정렬세와 능력 회귀",
+            "link": "/dlbook/ch55/55-11"
+          }
+        ]
+      },
+      {
+        "text": "56장 · 평가",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch56/"
+          },
+          {
+            "text": "56.1 벤치마크 오염과 과적합",
+            "link": "/dlbook/ch56/56-1"
+          },
+          {
+            "text": "56.2 사람 평가의 편향과 신뢰도",
+            "link": "/dlbook/ch56/56-2"
+          },
+          {
+            "text": "56.3 능력과 성향의 구분",
+            "link": "/dlbook/ch56/56-3"
+          },
+          {
+            "text": "56.4 LLM 심판의 편향과 검증",
+            "link": "/dlbook/ch56/56-4"
+          },
+          {
+            "text": "56.5 통계적으로 정직한 비교",
+            "link": "/dlbook/ch56/56-5"
+          },
+          {
+            "text": "56.6 항목반응이론으로 벤치마크 읽기",
+            "link": "/dlbook/ch56/56-6"
+          },
+          {
+            "text": "56.7 재현성 체크리스트",
+            "link": "/dlbook/ch56/56-7"
+          }
+        ]
+      },
+      {
+        "text": "57장 · 배포·위험·문서화",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch57/"
+          },
+          {
+            "text": "57.1 위험 평가와 레드팀 — 무엇을 측정할 수 있고 무엇을 못 하는가",
+            "link": "/dlbook/ch57/57-1"
+          },
+          {
+            "text": "57.2 문서화: 모델 카드·데이터 시트·시스템 카드",
+            "link": "/dlbook/ch57/57-2"
+          },
+          {
+            "text": "57.3 배포 후 감시와 사고 대응",
+            "link": "/dlbook/ch57/57-3"
+          }
+        ]
+      },
+      {
+        "text": "9부 마무리",
+        "link": "/dlbook/part9-closing/"
+      }
+    ]
+  },
+  {
     "text": "부록",
     "collapsed": false,
     "items": [

@@ -1,0 +1,90 @@
+{
+  "chapter": 56,
+  "kind": "ch",
+  "label": "56장",
+  "part": null,
+  "slug": "ch56",
+  "title": "평가",
+  "sections": [
+    {
+      "num": "56.1",
+      "title": "벤치마크 오염과 과적합",
+      "link": "/dlbook/ch56/56-1"
+    },
+    {
+      "num": "56.2",
+      "title": "사람 평가의 편향과 신뢰도",
+      "link": "/dlbook/ch56/56-2"
+    },
+    {
+      "num": "56.3",
+      "title": "능력과 성향의 구분",
+      "link": "/dlbook/ch56/56-3"
+    },
+    {
+      "num": "56.4",
+      "title": "LLM 심판의 편향과 검증",
+      "link": "/dlbook/ch56/56-4"
+    },
+    {
+      "num": "56.5",
+      "title": "통계적으로 정직한 비교",
+      "link": "/dlbook/ch56/56-5"
+    },
+    {
+      "num": "56.6",
+      "title": "항목반응이론으로 벤치마크 읽기",
+      "link": "/dlbook/ch56/56-6"
+    },
+    {
+      "num": "56.7",
+      "title": "재현성 체크리스트",
+      "link": "/dlbook/ch56/56-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 16,
+    "alg_line": 52,
+    "algorithm": 5,
+    "cite": 43,
+    "display_math_numbered": 11,
+    "env:algorithm": 5,
+    "env:definition": 4,
+    "env:enumerate": 12,
+    "env:equation": 11,
+    "env:exercise": 4,
+    "env:figure": 4,
+    "env:figure*": 7,
+    "env:itemize": 2,
+    "env:kaobox": 9,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 6,
+    "env:table": 21,
+    "env:tabular": 21,
+    "env:theorem": 2,
+    "figure": 12,
+    "footnote": 7,
+    "gloss": 13,
+    "graphic": 8,
+    "index": 15,
+    "inline_math": 888,
+    "section": 7,
+    "subsection": 55,
+    "table": 21,
+    "tikz": 4,
+    "url": 7,
+    "xref": 190,
+    "xref_in_math": 0,
+    "xref_other_chapter": 24
+  },
+  "dropped_layout_commands": {
+    "centering": 21,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 8,
+    "small": 21,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

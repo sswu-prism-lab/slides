@@ -1,0 +1,84 @@
+{
+  "chapter": 47,
+  "kind": "ch",
+  "label": "47장",
+  "part": null,
+  "slug": "ch47",
+  "title": "기계적 해석가능성",
+  "sections": [
+    {
+      "num": "47.1",
+      "title": "회로 관점 — 가중치를 알고리즘으로 읽기",
+      "link": "/dlbook/ch47/47-1"
+    },
+    {
+      "num": "47.2",
+      "title": "중첩과 다의 뉴런",
+      "link": "/dlbook/ch47/47-2"
+    },
+    {
+      "num": "47.3",
+      "title": "희소 오토인코더와 특징 사전",
+      "link": "/dlbook/ch47/47-3"
+    },
+    {
+      "num": "47.4",
+      "title": "인과 개입 — 활성 패치와 경로 절제",
+      "link": "/dlbook/ch47/47-4"
+    },
+    {
+      "num": "47.5",
+      "title": "유도 헤드와 문맥 내 학습의 기제",
+      "link": "/dlbook/ch47/47-5"
+    },
+    {
+      "num": "47.6",
+      "title": "해석 결과를 어떻게 반증 가능하게 만들 것인가",
+      "link": "/dlbook/ch47/47-6"
+    }
+  ],
+  "stats": {
+    "alg_line": 16,
+    "algorithm": 2,
+    "cite": 10,
+    "display_math_numbered": 6,
+    "env:algorithm": 2,
+    "env:definition": 6,
+    "env:enumerate": 14,
+    "env:equation": 6,
+    "env:exercise": 6,
+    "env:figure*": 10,
+    "env:itemize": 1,
+    "env:kaobox": 10,
+    "env:marginfigure": 4,
+    "env:proof": 1,
+    "env:proposition": 1,
+    "env:table": 8,
+    "env:tabular": 8,
+    "figure": 14,
+    "footnote": 6,
+    "gloss": 11,
+    "graphic": 7,
+    "index": 15,
+    "inline_math": 223,
+    "section": 6,
+    "subsection": 42,
+    "table": 8,
+    "tikz": 7,
+    "url": 6,
+    "xref": 62,
+    "xref_in_math": 0,
+    "xref_other_chapter": 10
+  },
+  "dropped_layout_commands": {
+    "centering": 8,
+    "clearpage": 5,
+    "footnotesize": 8,
+    "marginpar": 10,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 8,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

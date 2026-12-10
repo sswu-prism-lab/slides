@@ -98,6 +98,8 @@ while True:                                       # 그림 안의 \def\이름{�
         break
     _, e = T.read_group(src_txt, m.end())
     src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
+src_txt = re.sub(r'\\captionof\{table\}\[[^\]]*\]', r'\\caption', src_txt)   # 제자리 표의 짧은 캡션(목차용)
+src_txt = re.sub(r'\\cmidrule\s*\([^)]*\)', ' ', src_txt)                             # \cmidrule(lr) 의 다듬기 지정
 src_txt = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', src_txt)
 while True:                                       # \texorpdfstring{본문}{PDF 책갈피용}: 둘째 인자는 조판되지 않는다
     m = re.search(r'\\texorpdfstring\s*(?=\{)', src_txt)
@@ -150,7 +152,7 @@ checks = [
     ('그림 환경', n(r'\\begin\{(figure\*?|marginfigure)\}'), st.get('figure', 0)),
     ('TikZ 그림', n(r'\\begin\{tikzpicture\}'), st.get('tikz', 0)),
     ('외부 그림 파일', n(r'\\includegraphics'), st.get('graphic', 0)),
-    ('표', n(r'\\begin\{(table\*?|longtable)\}'), st.get('table', 0)),
+    ('표', n(r'\\begin\{(table\*?|longtable)\}') + n(r'\\captionof\{table\}'), st.get('table', 0) + st.get('table_nocaption', 0)),
     ('코드 리스팅', len(conv.listings), st.get('listing', 0)),
     ('알고리즘', n(r'\\begin\{algorithm\}'), st.get('algorithm', 0)),
     ('알고리즘 주석(\\tcp)', n(r'\\tcp\b'), st.get('alg_comment', 0)),

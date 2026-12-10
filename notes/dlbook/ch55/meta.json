@@ -1,0 +1,113 @@
+{
+  "chapter": 55,
+  "kind": "ch",
+  "label": "55장",
+  "part": null,
+  "slug": "ch55",
+  "title": "적응과 정렬",
+  "sections": [
+    {
+      "num": "55.1",
+      "title": "사전학습–미세조정 패러다임",
+      "link": "/dlbook/ch55/55-1"
+    },
+    {
+      "num": "55.2",
+      "title": "지시 조정과 데이터 품질",
+      "link": "/dlbook/ch55/55-2"
+    },
+    {
+      "num": "55.3",
+      "title": "선호 학습과 RLHF",
+      "link": "/dlbook/ch55/55-3"
+    },
+    {
+      "num": "55.4",
+      "title": "브래들리–테리 모델과 보상 모델 학습",
+      "link": "/dlbook/ch55/55-4"
+    },
+    {
+      "num": "55.5",
+      "title": "RLHF의 알고리즘: PPO와 그 변형",
+      "link": "/dlbook/ch55/55-5"
+    },
+    {
+      "num": "55.6",
+      "title": "KL 제약이 실제로 하는 일",
+      "link": "/dlbook/ch55/55-6"
+    },
+    {
+      "num": "55.7",
+      "title": "AI 피드백과 헌법적 방법",
+      "link": "/dlbook/ch55/55-7"
+    },
+    {
+      "num": "55.8",
+      "title": "보상 모델의 굿하트 문제와 보상 해킹",
+      "link": "/dlbook/ch55/55-8"
+    },
+    {
+      "num": "55.9",
+      "title": "DPO와 직접 선호 최적화",
+      "link": "/dlbook/ch55/55-9"
+    },
+    {
+      "num": "55.10",
+      "title": "추론 시간 정렬 — best-of-n·재순위·검증자",
+      "link": "/dlbook/ch55/55-10"
+    },
+    {
+      "num": "55.11",
+      "title": "정렬세와 능력 회귀",
+      "link": "/dlbook/ch55/55-11"
+    }
+  ],
+  "stats": {
+    "alg_comment": 12,
+    "alg_line": 34,
+    "algorithm": 4,
+    "cite": 45,
+    "display_math": 11,
+    "display_math_numbered": 23,
+    "env:algorithm": 4,
+    "env:definition": 3,
+    "env:enumerate": 15,
+    "env:equation": 23,
+    "env:equation*": 11,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 12,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 5,
+    "env:quote": 27,
+    "env:table": 42,
+    "env:tabular": 42,
+    "env:theorem": 3,
+    "figure": 16,
+    "footnote": 11,
+    "gloss": 4,
+    "graphic": 12,
+    "index": 15,
+    "inline_math": 1176,
+    "multicolumn": 4,
+    "section": 11,
+    "subsection": 82,
+    "table": 42,
+    "tikz": 4,
+    "url": 11,
+    "xref": 372,
+    "xref_in_math": 0,
+    "xref_other_chapter": 47
+  },
+  "dropped_layout_commands": {
+    "centering": 42,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 40,
+    "small": 42,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

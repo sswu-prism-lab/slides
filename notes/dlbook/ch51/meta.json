@@ -1,0 +1,93 @@
+{
+  "chapter": 51,
+  "kind": "ch",
+  "label": "51장",
+  "part": null,
+  "slug": "ch51",
+  "title": "공정성과 편향",
+  "sections": [
+    {
+      "num": "51.1",
+      "title": "무엇을 공정이라 부를 것인가",
+      "link": "/dlbook/ch51/51-1"
+    },
+    {
+      "num": "51.2",
+      "title": "상충 불가능성 정리",
+      "link": "/dlbook/ch51/51-2"
+    },
+    {
+      "num": "51.3",
+      "title": "편향의 원천 추적",
+      "link": "/dlbook/ch51/51-3"
+    },
+    {
+      "num": "51.4",
+      "title": "완화 기법의 세 단계",
+      "link": "/dlbook/ch51/51-4"
+    },
+    {
+      "num": "51.5",
+      "title": "부분군 성능과 최악 집단 최적화",
+      "link": "/dlbook/ch51/51-5"
+    },
+    {
+      "num": "51.6",
+      "title": "공정성과 다른 목표의 충돌",
+      "link": "/dlbook/ch51/51-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 7,
+    "alg_line": 26,
+    "algorithm": 4,
+    "cite": 23,
+    "display_math": 3,
+    "display_math_numbered": 8,
+    "env:algorithm": 4,
+    "env:align": 1,
+    "env:definition": 2,
+    "env:enumerate": 6,
+    "env:equation": 5,
+    "env:equation*": 3,
+    "env:exercise": 6,
+    "env:figure": 6,
+    "env:figure*": 8,
+    "env:kaobox": 15,
+    "env:lemma": 1,
+    "env:marginfigure": 1,
+    "env:proof": 3,
+    "env:proposition": 1,
+    "env:table": 22,
+    "env:tabular": 22,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 15,
+    "footnote": 6,
+    "gloss": 4,
+    "graphic": 7,
+    "index": 14,
+    "inline_math": 872,
+    "multicolumn": 5,
+    "section": 6,
+    "section*": 2,
+    "subsection": 42,
+    "table": 22,
+    "tikz": 8,
+    "xref": 69,
+    "xref_in_math": 0,
+    "xref_other_chapter": 1
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 2,
+    "centering": 22,
+    "clearpage": 6,
+    "marginpar": 20,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 21,
+    "small": 22,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

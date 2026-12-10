@@ -1,0 +1,100 @@
+{
+  "chapter": 48,
+  "kind": "ch",
+  "label": "48장",
+  "part": null,
+  "slug": "ch48",
+  "title": "적대적 강건성",
+  "sections": [
+    {
+      "num": "48.1",
+      "title": "적대적 예제의 존재",
+      "link": "/dlbook/ch48/48-1"
+    },
+    {
+      "num": "48.2",
+      "title": "고차원 선형성 가설",
+      "link": "/dlbook/ch48/48-2"
+    },
+    {
+      "num": "48.3",
+      "title": "FGSM·PGD와 위협 모델의 정의",
+      "link": "/dlbook/ch48/48-3"
+    },
+    {
+      "num": "48.4",
+      "title": "적대적 학습과 강건성–정확도 트레이드오프",
+      "link": "/dlbook/ch48/48-4"
+    },
+    {
+      "num": "48.5",
+      "title": "인증된 방어와 무작위 평활",
+      "link": "/dlbook/ch48/48-5"
+    },
+    {
+      "num": "48.6",
+      "title": "기울기 가림이라는 착시 — 방어 평가의 함정",
+      "link": "/dlbook/ch48/48-6"
+    },
+    {
+      "num": "48.7",
+      "title": "강건성의 표본 복잡도와 이론적 한계",
+      "link": "/dlbook/ch48/48-7"
+    },
+    {
+      "num": "48.8",
+      "title": "자연 분포에서의 강건성",
+      "link": "/dlbook/ch48/48-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 45,
+    "algorithm": 6,
+    "cite": 40,
+    "display_math_numbered": 9,
+    "env:algorithm": 6,
+    "env:align": 1,
+    "env:definition": 10,
+    "env:enumerate": 9,
+    "env:equation": 8,
+    "env:exercise": 8,
+    "env:figure": 8,
+    "env:figure*": 9,
+    "env:kaobox": 20,
+    "env:marginfigure": 1,
+    "env:proof": 5,
+    "env:proposition": 4,
+    "env:table": 14,
+    "env:tabular": 14,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 18,
+    "footnote": 8,
+    "gloss": 15,
+    "graphic": 9,
+    "index": 15,
+    "inline_math": 859,
+    "section": 8,
+    "section*": 1,
+    "subsection": 56,
+    "table": 14,
+    "tikz": 9,
+    "url": 8,
+    "xref": 90,
+    "xref_in_math": 0,
+    "xref_other_chapter": 6
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 1,
+    "centering": 14,
+    "clearpage": 8,
+    "marginpar": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
