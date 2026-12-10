@@ -10,6 +10,7 @@ audit.py — 변환 누락 검사. 원고(TeX)와 생성된 페이지(md)를 서
   3. 코드: 리스팅의 모든 줄이 그대로 있는가
   4. 개수: 환경·명령별 개수가 원고와 변환 결과에서 같은가
   5. 그림: 참조하는 그림 파일이 모두 존재하는가
+  6. 인용 번호: 원고에서 직접 센 첫 인용 순서와 main.bcf 의 순서가 같은가
 """
 import argparse, json, re, sys
 from collections import Counter
@@ -127,6 +128,13 @@ for name, s_, w_ in checks:
 for src_ in re.findall(r'<img src="\./img/([^"]+)"', md):
     if not (out / 'img' / src_).exists():
         fail.append('그림 파일 없음: ' + src_)
+
+# 6. 인용 번호
+direct = T.source_cite_order(a.src)
+bad = [k for k in set(direct) | set(conv.bibnum) if direct.get(k) != conv.bibnum.get(k)]
+print(f'\n인용 번호: 원고 직접 계수 {len(direct)}건, main.bcf {len(conv.bibnum)}건, 불일치 {len(bad)}건')
+if bad:
+    fail.append(f'인용 번호 불일치 {len(bad)}건: {bad[:5]}')
 
 print(f'\n낱말(종류/총수): 원고 {len(sw)}/{sum(sw.values())}, 웹 {len(mw)}/{sum(mw.values())}')
 print('조판 전용이라 버린 명령:', meta['dropped_layout_commands'])
