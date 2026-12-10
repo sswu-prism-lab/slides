@@ -81,6 +81,7 @@
 .dlbook .dl-proof { margin: 0.8rem 0 1.1rem; }
 .dlbook .dl-proof-head { font-weight: 700; margin-right: 0.3em; }
 .dlbook .dl-qed { float: right; }
+.dlbook .dl-qed-row { text-align: right; margin-top: -0.6rem; }
 
 /* 상자 (kaobox, dlcaution, dlconvention, dlnote) */
 .dlbook .dl-box {
