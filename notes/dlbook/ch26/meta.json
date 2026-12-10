@@ -1,0 +1,96 @@
+{
+  "chapter": 26,
+  "kind": "ch",
+  "label": "26장",
+  "part": null,
+  "slug": "ch26",
+  "title": "잠재변수와 변분 추론",
+  "sections": [
+    {
+      "num": "26.1",
+      "title": "오토인코더에서 VAE로",
+      "link": "/dlbook/ch26/26-1"
+    },
+    {
+      "num": "26.2",
+      "title": "ELBO 유도와 두 항의 다툼",
+      "link": "/dlbook/ch26/26-2"
+    },
+    {
+      "num": "26.3",
+      "title": "재매개변수화 기법과 저분산 기울기",
+      "link": "/dlbook/ch26/26-3"
+    },
+    {
+      "num": "26.4",
+      "title": "사후 붕괴와 KL 소멸",
+      "link": "/dlbook/ch26/26-4"
+    },
+    {
+      "num": "26.5",
+      "title": "-VAE와 풀림의 대가",
+      "link": "/dlbook/ch26/26-5"
+    },
+    {
+      "num": "26.6",
+      "title": "이산 잠재: VQ-VAE와 코드북 붕괴",
+      "link": "/dlbook/ch26/26-6"
+    },
+    {
+      "num": "26.7",
+      "title": "계층적 잠재와 심층 VAE",
+      "link": "/dlbook/ch26/26-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 14,
+    "alg_line": 57,
+    "algorithm": 4,
+    "cite": 23,
+    "display_math": 11,
+    "display_math_numbered": 14,
+    "env:algorithm": 4,
+    "env:align": 1,
+    "env:align*": 2,
+    "env:center": 1,
+    "env:definition": 5,
+    "env:enumerate": 7,
+    "env:equation": 13,
+    "env:equation*": 9,
+    "env:exercise": 7,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:table": 3,
+    "env:table*": 1,
+    "env:tabular": 4,
+    "env:theorem": 3,
+    "env_numbered_multiline": 1,
+    "figure": 11,
+    "footnote": 7,
+    "gloss": 2,
+    "graphic": 8,
+    "index": 11,
+    "inline_math": 707,
+    "listing": 3,
+    "marginnote": 1,
+    "section": 7,
+    "subsection": 49,
+    "table": 4,
+    "tikz": 3,
+    "url": 7,
+    "xref": 128,
+    "xref_other_chapter": 23
+  },
+  "dropped_layout_commands": {
+    "centering": 4,
+    "clearpage": 7,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

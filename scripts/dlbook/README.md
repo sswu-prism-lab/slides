@@ -69,6 +69,8 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 | 표의 `\multicolumn`·`\cmidrule` | `colspan` 과 부분 밑줄 |
 | 수식 안의 `\sidecite`·`\mycmt` | 번호 글자 `[n]` · 위첨자 글자 (인용은 쪽 끝 참고문헌에도 오른다) |
 | TikZ 안의 `\refsec` 등 | 조판 전에 번호 문구로 바꾼다 |
+| 알고리즘의 사용자 키워드 (`\SetKwBlock`, `\SetKwProg`, `\SetKwFunction`) | 정의한 이름의 블록·함수로 옮긴다 |
+| TikZ 안에서 반복 변수로 만든 참조 (`\refsubsec{\r}`) | 조판 서문에 조회 매크로를 정의해 푼다 |
 | `algorithm`(algorithm2e) | 글자로 옮긴 HTML (입력·출력, 줄 번호, 들여쓴 블록, `//` 주석). 줄 번호는 PDF 와 같다 |
 | 정리류·증명·`kaobox`·`dlcaution` 등 | 같은 이름·번호의 상자 (`notes/.vitepress/theme/dlbook.css`) |
 | `\clearpage` `\vfill` 등 조판 전용 명령 | 버린다. 개수는 `meta.json` 의 `dropped_layout_commands` 에 남는다 |
@@ -87,5 +89,5 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 
 ## 아직 지원하지 않는 것
 
-- 5–9부의 장(25–57장)과 부 마무리: 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
+- 6–9부의 장(33–57장)과 부 마무리: 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
 - `longtable` 의 머리·꼬리 반복 줄(`\endhead` 등)

@@ -1,0 +1,85 @@
+{
+  "chapter": 28,
+  "kind": "ch",
+  "label": "28장",
+  "part": null,
+  "slug": "ch28",
+  "title": "적대적 학습",
+  "sections": [
+    {
+      "num": "28.1",
+      "title": "최소최대 게임과 균형",
+      "link": "/dlbook/ch28/28-1"
+    },
+    {
+      "num": "28.2",
+      "title": "판별자가 추정하는 것은 무엇인가",
+      "link": "/dlbook/ch28/28-2"
+    },
+    {
+      "num": "28.3",
+      "title": "모드 붕괴의 진단과 완화",
+      "link": "/dlbook/ch28/28-3"
+    },
+    {
+      "num": "28.4",
+      "title": "Wasserstein GAN과 립시츠 제약",
+      "link": "/dlbook/ch28/28-4"
+    },
+    {
+      "num": "28.5",
+      "title": "최적 수송과 쌍대성",
+      "link": "/dlbook/ch28/28-5"
+    },
+    {
+      "num": "28.6",
+      "title": "스펙트럼 정규화·2-시간척도 갱신 등 안정화 기법",
+      "link": "/dlbook/ch28/28-6"
+    },
+    {
+      "num": "28.7",
+      "title": "GAN 평가는 왜 어려운가",
+      "link": "/dlbook/ch28/28-7"
+    }
+  ],
+  "stats": {
+    "cite": 16,
+    "display_math": 12,
+    "display_math_numbered": 14,
+    "env:align*": 1,
+    "env:definition": 4,
+    "env:enumerate": 7,
+    "env:equation": 14,
+    "env:equation*": 11,
+    "env:exercise": 7,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 5,
+    "env:proposition": 2,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "figure": 8,
+    "footnote": 7,
+    "gloss": 1,
+    "graphic": 8,
+    "index": 6,
+    "inline_math": 418,
+    "section": 7,
+    "subsection": 50,
+    "table": 2,
+    "url": 7,
+    "xref": 145,
+    "xref_external": 1,
+    "xref_other_chapter": 39
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 7,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -34,6 +34,10 @@ fail = []
 
 # TikZ 본문은 그림(SVG)이 되므로 낱말 대조에서 뺀다.
 notikz = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', ' ', tex, flags=re.S)
+# \caption[짧은 제목]{…} 의 짧은 제목은 목차용 중복이다 (그 안의 수식도 세지 않는다)
+notikz = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', notikz)
+# 알고리즘 사용자 키워드 정의의 매크로 이름(\SetKwBlock{Tr}{학습}{})은 낱말이 아니다
+notikz = re.sub(r'\\SetKw(?:Block|Prog|Function)\{[^}]*\}', r'\\SetKw', notikz)
 
 # 2. 수식
 def norm(m):

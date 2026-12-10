@@ -1,0 +1,88 @@
+{
+  "chapter": 31,
+  "kind": "ch",
+  "label": "31장",
+  "part": null,
+  "slug": "ch31",
+  "title": "흐름 정합과 정류 흐름",
+  "sections": [
+    {
+      "num": "31.1",
+      "title": "확률 경로와 벡터장",
+      "link": "/dlbook/ch31/31-1"
+    },
+    {
+      "num": "31.2",
+      "title": "조건부 흐름 정합",
+      "link": "/dlbook/ch31/31-2"
+    },
+    {
+      "num": "31.3",
+      "title": "정류 흐름과 궤적 직선화",
+      "link": "/dlbook/ch31/31-3"
+    },
+    {
+      "num": "31.4",
+      "title": "최적 수송과 미니배치 OT-CFM",
+      "link": "/dlbook/ch31/31-4"
+    },
+    {
+      "num": "31.5",
+      "title": "흐름 정합·확산·정규화 흐름의 통일 관점",
+      "link": "/dlbook/ch31/31-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 22,
+    "algorithm": 3,
+    "cite": 16,
+    "display_math": 2,
+    "display_math_numbered": 23,
+    "env:algorithm": 3,
+    "env:center": 2,
+    "env:definition": 1,
+    "env:dlcaution": 8,
+    "env:dlconvention": 1,
+    "env:enumerate": 10,
+    "env:equation": 23,
+    "env:equation*": 2,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:remark": 2,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "figure": 7,
+    "footnote": 4,
+    "gloss": 2,
+    "graphic": 5,
+    "index": 4,
+    "inline_math": 276,
+    "listing": 1,
+    "marginnote": 1,
+    "section": 5,
+    "subsection": 32,
+    "table": 2,
+    "tikz": 2,
+    "url": 4,
+    "xref": 106,
+    "xref_external": 2,
+    "xref_other_chapter": 26
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 3,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
