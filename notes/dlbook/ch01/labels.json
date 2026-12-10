@@ -1,0 +1,302 @@
+{
+"ch:CH01": [
+"index",
+"top"
+],
+"sec:1.1": [
+"1-1",
+"top"
+],
+"subsec:1.1.1": [
+"1-1",
+"subsec-1-1-1"
+],
+"eq:eq:1.1-prob-decomposition": [
+"1-1",
+"eq-eq-1-1-prob-decomposition"
+],
+"subsec:CH01-SEC1-SUBSEC2-erm": [
+"1-1",
+"subsec-CH01-SEC1-SUBSEC2-erm"
+],
+"thm:CH01-SEC1-unbias-estimator": [
+"1-1",
+"thm-CH01-SEC1-unbias-estimator"
+],
+"subsec:CH01-SEC1-SUBSEC3-finite-hypothesis-set": [
+"1-1",
+"subsec-CH01-SEC1-SUBSEC3-finite-hypothesis-set"
+],
+"subsec:1.1.4": [
+"1-1",
+"subsec-1-1-4"
+],
+"fig:CH01_SEC1-SUBSEC4": [
+"1-1",
+"fig-CH01-SEC1-SUBSEC4"
+],
+"subsec:CH01-SEC1-SUBSEC3-assumption-of-iid": [
+"1-1",
+"subsec-CH01-SEC1-SUBSEC3-assumption-of-iid"
+],
+"sec:1.2": [
+"1-2",
+"top"
+],
+"subsec:1.2.1": [
+"1-2",
+"subsec-1-2-1"
+],
+"eq:CH01-SEC1-conditional-risk": [
+"1-2",
+"eq-CH01-SEC1-conditional-risk"
+],
+"lemma:CH01-SEC1-Bayes-optimal-predictor": [
+"1-2",
+"lemma-CH01-SEC1-Bayes-optimal-predictor"
+],
+"eq:CH01-SEC1-SUBSEC2-decomposition-of-erm": [
+"1-2",
+"eq-CH01-SEC1-SUBSEC2-decomposition-of-erm"
+],
+"subsec:CH01-SEC2-SUBSEC2-closed-form-of-losses": [
+"1-2",
+"subsec-CH01-SEC2-SUBSEC2-closed-form-of-losses"
+],
+"subsec:1.2.3": [
+"1-2",
+"subsec-1-2-3"
+],
+"subsec:1.2.4": [
+"1-2",
+"subsec-1-2-4"
+],
+"fig:1.2.4-fig1": [
+"1-2",
+"fig-1-2-4-fig1"
+],
+"subsec:1.2.5": [
+"1-2",
+"subsec-1-2-5"
+],
+"subsec:CH01-SEC2-SUBSEC5-feature-dependency": [
+"1-2",
+"subsec-CH01-SEC2-SUBSEC5-feature-dependency"
+],
+"thm:1.2.5-thm": [
+"1-2",
+"thm-1-2-5-thm"
+],
+"sec:1.3": [
+"1-3",
+"top"
+],
+"subsec:1.3.1": [
+"1-3",
+"subsec-1-3-1"
+],
+"subsec:1.3.2": [
+"1-3",
+"subsec-1-3-2"
+],
+"subsec:1.3.4": [
+"1-3",
+"subsec-1-3-4"
+],
+"sec:CH01-SEC4-hypothesis-space-and-inductive-bias": [
+"1-4",
+"top"
+],
+"subsec:1.4.1": [
+"1-4",
+"subsec-1-4-1"
+],
+"prop:1.4.1-prop1": [
+"1-4",
+"prop-1-4-1-prop1"
+],
+"prop:1.4.1-l2": [
+"1-4",
+"prop-1-4-1-l2"
+],
+"eq:1.4.1-decomposition": [
+"1-4",
+"eq-1-4-1-decomposition"
+],
+"subsec:1.4.2": [
+"1-4",
+"subsec-1-4-2"
+],
+"def:1.4.2-inductive-bias": [
+"1-4",
+"def-1-4-2-inductive-bias"
+],
+"subsec:1.4.3": [
+"1-4",
+"subsec-1-4-3"
+],
+"eq:1.4.3-normal-basis": [
+"1-4",
+"eq-1-4-3-normal-basis"
+],
+"subsec:1.4.4": [
+"1-4",
+"subsec-1-4-4"
+],
+"fig:1.4.4-fig1": [
+"1-4",
+"fig-1-4-4-fig1"
+],
+"subsec:1.4.5": [
+"1-4",
+"subsec-1-4-5"
+],
+"sec:1.5": [
+"1-5",
+"top"
+],
+"subsec:1.5.1": [
+"1-5",
+"subsec-1-5-1"
+],
+"thm:1.5.1-nfl": [
+"1-5",
+"thm-1-5-1-nfl"
+],
+"subsec:1.5.2": [
+"1-5",
+"subsec-1-5-2"
+],
+"subsec:1.5.3": [
+"1-5",
+"subsec-1-5-3"
+],
+"subsec:1.5.4": [
+"1-5",
+"subsec-1-5-4"
+],
+"sec:1.6": [
+"1-6",
+"top"
+],
+"subsec:1.6.1": [
+"1-6",
+"subsec-1-6-1"
+],
+"fig:1.6.1-fig1": [
+"1-6",
+"fig-1-6-1-fig1"
+],
+"subsec:1.6.2": [
+"1-6",
+"subsec-1-6-2"
+],
+"tab:1.6.2-error": [
+"1-6",
+"tab-1-6-2-error"
+],
+"sec:1.7": [
+"1-7",
+"top"
+],
+"subsec:1.7.1": [
+"1-7",
+"subsec-1-7-1"
+],
+"thm:1.7.1-ua": [
+"1-7",
+"thm-1-7-1-ua"
+],
+"subsec:1.7.2": [
+"1-7",
+"subsec-1-7-2"
+],
+"lemma:1.7.2-lem1": [
+"1-7",
+"lemma-1-7-2-lem1"
+],
+"subsec:1.7.3": [
+"1-7",
+"subsec-1-7-3"
+],
+"subsec:1.7.4": [
+"1-7",
+"subsec-1-7-4"
+],
+"eq:1.7.4-eq": [
+"1-7",
+"eq-1-7-4-eq"
+],
+"subsec:1.7.5": [
+"1-7",
+"subsec-1-7-5"
+],
+"tab:1.7.5-1": [
+"1-7",
+"tab-1-7-5-1"
+],
+"subsec:1.7.6": [
+"1-7",
+"subsec-1-7-6"
+],
+"sec:1.8": [
+"1-8",
+"top"
+],
+"subsec:1.8.1": [
+"1-8",
+"subsec-1-8-1"
+],
+"subsec:1.8.2": [
+"1-8",
+"subsec-1-8-2"
+],
+"thm:1.8.2-thm1": [
+"1-8",
+"thm-1-8-2-thm1"
+],
+"subsec:1.8.3": [
+"1-8",
+"subsec-1-8-3"
+],
+"fig:1.8.3-fig1": [
+"1-8",
+"fig-1-8-3-fig1"
+],
+"subsec:1.8.4": [
+"1-8",
+"subsec-1-8-4"
+],
+"eq:1.8.3-eq1": [
+"1-8",
+"eq-1-8-3-eq1"
+],
+"subsec:1.8.5": [
+"1-8",
+"subsec-1-8-5"
+],
+"sec:1.9": [
+"1-9",
+"top"
+],
+"subsec:1.9.1": [
+"1-9",
+"subsec-1-9-1"
+],
+"subsec:1.9.2": [
+"1-9",
+"subsec-1-9-2"
+],
+"subsec:1.9.3": [
+"1-9",
+"subsec-1-9-3"
+],
+"fig:1.9.3-fig1": [
+"1-9",
+"fig-1-9-3-fig1"
+],
+"subsec:1.9.4": [
+"1-9",
+"subsec-1-9-4"
+]
+}

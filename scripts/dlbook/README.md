@@ -66,7 +66,7 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 모르는 명령이나 환경을 만나면 변환기는 **건너뛰지 않고 실패한다**. 새 장을 돌리다 멈추면
 `tex2vitepress.py` 의 `cmd()` / `env()` 에 처리를 추가한다.
 
-## 아직 지원하지 않는 것 (5–9장에 없어서 만들지 않았다)
+## 아직 지원하지 않는 것 (1–9장에 없어서 만들지 않았다)
 
 - `\multicolumn`·`\cmidrule` 이 있는 표, `longtable`
 - 부록(APX_*)과 부 마무리(P*_closing)

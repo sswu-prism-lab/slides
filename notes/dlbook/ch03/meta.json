@@ -1,0 +1,94 @@
+{
+  "chapter": 3,
+  "slug": "ch03",
+  "title": "경사 기반 최적화",
+  "sections": [
+    {
+      "num": "3.1",
+      "title": "경사하강과 확률적 근사",
+      "link": "/dlbook/ch03/3-1"
+    },
+    {
+      "num": "3.2",
+      "title": "수렴 보장의 기초",
+      "link": "/dlbook/ch03/3-2"
+    },
+    {
+      "num": "3.3",
+      "title": "모멘텀과 네스테로프",
+      "link": "/dlbook/ch03/3-3"
+    },
+    {
+      "num": "3.4",
+      "title": "적응적 방법",
+      "link": "/dlbook/ch03/3-4"
+    },
+    {
+      "num": "3.5",
+      "title": "학습률 스케줄",
+      "link": "/dlbook/ch03/3-5"
+    },
+    {
+      "num": "3.6",
+      "title": "초기 곡률과 Adam의 분산 추정",
+      "link": "/dlbook/ch03/3-6"
+    },
+    {
+      "num": "3.7",
+      "title": "배치 크기와 학습률의 선형 규칙",
+      "link": "/dlbook/ch03/3-7"
+    },
+    {
+      "num": "3.8",
+      "title": "기울기 잡음 스케일과 임계 배치 크기",
+      "link": "/dlbook/ch03/3-8"
+    }
+  ],
+  "stats": {
+    "cite": 38,
+    "display_math": 19,
+    "display_math_numbered": 23,
+    "env:align*": 2,
+    "env:center": 3,
+    "env:definition": 3,
+    "env:enumerate": 13,
+    "env:equation": 22,
+    "env:equation*": 16,
+    "env:exercise": 4,
+    "env:figure*": 7,
+    "env:gather": 1,
+    "env:gather*": 1,
+    "env:itemize": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 11,
+    "env:proposition": 7,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 5,
+    "env_numbered_multiline": 1,
+    "figure": 8,
+    "footnote": 8,
+    "gloss": 22,
+    "graphic": 8,
+    "index": 14,
+    "inline_math": 623,
+    "listing": 5,
+    "marginnote": 22,
+    "section": 8,
+    "subsection": 50,
+    "table": 1,
+    "url": 7,
+    "xref": 183,
+    "xref_external": 16,
+    "xref_other_chapter": 22
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 5,
+    "medskip": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

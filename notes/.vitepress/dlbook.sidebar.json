@@ -4,6 +4,182 @@
     "link": "/dlbook/"
   },
   {
+    "text": "1장 · 학습의 정식화와 함수 근사",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch01/"
+      },
+      {
+        "text": "1.1 데이터 생성 분포와 위험",
+        "link": "/dlbook/ch01/1-1"
+      },
+      {
+        "text": "1.2 베이즈 최적 예측기와 도달 불가능한 하한",
+        "link": "/dlbook/ch01/1-2"
+      },
+      {
+        "text": "1.3 지도·비지도·자기지도의 경계가 흐려지는 시점",
+        "link": "/dlbook/ch01/1-3"
+      },
+      {
+        "text": "1.4 가설 공간과 귀납 편향",
+        "link": "/dlbook/ch01/1-4"
+      },
+      {
+        "text": "1.5 `공짜 점심은 없다' 정리",
+        "link": "/dlbook/ch01/1-5"
+      },
+      {
+        "text": "1.6 근사 오차·추정 오차·최적화 오차의 삼분할",
+        "link": "/dlbook/ch01/1-6"
+      },
+      {
+        "text": "1.7 보편 근사 정리",
+        "link": "/dlbook/ch01/1-7"
+      },
+      {
+        "text": "1.8 깊이가 주는 표현 효율",
+        "link": "/dlbook/ch01/1-8"
+      },
+      {
+        "text": "1.9 딥러닝이 잘 실패하는 문제들",
+        "link": "/dlbook/ch01/1-9"
+      }
+    ]
+  },
+  {
+    "text": "2장 · 손실 함수는 어디서 오는가",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch02/"
+      },
+      {
+        "text": "2.1 최대우도 추정과 음의 로그우도",
+        "link": "/dlbook/ch02/2-1"
+      },
+      {
+        "text": "2.2 제곱오차",
+        "link": "/dlbook/ch02/2-2"
+      },
+      {
+        "text": "2.3 교차엔트로피",
+        "link": "/dlbook/ch02/2-3"
+      },
+      {
+        "text": "2.4 소프트맥스와 온도",
+        "link": "/dlbook/ch02/2-4"
+      },
+      {
+        "text": "2.5 KL발산·교차엔트로피·엔트로피의 삼각관계",
+        "link": "/dlbook/ch02/2-5"
+      },
+      {
+        "text": "2.6 지수족과 정준 연결 함수",
+        "link": "/dlbook/ch02/2-6"
+      },
+      {
+        "text": "2.7 적정 채점 규칙",
+        "link": "/dlbook/ch02/2-7"
+      },
+      {
+        "text": "2.8 레이블 평활, 포컬 손실, 클래스 불균형",
+        "link": "/dlbook/ch02/2-8"
+      },
+      {
+        "text": "2.9 강건 손실과 잡음 레이블",
+        "link": "/dlbook/ch02/2-9"
+      },
+      {
+        "text": "2.10 순위·대조·거리 기반 손실",
+        "link": "/dlbook/ch02/2-10"
+      },
+      {
+        "text": "2.11 MAP 추정과 정칙화 항의 대응",
+        "link": "/dlbook/ch02/2-11"
+      },
+      {
+        "text": "2.12 손실 선택의 지도",
+        "link": "/dlbook/ch02/2-12"
+      }
+    ]
+  },
+  {
+    "text": "3장 · 경사 기반 최적화",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch03/"
+      },
+      {
+        "text": "3.1 경사하강과 확률적 근사",
+        "link": "/dlbook/ch03/3-1"
+      },
+      {
+        "text": "3.2 수렴 보장의 기초",
+        "link": "/dlbook/ch03/3-2"
+      },
+      {
+        "text": "3.3 모멘텀과 네스테로프",
+        "link": "/dlbook/ch03/3-3"
+      },
+      {
+        "text": "3.4 적응적 방법",
+        "link": "/dlbook/ch03/3-4"
+      },
+      {
+        "text": "3.5 학습률 스케줄",
+        "link": "/dlbook/ch03/3-5"
+      },
+      {
+        "text": "3.6 초기 곡률과 Adam의 분산 추정",
+        "link": "/dlbook/ch03/3-6"
+      },
+      {
+        "text": "3.7 배치 크기와 학습률의 선형 규칙",
+        "link": "/dlbook/ch03/3-7"
+      },
+      {
+        "text": "3.8 기울기 잡음 스케일과 임계 배치 크기",
+        "link": "/dlbook/ch03/3-8"
+      }
+    ]
+  },
+  {
+    "text": "4장 · 최적화의 지형과 진단",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch04/"
+      },
+      {
+        "text": "4.1 곡률을 쓰는 방법",
+        "link": "/dlbook/ch04/4-1"
+      },
+      {
+        "text": "4.2 근접 경사법과 제약이 있는 최적화",
+        "link": "/dlbook/ch04/4-2"
+      },
+      {
+        "text": "4.3 볼록성이 사라진 자리에 무엇이 남는가",
+        "link": "/dlbook/ch04/4-3"
+      },
+      {
+        "text": "4.4 안장점·평탄 영역·좁은 골짜기의 실제 빈도",
+        "link": "/dlbook/ch04/4-4"
+      },
+      {
+        "text": "4.5 하이퍼파라미터 탐색과 학습 실패의 진단",
+        "link": "/dlbook/ch04/4-5"
+      }
+    ]
+  },
+  {
     "text": "5장 · 순전파와 역전파",
     "collapsed": false,
     "items": [

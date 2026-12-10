@@ -1,0 +1,104 @@
+{
+  "chapter": 1,
+  "slug": "ch01",
+  "title": "학습의 정식화와 함수 근사",
+  "sections": [
+    {
+      "num": "1.1",
+      "title": "데이터 생성 분포와 위험",
+      "link": "/dlbook/ch01/1-1"
+    },
+    {
+      "num": "1.2",
+      "title": "베이즈 최적 예측기와 도달 불가능한 하한",
+      "link": "/dlbook/ch01/1-2"
+    },
+    {
+      "num": "1.3",
+      "title": "지도·비지도·자기지도의 경계가 흐려지는 시점",
+      "link": "/dlbook/ch01/1-3"
+    },
+    {
+      "num": "1.4",
+      "title": "가설 공간과 귀납 편향",
+      "link": "/dlbook/ch01/1-4"
+    },
+    {
+      "num": "1.5",
+      "title": "`공짜 점심은 없다' 정리",
+      "link": "/dlbook/ch01/1-5"
+    },
+    {
+      "num": "1.6",
+      "title": "근사 오차·추정 오차·최적화 오차의 삼분할",
+      "link": "/dlbook/ch01/1-6"
+    },
+    {
+      "num": "1.7",
+      "title": "보편 근사 정리",
+      "link": "/dlbook/ch01/1-7"
+    },
+    {
+      "num": "1.8",
+      "title": "깊이가 주는 표현 효율",
+      "link": "/dlbook/ch01/1-8"
+    },
+    {
+      "num": "1.9",
+      "title": "딥러닝이 잘 실패하는 문제들",
+      "link": "/dlbook/ch01/1-9"
+    }
+  ],
+  "stats": {
+    "cite": 6,
+    "display_math": 126,
+    "display_math_numbered": 7,
+    "env:align": 1,
+    "env:align*": 6,
+    "env:assumption": 1,
+    "env:center": 9,
+    "env:definition": 13,
+    "env:enumerate": 9,
+    "env:equation": 6,
+    "env:equation*": 117,
+    "env:example": 3,
+    "env:exercise": 22,
+    "env:figure": 2,
+    "env:figure*": 11,
+    "env:gather*": 3,
+    "env:itemize": 5,
+    "env:kaobox": 1,
+    "env:lemma": 3,
+    "env:marginfigure": 3,
+    "env:proof": 17,
+    "env:proposition": 5,
+    "env:quote": 4,
+    "env:table": 9,
+    "env:table*": 3,
+    "env:tabular": 20,
+    "env:theorem": 15,
+    "env_numbered_multiline": 1,
+    "figure": 16,
+    "footnote": 31,
+    "gloss": 122,
+    "graphic": 7,
+    "index": 27,
+    "inline_math": 1248,
+    "marginnote": 82,
+    "section": 9,
+    "subsection": 44,
+    "table": 12,
+    "tikz": 10,
+    "url": 6,
+    "xref": 101,
+    "xref_external": 3,
+    "xref_other_chapter": 1
+  },
+  "dropped_layout_commands": {
+    "clearpage": 8,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setcounter": 1,
+    "vfill": 1
+  }
+}

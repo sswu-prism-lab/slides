@@ -26,6 +26,7 @@ a = ap.parse_args()
 conv = T.Converter(a.src, a.chapter)
 raw = (a.src / 'chapters' / f'{a.chapter}.tex').read_text(encoding='utf-8')
 tex = conv.preprocess(raw)                       # 주석 제거, 리스팅 분리
+tex = T.unnest_text_math(tex)                    # \text{$L$번} 의 겹친 $ 는 변환기와 같은 꼴로 풀어 놓고 센다
 out = T.OUT_ROOT / conv.slug
 md = '\n'.join(p.read_text(encoding='utf-8') for p in sorted(out.glob('*.md')))
 meta = json.loads((out / 'meta.json').read_text(encoding='utf-8'))
@@ -44,17 +45,18 @@ miss_math = {k: v - md_inline[k] for k, v in need.items() if md_inline[k] < v}
 if miss_math:
     fail.append(f'인라인 수식 누락 {sum(miss_math.values())}건: {list(miss_math)[:5]}')
 disp = re.findall(r'\\begin\{(equation\*?|align\*?|gather\*?)\}(.*?)\\end\{\1\}', notikz, re.S)
-md_flat = re.sub(r'\s+', '', md)
+md_flat = re.sub(r'\s+', '', md).replace('\\tag*{$\\square$}', '')
 miss_disp, numbered_rows = [], 0
 for env, body in disp:
     body = re.sub(r'\\labeq\{[^}]*\}', '', body)
+    qed_rows = body.count('\\qedhere')
     if env in ('align', 'gather'):               # 번호 있는 여러 줄 식: 줄마다 번호, 줄 단위로 대조
         rows = [r for r in T.split_rows(body) if r.strip()]
-        numbered_rows += sum(1 for r in rows if not re.search(r'\\(nonumber|notag)\b', r))
-        parts = rows
+        numbered_rows += sum(1 for r in rows if not re.search(r'\\(nonumber|notag|qedhere)\b', r))
+        parts = [r.replace('\\qedhere', '') for r in rows]
     else:
         numbered_rows += env == 'equation'
-        parts = [body]
+        parts = [body.replace('\\qedhere', '')]
     for part in parts:
         if re.sub(r'\s+', '', conv.mathfix(part)) not in md_flat:
             miss_disp.append(part.strip()[:60])
@@ -75,6 +77,8 @@ while True:
 src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
 # 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
 src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
+src_txt = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', src_txt)
+src_txt = re.sub(r'\\setcounter\{[^}]*\}\{[^}]*\}|\\\\\[[^\]]*\]', ' ', src_txt)
 src_txt = re.sub(r'\\setchapterpreamble\[[^\]]*\]\{[^}]*\}|\\lettrine\[[^\]]*\]|\[-?[\d.]+cm\]|\[[!htbp]+\]|\{l+\}', ' ', src_txt)
 src_txt = re.sub(r'\\[a-zA-Z]+\*?', ' ', src_txt)
 for opt, code in conv.listings:                  # 리스팅 캡션은 본문 낱말이다
@@ -83,7 +87,7 @@ for opt, code in conv.listings:                  # 리스팅 캡션은 본문 �
         cap = T.read_group(opt, m.end() - 1)[0]
         cap = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', cap)
         src_txt += ' ' + re.sub(r'\\ref\*?\{[^}]*\}|\\[a-zA-Z]+', ' ', cap)
-md_txt = re.sub(r'\$\$.*?\$\$', ' ', md, flags=re.S)
+md_txt = re.sub(r'(?ms)^\$\$\n.*?\n\$\$$', ' ', md)          # 별행 수식은 줄 머리의 $$ 로만 열린다
 md_txt = re.sub(r'(?<![$\\])\$(?:\\.|[^$\\\n])+\$', ' ', md_txt)
 md_txt = re.sub(r'&#(\d+);', lambda m: chr(int(m.group(1))), md_txt)
 sw, mw = words(src_txt), words(md_txt)
@@ -118,7 +122,7 @@ checks = [
     ('상자(kaobox 등)', n(r'\\begin\{(kaobox|dlcaution|dlconvention|dlnote)\}'), sum(st.get('env:' + e, 0) for e in ('kaobox', 'dlcaution', 'dlconvention', 'dlnote'))),
     ('각주', n(r'\\footnote\{'), st.get('footnote', 0)),
     ('여백 주석', n(r'\\marginnote'), st.get('marginnote', 0)),
-    ('인용(키 단위)', sum(len(k.split(',')) for k in re.findall(r'\\(?:sidecite|cite)\{([^}]*)\}', tex)), st.get('cite', 0)),
+    ('인용(키 단위)', sum(len(k.split(',')) for k in re.findall(r'\\(?:sidecite|cite|footcite|parencite|textcite)\{([^}]*)\}', tex)), st.get('cite', 0)),
     ('색인어', n(r'\\index\{'), st.get('index', 0)),
     ('영문 병기(\\mycmt)', n(r'\\mycmt\{'), st.get('gloss', 0)),
     ('URL', n(r'\\url\{'), st.get('url', 0)),
