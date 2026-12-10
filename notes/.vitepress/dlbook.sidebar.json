@@ -1302,6 +1302,262 @@
     ]
   },
   {
+    "text": "6부 · 일반화와 학습 동역학",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "33장 · 고전 이론이 설명하지 못하는 것",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch33/"
+          },
+          {
+            "text": "33.1 편향–분산 분해와 그 전제",
+            "link": "/dlbook/ch33/33-1"
+          },
+          {
+            "text": "33.2 VC 차원·라데마허 복잡도의 공허한 한계",
+            "link": "/dlbook/ch33/33-2"
+          },
+          {
+            "text": "33.3 무작위 레이블 암기 실험이 무너뜨린 것",
+            "link": "/dlbook/ch33/33-3"
+          },
+          {
+            "text": "33.4 이중 하강 — 모델 크기·에폭·데이터양 세 축",
+            "link": "/dlbook/ch33/33-4"
+          },
+          {
+            "text": "33.5 보간 영역에서도 일반화가 되는 이유",
+            "link": "/dlbook/ch33/33-5"
+          },
+          {
+            "text": "33.6 PAC-Bayes 경계와 비공허 경계",
+            "link": "/dlbook/ch33/33-6"
+          },
+          {
+            "text": "33.7 알고리즘 안정성 기반 경계",
+            "link": "/dlbook/ch33/33-7"
+          },
+          {
+            "text": "33.8 일반화 경계를 실측과 비교하는 법",
+            "link": "/dlbook/ch33/33-8"
+          }
+        ]
+      },
+      {
+        "text": "34장 · 암묵적 정칙화",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch34/"
+          },
+          {
+            "text": "34.1 SGD는 여러 해 중 무엇을 고르는가",
+            "link": "/dlbook/ch34/34-1"
+          },
+          {
+            "text": "34.2 SGD의 연속 극한과 암묵적 기울기 정칙화",
+            "link": "/dlbook/ch34/34-2"
+          },
+          {
+            "text": "34.3 평평한 최솟값과 자유 에너지",
+            "link": "/dlbook/ch34/34-3"
+          },
+          {
+            "text": "34.4 평평함 측정의 재매개변수화 문제",
+            "link": "/dlbook/ch34/34-4"
+          },
+          {
+            "text": "34.5 첨예도 인식 최소화",
+            "link": "/dlbook/ch34/34-5"
+          },
+          {
+            "text": "34.6 최소 노름 편향과 마진 최대화",
+            "link": "/dlbook/ch34/34-6"
+          },
+          {
+            "text": "34.7 해의 공간은 어떻게 생겼는가 — 모드 연결성과 순열 대칭",
+            "link": "/dlbook/ch34/34-7"
+          },
+          {
+            "text": "34.8 학습률과 배치 크기의 온도 해석",
+            "link": "/dlbook/ch34/34-8"
+          }
+        ]
+      },
+      {
+        "text": "35장 · 게으른 학습과 특징 학습",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch35/"
+          },
+          {
+            "text": "35.1 신경 접선 커널의 정의",
+            "link": "/dlbook/ch35/35-1"
+          },
+          {
+            "text": "35.2 무한 폭 극한에서의 선형화",
+            "link": "/dlbook/ch35/35-2"
+          },
+          {
+            "text": "35.3 NTK 스펙트럼이 정하는 학습 순서",
+            "link": "/dlbook/ch35/35-3"
+          },
+          {
+            "text": "35.4 게으른 영역의 판별 기준 — 파라미터 이동량",
+            "link": "/dlbook/ch35/35-4"
+          },
+          {
+            "text": "35.5 P와 폭에 걸친 하이퍼파라미터 이전",
+            "link": "/dlbook/ch35/35-5"
+          },
+          {
+            "text": "35.6 특징 학습 영역으로 넘어가는 조건",
+            "link": "/dlbook/ch35/35-6"
+          }
+        ]
+      },
+      {
+        "text": "36장 · 학습의 상전이",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch36/"
+          },
+          {
+            "text": "36.1 그로킹 — 암기 뒤에 오는 일반화",
+            "link": "/dlbook/ch36/36-1"
+          },
+          {
+            "text": "36.2 그로킹의 기제: 가중치 감쇠·표현 정리·회로 형성",
+            "link": "/dlbook/ch36/36-2"
+          },
+          {
+            "text": "36.3 창발 능력은 실재하는가 — 지표가 만드는 착시",
+            "link": "/dlbook/ch36/36-3"
+          },
+          {
+            "text": "36.4 학습 곡선의 단계 구조와 그 예측 가능성",
+            "link": "/dlbook/ch36/36-4"
+          },
+          {
+            "text": "36.5 상전이를 물리의 임계 현상과 나란히 놓기",
+            "link": "/dlbook/ch36/36-5"
+          }
+        ]
+      },
+      {
+        "text": "37장 · 정보 관점",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch37/"
+          },
+          {
+            "text": "37.1 결정론적 망에서 상호정보가 무한대인 문제",
+            "link": "/dlbook/ch37/37-1"
+          },
+          {
+            "text": "37.2 상호정보 추정의 근본적 어려움",
+            "link": "/dlbook/ch37/37-2"
+          },
+          {
+            "text": "37.3 정보 병목 목적함수",
+            "link": "/dlbook/ch37/37-3"
+          },
+          {
+            "text": "37.4 압축 단계 논쟁 — 재현되는가",
+            "link": "/dlbook/ch37/37-4"
+          },
+          {
+            "text": "37.5 최소 기술 길이와 일반화",
+            "link": "/dlbook/ch37/37-5"
+          }
+        ]
+      },
+      {
+        "text": "38장 · 스케일링",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch38/"
+          },
+          {
+            "text": "38.1 스케일링 법칙의 함수 형태와 적합",
+            "link": "/dlbook/ch38/38-1"
+          },
+          {
+            "text": "38.2 Chinchilla와 최적 계산 배분",
+            "link": "/dlbook/ch38/38-2"
+          },
+          {
+            "text": "38.3 데이터 제약 영역과 반복 학습",
+            "link": "/dlbook/ch38/38-3"
+          },
+          {
+            "text": "38.4 데이터 품질과 중복 제거의 스케일링 효과",
+            "link": "/dlbook/ch38/38-4"
+          },
+          {
+            "text": "38.5 스케일링 법칙이 깨지는 곳",
+            "link": "/dlbook/ch38/38-5"
+          },
+          {
+            "text": "38.6 추론 시간 계산의 스케일링",
+            "link": "/dlbook/ch38/38-6"
+          },
+          {
+            "text": "38.7 예측 가능성이 주는 것과 주지 않는 것",
+            "link": "/dlbook/ch38/38-7"
+          }
+        ]
+      },
+      {
+        "text": "39장 · 기억과 데이터 기여도",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch39/"
+          },
+          {
+            "text": "39.1 암기의 정량화",
+            "link": "/dlbook/ch39/39-1"
+          },
+          {
+            "text": "39.2 영향 함수와 그 근사 오차",
+            "link": "/dlbook/ch39/39-2"
+          },
+          {
+            "text": "39.3 데이터 기여도 평가: TracIn·datamodels·Shapley",
+            "link": "/dlbook/ch39/39-3"
+          },
+          {
+            "text": "39.4 데이터 삭제와 기계 망각",
+            "link": "/dlbook/ch39/39-4"
+          },
+          {
+            "text": "39.5 기억·일반화·프라이버시의 삼각 긴장",
+            "link": "/dlbook/ch39/39-5"
+          }
+        ]
+      },
+      {
+        "text": "6부 마무리",
+        "link": "/dlbook/part6-closing/"
+      }
+    ]
+  },
+  {
     "text": "부록",
     "collapsed": false,
     "items": [

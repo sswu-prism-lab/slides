@@ -1,0 +1,102 @@
+{
+  "chapter": 33,
+  "kind": "ch",
+  "label": "33장",
+  "part": null,
+  "slug": "ch33",
+  "title": "고전 이론이 설명하지 못하는 것",
+  "sections": [
+    {
+      "num": "33.1",
+      "title": "편향–분산 분해와 그 전제",
+      "link": "/dlbook/ch33/33-1"
+    },
+    {
+      "num": "33.2",
+      "title": "VC 차원·라데마허 복잡도의 공허한 한계",
+      "link": "/dlbook/ch33/33-2"
+    },
+    {
+      "num": "33.3",
+      "title": "무작위 레이블 암기 실험이 무너뜨린 것",
+      "link": "/dlbook/ch33/33-3"
+    },
+    {
+      "num": "33.4",
+      "title": "이중 하강 — 모델 크기·에폭·데이터양 세 축",
+      "link": "/dlbook/ch33/33-4"
+    },
+    {
+      "num": "33.5",
+      "title": "보간 영역에서도 일반화가 되는 이유",
+      "link": "/dlbook/ch33/33-5"
+    },
+    {
+      "num": "33.6",
+      "title": "PAC-Bayes 경계와 비공허 경계",
+      "link": "/dlbook/ch33/33-6"
+    },
+    {
+      "num": "33.7",
+      "title": "알고리즘 안정성 기반 경계",
+      "link": "/dlbook/ch33/33-7"
+    },
+    {
+      "num": "33.8",
+      "title": "일반화 경계를 실측과 비교하는 법",
+      "link": "/dlbook/ch33/33-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 2,
+    "alg_line": 13,
+    "algorithm": 2,
+    "cite": 17,
+    "display_math": 3,
+    "display_math_numbered": 23,
+    "env:algorithm": 2,
+    "env:center": 3,
+    "env:definition": 5,
+    "env:dlcaution": 15,
+    "env:dlconvention": 1,
+    "env:dlnote": 1,
+    "env:enumerate": 16,
+    "env:equation": 23,
+    "env:equation*": 3,
+    "env:exercise": 8,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:itemize": 1,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:remark": 2,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 7,
+    "figure": 8,
+    "footnote": 7,
+    "gloss": 2,
+    "graphic": 7,
+    "index": 9,
+    "inline_math": 420,
+    "listing": 1,
+    "marginnote": 9,
+    "section": 8,
+    "subsection": 55,
+    "table": 2,
+    "tikz": 1,
+    "url": 7,
+    "xref": 99,
+    "xref_external": 2,
+    "xref_other_chapter": 11
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

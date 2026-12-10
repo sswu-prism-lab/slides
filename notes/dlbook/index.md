@@ -12,7 +12,7 @@ pdf: false
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ::: info 순차 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **32개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
+이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **39개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
 :::
 
 ## 목차
@@ -72,14 +72,14 @@ pdf: false
 
 ### 6부 · 일반화와 학습 동역학 <span class="dl-vol">4권</span>
 
-- <span class="dl-todo">33장 · 고전 이론이 설명하지 못하는 것</span>
-- <span class="dl-todo">34장 · 암묵적 정칙화</span>
-- <span class="dl-todo">35장 · 게으른 학습과 특징 학습</span>
-- <span class="dl-todo">36장 · 학습의 상전이</span>
-- <span class="dl-todo">37장 · 정보 관점</span>
-- <span class="dl-todo">38장 · 스케일링</span>
-- <span class="dl-todo">39장 · 기억과 데이터 기여도</span>
-- <span class="dl-todo">6부 마무리</span>
+- **[33장 · 고전 이론이 설명하지 못하는 것](./ch33/index.md)**
+- **[34장 · 암묵적 정칙화](./ch34/index.md)**
+- **[35장 · 게으른 학습과 특징 학습](./ch35/index.md)**
+- **[36장 · 학습의 상전이](./ch36/index.md)**
+- **[37장 · 정보 관점](./ch37/index.md)**
+- **[38장 · 스케일링](./ch38/index.md)**
+- **[39장 · 기억과 데이터 기여도](./ch39/index.md)**
+- **[6부 마무리](./part6-closing/index.md)**
 
 ### 7부 · 통계물리의 렌즈 <span class="dl-vol">4권</span>
 

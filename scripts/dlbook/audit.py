@@ -36,6 +36,7 @@ fail = []
 notikz = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', ' ', tex, flags=re.S)
 # \caption[짧은 제목]{…} 의 짧은 제목은 목차용 중복이다 (그 안의 수식도 세지 않는다)
 notikz = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', notikz)
+notikz = re.sub(r'\\((?:sub)?section)\[[^\]]*\]', r'\\\1', notikz)
 # 알고리즘 사용자 키워드 정의의 매크로 이름(\SetKwBlock{Tr}{학습}{})은 낱말이 아니다
 notikz = re.sub(r'\\SetKw(?:Block|Prog|Function)\{[^}]*\}', r'\\SetKw', notikz)
 
@@ -90,6 +91,8 @@ while True:                                       # 그림 안의 \def\이름{�
     _, e = T.read_group(src_txt, m.end())
     src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
 src_txt = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', src_txt)
+# 장 첫 글자 장식 \lettrine{학}{습}을 → 학습을 (웹에서도 한 낱말로 이어진다)
+src_txt = re.sub(r'\\lettrine(?:\[[^\]]*\])?\{(?:\\color\{[^}]*\})?([^{}]*)\}\{([^{}]*)\}', r'\1\2', src_txt)
 # 낱말이 아닌 것: 목차·쪽머리용 중복 제목, 자리 채움, 쪽 배치 인자
 src_txt = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}|\\markboth\{[^}]*\}\{[^}]*\}|\\phantom\{[^}]*\}|\\pagelayout\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}', ' ', src_txt)
 # 악센트 글자(Fr\'echet → Fréchet)는 변환기와 같은 꼴로 맞춘다
@@ -107,6 +110,7 @@ for opt, code in conv.listings:                  # 리스팅 캡션은 본문 �
 md_txt = re.sub(r'(?ms)^\$\$\n.*?\n\$\$$', ' ', md)          # 별행 수식은 줄 머리의 $$ 로만 열린다
 md_txt = re.sub(r'(?<![$\\])\$(?:\\.|[^$\\\n])+\$', ' ', md_txt)
 md_txt = re.sub(r'&#(\d+);', lambda m: chr(int(m.group(1))), md_txt)
+md_txt = re.sub(r'<span class="dl-lettrine">([^<]*)</span>', r'\1', md_txt)
 sw, mw = words(src_txt), words(md_txt)
 miss_w = {k: v - mw[k] for k, v in sw.items() if mw[k] < v}
 if miss_w:
@@ -122,8 +126,8 @@ st = meta['stats']
 def n(pat, text=tex):
     return len(re.findall(pat, text))
 checks = [
-    ('절(section)', n(r'\\section\{'), st.get('section', 0)),
-    ('항(subsection)', n(r'\\subsection\{'), st.get('subsection', 0)),
+    ('절(section)', n(r'\\section\s*(\[[^\]]*\])?\{'), st.get('section', 0)),
+    ('항(subsection)', n(r'\\subsection\s*(\[[^\]]*\])?\{'), st.get('subsection', 0)),
     ('번호 있는 식 (줄 단위)', numbered_rows, st.get('display_math_numbered', 0)),
     ('번호 없는 별행 식', n(r'\\begin\{(equation\*|align\*|gather\*)\}'), st.get('display_math', 0)),
     ('인라인 수식 (TikZ 밖)', len(inline), sum(md_inline.values())),

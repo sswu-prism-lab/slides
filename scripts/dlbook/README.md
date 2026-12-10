@@ -89,5 +89,5 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 
 ## 아직 지원하지 않는 것
 
-- 6–9부의 장(33–57장)과 부 마무리: 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
+- 7–9부의 장(40–57장)과 부 마무리: 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
 - `longtable` 의 머리·꼬리 반복 줄(`\endhead` 등)

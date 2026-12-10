@@ -1,0 +1,93 @@
+{
+  "chapter": 35,
+  "kind": "ch",
+  "label": "35장",
+  "part": null,
+  "slug": "ch35",
+  "title": "게으른 학습과 특징 학습",
+  "sections": [
+    {
+      "num": "35.1",
+      "title": "신경 접선 커널의 정의",
+      "link": "/dlbook/ch35/35-1"
+    },
+    {
+      "num": "35.2",
+      "title": "무한 폭 극한에서의 선형화",
+      "link": "/dlbook/ch35/35-2"
+    },
+    {
+      "num": "35.3",
+      "title": "NTK 스펙트럼이 정하는 학습 순서",
+      "link": "/dlbook/ch35/35-3"
+    },
+    {
+      "num": "35.4",
+      "title": "게으른 영역의 판별 기준 — 파라미터 이동량",
+      "link": "/dlbook/ch35/35-4"
+    },
+    {
+      "num": "35.5",
+      "title": "P와 폭에 걸친 하이퍼파라미터 이전",
+      "link": "/dlbook/ch35/35-5"
+    },
+    {
+      "num": "35.6",
+      "title": "특징 학습 영역으로 넘어가는 조건",
+      "link": "/dlbook/ch35/35-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 14,
+    "algorithm": 2,
+    "cite": 21,
+    "display_math_numbered": 12,
+    "env:algorithm": 2,
+    "env:align": 1,
+    "env:center": 2,
+    "env:definition": 5,
+    "env:dlcaution": 13,
+    "env:dlconvention": 4,
+    "env:enumerate": 14,
+    "env:equation": 10,
+    "env:exercise": 6,
+    "env:figure*": 6,
+    "env:gather": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 2,
+    "env:proposition": 4,
+    "env:remark": 2,
+    "env:table*": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 2,
+    "figure": 8,
+    "footnote": 6,
+    "gloss": 4,
+    "graphic": 7,
+    "index": 16,
+    "inline_math": 483,
+    "listing": 1,
+    "marginnote": 4,
+    "multicolumn": 2,
+    "section": 6,
+    "subsection": 41,
+    "table": 2,
+    "tikz": 1,
+    "url": 6,
+    "xref": 93,
+    "xref_other_chapter": 1
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 2,
+    "footnotesize": 1,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

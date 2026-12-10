@@ -1,0 +1,90 @@
+{
+  "chapter": 38,
+  "kind": "ch",
+  "label": "38장",
+  "part": null,
+  "slug": "ch38",
+  "title": "스케일링",
+  "sections": [
+    {
+      "num": "38.1",
+      "title": "스케일링 법칙의 함수 형태와 적합",
+      "link": "/dlbook/ch38/38-1"
+    },
+    {
+      "num": "38.2",
+      "title": "Chinchilla와 최적 계산 배분",
+      "link": "/dlbook/ch38/38-2"
+    },
+    {
+      "num": "38.3",
+      "title": "데이터 제약 영역과 반복 학습",
+      "link": "/dlbook/ch38/38-3"
+    },
+    {
+      "num": "38.4",
+      "title": "데이터 품질과 중복 제거의 스케일링 효과",
+      "link": "/dlbook/ch38/38-4"
+    },
+    {
+      "num": "38.5",
+      "title": "스케일링 법칙이 깨지는 곳",
+      "link": "/dlbook/ch38/38-5"
+    },
+    {
+      "num": "38.6",
+      "title": "추론 시간 계산의 스케일링",
+      "link": "/dlbook/ch38/38-6"
+    },
+    {
+      "num": "38.7",
+      "title": "예측 가능성이 주는 것과 주지 않는 것",
+      "link": "/dlbook/ch38/38-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 25,
+    "algorithm": 2,
+    "cite": 21,
+    "display_math_numbered": 11,
+    "env:algorithm": 2,
+    "env:definition": 2,
+    "env:dlcaution": 15,
+    "env:dlconvention": 5,
+    "env:enumerate": 14,
+    "env:equation": 11,
+    "env:exercise": 7,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 2,
+    "env:table": 1,
+    "env:table*": 2,
+    "env:tabular": 3,
+    "env:theorem": 2,
+    "figure": 9,
+    "footnote": 6,
+    "gloss": 4,
+    "graphic": 7,
+    "index": 11,
+    "inline_math": 521,
+    "listing": 1,
+    "section": 7,
+    "subsection": 48,
+    "table": 3,
+    "tikz": 2,
+    "url": 6,
+    "xref": 106,
+    "xref_external": 2,
+    "xref_other_chapter": 11
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 3,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,84 @@
+{
+  "chapter": 37,
+  "kind": "ch",
+  "label": "37장",
+  "part": null,
+  "slug": "ch37",
+  "title": "정보 관점",
+  "sections": [
+    {
+      "num": "37.1",
+      "title": "결정론적 망에서 상호정보가 무한대인 문제",
+      "link": "/dlbook/ch37/37-1"
+    },
+    {
+      "num": "37.2",
+      "title": "상호정보 추정의 근본적 어려움",
+      "link": "/dlbook/ch37/37-2"
+    },
+    {
+      "num": "37.3",
+      "title": "정보 병목 목적함수",
+      "link": "/dlbook/ch37/37-3"
+    },
+    {
+      "num": "37.4",
+      "title": "압축 단계 논쟁 — 재현되는가",
+      "link": "/dlbook/ch37/37-4"
+    },
+    {
+      "num": "37.5",
+      "title": "최소 기술 길이와 일반화",
+      "link": "/dlbook/ch37/37-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 24,
+    "algorithm": 2,
+    "cite": 22,
+    "display_math_numbered": 22,
+    "env:algorithm": 2,
+    "env:align": 2,
+    "env:center": 1,
+    "env:definition": 4,
+    "env:dlcaution": 10,
+    "env:dlconvention": 2,
+    "env:enumerate": 10,
+    "env:equation": 20,
+    "env:exercise": 5,
+    "env:figure*": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 2,
+    "env:remark": 1,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 3,
+    "env_numbered_multiline": 2,
+    "figure": 6,
+    "footnote": 4,
+    "gloss": 8,
+    "graphic": 5,
+    "index": 11,
+    "inline_math": 486,
+    "listing": 1,
+    "marginnote": 1,
+    "section": 5,
+    "subsection": 34,
+    "table": 2,
+    "tikz": 1,
+    "url": 4,
+    "xref": 95,
+    "xref_other_chapter": 11
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 2,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

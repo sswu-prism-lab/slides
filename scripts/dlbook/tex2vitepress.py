@@ -758,6 +758,9 @@ class Converter:
             return '<span class="dl-qed">□</span>', i
         if name == 'decorule':
             return '\n\n<hr class="dl-decorule">\n\n', i
+        if name in self.alg_funcs:                   # 알고리즘의 사용자 함수 \FDel{인자} → 삭제(인자)
+            a, i = read_arg(s, i)
+            return f'<code v-pre>{self.conv(self.alg_funcs[name])}</code>({self.conv(a)})', i
         if name in ('quad', 'qquad', 'enspace'):
             return '\u2003' if name != 'enspace' else '\u2002', i
         if name == 'KwTo':
@@ -820,6 +823,7 @@ class Converter:
             aid = self.register(key)
             return f'<span id="{aid}"></span>', i
         if name == 'subsection':
+            _, i = read_opt(s, i)                    # \subsection[짧은 제목]{제목}
             t, i = read_arg(s, i)
             num = self.subq.pop(0)                       # 번호는 .aux 목차의 출현 순서 (라벨이 없는 항도 있다)
             m = re.compile(r'\s*\\labsubsec\{([^}]*)\}').match(s, i)
@@ -1487,7 +1491,7 @@ class Converter:
             chkey = 'ch:' + lm.group(1)
             rest = rest[lm.end():]
         pre = tex[:cm.start()]
-        secs = list(re.finditer(r'\\section\{', rest))
+        secs = list(re.finditer(r'\\section\s*(?:\[[^\]]*\])?\s*\{', rest))
         intro = rest[:secs[0].start()] if secs else rest
         self.reconcile_theorems(rest, secs)
         self.toc = []
