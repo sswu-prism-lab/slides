@@ -31,9 +31,24 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       # ⚠️ 저장소 이름이 "slides"가 아니라면, 아래 REPO_NAME 값을 저장소 이름으로 바꿔주세요.
+      # ---- 덱 빌드 캐시 ----
+      # 덱 162개를 매번 다시 빌드하면 22–25분이 걸립니다. 덱마다 "폴더 내용 + 빌드 도구 버전"의 해시를 내어,
+      # 해시가 지난번과 같으면 .deck-cache/ 에 보관해 둔 빌드 결과를 그대로 씁니다 (아래 build_deck).
+      # 캐시는 가장 최근 것을 불러오고, 이번에 새로 빌드한 덱이 있을 때만 새 이름으로 저장합니다.
+      # 전부 다시 빌드하고 싶으면 아래 DECK_CACHE_VERSION 숫자를 올리세요.
+      - name: Restore deck build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .deck-cache
+          key: decks-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            decks-v1-
+
       - name: Build every course under courses/ and generate landing pages
+        id: decks
         env:
           REPO_NAME: slides
+          DECK_CACHE_VERSION: "1"
         run: |
           set -e
           ROOT="$(pwd)"
@@ -121,6 +136,43 @@ jobs:
             python3 "${ROOT}/scripts/inject_restore_script.py" "$1"
           }
 
+          # ---- 덱 하나를 빌드하거나, 바뀐 것이 없으면 캐시에서 꺼냅니다 ----
+          # 사용법: build_deck <덱 폴더(끝에 / 포함)> <dist 아래 상대 경로>
+          # 해시에 들어가는 것: 덱 폴더의 모든 파일, 빌드 도구 버전(Slidev·테마·Vue 등),
+          # 빌드 뒤처리 스크립트, 이 워크플로 파일, 저장소 이름, DECK_CACHE_VERSION.
+          CACHE_DIR="${ROOT}/.deck-cache"
+          mkdir -p "$CACHE_DIR"
+          : > "${CACHE_DIR}/.used"
+          CACHE_SALT=$({
+            echo "${REPO_NAME} v${DECK_CACHE_VERSION}"
+            node -e 'for (const p of ["@slidev/cli","@slidev/client","@slidev/theme-seriph","@slidev/theme-default","vue","vite","katex","shiki","playwright-chromium"]) { let v = "-"; try { v = require("./node_modules/" + p + "/package.json").version } catch {} console.log(p, v) }'
+            sha256sum scripts/inject_restore_script.py scripts/prune_deck_fonts.py .github/workflows/deploy.yml
+          } | sha256sum | cut -d' ' -f1)
+          DECKS_BUILT=0
+          DECKS_CACHED=0
+          build_deck() {
+            local src="$1" rel="$2"
+            local hash
+            hash=$({ echo "$CACHE_SALT"; (cd "$src" && find . -type f -not -path './node_modules/*' -not -path './dist/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum); } | sha256sum | cut -d' ' -f1)
+            local slot="${CACHE_DIR}/${rel}"
+            echo "$rel" >> "${CACHE_DIR}/.used"
+            if [ -f "${slot}/hash" ] && [ "$(cat "${slot}/hash")" = "$hash" ] && [ -f "${slot}/out/index.html" ]; then
+              echo "  cached (unchanged): $rel"
+              mkdir -p "dist/${rel}"
+              cp -a "${slot}/out/." "dist/${rel}/"
+              DECKS_CACHED=$((DECKS_CACHED + 1))
+            else
+              (cd "$src" && npx slidev build --out "${ROOT}/dist/${rel}" --base "/${REPO_NAME}/${rel}/")
+              inject_restore_script "dist/${rel}/index.html"
+              python3 "${ROOT}/scripts/prune_deck_fonts.py" "dist/${rel}"
+              rm -rf "$slot"
+              mkdir -p "${slot}/out"
+              cp -a "dist/${rel}/." "${slot}/out/"
+              echo "$hash" > "${slot}/hash"
+              DECKS_BUILT=$((DECKS_BUILT + 1))
+            fi
+          }
+
           # ---- 과목별 빌드 ----
           # ⚠️ Slidev/Vite에는 "slides.md를 하위 경로로 지정해서 실행하면 public/ 자산 해석이
           #    깨지는" 알려진 버그가 있어서, 항상 해당 폴더 "안으로 들어가서"(cd) 경로 인자
@@ -132,8 +184,7 @@ jobs:
             if [ -f "${dir}slides.md" ]; then
               # 강의를 안 나눈 단일 슬라이드 과목
               echo "::group::Building single-deck course: $course"
-              (cd "$dir" && npx slidev build --out "${ROOT}/dist/${course}" --base "/${REPO_NAME}/${course}/")
-              inject_restore_script "dist/${course}/index.html"
+              build_deck "$dir" "${course}"
               echo "::endgroup::"
             else
               # lecture-1/, lecture-2/ 처럼 하위 폴더로 나뉜 과목
@@ -156,12 +207,35 @@ jobs:
                 [ -f "${lec}slides.md" ] || continue
                 lname=$(basename "$lec")
                 echo "  Building lecture: $lname"
-                (cd "$lec" && npx slidev build --out "${ROOT}/dist/${course}/${lname}" --base "/${REPO_NAME}/${course}/${lname}/")
-                inject_restore_script "dist/${course}/${lname}/index.html"
+                build_deck "$lec" "${course}/${lname}"
               done
               echo "::endgroup::"
             fi
           done
+
+          # 없어진 덱의 캐시를 지우고, 캐시를 새로 저장할지 알립니다.
+          DECKS_PRUNED=0
+          while IFS= read -r hashfile; do
+            rel="${hashfile#"${CACHE_DIR}/"}"
+            rel="${rel%/hash}"
+            if ! grep -qxF "$rel" "${CACHE_DIR}/.used"; then
+              echo "  cache entry removed (deck no longer exists): $rel"
+              rm -rf "${CACHE_DIR:?}/${rel}"
+              DECKS_PRUNED=$((DECKS_PRUNED + 1))
+            fi
+          done < <(find "$CACHE_DIR" -name hash -type f -not -path '*/out/*')
+          rm -f "${CACHE_DIR}/.used"
+          echo "Decks: ${DECKS_BUILT} built, ${DECKS_CACHED} from cache, ${DECKS_PRUNED} cache entries removed"
+          if [ "$DECKS_BUILT" -gt 0 ] || [ "$DECKS_PRUNED" -gt 0 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save deck build cache
+        if: steps.decks.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .deck-cache
+          key: decks-v1-${{ github.run_id }}-${{ github.run_attempt }}
 
       # ---- 노트 사이트 빌드 (VitePress, note-style 주차: W07 등) ----
       # Slidev 덱과 별개로 notes/ 아래 VitePress 사이트를 빌드하여 dist/notes/ 로 복사합니다.
