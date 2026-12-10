@@ -1,0 +1,44 @@
+[
+  {
+    "text": "책 소개",
+    "link": "/dlbook/"
+  },
+  {
+    "text": "6장 · 활성 함수와 비선형성",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch06/"
+      },
+      {
+        "text": "6.1 왜 비선형이 필요한가",
+        "link": "/dlbook/ch06/6-1"
+      },
+      {
+        "text": "6.2 포화형 활성: 시그모이드와 tanh",
+        "link": "/dlbook/ch06/6-2"
+      },
+      {
+        "text": "6.3 ReLU와 그 계열 — 죽은 뉴런 문제",
+        "link": "/dlbook/ch06/6-3"
+      },
+      {
+        "text": "6.4 매끄러운 게이팅형 활성: GELU·SiLU·Swish",
+        "link": "/dlbook/ch06/6-4"
+      },
+      {
+        "text": "6.5 게이팅 단위: GLU·SwiGLU·GeGLU",
+        "link": "/dlbook/ch06/6-5"
+      },
+      {
+        "text": "6.6 활성 함수와 초기화·정규화의 결합",
+        "link": "/dlbook/ch06/6-6"
+      },
+      {
+        "text": "6.7 출력층 활성과 손실의 짝짓기",
+        "link": "/dlbook/ch06/6-7"
+      }
+    ]
+  }
+]

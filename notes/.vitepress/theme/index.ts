@@ -5,6 +5,8 @@ import PyRunner from './PyRunner.vue'
 import CppRunner from './CppRunner.vue'
 import PdfButton from './PdfButton.vue'
 import './custom.css'
+// 『딥러닝의 이론적 배경』 웹판 (notes/dlbook/) 전용 스타일.
+import './dlbook.css'
 // W13 interactive notes: playground components (animations with adjustable settings).
 import './playground/playground.css'
 import MlpFlow from './playground/MlpFlow.vue'

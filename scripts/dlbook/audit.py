@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""
+audit.py — 변환 누락 검사. 원고(TeX)와 생성된 페이지(md)를 서로 독립적으로 읽어 대조한다.
+
+    python3 scripts/dlbook/audit.py --src /path/to/Neumann --chapter CH06
+
+검사 항목 (하나라도 어긋나면 종료 코드 1)
+  1. 한글·영문·숫자 낱말: 원고의 모든 낱말이 웹 페이지에 같은 횟수 이상 있는가
+  2. 수식: 원고의 모든 $...$ 와 별행 수식이 웹 페이지에 있는가
+  3. 코드: 리스팅의 모든 줄이 그대로 있는가
+  4. 개수: 환경·명령별 개수가 원고와 변환 결과에서 같은가
+  5. 그림: 참조하는 그림 파일이 모두 존재하는가
+"""
+import argparse, json, re, sys
+from collections import Counter
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import tex2vitepress as T
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--src', required=True, type=Path)
+ap.add_argument('--chapter', required=True)
+a = ap.parse_args()
+
+conv = T.Converter(a.src, a.chapter)
+raw = (a.src / 'chapters' / f'{a.chapter}.tex').read_text(encoding='utf-8')
+tex = conv.preprocess(raw)                       # 주석 제거, 리스팅 분리
+out = T.OUT_ROOT / conv.slug
+md = '\n'.join(p.read_text(encoding='utf-8') for p in sorted(out.glob('*.md')))
+meta = json.loads((out / 'meta.json').read_text(encoding='utf-8'))
+fail = []
+
+# TikZ 본문은 그림(SVG)이 되므로 낱말 대조에서 뺀다.
+notikz = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', ' ', tex, flags=re.S)
+
+# 2. 수식
+def norm(m):
+    return re.sub(r'\s+', ' ', conv.mathfix(m)).strip()
+inline = [norm(m) for m in re.findall(r'(?<!\\)\$((?:\\.|[^$\\])+)\$', notikz)]
+md_inline = Counter(re.findall(r'(?<![$\\])\$((?:\\.|[^$\\\n])+)\$(?!\$)', md))
+need = Counter(inline)
+miss_math = {k: v - md_inline[k] for k, v in need.items() if md_inline[k] < v}
+if miss_math:
+    fail.append(f'인라인 수식 누락 {sum(miss_math.values())}건: {list(miss_math)[:5]}')
+disp = re.findall(r'\\begin\{(equation\*?|align\*?|gather\*?)\}(.*?)\\end\{\1\}', notikz, re.S)
+md_flat = re.sub(r'\s+', '', md)
+miss_disp = []
+for env, body in disp:
+    body = re.sub(r'\\labeq\{[^}]*\}', '', body)
+    if re.sub(r'\s+', '', conv.mathfix(body)) not in md_flat:
+        miss_disp.append(body.strip()[:60])
+if miss_disp:
+    fail.append(f'별행 수식 누락 {len(miss_disp)}건: {miss_disp[:3]}')
+
+# 1. 낱말 (수식을 걷어 낸 본문)
+def words(t):
+    return Counter(re.findall(r'[가-힣]+|[A-Za-z]{2,}|\d+', t))
+src_txt = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', notikz)
+src_txt = re.sub(r'\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}', ' ', src_txt, flags=re.S)
+src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
+# 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
+src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
+src_txt = re.sub(r'\\setchapterpreamble\[[^\]]*\]\{[^}]*\}|\\lettrine\[[^\]]*\]|\[-?[\d.]+cm\]|\[[!htbp]+\]|\{l+\}', ' ', src_txt)
+src_txt = re.sub(r'\\[a-zA-Z]+\*?', ' ', src_txt)
+for opt, code in conv.listings:                  # 리스팅 캡션은 본문 낱말이다
+    m = re.search(r'caption\s*=\s*\{', opt or '')
+    if m:
+        cap = T.read_group(opt, m.end() - 1)[0]
+        cap = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', cap)
+        src_txt += ' ' + re.sub(r'\\ref\*?\{[^}]*\}|\\[a-zA-Z]+', ' ', cap)
+md_txt = re.sub(r'\$\$.*?\$\$', ' ', md, flags=re.S)
+md_txt = re.sub(r'(?<![$\\])\$(?:\\.|[^$\\\n])+\$', ' ', md_txt)
+md_txt = re.sub(r'&#(\d+);', lambda m: chr(int(m.group(1))), md_txt)
+sw, mw = words(src_txt), words(md_txt)
+miss_w = {k: v - mw[k] for k, v in sw.items() if mw[k] < v}
+if miss_w:
+    fail.append(f'낱말 누락 {sum(miss_w.values())}개: {dict(list(miss_w.items())[:15])}')
+
+# 3. 코드
+miss_code = [ln for _, code in conv.listings for ln in code.splitlines() if ln.strip() and ln.rstrip() not in md]
+if miss_code:
+    fail.append(f'코드 줄 누락 {len(miss_code)}: {miss_code[:3]}')
+
+# 4. 개수
+st = meta['stats']
+def n(pat, text=tex):
+    return len(re.findall(pat, text))
+checks = [
+    ('절(section)', n(r'\\section\{'), st.get('section', 0)),
+    ('항(subsection)', n(r'\\subsection\{'), st.get('subsection', 0)),
+    ('번호 있는 식', n(r'\\begin\{equation\}'), st.get('display_math_numbered', 0)),
+    ('번호 없는 별행 식', n(r'\\begin\{(equation\*|align\*|gather\*)\}'), st.get('display_math', 0)),
+    ('인라인 수식 (TikZ 밖)', len(inline), sum(md_inline.values())),
+    ('그림 환경', n(r'\\begin\{(figure\*?|marginfigure)\}'), st.get('figure', 0)),
+    ('TikZ 그림', n(r'\\begin\{tikzpicture\}'), st.get('tikz', 0)),
+    ('외부 그림 파일', n(r'\\includegraphics'), st.get('graphic', 0)),
+    ('표', n(r'\\begin\{table\*?\}'), st.get('table', 0)),
+    ('코드 리스팅', len(conv.listings), st.get('listing', 0)),
+    ('목록(enumerate/itemize)', n(r'\\begin\{(enumerate|itemize)\}'), st.get('env:enumerate', 0) + st.get('env:itemize', 0)),
+    ('증명', n(r'\\begin\{proof\}'), st.get('env:proof', 0)),
+    ('상자(kaobox 등)', n(r'\\begin\{(kaobox|dlcaution|dlconvention|dlnote)\}'), sum(st.get('env:' + e, 0) for e in ('kaobox', 'dlcaution', 'dlconvention', 'dlnote'))),
+    ('각주', n(r'\\footnote\{'), st.get('footnote', 0)),
+    ('여백 주석', n(r'\\marginnote'), st.get('marginnote', 0)),
+    ('인용(키 단위)', sum(len(k.split(',')) for k in re.findall(r'\\(?:sidecite|cite)\{([^}]*)\}', tex)), st.get('cite', 0)),
+    ('색인어', n(r'\\index\{'), st.get('index', 0)),
+    ('영문 병기(\\mycmt)', n(r'\\mycmt\{'), st.get('gloss', 0)),
+    ('URL', n(r'\\url\{'), st.get('url', 0)),
+]
+for env, (name, _) in T.THM.items():
+    c = n(r'\\begin\{%s\}' % env)
+    if c or st.get('env:' + env):
+        checks.append((name, c, st.get('env:' + env, 0)))
+caps = ' '.join(opt or '' for opt, _ in conv.listings)
+xr = n(r'\\(ref[a-z]+|ref\*?|eqref)\{') + n(r'\\(ref[a-z]+|ref\*?|eqref)\{', caps)
+checks.append(('상호참조', xr, st.get('xref', 0)))
+# 제목 속 수식은 장 목차에도 한 번 더 실리므로 웹 쪽이 더 많을 수 있다 (누락 여부는 위 2번이 본다).
+AT_LEAST = {'인라인 수식 (TikZ 밖)'}
+
+print(f'{"항목":<24}{"원고":>6}{"웹":>6}')
+for name, s_, w_ in checks:
+    ok = (w_ >= s_) if name in AT_LEAST else (s_ == w_)
+    print(f'{name:<24}{s_:>6}{w_:>6}  {"" if ok else "✗"}')
+    if not ok:
+        fail.append(f'개수 불일치: {name} 원고 {s_} / 웹 {w_}')
+
+# 5. 그림 파일
+for src_ in re.findall(r'<img src="\./img/([^"]+)"', md):
+    if not (out / 'img' / src_).exists():
+        fail.append('그림 파일 없음: ' + src_)
+
+print(f'\n낱말(종류/총수): 원고 {len(sw)}/{sum(sw.values())}, 웹 {len(mw)}/{sum(mw.values())}')
+print('조판 전용이라 버린 명령:', meta['dropped_layout_commands'])
+print('다른 장을 가리켜 아직 링크가 아닌 참조:', md.count('dl-xref-ext'))
+if fail:
+    print('\n실패:'); [print('  -', f) for f in fail]; sys.exit(1)
+print('\n누락 없음')
