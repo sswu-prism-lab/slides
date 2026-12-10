@@ -1,0 +1,92 @@
+{
+  "chapter": 5,
+  "slug": "ch05",
+  "title": "순전파와 역전파",
+  "sections": [
+    {
+      "num": "5.1",
+      "title": "계산 그래프와 연쇄법칙",
+      "link": "/dlbook/ch05/5-1"
+    },
+    {
+      "num": "5.2",
+      "title": "역모드 자동미분이 정방향보다 싼 이유",
+      "link": "/dlbook/ch05/5-2"
+    },
+    {
+      "num": "5.3",
+      "title": "벡터–야코비안 곱으로 다시 쓰기",
+      "link": "/dlbook/ch05/5-3"
+    },
+    {
+      "num": "5.4",
+      "title": "헤시안–벡터 곱과 이중 역전파",
+      "link": "/dlbook/ch05/5-4"
+    },
+    {
+      "num": "5.5",
+      "title": "미분 불가능 지점과 하위기울기",
+      "link": "/dlbook/ch05/5-5"
+    },
+    {
+      "num": "5.6",
+      "title": "메모리–계산 트레이드오프와 기울기 체크포인팅",
+      "link": "/dlbook/ch05/5-6"
+    },
+    {
+      "num": "5.7",
+      "title": "수치 미분으로 검산하기",
+      "link": "/dlbook/ch05/5-7"
+    },
+    {
+      "num": "5.8",
+      "title": "정지 기울기가 등장하는 자리들",
+      "link": "/dlbook/ch05/5-8"
+    }
+  ],
+  "stats": {
+    "cite": 10,
+    "display_math": 21,
+    "display_math_numbered": 9,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 5,
+    "env:enumerate": 12,
+    "env:equation": 9,
+    "env:equation*": 19,
+    "env:example": 6,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 8,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 5,
+    "env:proposition": 4,
+    "env:table*": 6,
+    "env:tabular": 6,
+    "env:theorem": 2,
+    "figure": 14,
+    "footnote": 8,
+    "gloss": 31,
+    "graphic": 9,
+    "index": 5,
+    "inline_math": 638,
+    "listing": 5,
+    "marginnote": 1,
+    "section": 8,
+    "subsection": 57,
+    "table": 6,
+    "tikz": 5,
+    "url": 8,
+    "xref": 151,
+    "xref_external": 14
+  },
+  "dropped_layout_commands": {
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}
