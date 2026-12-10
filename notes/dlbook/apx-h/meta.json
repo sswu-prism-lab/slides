@@ -1,0 +1,63 @@
+{
+  "chapter": 108,
+  "kind": "apx",
+  "label": "부록 H",
+  "part": null,
+  "slug": "apx-h",
+  "title": "멱법칙 적합·검증 절차",
+  "sections": [
+    {
+      "num": "H.1",
+      "title": "로그–로그 직선이 증거가 아닌 이유",
+      "link": "/dlbook/apx-h/h-1"
+    },
+    {
+      "num": "H.2",
+      "title": "정의와 기본 성질",
+      "link": "/dlbook/apx-h/h-2"
+    },
+    {
+      "num": "H.3",
+      "title": "절차 (문제 1: 분포 적합)",
+      "link": "/dlbook/apx-h/h-3"
+    },
+    {
+      "num": "H.4",
+      "title": "보고 규약",
+      "link": "/dlbook/apx-h/h-4"
+    },
+    {
+      "num": "H.5",
+      "title": "문제 2: 스케일링 법칙의 회귀 적합",
+      "link": "/dlbook/apx-h/h-5"
+    },
+    {
+      "num": "H.6",
+      "title": "적용 대상 점검표",
+      "link": "/dlbook/apx-h/h-6"
+    }
+  ],
+  "stats": {
+    "cite": 2,
+    "display_math_numbered": 5,
+    "env:definition": 1,
+    "env:enumerate": 2,
+    "env:equation": 5,
+    "env:itemize": 1,
+    "env:proof": 3,
+    "env:proposition": 2,
+    "env:remark": 9,
+    "env:table": 4,
+    "env:tabular": 4,
+    "gloss": 1,
+    "index": 1,
+    "inline_math": 145,
+    "section": 6,
+    "table": 4,
+    "xref": 5
+  },
+  "dropped_layout_commands": {
+    "small": 4
+  },
+  "inferred_numbers": {}
+}

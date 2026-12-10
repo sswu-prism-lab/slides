@@ -1,5 +1,8 @@
 {
   "chapter": 1,
+  "kind": "ch",
+  "label": "1장",
+  "part": null,
   "slug": "ch01",
   "title": "학습의 정식화와 함수 근사",
   "sections": [
@@ -91,8 +94,7 @@
     "tikz": 10,
     "url": 6,
     "xref": 101,
-    "xref_external": 3,
-    "xref_other_chapter": 1
+    "xref_other_chapter": 4
   },
   "dropped_layout_commands": {
     "clearpage": 8,
@@ -100,5 +102,6 @@
     "setchapterpreamble": 1,
     "setcounter": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

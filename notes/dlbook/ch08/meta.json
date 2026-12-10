@@ -1,5 +1,8 @@
 {
   "chapter": 8,
+  "kind": "ch",
+  "label": "8장",
+  "part": null,
   "slug": "ch08",
   "title": "정규화 층",
   "sections": [
@@ -93,5 +96,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

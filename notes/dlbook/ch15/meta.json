@@ -1,5 +1,8 @@
 {
   "chapter": 15,
+  "kind": "ch",
+  "label": "15장",
+  "part": null,
   "slug": "ch15",
   "title": "그래프",
   "sections": [
@@ -89,5 +92,6 @@
     "setchapterstyle": 1,
     "small": 3,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

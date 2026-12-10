@@ -1,0 +1,32 @@
+{
+  "chapter": 2,
+  "kind": "closing",
+  "label": "2부 마무리",
+  "part": 2,
+  "slug": "part2-closing",
+  "title": "2부 마무리",
+  "sections": [],
+  "stats": {
+    "display_math": 1,
+    "env:center": 2,
+    "env:enumerate": 3,
+    "env:equation*": 1,
+    "env:quote": 2,
+    "env:tikzpicture": 1,
+    "footnote": 9,
+    "gloss": 1,
+    "inline_math": 74,
+    "section*": 6,
+    "subsection*": 5,
+    "tikz": 1,
+    "xref": 78,
+    "xref_other_chapter": 78
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 6,
+    "hfill": 20,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

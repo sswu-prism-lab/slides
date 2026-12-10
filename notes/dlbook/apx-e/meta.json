@@ -1,0 +1,88 @@
+{
+  "chapter": 105,
+  "kind": "apx",
+  "label": "부록 E",
+  "part": null,
+  "slug": "apx-e",
+  "title": "확률 부등식",
+  "sections": [
+    {
+      "num": "E.1",
+      "title": "옌센 부등식",
+      "link": "/dlbook/apx-e/e-1"
+    },
+    {
+      "num": "E.2",
+      "title": "마르코프 부등식",
+      "link": "/dlbook/apx-e/e-2"
+    },
+    {
+      "num": "E.3",
+      "title": "체비셰프 부등식",
+      "link": "/dlbook/apx-e/e-3"
+    },
+    {
+      "num": "E.4",
+      "title": "체르노프 방법",
+      "link": "/dlbook/apx-e/e-4"
+    },
+    {
+      "num": "E.5",
+      "title": "호에프딩 부등식",
+      "link": "/dlbook/apx-e/e-5"
+    },
+    {
+      "num": "E.6",
+      "title": "베른슈타인 부등식",
+      "link": "/dlbook/apx-e/e-6"
+    },
+    {
+      "num": "E.7",
+      "title": "맥디어미드 부등식",
+      "link": "/dlbook/apx-e/e-7"
+    },
+    {
+      "num": "E.8",
+      "title": "서브가우시안과 서브지수",
+      "link": "/dlbook/apx-e/e-8"
+    },
+    {
+      "num": "E.9",
+      "title": "행렬 집중",
+      "link": "/dlbook/apx-e/e-9"
+    },
+    {
+      "num": "E.10",
+      "title": "요약과 사용 지침",
+      "link": "/dlbook/apx-e/e-10"
+    }
+  ],
+  "stats": {
+    "display_math": 3,
+    "display_math_numbered": 14,
+    "env:corollary": 2,
+    "env:definition": 3,
+    "env:enumerate": 1,
+    "env:equation": 14,
+    "env:equation*": 3,
+    "env:lemma": 3,
+    "env:proof": 15,
+    "env:proposition": 1,
+    "env:remark": 12,
+    "env:table": 3,
+    "env:tabular": 3,
+    "env:theorem": 9,
+    "gloss": 4,
+    "index": 13,
+    "inline_math": 240,
+    "section": 10,
+    "table": 3,
+    "xref": 36,
+    "xref_external": 1,
+    "xref_other_chapter": 1
+  },
+  "dropped_layout_commands": {
+    "small": 3
+  },
+  "inferred_numbers": {}
+}

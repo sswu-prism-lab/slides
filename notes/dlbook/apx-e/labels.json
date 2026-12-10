@@ -1,0 +1,118 @@
+{
+"ch:app-ineq": [
+"index",
+"top"
+],
+"sec:jensen": [
+"e-1",
+"top"
+],
+"thm:jensen": [
+"e-1",
+"thm-jensen"
+],
+"sec:app-ineq-markov": [
+"e-2",
+"top"
+],
+"thm:markov": [
+"e-2",
+"thm-markov"
+],
+"sec:app-ineq-chebyshev": [
+"e-3",
+"top"
+],
+"thm:chebyshev": [
+"e-3",
+"thm-chebyshev"
+],
+"cor:wlln": [
+"e-3",
+"cor-wlln"
+],
+"sec:app-ineq-chernoff": [
+"e-4",
+"top"
+],
+"thm:chernoff": [
+"e-4",
+"thm-chernoff"
+],
+"sec:CHF-SEC3-Hoeffding-inequality": [
+"e-5",
+"top"
+],
+"lemma:hoeffding": [
+"e-5",
+"lemma-hoeffding"
+],
+"thm:hoeffding": [
+"e-5",
+"thm-hoeffding"
+],
+"eq:hoeffding-risk": [
+"e-5",
+"eq-hoeffding-risk"
+],
+"lemma:union": [
+"e-5",
+"lemma-union"
+],
+"cor:union-bound": [
+"e-5",
+"cor-union-bound"
+],
+"sec:app-ineq-bernstein": [
+"e-6",
+"top"
+],
+"thm:bernstein": [
+"e-6",
+"thm-bernstein"
+],
+"sec:app-ineq-mcdiarmid": [
+"e-7",
+"top"
+],
+"thm:azuma": [
+"e-7",
+"thm-azuma"
+],
+"eq:azuma": [
+"e-7",
+"eq-azuma"
+],
+"thm:mcdiarmid": [
+"e-7",
+"thm-mcdiarmid"
+],
+"lemma:symmetrization": [
+"e-7",
+"lemma-symmetrization"
+],
+"eq:symmetrization": [
+"e-7",
+"eq-symmetrization"
+],
+"sec:app-ineq-subgaussian": [
+"e-8",
+"top"
+],
+"prop:subgaussian": [
+"e-8",
+"prop-subgaussian"
+],
+"sec:app-ineq-matrix": [
+"e-9",
+"top"
+],
+"thm:matrix-bernstein": [
+"e-9",
+"thm-matrix-bernstein"
+],
+"sec:app-ineq-summary": [
+"e-10",
+"top"
+]
+}

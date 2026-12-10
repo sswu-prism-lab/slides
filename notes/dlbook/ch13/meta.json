@@ -1,5 +1,8 @@
 {
   "chapter": 13,
+  "kind": "ch",
+  "label": "13장",
+  "part": null,
   "slug": "ch13",
   "title": "어텐션과 트랜스포머",
   "sections": [
@@ -108,5 +111,6 @@
     "medskip": 8,
     "setchapterpreamble": 1,
     "setchapterstyle": 1
-  }
+  },
+  "inferred_numbers": {}
 }

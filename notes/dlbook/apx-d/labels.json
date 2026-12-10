@@ -1,0 +1,70 @@
+{
+"ch:app-diff": [
+"index",
+"top"
+],
+"sec:app-diff-layout": [
+"d-1",
+"top"
+],
+"def:layout": [
+"d-1",
+"def-layout"
+],
+"sec:app-diff-jacobian": [
+"d-2",
+"top"
+],
+"thm:chain": [
+"d-2",
+"thm-chain"
+],
+"thm:implicit": [
+"d-2",
+"thm-implicit"
+],
+"eq:implicit-diff": [
+"d-2",
+"eq-implicit-diff"
+],
+"def:vjp-jvp": [
+"d-2",
+"def-vjp-jvp"
+],
+"prop:backprop-vjp": [
+"d-2",
+"prop-backprop-vjp"
+],
+"sec:app-diff-hessian": [
+"d-3",
+"top"
+],
+"prop:hvp": [
+"d-3",
+"prop-hvp"
+],
+"prop:gauss-newton": [
+"d-3",
+"prop-gauss-newton"
+],
+"eq:gn-sq": [
+"d-3",
+"eq-gn-sq"
+],
+"eq:ggn": [
+"d-3",
+"eq-ggn"
+],
+"sec:app-diff-rules": [
+"d-4",
+"top"
+],
+"sec:app-diff-nonsmooth": [
+"d-5",
+"top"
+],
+"sec:app-diff-estimators": [
+"d-6",
+"top"
+]
+}

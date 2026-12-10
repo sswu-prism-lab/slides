@@ -1,0 +1,74 @@
+{
+  "chapter": 107,
+  "kind": "apx",
+  "label": "부록 G",
+  "part": null,
+  "slug": "apx-g",
+  "title": "재현성 사례집",
+  "sections": [
+    {
+      "num": "G.1",
+      "title": "열세 건의 목록",
+      "link": "/dlbook/apx-g/g-1"
+    },
+    {
+      "num": "G.2",
+      "title": "재현성 체크리스트 여덟 항목",
+      "link": "/dlbook/apx-g/g-2"
+    },
+    {
+      "num": "G.3",
+      "title": "사례 열세 건의 기록",
+      "link": "/dlbook/apx-g/g-3"
+    },
+    {
+      "num": "G.4",
+      "title": "사례와 체크리스트 항목의 대응",
+      "link": "/dlbook/apx-g/g-4"
+    },
+    {
+      "num": "G.5",
+      "title": "유형별 분포가 말하는 것",
+      "link": "/dlbook/apx-g/g-5"
+    },
+    {
+      "num": "G.6",
+      "title": "열세 건이 공유하는 구조",
+      "link": "/dlbook/apx-g/g-6"
+    },
+    {
+      "num": "G.7",
+      "title": "``틀렸다''와 ``범위가 좁았다''의 구분",
+      "link": "/dlbook/apx-g/g-7"
+    },
+    {
+      "num": "G.8",
+      "title": "이 목록은 하한이다",
+      "link": "/dlbook/apx-g/g-8"
+    },
+    {
+      "num": "G.9",
+      "title": "이 부록을 쓰는 법",
+      "link": "/dlbook/apx-g/g-9"
+    }
+  ],
+  "stats": {
+    "cite": 42,
+    "env:kaobox": 3,
+    "env:table": 6,
+    "env:tabular": 6,
+    "inline_math": 51,
+    "section": 9,
+    "subsection": 13,
+    "table": 6,
+    "xref": 71,
+    "xref_external": 48,
+    "xref_other_chapter": 12
+  },
+  "dropped_layout_commands": {
+    "centering": 6,
+    "setlength": 6,
+    "small": 6
+  },
+  "inferred_numbers": {}
+}

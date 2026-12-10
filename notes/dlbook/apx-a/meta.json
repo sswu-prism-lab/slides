@@ -1,0 +1,72 @@
+{
+  "chapter": 101,
+  "kind": "apx",
+  "label": "부록 A",
+  "part": null,
+  "slug": "apx-a",
+  "title": "선형대수",
+  "sections": [
+    {
+      "num": "A.1",
+      "title": "벡터공간, 부분공간, 계수",
+      "link": "/dlbook/apx-a/a-1"
+    },
+    {
+      "num": "A.2",
+      "title": "고윳값 분해",
+      "link": "/dlbook/apx-a/a-2"
+    },
+    {
+      "num": "A.3",
+      "title": "특잇값 분해",
+      "link": "/dlbook/apx-a/a-3"
+    },
+    {
+      "num": "A.4",
+      "title": "노름",
+      "link": "/dlbook/apx-a/a-4"
+    },
+    {
+      "num": "A.5",
+      "title": "조건수",
+      "link": "/dlbook/apx-a/a-5"
+    },
+    {
+      "num": "A.6",
+      "title": "자주 쓰는 행렬 항등식",
+      "link": "/dlbook/apx-a/a-6"
+    },
+    {
+      "num": "A.7",
+      "title": "사영, 최소제곱, 능형회귀",
+      "link": "/dlbook/apx-a/a-7"
+    }
+  ],
+  "stats": {
+    "display_math": 10,
+    "display_math_numbered": 12,
+    "env:align*": 2,
+    "env:definition": 9,
+    "env:equation": 12,
+    "env:equation*": 8,
+    "env:proof": 21,
+    "env:proposition": 16,
+    "env:remark": 8,
+    "env:table": 3,
+    "env:tabular": 3,
+    "env:theorem": 6,
+    "gloss": 27,
+    "index": 33,
+    "inline_math": 339,
+    "section": 7,
+    "table": 3,
+    "xref": 23
+  },
+  "dropped_layout_commands": {
+    "setchapterstyle": 1,
+    "small": 2
+  },
+  "inferred_numbers": {
+    "prop:spectral-radius": "A.4.3"
+  }
+}

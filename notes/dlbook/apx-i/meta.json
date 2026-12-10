@@ -1,0 +1,83 @@
+{
+  "chapter": 109,
+  "kind": "apx",
+  "label": "부록 I",
+  "part": null,
+  "slug": "apx-i",
+  "title": "표기 규약",
+  "sections": [
+    {
+      "num": "I.1",
+      "title": "이 부록이 하는 두 가지 일",
+      "link": "/dlbook/apx-i/i-1"
+    },
+    {
+      "num": "I.2",
+      "title": "일곱 가지 선언",
+      "link": "/dlbook/apx-i/i-2"
+    },
+    {
+      "num": "I.3",
+      "title": "일반 기호",
+      "link": "/dlbook/apx-i/i-3"
+    },
+    {
+      "num": "I.4",
+      "title": "자형 규약 — 무엇이 스칼라이고 무엇이 행렬인가",
+      "link": "/dlbook/apx-i/i-4"
+    },
+    {
+      "num": "I.5",
+      "title": "확률변수와 실현값",
+      "link": "/dlbook/apx-i/i-5"
+    },
+    {
+      "num": "I.6",
+      "title": "집합, 공간, 학습 문제의 표기",
+      "link": "/dlbook/apx-i/i-6"
+    },
+    {
+      "num": "I.7",
+      "title": "인덱스 규약",
+      "link": "/dlbook/apx-i/i-7"
+    },
+    {
+      "num": "I.8",
+      "title": "점근 표기",
+      "link": "/dlbook/apx-i/i-8"
+    },
+    {
+      "num": "I.9",
+      "title": "연산자와 함수",
+      "link": "/dlbook/apx-i/i-9"
+    },
+    {
+      "num": "I.10",
+      "title": "충돌하는 기호",
+      "link": "/dlbook/apx-i/i-10"
+    },
+    {
+      "num": "I.11",
+      "title": "문헌 대조표",
+      "link": "/dlbook/apx-i/i-11"
+    }
+  ],
+  "stats": {
+    "env:enumerate": 3,
+    "env:longtable": 1,
+    "env:remark": 5,
+    "env:table": 10,
+    "env:tabular": 10,
+    "gloss": 10,
+    "inline_math": 480,
+    "section": 11,
+    "table": 11
+  },
+  "dropped_layout_commands": {
+    "clearpage": 3,
+    "pagelayout": 2,
+    "phantom": 5,
+    "small": 3
+  },
+  "inferred_numbers": {}
+}

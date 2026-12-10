@@ -1,0 +1,74 @@
+{
+  "chapter": 106,
+  "kind": "apx",
+  "label": "부록 F",
+  "part": null,
+  "slug": "apx-f",
+  "title": "자주 쓰는 폐형식",
+  "sections": [
+    {
+      "num": "F.1",
+      "title": "가우시안 적분",
+      "link": "/dlbook/apx-f/f-1"
+    },
+    {
+      "num": "F.2",
+      "title": "가우시안 KL",
+      "link": "/dlbook/apx-f/f-2"
+    },
+    {
+      "num": "F.3",
+      "title": "소프트맥스 야코비안",
+      "link": "/dlbook/apx-f/f-3"
+    },
+    {
+      "num": "F.4",
+      "title": "시그모이드 항등식",
+      "link": "/dlbook/apx-f/f-4"
+    },
+    {
+      "num": "F.5",
+      "title": "정규화 층의 야코비안",
+      "link": "/dlbook/apx-f/f-5"
+    },
+    {
+      "num": "F.6",
+      "title": "확산 모델에 쓰는 폐형식",
+      "link": "/dlbook/apx-f/f-6"
+    },
+    {
+      "num": "F.7",
+      "title": "자주 쓰는 상수와 근사",
+      "link": "/dlbook/apx-f/f-7"
+    }
+  ],
+  "stats": {
+    "display_math": 5,
+    "display_math_numbered": 34,
+    "env:align": 3,
+    "env:corollary": 1,
+    "env:definition": 1,
+    "env:equation": 21,
+    "env:equation*": 5,
+    "env:gather": 2,
+    "env:proof": 29,
+    "env:proposition": 28,
+    "env:remark": 17,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 3,
+    "env_numbered_multiline": 5,
+    "index": 14,
+    "inline_math": 348,
+    "section": 7,
+    "table": 1,
+    "xref": 37,
+    "xref_other_chapter": 7
+  },
+  "dropped_layout_commands": {
+    "small": 1
+  },
+  "inferred_numbers": {
+    "prop:tweedie": "F.6.3"
+  }
+}

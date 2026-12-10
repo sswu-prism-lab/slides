@@ -1,0 +1,182 @@
+{
+"ch:app-closed": [
+"index",
+"top"
+],
+"sec:app-closed-gaussint": [
+"f-1",
+"top"
+],
+"prop:gauss-int": [
+"f-1",
+"prop-gauss-int"
+],
+"eq:gauss-basic": [
+"f-1",
+"eq-gauss-basic"
+],
+"eq:gauss-complete": [
+"f-1",
+"eq-gauss-complete"
+],
+"eq:gauss-multi": [
+"f-1",
+"eq-gauss-multi"
+],
+"prop:gauss-moment": [
+"f-1",
+"prop-gauss-moment"
+],
+"prop:gauss-entropy": [
+"f-1",
+"prop-gauss-entropy"
+],
+"prop:gauss-ce": [
+"f-1",
+"prop-gauss-ce"
+],
+"sec:app-closed-gausskl": [
+"f-2",
+"top"
+],
+"thm:gauss-kl": [
+"f-2",
+"thm-gauss-kl"
+],
+"eq:gauss-kl": [
+"f-2",
+"eq-gauss-kl"
+],
+"cor:vae-kl": [
+"f-2",
+"cor-vae-kl"
+],
+"eq:vae-kl": [
+"f-2",
+"eq-vae-kl"
+],
+"sec:app-closed-softmax": [
+"f-3",
+"top"
+],
+"prop:softmax-shift": [
+"f-3",
+"prop-softmax-shift"
+],
+"thm:softmax-jac": [
+"f-3",
+"thm-softmax-jac"
+],
+"eq:softmax-jac": [
+"f-3",
+"eq-softmax-jac"
+],
+"thm:ce-grad": [
+"f-3",
+"thm-ce-grad"
+],
+"eq:ce-grad": [
+"f-3",
+"eq-ce-grad"
+],
+"prop:lse": [
+"f-3",
+"prop-lse"
+],
+"prop:softmax-temp": [
+"f-3",
+"prop-softmax-temp"
+],
+"sec:app-closed-sigmoid": [
+"f-4",
+"top"
+],
+"prop:sigmoid": [
+"f-4",
+"prop-sigmoid"
+],
+"prop:tanh": [
+"f-4",
+"prop-tanh"
+],
+"sec:app-closed-norm": [
+"f-5",
+"top"
+],
+"prop:layernorm": [
+"f-5",
+"prop-layernorm"
+],
+"sec:app-closed-diffusion": [
+"f-6",
+"top"
+],
+"prop:forward-marginal": [
+"f-6",
+"prop-forward-marginal"
+],
+"eq:forward-marginal": [
+"f-6",
+"eq-forward-marginal"
+],
+"prop:diffusion-posterior": [
+"f-6",
+"prop-diffusion-posterior"
+],
+"prop:tweedie": [
+"f-6",
+"prop-tweedie"
+],
+"eq:tweedie": [
+"f-6",
+"eq-tweedie"
+],
+"prop:snr": [
+"f-6",
+"prop-snr"
+],
+"prop:vp-ve": [
+"f-6",
+"prop-vp-ve"
+],
+"prop:ddim": [
+"f-6",
+"prop-ddim"
+],
+"prop:rectified": [
+"f-6",
+"prop-rectified"
+],
+"sec:app-closed-misc": [
+"f-7",
+"top"
+],
+"prop:useful-approx": [
+"f-7",
+"prop-useful-approx"
+],
+"prop:probit-moderation": [
+"f-7",
+"prop-probit-moderation"
+],
+"prop:schedule-closed": [
+"f-7",
+"prop-schedule-closed"
+],
+"prop:ls-gap": [
+"f-7",
+"prop-ls-gap"
+],
+"prop:infonce-cap": [
+"f-7",
+"prop-infonce-cap"
+],
+"prop:attn-var": [
+"f-7",
+"prop-attn-var"
+],
+"prop:reparam": [
+"f-7",
+"prop-reparam"
+]
+}

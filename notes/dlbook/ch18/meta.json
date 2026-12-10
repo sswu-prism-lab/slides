@@ -1,5 +1,8 @@
 {
   "chapter": 18,
+  "kind": "ch",
+  "label": "18장",
+  "part": null,
   "slug": "ch18",
   "title": "대칭과 등변 신경망",
   "sections": [
@@ -88,5 +91,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

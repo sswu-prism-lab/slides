@@ -16,7 +16,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch01/"
           },
           {
@@ -62,7 +62,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch02/"
           },
           {
@@ -120,7 +120,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch03/"
           },
           {
@@ -162,7 +162,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch04/"
           },
           {
@@ -186,6 +186,10 @@
             "link": "/dlbook/ch04/4-5"
           }
         ]
+      },
+      {
+        "text": "1부 마무리",
+        "link": "/dlbook/part1-closing/"
       }
     ]
   },
@@ -198,7 +202,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch05/"
           },
           {
@@ -240,7 +244,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch06/"
           },
           {
@@ -278,7 +282,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch07/"
           },
           {
@@ -316,7 +320,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch08/"
           },
           {
@@ -358,7 +362,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch09/"
           },
           {
@@ -396,7 +400,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch10/"
           },
           {
@@ -432,6 +436,10 @@
             "link": "/dlbook/ch10/10-8"
           }
         ]
+      },
+      {
+        "text": "2부 마무리",
+        "link": "/dlbook/part2-closing/"
       }
     ]
   },
@@ -444,7 +452,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch11/"
           },
           {
@@ -490,7 +498,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch12/"
           },
           {
@@ -528,7 +536,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch13/"
           },
           {
@@ -586,7 +594,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch14/"
           },
           {
@@ -624,7 +632,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch15/"
           },
           {
@@ -666,7 +674,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch16/"
           },
           {
@@ -696,7 +704,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch17/"
           },
           {
@@ -730,7 +738,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "장 머리말",
+            "text": "머리말",
             "link": "/dlbook/ch18/"
           },
           {
@@ -764,6 +772,386 @@
           {
             "text": "18.8 기하 딥러닝의 통합 관점",
             "link": "/dlbook/ch18/18-8"
+          }
+        ]
+      },
+      {
+        "text": "3부 마무리",
+        "link": "/dlbook/part3-closing/"
+      }
+    ]
+  },
+  {
+    "text": "부록",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "부록 A · 선형대수",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-a/"
+          },
+          {
+            "text": "A.1 벡터공간, 부분공간, 계수",
+            "link": "/dlbook/apx-a/a-1"
+          },
+          {
+            "text": "A.2 고윳값 분해",
+            "link": "/dlbook/apx-a/a-2"
+          },
+          {
+            "text": "A.3 특잇값 분해",
+            "link": "/dlbook/apx-a/a-3"
+          },
+          {
+            "text": "A.4 노름",
+            "link": "/dlbook/apx-a/a-4"
+          },
+          {
+            "text": "A.5 조건수",
+            "link": "/dlbook/apx-a/a-5"
+          },
+          {
+            "text": "A.6 자주 쓰는 행렬 항등식",
+            "link": "/dlbook/apx-a/a-6"
+          },
+          {
+            "text": "A.7 사영, 최소제곱, 능형회귀",
+            "link": "/dlbook/apx-a/a-7"
+          }
+        ]
+      },
+      {
+        "text": "부록 B · 확률과 정보이론",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-b/"
+          },
+          {
+            "text": "B.1 측도",
+            "link": "/dlbook/apx-b/b-1"
+          },
+          {
+            "text": "B.2 기댓값",
+            "link": "/dlbook/apx-b/b-2"
+          },
+          {
+            "text": "B.3 자주 쓰는 분포와 지수족",
+            "link": "/dlbook/apx-b/b-3"
+          },
+          {
+            "text": "B.4 다변량 가우시안",
+            "link": "/dlbook/apx-b/b-4"
+          },
+          {
+            "text": "B.5 엔트로피와 상호정보",
+            "link": "/dlbook/apx-b/b-5"
+          },
+          {
+            "text": "B.6 발산",
+            "link": "/dlbook/apx-b/b-6"
+          },
+          {
+            "text": "B.7 수렴 개념과 극한 정리",
+            "link": "/dlbook/apx-b/b-7"
+          },
+          {
+            "text": "B.8 몬테카를로 추정",
+            "link": "/dlbook/apx-b/b-8"
+          }
+        ]
+      },
+      {
+        "text": "부록 C · 최적화",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-c/"
+          },
+          {
+            "text": "C.1 볼록성",
+            "link": "/dlbook/apx-c/c-1"
+          },
+          {
+            "text": "C.2 라그랑주 쌍대성",
+            "link": "/dlbook/apx-c/c-2"
+          },
+          {
+            "text": "C.3 KKT",
+            "link": "/dlbook/apx-c/c-3"
+          },
+          {
+            "text": "C.4 수렴률 요약",
+            "link": "/dlbook/apx-c/c-4"
+          },
+          {
+            "text": "C.5 근접 연산자와 분리 가능 벌점",
+            "link": "/dlbook/apx-c/c-5"
+          },
+          {
+            "text": "C.6 라플라스 근사",
+            "link": "/dlbook/apx-c/c-6"
+          }
+        ]
+      },
+      {
+        "text": "부록 D · 미분",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-d/"
+          },
+          {
+            "text": "D.1 레이아웃 규약",
+            "link": "/dlbook/apx-d/d-1"
+          },
+          {
+            "text": "D.2 야코비안",
+            "link": "/dlbook/apx-d/d-2"
+          },
+          {
+            "text": "D.3 헤시안",
+            "link": "/dlbook/apx-d/d-3"
+          },
+          {
+            "text": "D.4 행렬 미분 규칙",
+            "link": "/dlbook/apx-d/d-4"
+          },
+          {
+            "text": "D.5 미분 불가능한 자리",
+            "link": "/dlbook/apx-d/d-5"
+          },
+          {
+            "text": "D.6 기울기 추정량 두 가지",
+            "link": "/dlbook/apx-d/d-6"
+          }
+        ]
+      },
+      {
+        "text": "부록 E · 확률 부등식",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-e/"
+          },
+          {
+            "text": "E.1 옌센 부등식",
+            "link": "/dlbook/apx-e/e-1"
+          },
+          {
+            "text": "E.2 마르코프 부등식",
+            "link": "/dlbook/apx-e/e-2"
+          },
+          {
+            "text": "E.3 체비셰프 부등식",
+            "link": "/dlbook/apx-e/e-3"
+          },
+          {
+            "text": "E.4 체르노프 방법",
+            "link": "/dlbook/apx-e/e-4"
+          },
+          {
+            "text": "E.5 호에프딩 부등식",
+            "link": "/dlbook/apx-e/e-5"
+          },
+          {
+            "text": "E.6 베른슈타인 부등식",
+            "link": "/dlbook/apx-e/e-6"
+          },
+          {
+            "text": "E.7 맥디어미드 부등식",
+            "link": "/dlbook/apx-e/e-7"
+          },
+          {
+            "text": "E.8 서브가우시안과 서브지수",
+            "link": "/dlbook/apx-e/e-8"
+          },
+          {
+            "text": "E.9 행렬 집중",
+            "link": "/dlbook/apx-e/e-9"
+          },
+          {
+            "text": "E.10 요약과 사용 지침",
+            "link": "/dlbook/apx-e/e-10"
+          }
+        ]
+      },
+      {
+        "text": "부록 F · 자주 쓰는 폐형식",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-f/"
+          },
+          {
+            "text": "F.1 가우시안 적분",
+            "link": "/dlbook/apx-f/f-1"
+          },
+          {
+            "text": "F.2 가우시안 KL",
+            "link": "/dlbook/apx-f/f-2"
+          },
+          {
+            "text": "F.3 소프트맥스 야코비안",
+            "link": "/dlbook/apx-f/f-3"
+          },
+          {
+            "text": "F.4 시그모이드 항등식",
+            "link": "/dlbook/apx-f/f-4"
+          },
+          {
+            "text": "F.5 정규화 층의 야코비안",
+            "link": "/dlbook/apx-f/f-5"
+          },
+          {
+            "text": "F.6 확산 모델에 쓰는 폐형식",
+            "link": "/dlbook/apx-f/f-6"
+          },
+          {
+            "text": "F.7 자주 쓰는 상수와 근사",
+            "link": "/dlbook/apx-f/f-7"
+          }
+        ]
+      },
+      {
+        "text": "부록 G · 재현성 사례집",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-g/"
+          },
+          {
+            "text": "G.1 열세 건의 목록",
+            "link": "/dlbook/apx-g/g-1"
+          },
+          {
+            "text": "G.2 재현성 체크리스트 여덟 항목",
+            "link": "/dlbook/apx-g/g-2"
+          },
+          {
+            "text": "G.3 사례 열세 건의 기록",
+            "link": "/dlbook/apx-g/g-3"
+          },
+          {
+            "text": "G.4 사례와 체크리스트 항목의 대응",
+            "link": "/dlbook/apx-g/g-4"
+          },
+          {
+            "text": "G.5 유형별 분포가 말하는 것",
+            "link": "/dlbook/apx-g/g-5"
+          },
+          {
+            "text": "G.6 열세 건이 공유하는 구조",
+            "link": "/dlbook/apx-g/g-6"
+          },
+          {
+            "text": "G.7 ``틀렸다''와 ``범위가 좁았다''의 구분",
+            "link": "/dlbook/apx-g/g-7"
+          },
+          {
+            "text": "G.8 이 목록은 하한이다",
+            "link": "/dlbook/apx-g/g-8"
+          },
+          {
+            "text": "G.9 이 부록을 쓰는 법",
+            "link": "/dlbook/apx-g/g-9"
+          }
+        ]
+      },
+      {
+        "text": "부록 H · 멱법칙 적합·검증 절차",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-h/"
+          },
+          {
+            "text": "H.1 로그–로그 직선이 증거가 아닌 이유",
+            "link": "/dlbook/apx-h/h-1"
+          },
+          {
+            "text": "H.2 정의와 기본 성질",
+            "link": "/dlbook/apx-h/h-2"
+          },
+          {
+            "text": "H.3 절차 (문제 1: 분포 적합)",
+            "link": "/dlbook/apx-h/h-3"
+          },
+          {
+            "text": "H.4 보고 규약",
+            "link": "/dlbook/apx-h/h-4"
+          },
+          {
+            "text": "H.5 문제 2: 스케일링 법칙의 회귀 적합",
+            "link": "/dlbook/apx-h/h-5"
+          },
+          {
+            "text": "H.6 적용 대상 점검표",
+            "link": "/dlbook/apx-h/h-6"
+          }
+        ]
+      },
+      {
+        "text": "부록 I · 표기 규약",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/apx-i/"
+          },
+          {
+            "text": "I.1 이 부록이 하는 두 가지 일",
+            "link": "/dlbook/apx-i/i-1"
+          },
+          {
+            "text": "I.2 일곱 가지 선언",
+            "link": "/dlbook/apx-i/i-2"
+          },
+          {
+            "text": "I.3 일반 기호",
+            "link": "/dlbook/apx-i/i-3"
+          },
+          {
+            "text": "I.4 자형 규약 — 무엇이 스칼라이고 무엇이 행렬인가",
+            "link": "/dlbook/apx-i/i-4"
+          },
+          {
+            "text": "I.5 확률변수와 실현값",
+            "link": "/dlbook/apx-i/i-5"
+          },
+          {
+            "text": "I.6 집합, 공간, 학습 문제의 표기",
+            "link": "/dlbook/apx-i/i-6"
+          },
+          {
+            "text": "I.7 인덱스 규약",
+            "link": "/dlbook/apx-i/i-7"
+          },
+          {
+            "text": "I.8 점근 표기",
+            "link": "/dlbook/apx-i/i-8"
+          },
+          {
+            "text": "I.9 연산자와 함수",
+            "link": "/dlbook/apx-i/i-9"
+          },
+          {
+            "text": "I.10 충돌하는 기호",
+            "link": "/dlbook/apx-i/i-10"
+          },
+          {
+            "text": "I.11 문헌 대조표",
+            "link": "/dlbook/apx-i/i-11"
           }
         ]
       }

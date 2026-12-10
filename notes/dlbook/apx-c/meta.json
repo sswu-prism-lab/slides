@@ -1,0 +1,71 @@
+{
+  "chapter": 103,
+  "kind": "apx",
+  "label": "부록 C",
+  "part": null,
+  "slug": "apx-c",
+  "title": "최적화",
+  "sections": [
+    {
+      "num": "C.1",
+      "title": "볼록성",
+      "link": "/dlbook/apx-c/c-1"
+    },
+    {
+      "num": "C.2",
+      "title": "라그랑주 쌍대성",
+      "link": "/dlbook/apx-c/c-2"
+    },
+    {
+      "num": "C.3",
+      "title": "KKT",
+      "link": "/dlbook/apx-c/c-3"
+    },
+    {
+      "num": "C.4",
+      "title": "수렴률 요약",
+      "link": "/dlbook/apx-c/c-4"
+    },
+    {
+      "num": "C.5",
+      "title": "근접 연산자와 분리 가능 벌점",
+      "link": "/dlbook/apx-c/c-5"
+    },
+    {
+      "num": "C.6",
+      "title": "라플라스 근사",
+      "link": "/dlbook/apx-c/c-6"
+    }
+  ],
+  "stats": {
+    "display_math": 8,
+    "display_math_numbered": 13,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:assumption": 1,
+    "env:definition": 6,
+    "env:equation": 9,
+    "env:equation*": 7,
+    "env:lemma": 1,
+    "env:proof": 9,
+    "env:proposition": 4,
+    "env:remark": 12,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 1,
+    "gloss": 13,
+    "index": 17,
+    "inline_math": 191,
+    "section": 6,
+    "table": 2,
+    "xref": 16
+  },
+  "dropped_layout_commands": {
+    "footnotesize": 1,
+    "small": 1
+  },
+  "inferred_numbers": {
+    "definition@C.2.1": "C.2.1"
+  }
+}

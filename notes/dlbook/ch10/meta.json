@@ -1,5 +1,8 @@
 {
   "chapter": 10,
+  "kind": "ch",
+  "label": "10장",
+  "part": null,
   "slug": "ch10",
   "title": "정칙화",
   "sections": [
@@ -92,5 +95,6 @@
     "setchapterstyle": 1,
     "small": 2,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

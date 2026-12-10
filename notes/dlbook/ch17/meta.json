@@ -1,5 +1,8 @@
 {
   "chapter": 17,
+  "kind": "ch",
+  "label": "17장",
+  "part": null,
   "slug": "ch17",
   "title": "조건부 계산",
   "sections": [
@@ -70,5 +73,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

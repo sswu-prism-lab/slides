@@ -1,5 +1,8 @@
 {
   "chapter": 16,
+  "kind": "ch",
+  "label": "16장",
+  "part": null,
   "slug": "ch16",
   "title": "좌표 기반 표현과 스펙트럼 편향",
   "sections": [
@@ -74,5 +77,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

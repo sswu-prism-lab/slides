@@ -1,5 +1,8 @@
 {
   "chapter": 11,
+  "kind": "ch",
+  "label": "11장",
+  "part": null,
   "slug": "ch11",
   "title": "합성곱",
   "sections": [
@@ -95,5 +98,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

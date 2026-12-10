@@ -1,0 +1,78 @@
+{
+  "chapter": 102,
+  "kind": "apx",
+  "label": "부록 B",
+  "part": null,
+  "slug": "apx-b",
+  "title": "확률과 정보이론",
+  "sections": [
+    {
+      "num": "B.1",
+      "title": "측도",
+      "link": "/dlbook/apx-b/b-1"
+    },
+    {
+      "num": "B.2",
+      "title": "기댓값",
+      "link": "/dlbook/apx-b/b-2"
+    },
+    {
+      "num": "B.3",
+      "title": "자주 쓰는 분포와 지수족",
+      "link": "/dlbook/apx-b/b-3"
+    },
+    {
+      "num": "B.4",
+      "title": "다변량 가우시안",
+      "link": "/dlbook/apx-b/b-4"
+    },
+    {
+      "num": "B.5",
+      "title": "엔트로피와 상호정보",
+      "link": "/dlbook/apx-b/b-5"
+    },
+    {
+      "num": "B.6",
+      "title": "발산",
+      "link": "/dlbook/apx-b/b-6"
+    },
+    {
+      "num": "B.7",
+      "title": "수렴 개념과 극한 정리",
+      "link": "/dlbook/apx-b/b-7"
+    },
+    {
+      "num": "B.8",
+      "title": "몬테카를로 추정",
+      "link": "/dlbook/apx-b/b-8"
+    }
+  ],
+  "stats": {
+    "display_math": 5,
+    "display_math_numbered": 9,
+    "env:align": 2,
+    "env:definition": 16,
+    "env:equation": 5,
+    "env:equation*": 5,
+    "env:itemize": 1,
+    "env:lemma": 1,
+    "env:proof": 18,
+    "env:proposition": 7,
+    "env:remark": 14,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 10,
+    "env_numbered_multiline": 2,
+    "gloss": 19,
+    "index": 39,
+    "inline_math": 300,
+    "section": 8,
+    "table": 2,
+    "xref": 20,
+    "xref_other_chapter": 4
+  },
+  "dropped_layout_commands": {
+    "footnotesize": 1
+  },
+  "inferred_numbers": {}
+}

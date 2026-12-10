@@ -1,0 +1,42 @@
+{
+"ch:app-powerlaw": [
+"index",
+"top"
+],
+"sec:app-pl-why": [
+"h-1",
+"top"
+],
+"prop:fake-powerlaw": [
+"h-1",
+"prop-fake-powerlaw"
+],
+"sec:app-pl-def": [
+"h-2",
+"top"
+],
+"sec:app-pl-procedure": [
+"h-3",
+"top"
+],
+"eq:hill": [
+"h-3",
+"eq-hill"
+],
+"sec:app-pl-report": [
+"h-4",
+"top"
+],
+"sec:app-pl-scaling": [
+"h-5",
+"top"
+],
+"eq:scaling-form": [
+"h-5",
+"eq-scaling-form"
+],
+"sec:app-pl-checklist": [
+"h-6",
+"top"
+]
+}
