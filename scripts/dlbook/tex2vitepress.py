@@ -215,7 +215,11 @@ def load_lists(aux_path):
         return [m.group(1) for m in re.finditer(
             r'\\@writefile\{%s\}\{\\contentsline \{%s\}\{\\numberline \{([^}]*)\}' % (ext, kind), txt)]
     secs = nums('toc', 'section'), nums('toc', 'subsection')
-    return thm, nums('lof', 'figure'), nums('lot', 'table'), nums('lol', 'lstlisting'), nums('loa', 'algocf'), secs
+    def floats(ext, kind):
+        # 번호는 원고 순서대로 붙지만 목록(.lof/.lot)에는 쪽에 놓인 순서로 적힌다 (49장: 표 49.11 이 49.10 보다 먼저).
+        # 번호 순으로 다시 세워 원고 순서를 되찾는다.
+        return sorted(nums(ext, kind), key=lambda x: [(0, int(p), '') if p.isdigit() else (1, 0, p) for p in x.split('.')])
+    return thm, floats('lof', 'figure'), floats('lot', 'table'), floats('lol', 'lstlisting'), floats('loa', 'algocf'), secs
 
 
 def load_bib_order(src):
@@ -941,6 +945,8 @@ class Converter:
                 raise ValueError('marginlisting 안에 리스팅 하나 말고 다른 내용이 있다: ' + body[:80])
             return self.listing(int(lm.group(1)), cap)
         if env == 'center':
+            if '\\captionof{table}' in body:           # 띄우지 않고 제자리에 놓은 표 (49장): 번호·캡션은 table 과 같다
+                return self.table(body.replace('\\captionof{table}', '\\caption', 1))
             return f'\n\n<div class="dl-center">\n\n{self.conv(body).strip()}\n\n</div>\n\n'
         if env == 'quote':
             return f'\n\n<blockquote class="dl-quote">\n\n{self.conv(body).strip()}\n\n</blockquote>\n\n'
@@ -958,6 +964,8 @@ class Converter:
                     if t.startswith('{') and read_group(t, 0)[1] == len(t):
                         t = t[1:-1]                        # 값 전체를 감싼 중괄호만 벗긴다
                     title = self.conv(t)
+            if '@@M' in title:                       # 수식이 든 제목은 마크다운 문단으로 넣어야 수식이 풀린다
+                title = f'\n\n{title}\n\n'
             th = f'<div class="dl-box-title">{title}</div>\n\n' if title else ''
             return f'\n\n<div class="dl-box dl-{env}">\n{th}\n{self.conv(body[j:]).strip()}\n\n</div>\n\n'
         raise KeyError(f'처리하지 않는 환경 {env}')
@@ -1309,6 +1317,11 @@ class Converter:
     def table(self, body):
         _, j = read_opt(body, 0)
         body = body[j:]
+        if not re.search(r'\\caption\s*[\[{]', body):           # 캡션 없는 table: 번호가 붙지 않는다 (8·9부 마무리)
+            if '\\labtab' in body:
+                raise ValueError('캡션 없는 표에 라벨이 있다')
+            self.count('table_nocaption')
+            return f'\n\n<div class="dl-table">\n{self.conv(body).strip()}\n</div>\n\n'
         num = self.tabq.pop(0)
         m = re.search(r'\\labtab\{([^}]*)\}', body)
         aid = f'tab-{anchor(num)}'
@@ -1387,6 +1400,10 @@ class Converter:
         caph = (f'<div class="dl-lst-cap">\n\n<span class="dl-cap-label">리스팅 {num}</span> {self.conv(cap).strip()}\n\n</div>\n'
                 if cap else '')
         aid = f' id="lst-{anchor(num)}"' if num else ''
+        lm = re.search(r'label\s*=\s*\{?\s*(lst:[^,}\s]+)', opt or '')
+        if lm and num:                               # label={lst:…} 로 붙인 라벨도 참조 대상으로 올린다
+            assert self.labels.get(lm.group(1), num) == num, f'리스팅 번호 불일치 {lm.group(1)}'
+            self.labelpage[lm.group(1)] = (self.page, f'lst-{anchor(num)}')
         return f'\n\n<div class="dl-lst"{aid}>\n{caph}\n@@C{len(self.code)-1}@@\n\n</div>\n\n'
 
     # ── 전처리 ──
@@ -1423,6 +1440,8 @@ class Converter:
             tex = tex[:m.start()] + tex[e:]
         for name, body in local.items():
             tex = re.sub(r'\\' + name + r'(?![A-Za-z])', lambda _m: '{' + body + '}', tex)
+        # \[ … \] 는 번호 없는 별행 수식 (줄바꿈 간격 \\[2pt] 와 구별: 앞이 역슬래시가 아닐 때만)
+        tex = re.sub(r'(?<!\\)\\\[(.*?)(?<!\\)\\\]', lambda m: '\\begin{equation*}' + m.group(1) + '\\end{equation*}', tex, flags=re.S)
         return tex
 
     # ── 페이지 마무리 ──
@@ -1612,6 +1631,13 @@ class Converter:
 
 def plain(t):
     """제목을 사이드바·<title> 용 평문으로."""
+    while True:                                  # \texorpdfstring{조판용}{PDF 책갈피용}: 조판용 쪽을 평문으로 바꾼다
+        m = re.search(r'\\texorpdfstring\s*(?=\{)', t)
+        if not m:
+            break
+        g1, e1 = read_group(t, m.end())
+        _, e2 = read_group(t, skip_ws(t, e1))
+        t = t[:m.start()] + g1 + t[e2:]
     t = t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' ')
     t = re.sub(r'\\(boldmath|unboldmath)\s*', '', t)
     sym = {'times': '×', 'cdot': '·', 'to': '→', 'infty': '∞', 'ell': 'ℓ', 'leq': '≤', 'geq': '≥', 'neq': '≠', 'pm': '±'}
@@ -1731,6 +1757,12 @@ def build_landing(src, preface=None, afterword=None):
     n_done = len(done)
     about = Path(__file__).with_name('about.md').read_text(encoding='utf-8').strip()   # 일러두기·저작권·제작 방식·버전 (손으로 고치는 글)
     n_extra = len(extra)
+    if any('dl-todo' in r for r in rows):
+        notice = ('::: info 순차 공개\n이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. '
+                  f'지금은 **{n_done}개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.\n:::')
+    else:                                        # 모든 장이 올라온 뒤
+        notice = ('::: info 웹판 안내\n이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. '
+                  f'**{n_done}개 장**과 부 마무리, 부록이 모두 올라와 있으며, 각 장과 부록의 첫 쪽에서 PDF를 내려받을 수 있습니다.\n:::')
     md = f"""---
 title: "{BOOK_TITLE}"
 pdf: false
@@ -1744,9 +1776,7 @@ pdf: false
 
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-::: info 순차 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **{n_done}개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
-:::
+{notice}
 
 ## 목차
 {('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}

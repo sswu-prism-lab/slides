@@ -1,0 +1,32 @@
+{
+  "chapter": 8,
+  "kind": "closing",
+  "label": "8부 마무리",
+  "part": 8,
+  "slug": "part8-closing",
+  "title": "8부 마무리",
+  "sections": [],
+  "stats": {
+    "env:enumerate": 5,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:table": 3,
+    "env:tabular": 3,
+    "inline_math": 47,
+    "multicolumn": 5,
+    "section*": 6,
+    "subsection*": 4,
+    "table_nocaption": 3,
+    "xref": 81,
+    "xref_other_chapter": 81
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 6,
+    "centering": 3,
+    "markboth": 1,
+    "setchapterstyle": 1,
+    "setlength": 3,
+    "small": 3
+  },
+  "inferred_numbers": {}
+}

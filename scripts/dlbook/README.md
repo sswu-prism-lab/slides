@@ -75,6 +75,11 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 | 장 안에서 정의한 인자 없는 매크로 (`\providecommand{\gsame}{…}`) | 정의를 걷어 내고 쓰인 자리에 본문을 펼친다 (인자를 받는 정의는 실패) |
 | `\hyperref[라벨]{글}` | 그 라벨로 가는 링크 |
 | 제목 속 참조 (`\subsection{\refsubsec{…}와의 …}`) | 제목에서는 링크, 장 첫 쪽 목차에서는 글자만 |
+| `\[ … \]` | 번호 없는 별행 수식 |
+| 캡션 없는 `table` (8·9부 마무리) | 번호·캡션 없이 표만 |
+| `center` 안의 `\captionof{table}` (49장) | `table` 과 같은 번호·캡션의 표 |
+| `lstlisting` 의 `label={lst:…}` | `\ref*{lst:…}` 가 그 리스팅으로 가는 링크 |
+| 수식이 든 상자 제목 | 제목 안에서도 수식으로 |
 | `algorithm`(algorithm2e) | 글자로 옮긴 HTML (입력·출력, 줄 번호, 들여쓴 블록, `//` 주석). 줄 번호는 PDF 와 같다 |
 | 정리류·증명·`kaobox`·`dlcaution` 등 | 같은 이름·번호의 상자 (`notes/.vitepress/theme/dlbook.css`) |
 | `\clearpage` `\vfill` 등 조판 전용 명령 | 버린다. 개수는 `meta.json` 의 `dropped_layout_commands` 에 남는다 |
@@ -93,5 +98,4 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 
 ## 아직 지원하지 않는 것
 
-- 8–9부의 장(46–57장)과 부 마무리: 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
 - `longtable` 의 머리·꼬리 반복 줄(`\endhead` 등)

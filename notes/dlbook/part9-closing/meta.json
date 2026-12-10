@@ -1,0 +1,32 @@
+{
+  "chapter": 9,
+  "kind": "closing",
+  "label": "9부 마무리",
+  "part": 9,
+  "slug": "part9-closing",
+  "title": "9부 마무리",
+  "sections": [],
+  "stats": {
+    "env:enumerate": 5,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:table": 3,
+    "env:tabular": 3,
+    "inline_math": 80,
+    "multicolumn": 4,
+    "section*": 6,
+    "subsection*": 4,
+    "table_nocaption": 3,
+    "xref": 87,
+    "xref_other_chapter": 87
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 6,
+    "centering": 3,
+    "markboth": 1,
+    "setchapterstyle": 1,
+    "setlength": 3,
+    "small": 3
+  },
+  "inferred_numbers": {}
+}

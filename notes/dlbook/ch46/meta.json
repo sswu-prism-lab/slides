@@ -1,0 +1,103 @@
+{
+  "chapter": 46,
+  "kind": "ch",
+  "label": "46장",
+  "part": null,
+  "slug": "ch46",
+  "title": "귀속과 설명",
+  "sections": [
+    {
+      "num": "46.1",
+      "title": "기울기와 기울기×입력",
+      "link": "/dlbook/ch46/46-1"
+    },
+    {
+      "num": "46.2",
+      "title": "통합 기울기와 그것이 만족하는 공리",
+      "link": "/dlbook/ch46/46-2"
+    },
+    {
+      "num": "46.3",
+      "title": "기준점 선택이 결과를 바꾼다",
+      "link": "/dlbook/ch46/46-3"
+    },
+    {
+      "num": "46.4",
+      "title": "SHAP 과 섀플리 값",
+      "link": "/dlbook/ch46/46-4"
+    },
+    {
+      "num": "46.5",
+      "title": "LRP·Grad-CAM·어텐션 롤아웃",
+      "link": "/dlbook/ch46/46-5"
+    },
+    {
+      "num": "46.6",
+      "title": "반사실 설명",
+      "link": "/dlbook/ch46/46-6"
+    },
+    {
+      "num": "46.7",
+      "title": "충실성 검사: 삭제·삽입 곡선",
+      "link": "/dlbook/ch46/46-7"
+    },
+    {
+      "num": "46.8",
+      "title": "위생 검사와 지어낸 설명 잡아내기",
+      "link": "/dlbook/ch46/46-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 26,
+    "algorithm": 4,
+    "cite": 12,
+    "display_math": 1,
+    "display_math_numbered": 18,
+    "env:algorithm": 4,
+    "env:align": 1,
+    "env:definition": 8,
+    "env:enumerate": 17,
+    "env:equation": 16,
+    "env:equation*": 1,
+    "env:exercise": 8,
+    "env:figure": 1,
+    "env:figure*": 12,
+    "env:itemize": 2,
+    "env:kaobox": 15,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 3,
+    "env:remark": 1,
+    "env:table": 8,
+    "env:tabular": 8,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 18,
+    "footnote": 8,
+    "gloss": 24,
+    "graphic": 9,
+    "index": 15,
+    "inline_math": 521,
+    "section": 8,
+    "subsection": 56,
+    "table": 8,
+    "tikz": 9,
+    "url": 8,
+    "xref": 89,
+    "xref_in_math": 0,
+    "xref_other_chapter": 12
+  },
+  "dropped_layout_commands": {
+    "centering": 8,
+    "clearpage": 7,
+    "footnotesize": 8,
+    "marginpar": 14,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 8,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,106 @@
+{
+  "chapter": 50,
+  "kind": "ch",
+  "label": "50장",
+  "part": null,
+  "slug": "ch50",
+  "title": "불확실성",
+  "sections": [
+    {
+      "num": "50.1",
+      "title": "인식적 불확실성과 우연적 불확실성",
+      "link": "/dlbook/ch50/50-1"
+    },
+    {
+      "num": "50.2",
+      "title": "베이지안 신경망과 변분 근사",
+      "link": "/dlbook/ch50/50-2"
+    },
+    {
+      "num": "50.3",
+      "title": "라플라스 근사와 SWAG",
+      "link": "/dlbook/ch50/50-3"
+    },
+    {
+      "num": "50.4",
+      "title": "딥 앙상블이 강한 이유",
+      "link": "/dlbook/ch50/50-4"
+    },
+    {
+      "num": "50.5",
+      "title": "MC 드롭아웃의 실체",
+      "link": "/dlbook/ch50/50-5"
+    },
+    {
+      "num": "50.6",
+      "title": "보정과 온도 스케일링",
+      "link": "/dlbook/ch50/50-6"
+    },
+    {
+      "num": "50.7",
+      "title": "적합성 예측",
+      "link": "/dlbook/ch50/50-7"
+    },
+    {
+      "num": "50.8",
+      "title": "선택적 예측과 위험–포괄 곡선",
+      "link": "/dlbook/ch50/50-8"
+    },
+    {
+      "num": "50.9",
+      "title": "불확실성을 의사결정에 연결하기",
+      "link": "/dlbook/ch50/50-9"
+    }
+  ],
+  "stats": {
+    "alg_comment": 16,
+    "alg_line": 65,
+    "algorithm": 9,
+    "cite": 47,
+    "display_math": 4,
+    "display_math_numbered": 25,
+    "env:algorithm": 9,
+    "env:definition": 3,
+    "env:enumerate": 10,
+    "env:equation": 25,
+    "env:equation*": 4,
+    "env:exercise": 9,
+    "env:figure": 14,
+    "env:figure*": 10,
+    "env:kaobox": 25,
+    "env:marginfigure": 1,
+    "env:proof": 11,
+    "env:proposition": 7,
+    "env:table": 32,
+    "env:tabular": 32,
+    "env:theorem": 6,
+    "figure": 25,
+    "footnote": 9,
+    "gloss": 4,
+    "graphic": 10,
+    "index": 15,
+    "inline_math": 1290,
+    "multicolumn": 4,
+    "section": 9,
+    "section*": 2,
+    "subsection": 63,
+    "table": 32,
+    "tikz": 15,
+    "xref": 135,
+    "xref_in_math": 0
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 2,
+    "centering": 32,
+    "clearpage": 9,
+    "marginpar": 32,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 27,
+    "small": 28,
+    "vfill": 1
+  },
+  "inferred_numbers": {
+    "prop:50.6.3-brier": "50.6.2"
+  }
+}

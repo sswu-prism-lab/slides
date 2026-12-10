@@ -1,0 +1,96 @@
+{
+  "chapter": 54,
+  "kind": "ch",
+  "label": "54장",
+  "part": null,
+  "slug": "ch54",
+  "title": "효율",
+  "sections": [
+    {
+      "num": "54.1",
+      "title": "양자화: 학습 후 양자화와 양자화 인식 학습",
+      "link": "/dlbook/ch54/54-1"
+    },
+    {
+      "num": "54.2",
+      "title": "가지치기와 복권 가설",
+      "link": "/dlbook/ch54/54-2"
+    },
+    {
+      "num": "54.3",
+      "title": "구조적 희소성과 하드웨어 지원",
+      "link": "/dlbook/ch54/54-3"
+    },
+    {
+      "num": "54.4",
+      "title": "지식 증류 — 무엇이 전달되는가",
+      "link": "/dlbook/ch54/54-4"
+    },
+    {
+      "num": "54.5",
+      "title": "저계수 적응과 PEFT 계열",
+      "link": "/dlbook/ch54/54-5"
+    },
+    {
+      "num": "54.6",
+      "title": "KV 캐시와 추론 최적화",
+      "link": "/dlbook/ch54/54-6"
+    },
+    {
+      "num": "54.7",
+      "title": "추측 디코딩과 서빙 시스템",
+      "link": "/dlbook/ch54/54-7"
+    },
+    {
+      "num": "54.8",
+      "title": "배치·스루풋·지연의 균형",
+      "link": "/dlbook/ch54/54-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 23,
+    "alg_line": 67,
+    "algorithm": 7,
+    "cite": 22,
+    "display_math": 9,
+    "display_math_numbered": 8,
+    "env:algorithm": 7,
+    "env:enumerate": 12,
+    "env:equation": 8,
+    "env:equation*": 9,
+    "env:example": 8,
+    "env:exercise": 4,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 6,
+    "env:proof": 1,
+    "env:proposition": 1,
+    "env:quote": 6,
+    "env:table": 2,
+    "env:tabular": 2,
+    "figure": 14,
+    "footnote": 8,
+    "gloss": 14,
+    "graphic": 9,
+    "index": 10,
+    "inline_math": 532,
+    "listing": 4,
+    "section": 8,
+    "subsection": 63,
+    "table": 2,
+    "tikz": 5,
+    "url": 8,
+    "xref": 174,
+    "xref_in_math": 0,
+    "xref_other_chapter": 23
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 7,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

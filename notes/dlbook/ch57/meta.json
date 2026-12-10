@@ -1,0 +1,73 @@
+{
+  "chapter": 57,
+  "kind": "ch",
+  "label": "57장",
+  "part": null,
+  "slug": "ch57",
+  "title": "배포·위험·문서화",
+  "sections": [
+    {
+      "num": "57.1",
+      "title": "위험 평가와 레드팀 — 무엇을 측정할 수 있고 무엇을 못 하는가",
+      "link": "/dlbook/ch57/57-1"
+    },
+    {
+      "num": "57.2",
+      "title": "문서화: 모델 카드·데이터 시트·시스템 카드",
+      "link": "/dlbook/ch57/57-2"
+    },
+    {
+      "num": "57.3",
+      "title": "배포 후 감시와 사고 대응",
+      "link": "/dlbook/ch57/57-3"
+    }
+  ],
+  "stats": {
+    "alg_comment": 7,
+    "alg_line": 27,
+    "algorithm": 3,
+    "cite": 11,
+    "display_math": 3,
+    "display_math_numbered": 3,
+    "env:algorithm": 3,
+    "env:definition": 2,
+    "env:enumerate": 7,
+    "env:equation": 3,
+    "env:equation*": 3,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 1,
+    "env:itemize": 2,
+    "env:kaobox": 9,
+    "env:marginfigure": 1,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:table": 14,
+    "env:tabular": 14,
+    "env:theorem": 2,
+    "figure": 5,
+    "footnote": 1,
+    "gloss": 3,
+    "graphic": 2,
+    "index": 12,
+    "inline_math": 501,
+    "multicolumn": 1,
+    "section": 3,
+    "subsection": 23,
+    "table": 14,
+    "tikz": 3,
+    "url": 1,
+    "xref": 116,
+    "xref_in_math": 0,
+    "xref_other_chapter": 38
+  },
+  "dropped_layout_commands": {
+    "centering": 14,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 10,
+    "small": 14,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

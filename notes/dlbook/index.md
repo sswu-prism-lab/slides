@@ -11,8 +11,8 @@ pdf: false
 
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-::: info 순차 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **45개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
+::: info 웹판 안내
+이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. **57개 장**과 부 마무리, 부록이 모두 올라와 있으며, 각 장과 부록의 첫 쪽에서 PDF를 내려받을 수 있습니다.
 :::
 
 ## 목차
@@ -93,23 +93,23 @@ pdf: false
 
 ### 8부 · 믿을 수 있는가 <span class="dl-vol">5권</span>
 
-- <span class="dl-todo">46장 · 귀속과 설명</span>
-- <span class="dl-todo">47장 · 기계적 해석가능성</span>
-- <span class="dl-todo">48장 · 적대적 강건성</span>
-- <span class="dl-todo">49장 · 분포 변화와 일반화 실패</span>
-- <span class="dl-todo">50장 · 불확실성</span>
-- <span class="dl-todo">51장 · 공정성과 편향</span>
-- <span class="dl-todo">52장 · 프라이버시와 기억</span>
-- <span class="dl-todo">8부 마무리</span>
+- **[46장 · 귀속과 설명](./ch46/index.md)**
+- **[47장 · 기계적 해석가능성](./ch47/index.md)**
+- **[48장 · 적대적 강건성](./ch48/index.md)**
+- **[49장 · 분포 변화와 일반화 실패](./ch49/index.md)**
+- **[50장 · 불확실성](./ch50/index.md)**
+- **[51장 · 공정성과 편향](./ch51/index.md)**
+- **[52장 · 프라이버시와 기억](./ch52/index.md)**
+- **[8부 마무리](./part8-closing/index.md)**
 
 ### 9부 · 규모, 시스템, 정렬 <span class="dl-vol">5권</span>
 
-- <span class="dl-todo">53장 · 대규모 학습의 공학</span>
-- <span class="dl-todo">54장 · 효율</span>
-- <span class="dl-todo">55장 · 적응과 정렬</span>
-- <span class="dl-todo">56장 · 평가</span>
-- <span class="dl-todo">57장 · 배포·위험·문서화</span>
-- <span class="dl-todo">9부 마무리</span>
+- **[53장 · 대규모 학습의 공학](./ch53/index.md)**
+- **[54장 · 효율](./ch54/index.md)**
+- **[55장 · 적응과 정렬](./ch55/index.md)**
+- **[56장 · 평가](./ch56/index.md)**
+- **[57장 · 배포·위험·문서화](./ch57/index.md)**
+- **[9부 마무리](./part9-closing/index.md)**
 
 ### 부록
 

@@ -1,0 +1,83 @@
+{
+  "chapter": 52,
+  "kind": "ch",
+  "label": "52장",
+  "part": null,
+  "slug": "ch52",
+  "title": "프라이버시와 기억",
+  "sections": [
+    {
+      "num": "52.1",
+      "title": "멤버십 추론 공격",
+      "link": "/dlbook/ch52/52-1"
+    },
+    {
+      "num": "52.2",
+      "title": "학습 데이터 추출",
+      "link": "/dlbook/ch52/52-2"
+    },
+    {
+      "num": "52.3",
+      "title": "차등 프라이버시의 정의와 해석",
+      "link": "/dlbook/ch52/52-3"
+    },
+    {
+      "num": "52.4",
+      "title": "DP-SGD와 그 대가",
+      "link": "/dlbook/ch52/52-4"
+    },
+    {
+      "num": "52.5",
+      "title": "프라이버시·효용·공정성의 실제 설계",
+      "link": "/dlbook/ch52/52-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 3,
+    "alg_line": 14,
+    "algorithm": 2,
+    "cite": 16,
+    "display_math": 1,
+    "display_math_numbered": 3,
+    "env:algorithm": 2,
+    "env:definition": 3,
+    "env:enumerate": 6,
+    "env:equation": 3,
+    "env:equation*": 1,
+    "env:exercise": 5,
+    "env:figure": 4,
+    "env:figure*": 5,
+    "env:kaobox": 13,
+    "env:marginfigure": 1,
+    "env:proof": 2,
+    "env:proposition": 2,
+    "env:table": 21,
+    "env:tabular": 21,
+    "figure": 10,
+    "footnote": 5,
+    "gloss": 4,
+    "graphic": 6,
+    "index": 14,
+    "inline_math": 703,
+    "section": 5,
+    "section*": 2,
+    "subsection": 35,
+    "table": 21,
+    "tikz": 4,
+    "xref": 59,
+    "xref_in_math": 0,
+    "xref_other_chapter": 2
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 2,
+    "centering": 21,
+    "clearpage": 5,
+    "marginpar": 20,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 20,
+    "small": 21,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
