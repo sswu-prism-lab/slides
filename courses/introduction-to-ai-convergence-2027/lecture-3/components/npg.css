@@ -1,0 +1,175 @@
+/* Shared styles for the interactive playground components (W13 interactive notes). */
+.pg {
+  --pg-pos: #c2553f;      /* positive / forward */
+  --pg-neg: #3172b7;      /* negative */
+  --pg-grad: #b7791f;     /* gradients / backward */
+  --pg-accent: #4ba08f;   /* active highlight (same green as the Run button) */
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  padding: 14px 16px 12px;
+  margin: 18px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dark .pg {
+  --pg-pos: #e58b78;
+  --pg-neg: #7fb0e6;
+  --pg-grad: #e0b25a;
+  --pg-accent: #6fc7b5;
+}
+.pg-title {
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pg-title::before {
+  content: 'PLAYGROUND';
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--vp-c-brand-1);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 8px 0;
+}
+.pg-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.pg-controls input[type='range'] {
+  width: 110px;
+  accent-color: var(--vp-c-brand-1);
+}
+.pg-controls input[type='text'],
+.pg-controls input[type='number'],
+.pg-controls select {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  padding: 2px 6px;
+  font: inherit;
+}
+.pg-controls input[type='text'] {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+}
+.pg-btn {
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  border-radius: 6px;
+  padding: 2px 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pg-btn:hover:not(:disabled) {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.pg-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.pg-btn.primary {
+  background: #4ba08f;
+  border-color: #4ba08f;
+  color: #fff;
+}
+.pg-btn.primary:hover:not(:disabled) {
+  color: #fff;
+  filter: brightness(1.08);
+}
+.pg-val {
+  font-family: var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+  display: inline-block;
+}
+.pg-math {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0 4px;
+  min-height: 2.6em;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.pg-note {
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.pg-scroll {
+  overflow-x: auto;
+}
+.pg svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.pg svg text {
+  fill: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+}
+/* number cells used by the convolution / pooling grids */
+.pg-cell {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  border-radius: 5px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  transition: background 0.15s, border-color 0.15s;
+}
+.pg-cell.pad {
+  border-style: dashed;
+  color: var(--vp-c-text-3);
+}
+.pg-cell.win {
+  border: 2px solid var(--pg-accent);
+  background: color-mix(in srgb, var(--pg-accent) 22%, var(--vp-c-bg));
+}
+.pg-cell.cur {
+  border: 2px solid var(--pg-grad);
+  font-weight: 700;
+}
+.pg-cell.empty {
+  color: transparent;
+}
+.pg-cell.editable {
+  cursor: pointer;
+}
+.pg-grid {
+  display: grid;
+  gap: 3px;
+  width: max-content;
+}
+.pg-caption {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vp-c-text-2);
+  margin-bottom: 4px;
+}

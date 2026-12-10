@@ -1,6 +1,6 @@
 # W4 · The Evolution of Intelligence: Why Learn at All?
 
-> 🌐 [한국어판](../lecture-4/)
+> 🌐 [한국어판](../lecture-4/) · Slides: [W4 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-4/) · [W4 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-4-ko/)
 
 In Week 3 we saw what a neuron computes. This week we step back and ask a more basic question. **Why** did life come to have brains, and **why** do brains learn? Answering it shows that the difference between AI with hand-written rules and AI that learns from data has exactly the same structure as the difference between instinct and learning in living things.
 

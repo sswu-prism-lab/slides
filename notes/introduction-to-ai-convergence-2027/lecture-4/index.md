@@ -1,6 +1,6 @@
 # W4 · 지능의 진화: 왜 학습하는가
 
-> 🌐 [English version](../lecture-4-en/)
+> 🌐 [English version](../lecture-4-en/) · 슬라이드: [W4 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-4/) · [W4 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-4-ko/)
 
 3주차에 뉴런이 무엇을 계산하는지 보았습니다. 이번 주에는 한 걸음 물러나 더 근본적인 질문을 던집니다. 생명은 **왜** 뇌를 갖게 되었고, 뇌는 **왜** 배우는가? 이 질문에 답하다 보면, 사람이 규칙을 써 넣는 AI와 데이터에서 배우는 AI의 차이가 생물의 본능과 학습의 차이와 똑같은 구조라는 것을 알게 됩니다.
 

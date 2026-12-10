@@ -969,6 +969,9 @@ heading: Summary and Next Week
   - Before class: read the Week 2 overview page of the lecture notes
 
 ---
+layout: center
+class: text-center
+---
 
 # ***Thank you!***
 <br></br>
