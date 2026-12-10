@@ -1,6 +1,6 @@
 # W1 · What Is AI, and Where Are We Going?
 
-> 🌐 [한국어판](../lecture-1/)
+> 🌐 [한국어판](../lecture-1/) · Slides: [W1 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-1/) · [W1 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-1-ko/)
 
 In the first week we explain what this course covers over the semester and how, and we sort out what the term "artificial intelligence" actually refers to. We draw a one-page map of how artificial intelligence, machine learning, deep learning, and generative AI, which the news uses interchangeably, relate to each other, and we look at what the "AI convergence" in our department's name means.
 

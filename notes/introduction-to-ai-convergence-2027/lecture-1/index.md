@@ -1,6 +1,6 @@
 # W1 · 인공지능이란 무엇이고, 우리는 어디로 가는가
 
-> 🌐 [English version](../lecture-1-en/)
+> 🌐 [English version](../lecture-1-en/) · 슬라이드: [W1 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-1/) · [W1 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-1-ko/)
 
 첫 주에는 이 과목이 한 학기 동안 무엇을 어떻게 다루는지 안내하고, "인공지능"이라는 말이 정확히 무엇을 가리키는지 정리합니다. 뉴스에서 섞여 쓰이는 인공지능, 기계학습, 딥러닝, 생성형 AI가 서로 어떤 관계인지 지도 한 장으로 그리고, 우리 학과 이름에 들어 있는 "AI융합"이 무슨 뜻인지 살펴봅니다.
 
