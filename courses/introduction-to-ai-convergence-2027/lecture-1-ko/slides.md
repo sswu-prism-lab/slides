@@ -969,6 +969,9 @@ heading: 정리와 다음 주
   - 수업 전에: 강의 노트의 2주차 개요 페이지를 읽어 옵니다.
 
 ---
+layout: center
+class: text-center
+---
 
 # ***감사합니다!***
 <br></br>

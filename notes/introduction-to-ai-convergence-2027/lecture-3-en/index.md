@@ -1,6 +1,6 @@
 # W3 · Brain and Computer
 
-> 🌐 [한국어판](../lecture-3/)
+> 🌐 [한국어판](../lecture-3/) · Slides: [W3 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-3/) · [W3 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-3-ko/)
 
 The history of artificial intelligence does not begin with computers. It begins with **attempts to understand the brain**. This week we look at what a neuron, the cell the brain is made of, actually does; we play with the first mathematical model of a neuron, from 1943; and we follow the story to the birth of the computer and the moment the name "artificial intelligence" appeared.
 

@@ -1,6 +1,6 @@
 # W2 · Using AI Well at University
 
-> 🌐 [한국어판](../lecture-2/)
+> 🌐 [한국어판](../lecture-2/) · Slides: [W2 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-2/) · [W2 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-2-ko/)
 
 Conversational AI is now a tool that everyone uses. This week we build a one-picture understanding of **how such a tool produces an answer**, and use it to decide **how to use AI in a way that helps you learn** and **how to use it honestly**. The habits and rules we set this week apply to every lab for the rest of the semester.
 
