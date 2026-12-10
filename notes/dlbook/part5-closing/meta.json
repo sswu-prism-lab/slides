@@ -1,0 +1,27 @@
+{
+  "chapter": 5,
+  "kind": "closing",
+  "label": "5부 마무리",
+  "part": 5,
+  "slug": "part5-closing",
+  "title": "5부 마무리",
+  "sections": [],
+  "stats": {
+    "env:enumerate": 4,
+    "env:figure*": 1,
+    "figure": 1,
+    "footnote": 7,
+    "inline_math": 27,
+    "section*": 5,
+    "subsection*": 4,
+    "tikz": 1,
+    "xref": 73,
+    "xref_other_chapter": 73
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 5,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

@@ -388,6 +388,7 @@ class Converter:
         self.pending_margin = []
         self.extra_ids = []
         self.inferred = {}
+        self.alg_blocks, self.alg_progs, self.alg_funcs = {}, {}, {}
         # 이미 변환된 다른 장의 라벨 위치 (장 사이 참조를 링크로 잇는 데 쓴다)
         self.other = {}
         for lp in OUT_ROOT.glob('*/labels.json'):
@@ -1014,7 +1015,36 @@ class Converter:
         while i < n:
             m = re.compile(r'\\([A-Za-z]+)(\*?)').match(s, i)
             name = m.group(1) if m else None
-            if name in self.ALG_BLOCK:
+            if name == 'SetKwBlock':                 # \SetKwBlock{Tr}{학습}{}: \Tr{…} 를 '학습' 머리의 블록으로
+                i = m.end()
+                a, i = read_arg(s, i); b, i = read_arg(s, i); _, i = read_arg(s, i)
+                self.alg_blocks[a] = b
+            elif name == 'SetKwProg':                # \SetKwProg{Fn}{Procedure}{:}{}: \Fn{제목}{…}
+                i = m.end()
+                a, i = read_arg(s, i); b, i = read_arg(s, i); c2, i = read_arg(s, i); _, i = read_arg(s, i)
+                self.alg_progs[a] = (b, c2)
+            elif name == 'SetKwFunction':            # \SetKwFunction{FDel}{삭제}: \FDel{인자} → 삭제(인자)
+                i = m.end()
+                a, i = read_arg(s, i); b, i = read_arg(s, i)
+                self.alg_funcs[a] = b
+            elif name in self.alg_blocks:
+                flush()
+                i = m.end()
+                body, i = read_arg(s, i)
+                out.append(self.alg_line(f'<span class="dl-alg-kw">{self.conv(self.alg_blocks[name]).strip()}</span>'))
+                out.append(f'<div class="dl-alg-block">\n{self.alg_body(body)}</div>\n')
+            elif name in self.alg_progs:
+                flush()
+                i = m.end()
+                title, i = read_arg(s, i); body, i = read_arg(s, i)
+                kw, tail = self.alg_progs[name]
+                out.append(self.alg_line(f'<span class="dl-alg-kw">{self.conv(kw).strip()}</span> {self.conv(title).strip()}{self.conv(tail).strip()}'))
+                out.append(f'<div class="dl-alg-block">\n{self.alg_body(body)}</div>\n')
+            elif name in self.alg_funcs:
+                i = m.end()
+                args, i = read_arg(s, i)
+                cur += '\\texttt{' + self.alg_funcs[name] + '}(' + args + ')'
+            elif name in self.ALG_BLOCK:
                 flush()
                 fmt, nargs = self.ALG_BLOCK[name]
                 i = m.end()
@@ -1031,7 +1061,14 @@ class Converter:
                 if '{c}' in self.ALG_LINE[name]:
                     cond, i = read_arg(s, i)
                 body, i = read_arg(s, i)
-                out.append(self.alg_line(self.alg_kw(self.ALG_LINE[name], cond) + ' ' + self.conv(body).strip()))
+                cmt = ''
+                tm = re.search(r'\\tcp\*?\s*(?:\[[^\]]*\])?\s*(?=\{)', body)    # 한 줄 블록 안의 주석
+                if tm:
+                    c, te = read_group(body, tm.end())
+                    cmt = self.conv(c).strip()
+                    body = body[:tm.start()] + body[te:]
+                    self.count('alg_comment')
+                out.append(self.alg_line(self.alg_kw(self.ALG_LINE[name], cond) + ' ' + self.conv(body).strip(), cmt))
             elif name == 'eIf':
                 flush()
                 i = m.end()
@@ -1089,6 +1126,7 @@ class Converter:
             aid = self.register(key)
             body = body[:m.start()] + body[m.end():]
         self.count('algorithm')
+        self.alg_blocks, self.alg_progs, self.alg_funcs = {}, {}, {}      # 사용자 정의 키워드는 알고리즘마다 새로
         return (f'\n\n<div class="dl-alg" id="{aid}">\n<div class="dl-alg-cap">\n\n<span class="dl-cap-label">알고리즘 {num}</span> '
                 f'{self.conv(cap).strip()}\n\n</div>\n<div class="dl-alg-body">\n{self.alg_body(body)}</div>\n</div>\n\n')
 
@@ -1121,14 +1159,26 @@ class Converter:
         self.img.mkdir(parents=True, exist_ok=True)
         self.tikz_n += 1
         # 그림 안의 상호참조(\refsec{…} 등)는 독립 조판에서 풀 수 없으므로 번호 문구로 미리 바꾼다.
+        lookups = {}                                 # \foreach 변수로 만든 참조(\refsubsec{\r})용 조회표
         def tikz_ref(m):
             name, key = m.group(1), m.group(2)
+            if '\\' in key:                          # 키가 반복 변수다: 명령은 그대로 두고, 서문에 조회 매크로를 정의한다
+                if name not in REFS:
+                    raise KeyError(f'TikZ 안의 \\{name}{{{key}}} 는 처리하지 않는다')
+                pre, fmt = REFS[name]
+                table = {k[len(pre) + 1:]: fmt.format(n=v).replace('&nbsp;', '~')
+                         for k, v in self.labels.items() if k.startswith(pre + ':') and k[len(pre) + 1:] in body}
+                lookups[name] = table
+                return m.group(0)
             if name in REFS:
                 pre, fmt = REFS[name]
                 return fmt.format(n=self.labels[f'{pre}:{key}']).replace('&nbsp;', '~')
             return self.labels[key] if name.startswith('ref') else f'({self.labels[key]})'
         body = re.sub(r'\\(ref[a-z]*\*?|eqref)\{([^}]*)\}', tikz_ref, body)
         body = re.sub(r'\\mycmt\{([^}]*)\}', r'\\textsuperscript{\1}', body)
+        for name, table in lookups.items():
+            defs += ''.join(f'\\expandafter\\def\\csname dlref@{name}@{k}\\endcsname{{{v}}}\n' for k, v in table.items())
+            defs += f'\\newcommand{{\\{name}}}[1]{{\\csname dlref@{name}@#1\\endcsname}}\n'
         name = f'tikz_{self.slug}_{self.tikz_n:02d}'
         kao = (self.src / 'kao.sty').read_text(encoding='utf-8')
         colors = '\n'.join(re.findall(r'^\\definecolor\{(?:ok\w+|swviolet)\}.*$', kao, re.M))

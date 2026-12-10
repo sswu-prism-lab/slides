@@ -1,0 +1,89 @@
+{
+  "chapter": 25,
+  "kind": "ch",
+  "label": "25장",
+  "part": null,
+  "slug": "ch25",
+  "title": "생성 모델의 지형도",
+  "sections": [
+    {
+      "num": "25.1",
+      "title": "명시적 밀도와 암묵적 밀도",
+      "link": "/dlbook/ch25/25-1"
+    },
+    {
+      "num": "25.2",
+      "title": "표본화·우도·잠재 표현의 삼각 트레이드오프",
+      "link": "/dlbook/ch25/25-2"
+    },
+    {
+      "num": "25.3",
+      "title": "평가 지표의 함정",
+      "link": "/dlbook/ch25/25-3"
+    },
+    {
+      "num": "25.4",
+      "title": "정밀도–재현율로 생성 품질 분해하기",
+      "link": "/dlbook/ch25/25-4"
+    },
+    {
+      "num": "25.5",
+      "title": "모드 포괄과 모드 추구",
+      "link": "/dlbook/ch25/25-5"
+    },
+    {
+      "num": "25.6",
+      "title": "기억과 학습 데이터 추출",
+      "link": "/dlbook/ch25/25-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 14,
+    "alg_line": 46,
+    "algorithm": 4,
+    "cite": 18,
+    "display_math": 5,
+    "display_math_numbered": 10,
+    "env:algorithm": 4,
+    "env:center": 2,
+    "env:definition": 7,
+    "env:enumerate": 7,
+    "env:equation": 10,
+    "env:equation*": 5,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 3,
+    "env:proposition": 2,
+    "env:table": 2,
+    "env:table*": 1,
+    "env:tabular": 3,
+    "env:theorem": 1,
+    "figure": 9,
+    "footnote": 5,
+    "gloss": 2,
+    "graphic": 6,
+    "index": 11,
+    "inline_math": 405,
+    "listing": 4,
+    "marginnote": 1,
+    "section": 6,
+    "subsection": 39,
+    "table": 3,
+    "tikz": 3,
+    "url": 5,
+    "xref": 110,
+    "xref_other_chapter": 30
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 4,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

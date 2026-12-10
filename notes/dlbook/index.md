@@ -12,7 +12,7 @@ pdf: false
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ::: info 순차 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **24개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
+이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **32개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
 :::
 
 ## 목차
@@ -60,15 +60,15 @@ pdf: false
 
 ### 5부 · 생성 모델 <span class="dl-vol">3권</span>
 
-- <span class="dl-todo">25장 · 생성 모델의 지형도</span>
-- <span class="dl-todo">26장 · 잠재변수와 변분 추론</span>
-- <span class="dl-todo">27장 · 정규화 흐름</span>
-- <span class="dl-todo">28장 · 적대적 학습</span>
-- <span class="dl-todo">29장 · 점수 기반 모델과 확산의 원리</span>
-- <span class="dl-todo">30장 · 확산 표본화와 조건부 생성</span>
-- <span class="dl-todo">31장 · 흐름 정합과 정류 흐름</span>
-- <span class="dl-todo">32장 · 자기회귀 생성</span>
-- <span class="dl-todo">5부 마무리</span>
+- **[25장 · 생성 모델의 지형도](./ch25/index.md)**
+- **[26장 · 잠재변수와 변분 추론](./ch26/index.md)**
+- **[27장 · 정규화 흐름](./ch27/index.md)**
+- **[28장 · 적대적 학습](./ch28/index.md)**
+- **[29장 · 점수 기반 모델과 확산의 원리](./ch29/index.md)**
+- **[30장 · 확산 표본화와 조건부 생성](./ch30/index.md)**
+- **[31장 · 흐름 정합과 정류 흐름](./ch31/index.md)**
+- **[32장 · 자기회귀 생성](./ch32/index.md)**
+- **[5부 마무리](./part5-closing/index.md)**
 
 ### 6부 · 일반화와 학습 동역학 <span class="dl-vol">4권</span>
 

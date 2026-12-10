@@ -1016,6 +1016,292 @@
     ]
   },
   {
+    "text": "5부 · 생성 모델",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "25장 · 생성 모델의 지형도",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch25/"
+          },
+          {
+            "text": "25.1 명시적 밀도와 암묵적 밀도",
+            "link": "/dlbook/ch25/25-1"
+          },
+          {
+            "text": "25.2 표본화·우도·잠재 표현의 삼각 트레이드오프",
+            "link": "/dlbook/ch25/25-2"
+          },
+          {
+            "text": "25.3 평가 지표의 함정",
+            "link": "/dlbook/ch25/25-3"
+          },
+          {
+            "text": "25.4 정밀도–재현율로 생성 품질 분해하기",
+            "link": "/dlbook/ch25/25-4"
+          },
+          {
+            "text": "25.5 모드 포괄과 모드 추구",
+            "link": "/dlbook/ch25/25-5"
+          },
+          {
+            "text": "25.6 기억과 학습 데이터 추출",
+            "link": "/dlbook/ch25/25-6"
+          }
+        ]
+      },
+      {
+        "text": "26장 · 잠재변수와 변분 추론",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch26/"
+          },
+          {
+            "text": "26.1 오토인코더에서 VAE로",
+            "link": "/dlbook/ch26/26-1"
+          },
+          {
+            "text": "26.2 ELBO 유도와 두 항의 다툼",
+            "link": "/dlbook/ch26/26-2"
+          },
+          {
+            "text": "26.3 재매개변수화 기법과 저분산 기울기",
+            "link": "/dlbook/ch26/26-3"
+          },
+          {
+            "text": "26.4 사후 붕괴와 KL 소멸",
+            "link": "/dlbook/ch26/26-4"
+          },
+          {
+            "text": "26.5 -VAE와 풀림의 대가",
+            "link": "/dlbook/ch26/26-5"
+          },
+          {
+            "text": "26.6 이산 잠재: VQ-VAE와 코드북 붕괴",
+            "link": "/dlbook/ch26/26-6"
+          },
+          {
+            "text": "26.7 계층적 잠재와 심층 VAE",
+            "link": "/dlbook/ch26/26-7"
+          }
+        ]
+      },
+      {
+        "text": "27장 · 정규화 흐름",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch27/"
+          },
+          {
+            "text": "27.1 변수 변환 공식과 야코비안 행렬식",
+            "link": "/dlbook/ch27/27-1"
+          },
+          {
+            "text": "27.2 결합 흐름: RealNVP와 Glow",
+            "link": "/dlbook/ch27/27-2"
+          },
+          {
+            "text": "27.3 자기회귀 흐름 — 표본화와 밀도 계산의 비대칭",
+            "link": "/dlbook/ch27/27-3"
+          },
+          {
+            "text": "27.4 연속 정규화 흐름과 FFJORD",
+            "link": "/dlbook/ch27/27-4"
+          },
+          {
+            "text": "27.5 흐름이 이기지 못한 이유",
+            "link": "/dlbook/ch27/27-5"
+          }
+        ]
+      },
+      {
+        "text": "28장 · 적대적 학습",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch28/"
+          },
+          {
+            "text": "28.1 최소최대 게임과 균형",
+            "link": "/dlbook/ch28/28-1"
+          },
+          {
+            "text": "28.2 판별자가 추정하는 것은 무엇인가",
+            "link": "/dlbook/ch28/28-2"
+          },
+          {
+            "text": "28.3 모드 붕괴의 진단과 완화",
+            "link": "/dlbook/ch28/28-3"
+          },
+          {
+            "text": "28.4 Wasserstein GAN과 립시츠 제약",
+            "link": "/dlbook/ch28/28-4"
+          },
+          {
+            "text": "28.5 최적 수송과 쌍대성",
+            "link": "/dlbook/ch28/28-5"
+          },
+          {
+            "text": "28.6 스펙트럼 정규화·2-시간척도 갱신 등 안정화 기법",
+            "link": "/dlbook/ch28/28-6"
+          },
+          {
+            "text": "28.7 GAN 평가는 왜 어려운가",
+            "link": "/dlbook/ch28/28-7"
+          }
+        ]
+      },
+      {
+        "text": "29장 · 점수 기반 모델과 확산의 원리",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch29/"
+          },
+          {
+            "text": "29.1 전방 확산 과정과 잡음 스케줄",
+            "link": "/dlbook/ch29/29-1"
+          },
+          {
+            "text": "29.2 임의 시각으로 한 번에 뛰기",
+            "link": "/dlbook/ch29/29-2"
+          },
+          {
+            "text": "29.3 잡음 제거가 곧 점수 추정이다",
+            "link": "/dlbook/ch29/29-3"
+          },
+          {
+            "text": "29.4 에너지 기반 모델과 점수 정합",
+            "link": "/dlbook/ch29/29-4"
+          },
+          {
+            "text": "29.5 분배함수를 피하는 세 가지 길",
+            "link": "/dlbook/ch29/29-5"
+          },
+          {
+            "text": "29.6 랑주뱅 동역학과 표본화",
+            "link": "/dlbook/ch29/29-6"
+          }
+        ]
+      },
+      {
+        "text": "30장 · 확산 표본화와 조건부 생성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch30/"
+          },
+          {
+            "text": "30.1 확률 흐름 ODE와 결정론적 표본화",
+            "link": "/dlbook/ch30/30-1"
+          },
+          {
+            "text": "30.2 표본화 가속: DDIM·증류·일관성 모델",
+            "link": "/dlbook/ch30/30-2"
+          },
+          {
+            "text": "30.3 안내: 분류기 기반과 분류기 없는 안내",
+            "link": "/dlbook/ch30/30-3"
+          },
+          {
+            "text": "30.4 잠재 확산과 조건부 생성",
+            "link": "/dlbook/ch30/30-4"
+          },
+          {
+            "text": "30.5 이산 확산과 마스크 확산",
+            "link": "/dlbook/ch30/30-5"
+          },
+          {
+            "text": "30.6 역문제로서의 조건부 생성",
+            "link": "/dlbook/ch30/30-6"
+          }
+        ]
+      },
+      {
+        "text": "31장 · 흐름 정합과 정류 흐름",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch31/"
+          },
+          {
+            "text": "31.1 확률 경로와 벡터장",
+            "link": "/dlbook/ch31/31-1"
+          },
+          {
+            "text": "31.2 조건부 흐름 정합",
+            "link": "/dlbook/ch31/31-2"
+          },
+          {
+            "text": "31.3 정류 흐름과 궤적 직선화",
+            "link": "/dlbook/ch31/31-3"
+          },
+          {
+            "text": "31.4 최적 수송과 미니배치 OT-CFM",
+            "link": "/dlbook/ch31/31-4"
+          },
+          {
+            "text": "31.5 흐름 정합·확산·정규화 흐름의 통일 관점",
+            "link": "/dlbook/ch31/31-5"
+          }
+        ]
+      },
+      {
+        "text": "32장 · 자기회귀 생성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch32/"
+          },
+          {
+            "text": "32.1 연쇄 법칙 분해와 순서 의존성",
+            "link": "/dlbook/ch32/32-1"
+          },
+          {
+            "text": "32.2 토크나이저가 미리 결정해 버리는 것",
+            "link": "/dlbook/ch32/32-2"
+          },
+          {
+            "text": "32.3 디코딩 전략",
+            "link": "/dlbook/ch32/32-3"
+          },
+          {
+            "text": "32.4 노출 편향과 교사 강요",
+            "link": "/dlbook/ch32/32-4"
+          },
+          {
+            "text": "32.5 추측 디코딩과 병렬 검증",
+            "link": "/dlbook/ch32/32-5"
+          },
+          {
+            "text": "32.6 제약 디코딩과 문법 강제",
+            "link": "/dlbook/ch32/32-6"
+          },
+          {
+            "text": "32.7 자기회귀와 확산을 한 틀에서 보기",
+            "link": "/dlbook/ch32/32-7"
+          }
+        ]
+      },
+      {
+        "text": "5부 마무리",
+        "link": "/dlbook/part5-closing/"
+      }
+    ]
+  },
+  {
     "text": "부록",
     "collapsed": false,
     "items": [

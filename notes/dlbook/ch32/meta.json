@@ -1,0 +1,97 @@
+{
+  "chapter": 32,
+  "kind": "ch",
+  "label": "32장",
+  "part": null,
+  "slug": "ch32",
+  "title": "자기회귀 생성",
+  "sections": [
+    {
+      "num": "32.1",
+      "title": "연쇄 법칙 분해와 순서 의존성",
+      "link": "/dlbook/ch32/32-1"
+    },
+    {
+      "num": "32.2",
+      "title": "토크나이저가 미리 결정해 버리는 것",
+      "link": "/dlbook/ch32/32-2"
+    },
+    {
+      "num": "32.3",
+      "title": "디코딩 전략",
+      "link": "/dlbook/ch32/32-3"
+    },
+    {
+      "num": "32.4",
+      "title": "노출 편향과 교사 강요",
+      "link": "/dlbook/ch32/32-4"
+    },
+    {
+      "num": "32.5",
+      "title": "추측 디코딩과 병렬 검증",
+      "link": "/dlbook/ch32/32-5"
+    },
+    {
+      "num": "32.6",
+      "title": "제약 디코딩과 문법 강제",
+      "link": "/dlbook/ch32/32-6"
+    },
+    {
+      "num": "32.7",
+      "title": "자기회귀와 확산을 한 틀에서 보기",
+      "link": "/dlbook/ch32/32-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 7,
+    "alg_line": 33,
+    "algorithm": 4,
+    "cite": 15,
+    "display_math": 2,
+    "display_math_numbered": 11,
+    "env:algorithm": 4,
+    "env:center": 2,
+    "env:definition": 2,
+    "env:dlcaution": 14,
+    "env:dlconvention": 2,
+    "env:enumerate": 14,
+    "env:equation": 11,
+    "env:equation*": 2,
+    "env:exercise": 7,
+    "env:figure": 1,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 2,
+    "env:proposition": 3,
+    "env:remark": 1,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 1,
+    "figure": 10,
+    "footnote": 8,
+    "gloss": 1,
+    "graphic": 8,
+    "index": 4,
+    "inline_math": 304,
+    "listing": 3,
+    "section": 7,
+    "subsection": 47,
+    "table": 2,
+    "tikz": 2,
+    "url": 7,
+    "xref": 74,
+    "xref_external": 3,
+    "xref_other_chapter": 26
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 5,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
