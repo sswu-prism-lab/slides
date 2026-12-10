@@ -1,6 +1,6 @@
 # W9 · How Large Language Models Work
 
-> 🌐 [한국어판](../lecture-9/)
+> 🌐 [한국어판](../lecture-9/) · Slides: [W9 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-9/) · [W9 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-9-ko/)
 
 This is the first week of Part 3. In Week 2 we started from one sentence: "a language model predicts what comes next." Then in Part 2 we studied neurons, learning, neural networks, and word vectors in turn. Now we use all of those ingredients to follow, without formulas, what actually happens inside a conversational AI. Knowing the principle shows why it answers some questions well and gets others wrong, and how a question should be written.
 

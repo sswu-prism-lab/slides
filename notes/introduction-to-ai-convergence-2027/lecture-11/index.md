@@ -1,6 +1,6 @@
 # W11 · 공개 모델과 생태계
 
-> 🌐 [English version](../lecture-11-en/)
+> 🌐 [English version](../lecture-11-en/) · 슬라이드: [W11 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-11/) · [W11 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-11-ko/)
 
 지금까지는 회사가 운영하는 대화형 AI 서비스를 써 왔습니다. 그런데 AI 모델 가운데에는 누구나 내려받아 자기 컴퓨터에서 돌릴 수 있도록 공개된 것도 많습니다. 이번 주에는 모델이 "공개되었다"는 것이 무엇을 뜻하는지, 공개된 모델을 고를 때 무엇을 읽어야 하는지, 그리고 "어느 모델이 가장 좋은가"를 알려 준다는 순위표를 어떻게 읽어야 하는지를 배웁니다. 프로젝트에서 쓸 도구를 고르는 눈을 기르는 주입니다.
 
