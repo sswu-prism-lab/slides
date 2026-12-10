@@ -45,11 +45,19 @@ if miss_math:
     fail.append(f'인라인 수식 누락 {sum(miss_math.values())}건: {list(miss_math)[:5]}')
 disp = re.findall(r'\\begin\{(equation\*?|align\*?|gather\*?)\}(.*?)\\end\{\1\}', notikz, re.S)
 md_flat = re.sub(r'\s+', '', md)
-miss_disp = []
+miss_disp, numbered_rows = [], 0
 for env, body in disp:
     body = re.sub(r'\\labeq\{[^}]*\}', '', body)
-    if re.sub(r'\s+', '', conv.mathfix(body)) not in md_flat:
-        miss_disp.append(body.strip()[:60])
+    if env in ('align', 'gather'):               # 번호 있는 여러 줄 식: 줄마다 번호, 줄 단위로 대조
+        rows = [r for r in re.split(r'\\\\(?![a-zA-Z])', body) if r.strip()]
+        numbered_rows += sum(1 for r in rows if not re.search(r'\\(nonumber|notag)\b', r))
+        parts = rows
+    else:
+        numbered_rows += env == 'equation'
+        parts = [body]
+    for part in parts:
+        if re.sub(r'\s+', '', conv.mathfix(part)) not in md_flat:
+            miss_disp.append(part.strip()[:60])
 if miss_disp:
     fail.append(f'별행 수식 누락 {len(miss_disp)}건: {miss_disp[:3]}')
 
@@ -58,6 +66,12 @@ def words(t):
     return Counter(re.findall(r'[가-힣]+|[A-Za-z]{2,}|\d+', t))
 src_txt = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', notikz)
 src_txt = re.sub(r'\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}', ' ', src_txt, flags=re.S)
+while True:
+    m = re.search(r'\\begin\{tabular\}\s*\{', src_txt)
+    if not m:
+        break
+    _, e = T.read_group(src_txt, m.end() - 1)
+    src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
 src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
 # 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
 src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
@@ -89,7 +103,7 @@ def n(pat, text=tex):
 checks = [
     ('절(section)', n(r'\\section\{'), st.get('section', 0)),
     ('항(subsection)', n(r'\\subsection\{'), st.get('subsection', 0)),
-    ('번호 있는 식', n(r'\\begin\{equation\}'), st.get('display_math_numbered', 0)),
+    ('번호 있는 식 (줄 단위)', numbered_rows, st.get('display_math_numbered', 0)),
     ('번호 없는 별행 식', n(r'\\begin\{(equation\*|align\*|gather\*)\}'), st.get('display_math', 0)),
     ('인라인 수식 (TikZ 밖)', len(inline), sum(md_inline.values())),
     ('그림 환경', n(r'\\begin\{(figure\*?|marginfigure)\}'), st.get('figure', 0)),
