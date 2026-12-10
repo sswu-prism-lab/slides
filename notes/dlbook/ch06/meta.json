@@ -1,0 +1,82 @@
+{
+  "chapter": 6,
+  "slug": "ch06",
+  "title": "활성 함수와 비선형성",
+  "sections": [
+    {
+      "num": "6.1",
+      "title": "왜 비선형이 필요한가",
+      "link": "/dlbook/ch06/6-1"
+    },
+    {
+      "num": "6.2",
+      "title": "포화형 활성: 시그모이드와 tanh",
+      "link": "/dlbook/ch06/6-2"
+    },
+    {
+      "num": "6.3",
+      "title": "ReLU와 그 계열 — 죽은 뉴런 문제",
+      "link": "/dlbook/ch06/6-3"
+    },
+    {
+      "num": "6.4",
+      "title": "매끄러운 게이팅형 활성: GELU·SiLU·Swish",
+      "link": "/dlbook/ch06/6-4"
+    },
+    {
+      "num": "6.5",
+      "title": "게이팅 단위: GLU·SwiGLU·GeGLU",
+      "link": "/dlbook/ch06/6-5"
+    },
+    {
+      "num": "6.6",
+      "title": "활성 함수와 초기화·정규화의 결합",
+      "link": "/dlbook/ch06/6-6"
+    },
+    {
+      "num": "6.7",
+      "title": "출력층 활성과 손실의 짝짓기",
+      "link": "/dlbook/ch06/6-7"
+    }
+  ],
+  "stats": {
+    "cite": 14,
+    "display_math": 10,
+    "display_math_numbered": 5,
+    "env:center": 1,
+    "env:enumerate": 11,
+    "env:equation": 5,
+    "env:equation*": 9,
+    "env:example": 5,
+    "env:exercise": 4,
+    "env:figure*": 7,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 3,
+    "env:proposition": 3,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "figure": 12,
+    "footnote": 7,
+    "gloss": 9,
+    "graphic": 8,
+    "index": 12,
+    "inline_math": 529,
+    "listing": 2,
+    "marginnote": 1,
+    "section": 7,
+    "subsection": 48,
+    "table": 1,
+    "tikz": 4,
+    "url": 7,
+    "xref": 151,
+    "xref_external": 41
+  },
+  "dropped_layout_commands": {
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

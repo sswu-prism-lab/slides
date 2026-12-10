@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitepress'
+// 『딥러닝의 이론적 배경』 웹판 사이드바: scripts/dlbook/tex2vitepress.py 가 생성한다.
+import dlbookSidebar from './dlbook.sidebar.json'
 
 // PRISM Lab lecture *notes* site (note-style weeks: W07, W08, W14, W15).
 // Slide weeks stay in Slidev under courses/; this VitePress site is deployed
@@ -28,8 +30,10 @@ export default defineConfig({
       { text: 'Data Structures & Applications', link: '/data-structures-and-applications-2027/' },
       { text: 'Artificial Intelligence', link: '/artificial-intelligence-2027/' },
       { text: 'Intro to AI Convergence', link: '/introduction-to-ai-convergence-2027/' },
+      { text: '딥러닝의 이론적 배경', link: '/dlbook/' },
     ],
     sidebar: {
+      '/dlbook/': dlbookSidebar,
       '/advanced-machine-learning-2027/': [
         {
           text: '고급기계학습',

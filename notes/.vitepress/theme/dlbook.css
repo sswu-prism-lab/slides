@@ -1,0 +1,164 @@
+/* =========================================================================
+   『딥러닝의 이론적 배경』 웹판 (notes/dlbook/) 전용 스타일.
+   모든 규칙은 .dlbook 아래로 한정해 다른 노트에 영향을 주지 않는다.
+   색은 원고(kaobook)의 swviolet 과 Okabe–Ito 팔레트를 따른다.
+   ========================================================================= */
+.dlbook {
+  --dl-violet: #582f82;
+  --dl-violet-soft: rgba(88, 47, 130, 0.08);
+  --dl-green-soft: rgba(0, 158, 115, 0.09);
+  --dl-yellow-soft: rgba(230, 159, 0, 0.1);
+  --dl-sky-soft: rgba(86, 180, 233, 0.12);
+  --dl-rule: var(--vp-c-divider);
+}
+.dark .dlbook {
+  --dl-violet: #b99ad9;
+  --dl-violet-soft: rgba(185, 154, 217, 0.12);
+}
+
+/* 제목 */
+.dlbook h1, .dlbook h2, .dlbook h3 { color: var(--dl-violet); }
+.dlbook h1 .dl-chnum { font-size: 0.7em; font-weight: 600; opacity: 0.75; margin-right: 0.3em; }
+.dlbook h1, .dlbook h2, .dlbook [id] { scroll-margin-top: 84px; }
+.dlbook .dl-subtitle { color: var(--vp-c-text-2); font-size: 1.05em; margin-top: -0.4rem; }
+
+/* 쪽 머리의 위치 표시줄 */
+.dlbook .dl-pagebar { font-size: 0.84em; color: var(--vp-c-text-2); margin-bottom: 1.1rem; }
+.dlbook .dl-pagebar p { margin: 0; }
+
+/* 본문 */
+.dlbook p { line-height: 1.85; }
+.dlbook .dl-lettrine {
+  float: left; font-size: 3.1em; line-height: 0.9; font-weight: 700;
+  color: var(--dl-violet); padding: 0.06em 0.08em 0 0;
+}
+.dlbook p:has(> .dl-idx:only-child) { margin: 0; height: 0; }
+.dlbook .dl-sc { font-variant: small-caps; }
+.dlbook hr.dl-decorule {
+  border: 0; height: 1.2em; margin: 2.2rem auto; text-align: center; overflow: visible;
+}
+.dlbook hr.dl-decorule::after { content: '❦'; color: var(--dl-violet); font-size: 1.2em; }
+.dlbook .dl-center { text-align: center; }
+
+/* 목록 */
+.dlbook .dl-list { padding-left: 1.5rem; margin: 0.6rem 0 1rem; }
+.dlbook .dl-list > li { margin: 0.15rem 0; }
+.dlbook .dl-list > li > p { margin: 0.25rem 0; }
+.dlbook ol.dl-list > li::marker { color: var(--dl-violet); }
+
+/* 수식: 번호 있는 식은 링크 대상이 된다 */
+.dlbook .dl-eq { margin: 0.4rem 0; border-radius: 6px; }
+.dlbook .dl-eq:target, .dlbook .dl-thm:target, .dlbook figure:target, .dlbook .dl-table:target {
+  background: var(--dl-violet-soft); box-shadow: 0 0 0 6px var(--dl-violet-soft);
+}
+
+/* 정리류 */
+.dlbook .dl-thm { margin: 1.1rem 0; padding: 0.7rem 1rem; border-radius: 6px; }
+.dlbook .dl-thm > p { margin: 0.35rem 0; }
+.dlbook .dl-thm-head { font-weight: 700; font-style: normal; margin-right: 0.25em; }
+.dlbook .dl-thm-title { font-style: normal; margin-right: 0.25em; }
+.dlbook .dl-theorem, .dlbook .dl-proposition, .dlbook .dl-lemma, .dlbook .dl-corollary {
+  background: var(--dl-green-soft); font-style: italic;
+}
+.dlbook .dl-theorem em, .dlbook .dl-proposition em, .dlbook .dl-lemma em, .dlbook .dl-corollary em { font-style: normal; }
+.dlbook .dl-definition, .dlbook .dl-assumption { background: var(--dl-sky-soft); }
+.dlbook .dl-remark { background: var(--vp-c-bg-soft); }
+.dlbook .dl-example { background: var(--dl-yellow-soft); }
+.dlbook .dl-example .dl-thm-head, .dlbook .dl-exercise .dl-thm-head {
+  display: table; color: #fff; border-radius: 4px; padding: 0 0.5em; font-size: 0.9em; margin: 0 0 0.35rem;
+}
+.dlbook .dl-example .dl-thm-head { background: #8a6d00; }
+.dlbook .dl-exercise { background: var(--vp-c-bg-soft); border-left: 3px solid var(--dl-violet); }
+.dlbook .dl-exercise .dl-thm-head { background: #582f82; }
+.dlbook .dl-proof { margin: 0.8rem 0 1.1rem; }
+.dlbook .dl-proof-head { font-weight: 700; margin-right: 0.3em; }
+.dlbook .dl-qed { float: right; }
+
+/* 상자 (kaobox, dlcaution, dlconvention, dlnote) */
+.dlbook .dl-box {
+  margin: 1.3rem 0; padding: 0.2rem 1.1rem 0.6rem; border-radius: 6px;
+  background: var(--vp-c-bg-soft); border-top: 3px solid var(--dl-violet);
+}
+.dlbook .dl-box-title { font-weight: 700; margin: 0.6rem 0 0.2rem; color: var(--dl-violet); }
+.dlbook .dl-dlcaution { border-top-color: #D55E00; background: rgba(213, 94, 0, 0.07); }
+.dlbook .dl-dlcaution .dl-box-title { color: #D55E00; }
+.dlbook .dl-dlnote { border-top-color: #56B4E9; background: var(--dl-sky-soft); }
+
+/* 그림 */
+.dlbook figure.dl-fig { margin: 1.4rem 0; text-align: center; }
+.dlbook figure.dl-fig img {
+  display: block; margin: 0 auto; max-width: 100%; background: #fff; border-radius: 6px; padding: 6px;
+}
+.dlbook figure.dl-fig figcaption, .dlbook .dl-table-cap, .dlbook .dl-lst-cap {
+  font-size: 0.86em; color: var(--vp-c-text-2); line-height: 1.6; text-align: left; margin-top: 0.5rem;
+}
+.dlbook figcaption p, .dlbook .dl-table-cap p, .dlbook .dl-lst-cap p { margin: 0; line-height: 1.6; }
+.dlbook .dl-cap-label { font-weight: 700; color: var(--dl-violet); margin-right: 0.35em; }
+.dlbook .dl-cap-label::after { content: ':'; }
+.dlbook figure.dl-fig-wide img { width: 100%; box-sizing: border-box; }
+.dlbook figure.dl-fig-margin img { width: 100%; max-width: 300px; box-sizing: border-box; }
+/* 원고의 여백 그림·여백 주석: 넓은 화면에서는 본문 오른쪽에 띄운다 */
+@media (min-width: 768px) {
+  .dlbook figure.dl-fig-margin {
+    float: right; clear: right; width: 38%; max-width: 270px; margin: 0.3rem 0 0.8rem 1.4rem;
+  }
+  .dlbook .dl-marginnote { float: right; clear: right; width: 38%; max-width: 270px; margin: 0.2rem 0 0.6rem 1.4rem; }
+}
+.dlbook .dl-marginnote {
+  display: block; font-size: 0.85em; line-height: 1.6; color: var(--vp-c-text-2);
+  border-left: 2px solid var(--dl-violet); padding-left: 0.7rem; margin: 0.5rem 0;
+}
+.dlbook h2 { clear: both; }
+
+/* 표 (booktabs) */
+.dlbook .dl-table { margin: 1.4rem 0; overflow-x: auto; }
+.dlbook .dl-table-cap { margin: 0 0 0.5rem; }
+.dlbook table.dl-tabular { border-collapse: collapse; margin: 0 auto; border-top: 2px solid var(--vp-c-text-1); border-bottom: 2px solid var(--vp-c-text-1); }
+.dlbook table.dl-tabular th, .dlbook table.dl-tabular td { border: 0; padding: 0.35rem 0.9rem; background: transparent; }
+.dlbook table.dl-tabular tr { border: 0; background: transparent; }
+.dlbook table.dl-tabular thead tr { border-bottom: 1px solid var(--vp-c-text-1); }
+.dlbook table.dl-tabular p { margin: 0; line-height: 1.5; }
+
+/* 코드 리스팅 */
+.dlbook .dl-lst { margin: 1.2rem 0; }
+
+/* 인용: 본문에는 번호, 올리면(누르면) 원고의 여백 인용이 뜬다 */
+.dlbook .dl-cite { position: relative; white-space: nowrap; font-size: 0.92em; }
+.dlbook .dl-cite a { text-decoration: none; font-weight: 600; }
+.dlbook .dl-cite-pop {
+  display: none; position: absolute; left: 0; top: 1.7em; z-index: 30; width: max-content; max-width: min(340px, 80vw);
+  white-space: normal; font-size: 0.9em; font-style: normal; font-weight: 400; line-height: 1.5; text-align: left;
+  background: var(--vp-c-bg-elv); color: var(--vp-c-text-1); border: 1px solid var(--dl-rule);
+  border-radius: 8px; padding: 0.5rem 0.7rem; box-shadow: var(--vp-shadow-3);
+}
+.dlbook .dl-cite:hover .dl-cite-pop, .dlbook .dl-cite:focus-within .dl-cite-pop, .dlbook .dl-cite:focus .dl-cite-pop { display: block; }
+
+/* 다른 장을 가리키는 참조 (그 장이 올라오면 링크가 된다) */
+.dlbook .dl-xref-ext { border-bottom: 1px dotted var(--vp-c-text-3); cursor: help; }
+
+/* 쪽 끝: 각주와 참고문헌 */
+.dlbook .dl-footnotes, .dlbook .dl-refs {
+  margin-top: 2.4rem; padding-top: 0.8rem; border-top: 1px solid var(--dl-rule); font-size: 0.88em; clear: both;
+}
+.dlbook .dl-tail-title { font-weight: 700; color: var(--dl-violet); margin-bottom: 0.4rem; }
+.dlbook .dl-fn p { margin: 0.25rem 0; line-height: 1.6; overflow-wrap: anywhere; }
+.dlbook .dl-fn-num { font-weight: 700; margin-right: 0.4em; text-decoration: none; }
+.dlbook .dl-fnref a { text-decoration: none; font-weight: 600; }
+.dlbook .dl-refs ul { list-style: none; padding-left: 0; margin: 0; }
+.dlbook .dl-refs li { margin: 0.3rem 0; line-height: 1.55; overflow-wrap: anywhere; }
+.dlbook .dl-ref-num { font-weight: 700; margin-right: 0.3em; }
+.dlbook .dl-fn:target, .dlbook .dl-refs li:target { background: var(--dl-violet-soft); }
+
+/* 장 첫 쪽의 목차·색인어, 책 첫 쪽 */
+.dlbook .dl-chtoc, .dlbook .dl-chtoc ul { list-style: none; padding-left: 0; }
+.dlbook .dl-chtoc > li > p { font-weight: 700; margin: 0.9rem 0 0.2rem; }
+.dlbook .dl-chtoc ul li p { margin: 0.1rem 0 0.1rem 1.1rem; font-size: 0.94em; }
+.dlbook .dl-index-list { columns: 2; list-style: none; padding-left: 0; font-size: 0.92em; }
+.dlbook .dl-index-list p { margin: 0.1rem 0; }
+.dlbook .dl-todo { color: var(--vp-c-text-3); }
+.dlbook .dl-vol { font-size: 0.7em; font-weight: 600; color: var(--vp-c-text-2); border: 1px solid var(--dl-rule); border-radius: 999px; padding: 0 0.6em; margin-left: 0.4em; vertical-align: middle; }
+
+@media print {
+  .dlbook .dl-cite-pop { display: none !important; }
+  .dlbook .dl-thm, .dlbook .dl-box, .dlbook figure.dl-fig, .dlbook .dl-table, .dlbook .dl-lst { break-inside: avoid; }
+}

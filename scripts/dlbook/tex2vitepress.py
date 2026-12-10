@@ -1,0 +1,1071 @@
+#!/usr/bin/env python3
+"""
+tex2vitepress.py — 『딥러닝의 이론적 배경』(kaobook 원고) 한 장을 VitePress 페이지로 변환한다.
+
+    python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --chapter CH06 \
+        [--pdf /path/to/ch06.pdf]
+
+원칙
+  * TeX 원고가 원본이다. 이 스크립트의 출력(notes/dlbook/chNN/*.md, img/)은 생성물이다.
+  * 번호(절·항·식·그림·표·정리류·참고문헌)는 다시 세지 않고 통합본 빌드가 남긴
+    chapters/*.aux, main.bbl 에서 읽는다. 그래서 PDF 와 번호가 같다.
+  * 모르는 명령·환경을 만나면 조용히 버리지 않고 즉시 실패한다 (누락 방지).
+  * 수식은 TeX 그대로 두고 (사용자 매크로만 전개) 사이트의 MathJax 가 조판한다.
+  * 그림: 외부 PDF 는 pdftocairo 로 SVG, 본문 TikZ 는 LaTeX 로 따로 조판해 SVG.
+"""
+import argparse, json, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+OUT_ROOT = REPO / 'notes' / 'dlbook'
+BOOK_TITLE = '딥러닝의 이론적 배경'
+
+# ───────────────────────── 낮은 수준 읽기 도구 ─────────────────────────
+
+def read_group(s, i):
+    """s[i] == '{' 에서 시작해 짝이 맞는 '}' 까지. (내용, 다음 위치)"""
+    assert s[i] == '{', f'{{ 기대: {s[i:i+40]!r}'
+    depth, j = 0, i
+    while j < len(s):
+        c = s[j]
+        if c == '\\':
+            j += 2
+            continue
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j], j + 1
+        j += 1
+    raise ValueError(f'닫히지 않은 중괄호: {s[i:i+60]!r}')
+
+
+def skip_ws(s, i, newlines=True):
+    while i < len(s) and (s[i] in ' \t' or (newlines and s[i] == '\n')):
+        i += 1
+    return i
+
+
+def read_arg(s, i):
+    i = skip_ws(s, i)
+    return read_group(s, i)
+
+
+def read_opt(s, i):
+    """선택 인자 [ ... ] (중괄호 안의 ] 는 무시). 없으면 (None, i)."""
+    j = skip_ws(s, i, newlines=False)
+    if j >= len(s) or s[j] != '[':
+        return None, i
+    depth, k = 0, j + 1
+    while k < len(s):
+        c = s[k]
+        if c == '\\':
+            k += 2
+            continue
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+        elif c == ']' and depth == 0:
+            return s[j + 1:k], k + 1
+        k += 1
+    raise ValueError('닫히지 않은 선택 인자')
+
+
+def read_env_body(s, i, env):
+    """\\begin{env} 직후 위치 i 에서 짝이 맞는 \\end{env} 까지."""
+    b, e = '\\begin{' + env + '}', '\\end{' + env + '}'
+    depth, j = 1, i
+    while True:
+        nb, ne = s.find(b, j), s.find(e, j)
+        if ne < 0:
+            raise ValueError(f'\\end{{{env}}} 없음')
+        if 0 <= nb < ne:
+            depth += 1
+            j = nb + len(b)
+        else:
+            depth -= 1
+            if depth == 0:
+                return s[i:ne], ne + len(e)
+            j = ne + len(e)
+
+
+def anchor(key):
+    return re.sub(r'[^0-9A-Za-z가-힣]+', '-', key).strip('-')
+
+
+# ───────────────────────── aux · bbl · bib ─────────────────────────
+
+def load_labels(src):
+    labels = {}
+    for aux in sorted((src / 'chapters').glob('*.aux')) + [src / 'main.aux']:
+        txt = aux.read_text(encoding='utf-8', errors='replace')
+        for m in re.finditer(r'\\newlabel\{([^}]+)\}\{', txt):
+            key = m.group(1)
+            if key.endswith('@cref'):
+                continue
+            try:
+                num, _ = read_group(txt, m.end())
+            except Exception:
+                continue
+            labels[key] = num
+    return labels
+
+
+def load_lists(aux_path):
+    """그 장의 .aux 에서 정리류·그림·표·리스팅의 '출현 순서대로의 번호'를 읽는다."""
+    txt = aux_path.read_text(encoding='utf-8', errors='replace')
+    thm = [(m.group(1), m.group(2)) for m in re.finditer(
+        r'\\@writefile\{loe\}\{\\contentsline \{(\w+)\}\{\\ifthmt@listswap [^~]+~([0-9A-Z.]+)\\else', txt)]
+    def nums(ext, kind):
+        return [m.group(1) for m in re.finditer(
+            r'\\@writefile\{%s\}\{\\contentsline \{%s\}\{\\numberline \{([^}]*)\}' % (ext, kind), txt)]
+    return thm, nums('lof', 'figure'), nums('lot', 'table'), nums('lol', 'lstlisting')
+
+
+def load_bib_order(src):
+    """참고문헌 번호. kaobiblio 는 sorting=none 이므로 번호는 '책 전체에서 처음 인용된 순서'다.
+    그 순서는 main.bcf 의 citekey 목록에 그대로 적혀 있다 (biber 가 읽는 입력).
+    main.bbl 은 biber 를 다시 돌리지 않으면 낡은 채로 남으므로 쓰지 않는다."""
+    txt = (src / 'main.bcf').read_text(encoding='utf-8', errors='replace')
+    order = {}
+    for k in re.findall(r'<bcf:citekey order="\d+"[^>]*>([^<]+)</bcf:citekey>', txt):
+        if k not in order:
+            order[k] = len(order) + 1
+    return order
+
+
+def parse_bib(src):
+    txt = (src / 'main.bib').read_text(encoding='utf-8', errors='replace')
+    entries = {}
+    for m in re.finditer(r'@(\w+)\s*\{\s*([^,\s]+)\s*,', txt):
+        typ, key = m.group(1).lower(), m.group(2)
+        if typ in ('comment', 'string', 'preamble'):
+            continue
+        i, fields = m.end(), {}
+        while True:
+            fm = re.compile(r'\s*([A-Za-z]+)\s*=\s*').match(txt, i)
+            if not fm:
+                break
+            i = fm.end()
+            if txt[i] == '{':
+                val, i = read_group(txt, i)
+            elif txt[i] == '"':
+                j = txt.index('"', i + 1)
+                val, i = txt[i + 1:j], j + 1
+            else:
+                vm = re.compile(r'[^,}\s]+').match(txt, i)
+                val, i = vm.group(0), vm.end()
+            fields[fm.group(1).lower()] = val
+            cm = re.compile(r'\s*,').match(txt, i)
+            if cm:
+                i = cm.end()
+        fields['_type'] = typ
+        entries[key] = fields
+    return entries
+
+
+ACCENTS = {"'": '\u0301', '`': '\u0300', '"': '\u0308', '^': '\u0302', '~': '\u0303', 'c': '\u0327', 'v': '\u030c', 'u': '\u0306', '=': '\u0304', '.': '\u0307', 'H': '\u030b', 'k': '\u0328'}
+SPECIAL = {'ss': 'ß', 'o': 'ø', 'O': 'Ø', 'l': 'ł', 'L': 'Ł', 'ae': 'æ', 'AE': 'Æ', 'aa': 'å', 'AA': 'Å', 'i': 'ı', '&': '&', '_': '_', '%': '%', '$': '$', '#': '#'}
+
+
+def detex_plain(t):
+    """참고문헌 필드용: 악센트·중괄호를 걷어 평문으로."""
+    import unicodedata
+    def acc(m):
+        return unicodedata.normalize('NFC', m.group(2) + ACCENTS[m.group(1)])
+    t = re.sub(r"\\(['`\"^~=.]|[cvuHk](?![a-zA-Z]))\s*\{?\\?([a-zA-Zı])\}?", acc, t)
+    t = re.sub(r'\\(ss|o|O|l|L|ae|AE|aa|AA|i|&|_|%|\$|#)(?![a-zA-Z])\s*', lambda m: SPECIAL[m.group(1)], t)
+    t = t.replace('~', ' ').replace('--', '–')
+    t = re.sub(r'\\(emph|textit|textbf|textsc|mathrm|text)\s*', '', t)
+    t = t.replace('{', '').replace('}', '')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def bib_authors(f):
+    raw = f.get('author') or f.get('editor') or ''
+    people = []
+    for a in re.split(r'\s+and\s+', raw.strip()):
+        a = a.strip()
+        if not a:
+            continue
+        if a == 'others':
+            people.append(('et al.', ''))
+            continue
+        if a.startswith('{') and a.endswith('}'):
+            people.append((detex_plain(a), ''))
+        elif ',' in a:
+            fam, giv = a.split(',', 1)
+            people.append((detex_plain(fam), detex_plain(giv)))
+        else:
+            parts = detex_plain(a).split(' ')
+            people.append((parts[-1], ' '.join(parts[:-1])))
+    return people
+
+
+# ───────────────────────── 변환기 ─────────────────────────
+
+THM = {  # 환경 → (표시 이름, 라벨 접두어)
+    'theorem': ('정리', 'thm'), 'proposition': ('명제', 'prop'), 'lemma': ('보조정리', 'lemma'),
+    'corollary': ('따름정리', 'cor'), 'definition': ('정의', 'def'), 'assumption': ('가정', 'assum'),
+    'remark': ('비고', 'remark'), 'example': ('예제', 'example'), 'exercise': ('연습', 'exercise'),
+}
+REFS = {  # \refX → (접두어, 서식)
+    'refch': ('ch', '{n}장'), 'refsec': ('sec', '{n}절'), 'refsubsec': ('subsec', '{n}항'),
+    'reffig': ('fig', '그림 {n}'), 'reftab': ('tab', '표 {n}'), 'refeq': ('eq', '식&nbsp;({n})'),
+    'refdef': ('def', '정의&nbsp;{n}'), 'refthm': ('thm', '정리&nbsp;{n}'), 'refprop': ('prop', '명제&nbsp;{n}'),
+    'reflemma': ('lemma', '보조정리&nbsp;{n}'), 'refremark': ('remark', '비고&nbsp;{n}'),
+    'refexercise': ('exercise', '연습&nbsp;{n}'), 'refexample': ('example', '예제 {n}'),
+    'refalg': ('alg', '알고리즘&nbsp;{n}'), 'refcor': ('cor', '따름정리&nbsp;{n}'), 'refassum': ('assum', '가정 {n}'),
+}
+LABS = {'labch': 'ch', 'labsec': 'sec', 'labsubsec': 'subsec', 'labfig': 'fig', 'labtab': 'tab', 'labeq': 'eq',
+        'labdef': 'def', 'labthm': 'thm', 'labprop': 'prop', 'lablemma': 'lemma', 'labremark': 'remark',
+        'labexample': 'example', 'labexercise': 'exercise', 'labalg': 'alg', 'labcor': 'cor', 'labassum': 'assum'}
+# 조판 전용 명령: 웹에는 대응물이 없어 의도적으로 버린다 (감사 보고서에 개수를 적는다).
+LAYOUT_NOARG = {'clearpage', 'newpage', 'vfill', 'hfill', 'centering', 'medskip', 'bigskip', 'smallskip',
+                'noindent', 'margintoc', 'par', 'small', 'footnotesize', 'scriptsize', 'normalsize', 'large',
+                'tiny', 'raggedright', 'normalfont', 'toprule', 'midrule', 'bottomrule', 'relax'}
+LAYOUT_ARG = {'setchapterstyle': 1, 'vspace': 1, 'hspace': 1, 'pagelayout': 1, 'setlength': 2}
+COLORS = {'swviolet': '#582f82', 'okOrange': '#E69F00', 'okSky': '#56B4E9', 'okGreen': '#009E73',
+          'okYellow': '#F0E442', 'okBlue': '#0072B2', 'okVerm': '#D55E00', 'okPurple': '#CC79A7',
+          'black': 'inherit', 'red': '#c0392b', 'blue': '#0072B2', 'gray': '#777'}
+# 본문 글자가 마크다운·Vue 문법으로 읽히지 않도록 HTML 개체로 바꾼다.
+MD_ESC = {'*': '&#42;', '_': '&#95;', '[': '&#91;', ']': '&#93;', '<': '&lt;', '>': '&gt;', '|': '&#124;', '&': '&amp;',
+          '\t': ' ', '#': '&#35;', '^': '&#94;', '{': '&#123;', '}': '&#125;', '`': '&#96;'}
+
+
+# 원고(kaobook)의 각주 표지는 숫자가 아니라 기호다 (LaTeX \fnsymbol 순서, 장마다 새로 시작).
+FNSYM = ['*', '†', '‡', '§', '¶', '‖', '**', '††', '‡‡']
+
+
+def fnmark(k):
+    return FNSYM[k - 1] if k <= len(FNSYM) else str(k)
+
+
+def esc(t):
+    return ''.join(MD_ESC.get(c, c) for c in t)
+
+
+class Converter:
+    def __init__(self, src, chap, pdf=None):
+        self.src, self.chap = src, chap
+        self.chnum = str(int(chap[2:]))
+        self.slug = f'ch{int(chap[2:]):02d}'
+        self.out = OUT_ROOT / self.slug
+        self.img = self.out / 'img'
+        self.pdf = pdf
+        self.labels = load_labels(src)
+        self.thmq, self.figq, self.tabq, self.lstq = load_lists(src / 'chapters' / f'{chap}.aux')
+        self.bibnum, self.bib = load_bib_order(src), parse_bib(src)
+        self.macros = self.load_macros()
+        self.math, self.code = [], []
+        self.labelpage = {}           # label key → (page, anchor id)
+        self.page = 'index'
+        self.eqn = self.fn = self.idxn = 0
+        self.page_fns, self.page_cites = [], []
+        self.index_terms = []
+        self.dropped, self.stats = {}, {}
+        self.tikz_n = 0
+        self.pending_margin = []
+
+    # ── 사용자 수학 매크로 (main.tex 의 인자 없는 \newcommand / \providecommand) ──
+    def load_macros(self):
+        txt = (self.src / 'main.tex').read_text(encoding='utf-8')
+        mac = {}
+        for m in re.finditer(r'\\(?:newcommand|providecommand|renewcommand)\{\\([A-Za-z]+)\}\{', txt):
+            line_start = txt.rfind('\n', 0, m.start()) + 1
+            if txt[line_start:m.start()].strip().startswith('%'):
+                continue
+            body, _ = read_group(txt, m.end() - 1)
+            if '#' not in body and m.group(1) not in LABS and not m.group(1).startswith('dl'):
+                mac[m.group(1)] = body
+        return mac
+
+    def count(self, k):
+        self.stats[k] = self.stats.get(k, 0) + 1
+
+    # ── 수식 ──
+    def mathfix(self, m):
+        for _ in range(3):
+            m = re.sub(r'\\([A-Za-z]+)(?![A-Za-z])',
+                       lambda x: self.macros[x.group(1)] if x.group(1) in self.macros else x.group(0), m)
+        m = re.sub(r'\\(nonumber|notag)\b', '', m)
+        m = m.replace('\\bm{', '\\boldsymbol{')
+        def ref(x):
+            return self.labels.get(x.group(1), '??')
+        m = re.sub(r'\\ref\*?\{([^}]*)\}', ref, m)
+        return m
+
+    def inline_math(self, m):
+        m = re.sub(r'\s+', ' ', self.mathfix(m)).strip()
+        self.math.append(('i', m))
+        self.count('inline_math')
+        return f'@@M{len(self.math)-1}@@'
+
+    def display_math(self, body, env='equation*', numbered=False):
+        key = None
+        lm = re.search(r'\\labeq\{([^}]*)\}|\\label\{eq:([^}]*)\}', body)
+        if lm:
+            key = 'eq:' + (lm.group(1) or lm.group(2))
+            body = body[:lm.start()] + body[lm.end():]
+        if re.search(r'\\lab[a-z]+\{|\\label\{', body):
+            raise ValueError('수식 안에 처리하지 못한 라벨: ' + body[:80])
+        body = self.mathfix(body)
+        body = '\n'.join(l.strip() for l in body.strip().splitlines() if l.strip())
+        base = env.rstrip('*')
+        if base in ('align', 'gather', 'multline', 'alignat', 'flalign'):
+            if numbered:
+                raise NotImplementedError(f'번호 있는 {env} 는 아직 지원하지 않는다')
+            inner = {'align': 'aligned', 'gather': 'gathered', 'multline': 'gathered'}[base]
+            body = f'\\begin{{{inner}}}\n{body}\n\\end{{{inner}}}'
+        aid = ''
+        if numbered:
+            self.eqn += 1
+            num = f'{self.chnum}.{self.eqn}'
+            if key:
+                assert self.labels.get(key) == num, f'식 번호 불일치 {key}: aux={self.labels.get(key)} 계산={num}'
+                self.labelpage[key] = (self.page, anchor(key))
+                aid = f' id="{anchor(key)}"'
+            body += f' \\tag{{{num}}}'
+        self.math.append(('d', body))
+        self.count('display_math_numbered' if numbered else 'display_math')
+        return f'\n\n<div class="dl-eq"{aid}>\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
+
+    # ── 참조 ──
+    def ref(self, key, text):
+        return f'@@R{{{key}|{text}}}@@'
+
+    def register(self, key, aid=None):
+        self.labelpage[key] = (self.page, aid or anchor(key))
+        return anchor(key)
+
+    # ── 인용 ──
+    def cite(self, keys):
+        parts = []
+        for k in [x.strip() for x in keys.split(',') if x.strip()]:
+            if k not in self.bib or k not in self.bibnum:
+                raise KeyError(f'참고문헌 키 없음: {k}')
+            f, n = self.bib[k], self.bibnum[k]
+            people = bib_authors(f)
+            who = people[0][0] + (' et al.' if len(people) > 1 else '') if people else ''
+            year = detex_plain(f.get('year', '') or f.get('date', '')[:4]) or 'n.d.'
+            title = esc(detex_plain(f.get('title', '')))
+            if k not in self.page_cites:
+                self.page_cites.append(k)
+            self.count('cite')
+            parts.append(f'<span class="dl-cite" tabindex="0"><a href="#ref-{anchor(k)}">&#91;{n}&#93;</a>'
+                         f'<span class="dl-cite-pop">&#91;{n}&#93; {esc(who)} ({year}), <em>{title}</em></span></span>')
+        return ''.join(parts)
+
+    def bib_entry_html(self, k):
+        f, n = self.bib[k], self.bibnum[k]
+        people = bib_authors(f)
+        names = [(g + ' ' + fam).strip() for fam, g in people]
+        who = ', '.join(names)
+        bits = [esc(who) + '.' if who else '', f'<em>{esc(detex_plain(f.get("title", "")))}</em>.']
+        venue = f.get('journal') or f.get('booktitle') or f.get('publisher') or f.get('howpublished') or f.get('institution') or f.get('school') or ''
+        if venue:
+            v = esc(detex_plain(venue))
+            for extra, fmt in (('volume', ' {}'), ('number', '({})'), ('pages', ', {}')):
+                if f.get(extra) and (f.get('journal')):
+                    v += fmt.format(esc(detex_plain(f[extra])))
+            bits.append(v + ',')
+        bits.append(esc(detex_plain(f.get('year', '') or f.get('date', '')[:4]) or 'n.d.') + '.')
+        link = f.get('url') or (('https://doi.org/' + f['doi']) if f.get('doi') else '') or \
+            (('https://arxiv.org/abs/' + f['eprint']) if f.get('eprint') else '')
+        if link:
+            link = detex_plain(link).replace(' ', '')
+            bits.append(f'<a href="{link}" target="_blank" rel="noreferrer">{esc(link)}</a>')
+        return f'<li id="ref-{anchor(k)}"><span class="dl-ref-num">&#91;{n}&#93;</span> ' + ' '.join(b for b in bits if b) + '</li>'
+
+    # ── 본문 스캐너 ──
+    def conv(self, s):
+        out, i, n = [], 0, len(s)
+        while i < n:
+            c = s[i]
+            if c == '\\':
+                m = re.compile(r'\\([a-zA-Z]+\*?|.)', re.S).match(s, i)
+                name, i = m.group(1), m.end()
+                if name == 'begin':
+                    env, i = read_group(s, i)
+                    body, i = read_env_body(s, i, env)
+                    html = self.env(env, body)
+                    if env == 'marginfigure' and re.match(r'\s*\\subsection', s[i:]):
+                        self.pending_margin.append(html)      # 제목 바로 앞의 여백 그림은 제목 뒤에 놓는다
+                    else:
+                        out.append(html)
+                    continue
+                if name in ('bfseries', 'itshape', 'color', 'boldmath'):   # 그룹 끝까지 유효한 선언
+                    if name == 'color':
+                        col, i = read_arg(s, i)
+                        rest = self.conv(s[i:])
+                        out.append(f'<span style="color:{self.color(col)}">{rest}</span>')
+                    elif name == 'boldmath':
+                        out.append(self.conv(s[i:]))
+                    else:
+                        tag = 'strong' if name == 'bfseries' else 'em'
+                        out.append(f'<{tag}>{self.conv(s[i:]).strip()}</{tag}>')
+                    break
+                txt, i = self.cmd(name, s, i)
+                out.append(txt)
+            elif c == '$':
+                if s.startswith('$$', i):
+                    j = s.index('$$', i + 2)
+                    out.append(self.display_math(s[i + 2:j]))
+                    i = j + 2
+                else:
+                    j = i + 1
+                    while s[j] != '$':
+                        j += 2 if s[j] == '\\' else 1
+                    out.append(self.inline_math(s[i + 1:j]))
+                    i = j + 1
+            elif c == '{':
+                inner, i = read_group(s, i)
+                out.append(self.conv(inner))
+            elif c == '}':
+                raise ValueError('짝 없는 }: ' + s[max(0, i - 40):i + 20])
+            elif c == '~':
+                out.append('&nbsp;'); i += 1
+            elif c == '`':
+                if s.startswith('``', i):
+                    out.append('“'); i += 2
+                else:
+                    out.append('‘'); i += 1
+            elif c == "'":
+                if s.startswith("''", i):
+                    out.append('”'); i += 2
+                else:
+                    out.append('’'); i += 1
+            elif c == '-':
+                if s.startswith('---', i):
+                    out.append('—'); i += 3
+                elif s.startswith('--', i):
+                    out.append('–'); i += 2
+                else:
+                    out.append('-'); i += 1
+            elif c == '\n':
+                m = re.compile(r'\n[ \t]*(\n[ \t]*)+').match(s, i)
+                if m:
+                    out.append('\n\n'); i = m.end()
+                else:
+                    out.append(' '); i += 1
+            elif c in '&#^_':
+                raise ValueError(f'본문에 날것의 {c!r}: ' + s[max(0, i - 40):i + 20])
+            else:
+                out.append(MD_ESC.get(c, c)); i += 1
+        return ''.join(out)
+
+    def color(self, col):
+        base = col.split('!')[0]
+        if base not in COLORS:
+            raise KeyError('모르는 색: ' + col)
+        return COLORS[base]
+
+    def cmd(self, name, s, i):
+        # 기호 하나짜리
+        if len(name) == 1 and not name.isalpha():
+            if name == '\\':
+                opt, i = read_opt(s, i)
+                return '<br>', i
+            return {',': '\u2009', ' ': ' ', '\n': ' ', '%': '%', '&': '&amp;', '#': '&#35;', '_': '&#95;', '$': '&#36;',
+                    '{': '&#123;', '}': '&#125;', '-': '', '/': '', ';': ' ', '!': '', '@': ''}[name], i
+        if name in LAYOUT_NOARG:
+            self.dropped[name] = self.dropped.get(name, 0) + 1
+            return '', i
+        if name in LAYOUT_ARG:
+            self.dropped[name] = self.dropped.get(name, 0) + 1
+            for _ in range(LAYOUT_ARG[name]):
+                _, i = read_arg(s, i)
+            return '', i
+        if name == 'setchapterpreamble':
+            _, i = read_opt(s, i); _, i = read_arg(s, i)
+            self.dropped[name] = self.dropped.get(name, 0) + 1
+            return '', i
+        if name in ('emph', 'textit'):
+            a, i = read_arg(s, i); return f'<em>{self.conv(a)}</em>', i
+        if name == 'textbf':
+            a, i = read_arg(s, i); return f'<strong>{self.conv(a)}</strong>', i
+        if name == 'texttt':
+            a, i = read_arg(s, i); return f'<code v-pre>{self.conv(a)}</code>', i
+        if name in ('textrm', 'textnormal', 'textup', 'mbox'):
+            a, i = read_arg(s, i); return self.conv(a), i
+        if name == 'textsc':
+            a, i = read_arg(s, i); return f'<span class="dl-sc">{self.conv(a)}</span>', i
+        if name == 'textsuperscript':
+            a, i = read_arg(s, i); return f'<sup>{self.conv(a)}</sup>', i
+        if name == 'underline':
+            a, i = read_arg(s, i); return f'<u>{self.conv(a)}</u>', i
+        if name == 'textcolor':
+            c, i = read_arg(s, i); a, i = read_arg(s, i)
+            return f'<span style="color:{self.color(c)}">{self.conv(a)}</span>', i
+        if name == 'mycmt':                       # 본문 위첨자 영문 병기 → 기존 노트의 .gloss 관례
+            a, i = read_arg(s, i); self.count('gloss')
+            return f'<span class="gloss">{self.conv(a)}</span>', i
+        if name == 'texorpdfstring':
+            a, i = read_arg(s, i); _, i = read_arg(s, i); return self.conv(a), i
+        if name == 'lettrine':
+            _, i = read_opt(s, i); a, i = read_arg(s, i); b, i = read_arg(s, i)
+            a = re.sub(r'\\color\{[^}]*\}', '', a)
+            return f'<span class="dl-lettrine">{self.conv(a)}</span>{self.conv(b)}', i
+        if name == 'decorule':
+            return '\n\n<hr class="dl-decorule">\n\n', i
+        if name in ('dots', 'ldots'):
+            return '…', i
+        if name == 'S':
+            return '§', i
+        if name == 'LaTeX':
+            return 'LaTeX', i
+        if name == 'url':
+            a, i = read_arg(s, i); self.count('url')
+            return f'<a href="{a}" target="_blank" rel="noreferrer">{esc(a)}</a>', i
+        if name == 'href':
+            u, i = read_arg(s, i); a, i = read_arg(s, i)
+            return f'<a href="{u}" target="_blank" rel="noreferrer">{self.conv(a)}</a>', i
+        if name == 'index':
+            a, i = read_arg(s, i)
+            self.idxn += 1; self.count('index')
+            aid = f'idx-{self.idxn}'
+            self.index_terms.append((a, self.page, aid))
+            return f'<span class="dl-idx" id="{aid}"></span>', i
+        if name == 'footnote':
+            a, i = read_arg(s, i)
+            self.fn += 1; k = self.fn; self.count('footnote')
+            self.page_fns.append((k, self.conv(a).strip()))
+            return f'<sup class="dl-fnref"><a href="#fn-{k}" id="fnref-{k}">{esc(fnmark(k))}</a></sup>', i
+        if name == 'marginnote':
+            _, i = read_opt(s, i); a, i = read_arg(s, i); self.count('marginnote')
+            return f'<span class="dl-marginnote">{self.conv(a).strip()}</span>', i
+        if name == 'sidenote':
+            _, i = read_opt(s, i); a, i = read_arg(s, i); self.count('sidenote')
+            return f'<span class="dl-marginnote">{self.conv(a).strip()}</span>', i
+        if name in ('sidecite', 'cite', 'parencite', 'textcite'):
+            _, i = read_opt(s, i); _, i = read_opt(s, i); _, i = read_opt(s, i)
+            a, i = read_arg(s, i)
+            return self.cite(a), i
+        if name in REFS:
+            a, i = read_arg(s, i)
+            pre, fmt = REFS[name]
+            key = f'{pre}:{a}'
+            if key not in self.labels:
+                raise KeyError(f'aux 에 없는 라벨: {key}')
+            self.count('xref')
+            return self.ref(key, fmt.format(n=self.labels[key])), i
+        if name in ('ref', 'ref*'):
+            a, i = read_arg(s, i)
+            if a not in self.labels:
+                raise KeyError(f'aux 에 없는 라벨: {a}')
+            self.count('xref')
+            return self.ref(a, self.labels[a]), i
+        if name == 'eqref':
+            a, i = read_arg(s, i); self.count('xref')
+            return self.ref(a, f'({self.labels[a]})'), i
+        if name in LABS or name == 'label':
+            a, i = read_arg(s, i)
+            key = f'{LABS[name]}:{a}' if name in LABS else a
+            aid = self.register(key)
+            return f'<span id="{aid}"></span>', i
+        if name == 'subsection':
+            t, i = read_arg(s, i)
+            m = re.compile(r'\s*\\labsubsec\{([^}]*)\}').match(s, i)
+            if not m:
+                raise ValueError('\\subsection 뒤에 \\labsubsec 이 없다: ' + t)
+            i = m.end()
+            key = 'subsec:' + m.group(1)
+            aid = self.register(key)
+            self.count('subsection')
+            self.toc[-1][2].append((self.labels[key], t, aid))
+            head = f'\n\n## {self.labels[key]} {self.conv(t)} {{#{aid}}}\n\n'
+            if self.pending_margin:               # 제목 앞에 놓였던 여백 그림은 제목 뒤로
+                head += ''.join(self.pending_margin); self.pending_margin = []
+            return head, i
+        if name == 'paragraph':
+            t, i = read_arg(s, i)
+            return f'\n\n<strong class="dl-para">{self.conv(t)}</strong> ', i
+        if name == 'includegraphics':
+            o, i = read_opt(s, i); a, i = read_arg(s, i)
+            return self.graphic(a), i
+        if name == 'LSTBLOCK':
+            a, i = read_arg(s, i)
+            return self.listing(int(a)), i
+        if name == 'VERB':
+            a, i = read_arg(s, i)
+            return self.code_inline[int(a)], i
+        raise KeyError(f'처리하지 않는 명령 \\{name}: …{s[max(0, i-60):i+40]!r}')
+
+    # ── 환경 ──
+    def env(self, env, body):
+        self.count('env:' + env)
+        if env in ('equation', 'equation*', 'align', 'align*', 'gather', 'gather*', 'multline', 'multline*'):
+            return self.display_math(body, env, numbered=not env.endswith('*'))
+        if env in ('enumerate', 'itemize'):
+            _, j = read_opt(body, 0)
+            items = self.split_items(body[j:])
+            tag = 'ol' if env == 'enumerate' else 'ul'
+            lis = ''.join(f'<li>\n\n{self.conv(it).strip()}\n\n</li>\n' for it in items)
+            return f'\n\n<{tag} class="dl-list">\n{lis}</{tag}>\n\n'
+        if env in THM:
+            return self.theorem(env, body)
+        if env == 'proof':
+            opt, j = read_opt(body, 0)
+            head = self.conv(opt) if opt else '증명'
+            return (f'\n\n<div class="dl-proof">\n\n<span class="dl-proof-head">{head}</span> '
+                    f'{self.conv(body[j:]).strip()} <span class="dl-qed">□</span>\n\n</div>\n\n')
+        if env in ('figure', 'figure*', 'marginfigure'):
+            return self.figure(env, body)
+        if env in ('table', 'table*'):
+            return self.table(body)
+        if env == 'tabular':
+            return self.tabular(body)
+        if env == 'tikzpicture':
+            return f'\n\n<div class="dl-fig">{self.tikz(body)}</div>\n\n'
+        if env == 'center':
+            return f'\n\n<div class="dl-center">\n\n{self.conv(body).strip()}\n\n</div>\n\n'
+        if env == 'quote':
+            return f'\n\n<blockquote class="dl-quote">\n\n{self.conv(body).strip()}\n\n</blockquote>\n\n'
+        if env in ('kaobox', 'dlcaution', 'dlconvention', 'dlnote'):
+            opt, j = read_opt(body, 0)
+            title = {'dlcaution': '주의', 'dlconvention': '집필 규약'}.get(env, '')
+            if opt:
+                m = re.search(r'title\s*=\s*(\{.*\}|[^,]*)', opt, re.S)
+                if m:
+                    t = m.group(1).strip()
+                    title = self.conv(t[1:-1] if t.startswith('{') else t)
+            th = f'<div class="dl-box-title">{title}</div>\n\n' if title else ''
+            return f'\n\n<div class="dl-box dl-{env}">\n{th}\n{self.conv(body[j:]).strip()}\n\n</div>\n\n'
+        raise KeyError(f'처리하지 않는 환경 {env}')
+
+    def split_items(self, body):
+        """중첩을 존중하며 \\item 으로 나눈다."""
+        items, depth, i, start = [], 0, 0, None
+        for m in re.finditer(r'\\begin\{[^}]*\}|\\end\{[^}]*\}|\\item\b', body):
+            t = m.group(0)
+            if t.startswith('\\begin'):
+                depth += 1
+            elif t.startswith('\\end'):
+                depth -= 1
+            elif depth == 0:
+                if start is None and body[:m.start()].strip():
+                    raise ValueError('첫 \\item 앞에 내용이 있다')
+                if start is not None:
+                    items.append(body[start:m.start()])
+                start = m.end()
+        items.append(body[start:])
+        return items
+
+    def theorem(self, env, body):
+        name, pre = THM[env]
+        opt, j = read_opt(body, 0)
+        body = body[j:]
+        typ, num = self.thmq.pop(0)
+        assert typ == env, f'정리류 순서 불일치: aux={typ} 원고={env}'
+        key, aid = None, f'{pre}-{anchor(num)}-{self.page}'
+        m = re.compile(r'\s*\\lab' + ('thm' if pre == 'thm' else pre) + r'\{([^}]*)\}').match(body)
+        if m:
+            key = f'{pre}:{m.group(1)}'
+            assert self.labels.get(key) == num, f'번호 불일치 {key}: {self.labels.get(key)} vs {num}'
+            aid = self.register(key)
+            body = body[m.end():]
+        title = f' <span class="dl-thm-title">({self.conv(opt)})</span>' if opt else ''
+        return (f'\n\n<div class="dl-thm dl-{env}" id="{aid}">\n\n<span class="dl-thm-head">{name} {num}</span>{title} '
+                f'{self.conv(body).strip()}\n\n</div>\n\n')
+
+    # ── 그림 ──
+    def graphic(self, name):
+        self.img.mkdir(parents=True, exist_ok=True)
+        stem = Path(name).stem if Path(name).suffix else name
+        for ext in ([Path(name).suffix] if Path(name).suffix else ['.pdf', '.png', '.jpg', '.jpeg']):
+            p = self.src / 'images' / (stem + ext)
+            if p.exists():
+                break
+        else:
+            raise FileNotFoundError(f'그림 없음: {name}')
+        if p.suffix == '.pdf':
+            dst = self.img / (stem + '.svg')
+            subprocess.run(['pdftocairo', '-svg', str(p), str(dst)], check=True)
+            if dst.stat().st_size > 900_000:       # 점이 아주 많은 그림은 SVG 가 너무 무겁다 → 고해상도 PNG
+                dst.unlink()
+                dst = self.img / (stem + '.png')
+                subprocess.run(['pdftocairo', '-png', '-r', '200', '-singlefile', str(p), str(dst.with_suffix(''))], check=True)
+        else:
+            dst = self.img / p.name
+            shutil.copy(p, dst)
+        self.count('graphic')
+        return f'<img src="./img/{dst.name}" alt="" loading="lazy">'
+
+    def tikz(self, body):
+        """본문 TikZ 를 독립 문서로 조판해 SVG 로 만든다."""
+        self.img.mkdir(parents=True, exist_ok=True)
+        self.tikz_n += 1
+        name = f'tikz_{self.slug}_{self.tikz_n:02d}'
+        kao = (self.src / 'kao.sty').read_text(encoding='utf-8')
+        colors = '\n'.join(re.findall(r'^\\definecolor\{(?:ok\w+|swviolet)\}.*$', kao, re.M))
+        ts = kao[kao.index('\\tikzset{', kao.index('okPurple')):]
+        tikzset, _ = read_group(ts, len('\\tikzset'))
+        libs = ','.join(sorted(set(x.strip() for l in re.findall(r'\\usetikzlibrary\{([^}]*)\}', kao) for x in l.split(',') if x.strip())))
+        macros = '\n'.join(f'\\providecommand{{\\{k}}}{{{v}}}' for k, v in self.macros.items())
+        # 한글은 본문 PDF 와 같은 계열의 명조체로 조판한다. kotex 없이도 돌도록 XeTeX 의
+        # interchar 장치로 한글 음절에만 한글 글꼴을 건다 (라틴·수식은 Pagella 계열 그대로).
+        tex = (r'''\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,amssymb,fontspec,xcolor,tikz}
+\usetikzlibrary{%s}
+\setmainfont{TeX Gyre Pagella}
+\newfontfamily\krfont{Noto Serif CJK KR}
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\krclass
+\count255="AC00 \loop \XeTeXcharclass\count255=\krclass \ifnum\count255<"D7A3 \advance\count255 by 1 \repeat
+\XeTeXinterchartoks 0 \krclass={\begingroup\krfont}
+\XeTeXinterchartoks 4095 \krclass={\begingroup\krfont}
+\XeTeXinterchartoks \krclass 0={\endgroup}
+\XeTeXinterchartoks \krclass 4095={\endgroup}
+%s
+\tikzset{%s}
+%s
+\begin{document}
+\begin{tikzpicture}%s\end{tikzpicture}
+\end{document}
+''') % (libs or 'arrows.meta', colors, tikzset, macros, body)
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / 'f.tex').write_text(tex, encoding='utf-8')
+            r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-halt-on-error', 'f.tex'], cwd=td,
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                sys.stderr.write(r.stdout[-3000:])
+                raise RuntimeError(f'TikZ 조판 실패: {name}')
+            subprocess.run(['pdftocairo', '-svg', str(Path(td) / 'f.pdf'), str(self.img / (name + '.svg'))], check=True)
+        self.count('tikz')
+        return f'<img src="./img/{name}.svg" alt="" loading="lazy">'
+
+    def figure(self, env, body):
+        _, j = read_opt(body, 0)
+        body = body[j:]
+        num = self.figq.pop(0)
+        key = None
+        m = re.search(r'\\labfig\{([^}]*)\}', body)
+        if m:
+            key = 'fig:' + m.group(1)
+            assert self.labels.get(key) == num, f'그림 번호 불일치 {key}: {self.labels.get(key)} vs {num}'
+            body = body[:m.start()] + body[m.end():]
+        aid = self.register(key) if key else f'fig-{anchor(num)}'
+        cm = re.search(r'\\caption\s*(?=[\[{])', body)
+        cap = ''
+        if cm:
+            k = cm.end()
+            _, k = read_opt(body, k)
+            cap, k2 = read_arg(body, k)
+            body = body[:cm.start()] + body[k2:]
+        pics = []
+        while True:
+            tm = re.search(r'\\begin\{tikzpicture\}', body)
+            gm = re.search(r'\\includegraphics', body)
+            if tm and (not gm or tm.start() < gm.start()):
+                tb, e = read_env_body(body, tm.end(), 'tikzpicture')
+                pics.append(self.tikz(tb)); body = body[:tm.start()] + body[e:]
+            elif gm:
+                k = gm.end(); _, k = read_opt(body, k); a, k = read_arg(body, k)
+                pics.append(self.graphic(a)); body = body[:gm.start()] + body[k:]
+            else:
+                break
+        rest = re.sub(r'\\centering|\\vspace\*?\{[^}]*\}', '', body).strip()
+        if rest:
+            raise ValueError(f'그림 환경에 처리하지 못한 내용: {rest[:120]!r}')
+        cls = {'figure*': 'dl-fig dl-fig-wide', 'figure': 'dl-fig', 'marginfigure': 'dl-fig dl-fig-margin'}[env]
+        html = (f'\n\n<figure class="{cls}" id="{aid}">\n' + '\n'.join(pics) +
+                f'\n<figcaption>\n\n<span class="dl-cap-label">그림 {num}</span> {self.conv(cap).strip()}\n\n</figcaption>\n</figure>\n\n')
+        self.count('figure')
+        return html
+
+    # ── 표 ──
+    def table(self, body):
+        _, j = read_opt(body, 0)
+        body = body[j:]
+        num = self.tabq.pop(0)
+        m = re.search(r'\\labtab\{([^}]*)\}', body)
+        aid = f'tab-{anchor(num)}'
+        if m:
+            key = 'tab:' + m.group(1)
+            assert self.labels.get(key) == num
+            aid = self.register(key)
+            body = body[:m.start()] + body[m.end():]
+        cm = re.search(r'\\caption\s*(?=[\[{])', body)
+        cap, k2 = read_arg(body, cm.end())
+        body = body[:cm.start()] + body[k2:]
+        self.count('table')
+        return (f'\n\n<div class="dl-table" id="{aid}">\n<div class="dl-table-cap">\n\n<span class="dl-cap-label">표 {num}</span> '
+                f'{self.conv(cap).strip()}\n\n</div>\n{self.conv(body).strip()}\n</div>\n\n')
+
+    def tabular(self, body):
+        spec, j = read_arg(body, 0)
+        cols = re.findall(r'[lcrpX]', re.sub(r'\{[^}]*\}', '', spec))
+        align = {'l': 'left', 'c': 'center', 'r': 'right'}
+        rows, head, in_head = [], [], '\\midrule' in body
+        body = body[j:]
+        for raw in re.split(r'\\\\(?:\[[^\]]*\])?', body):
+            if '\\midrule' in raw:
+                in_head = False
+            row = re.sub(r'\\(toprule|midrule|bottomrule|hline)\b', '', raw).strip()
+            if not row:
+                continue
+            if '\\multicolumn' in row or '\\cmidrule' in row:
+                raise NotImplementedError('multicolumn/cmidrule 표는 아직 지원하지 않는다')
+            cells = re.split(r'(?<!\\)&', row)
+            tag = 'th' if in_head else 'td'
+            tr = '<tr>' + ''.join(
+                f'<{tag} style="text-align:{align.get(cols[k] if k < len(cols) else "l", "left")}">\n\n{self.conv(c.strip()).strip()}\n\n</{tag}>'
+                for k, c in enumerate(cells)) + '</tr>'
+            (head if in_head else rows).append(tr)
+        thead = '<thead>\n' + '\n'.join(head) + '\n</thead>\n' if head else ''
+        return f'\n\n<table class="dl-tabular">\n{thead}<tbody>\n' + '\n'.join(rows) + '\n</tbody>\n</table>\n\n'
+
+    # ── 코드 리스팅 ──
+    def listing(self, k):
+        opt, code = self.listings[k]
+        num = self.lstq.pop(0)
+        cap = ''
+        m = re.search(r'caption\s*=\s*\{', opt or '')
+        if m:
+            cap, _ = read_group(opt, m.end() - 1)
+        lang = (re.search(r'language\s*=\s*(\w+)', opt or '') or [None, 'python'])[1].lower()
+        self.code.append(f'```{lang}\n{code.rstrip()}\n```')
+        self.count('listing')
+        caph = (f'<div class="dl-lst-cap">\n\n<span class="dl-cap-label">리스팅 {num}</span> {self.conv(cap).strip()}\n\n</div>\n'
+                if cap else '')
+        return f'\n\n<div class="dl-lst" id="lst-{anchor(num)}">\n{caph}\n@@C{len(self.code)-1}@@\n\n</div>\n\n'
+
+    # ── 전처리 ──
+    def preprocess(self, tex):
+        self.listings, self.code_inline = [], []
+        out, i = [], 0
+        while True:
+            j = tex.find('\\begin{lstlisting}', i)
+            if j < 0:
+                out.append(tex[i:]); break
+            out.append(tex[i:j])
+            k = j + len('\\begin{lstlisting}')
+            opt, k = read_opt(tex, k)
+            e = tex.index('\\end{lstlisting}', k)
+            self.listings.append((opt, tex[k:e].strip('\n')))
+            out.append(f'\\LSTBLOCK{{{len(self.listings)-1}}}')
+            i = e + len('\\end{lstlisting}')
+        tex = ''.join(out)
+        def verb(m):
+            self.code_inline.append(f'<code v-pre>{esc(m.group(2))}</code>')
+            return f'\\VERB{{{len(self.code_inline)-1}}}'
+        tex = re.sub(r'\\verb(.)(.*?)\1', verb, tex)
+        tex = re.sub(r'(?<!\\)%.*\n[ \t]*', '', tex)        # 주석
+        return tex
+
+    # ── 페이지 마무리 ──
+    def finish(self, body):
+        def ref(m):
+            key, text = m.group(1), m.group(2)
+            if key in self.labelpage:
+                page, aid = self.labelpage[key]
+                target = f'#{aid}' if page == self.page else f'./{page}.md#{aid}'
+                if key.startswith('sec:') and page != self.page:
+                    target = f'./{page}.md'
+                return f'[{text}]({target})'
+            self.count('xref_external')
+            return f'<span class="dl-xref-ext" title="다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.">{text}</span>'
+        body = re.sub(r'@@R\{([^|}]*)\|([^}]*)\}@@', ref, body)
+        lines, blank = [], True
+        for ln in body.split('\n'):
+            ln = ln.strip()
+            if not ln:
+                if not blank:
+                    lines.append('')
+                blank = True
+                continue
+            if blank:                                    # 문단 첫머리가 마크다운 문법으로 읽히지 않게
+                ln = re.sub(r'^(\d+)([.)])(\s)', r'\1\\\2\3', ln)
+                ln = re.sub(r'^([-+=])(\s|$)', r'\\\1\2', ln)
+            lines.append(ln); blank = False
+        body = '\n'.join(lines)
+        def math(m):
+            kind, tex = self.math[int(m.group(1))]
+            if kind == 'd':
+                return '$$\n' + tex + '\n$$'
+            nxt = body[m.end():m.end() + 1]
+            return '$' + tex + '$' + ('&#8203;' if nxt.isdigit() else '')
+        body = re.sub(r'@@M(\d+)@@', math, body)
+        body = re.sub(r'@@C(\d+)@@', lambda m: self.code[int(m.group(1))], body)
+        return body.strip() + '\n'
+
+    def page_tail(self):
+        t = ''
+        if self.page_fns:
+            t += '\n\n<div class="dl-footnotes">\n<div class="dl-tail-title">각주</div>\n'
+            for k, txt in self.page_fns:
+                t += f'<div class="dl-fn" id="fn-{k}">\n\n<a class="dl-fn-num" href="#fnref-{k}">{esc(fnmark(k))}</a> {txt}\n\n</div>\n'
+            t += '</div>\n'
+        if self.page_cites:
+            t += '\n\n<div class="dl-refs">\n<div class="dl-tail-title">이 절의 참고문헌</div>\n<ul>\n'
+            for k in sorted(self.page_cites, key=lambda x: self.bibnum[x]):
+                t += self.bib_entry_html(k) + '\n'
+            t += '</ul>\n</div>\n'
+        return t
+
+    # ── 장 전체 ──
+    def run(self):
+        tex = self.preprocess((self.src / 'chapters' / f'{self.chap}.tex').read_text(encoding='utf-8'))
+        cm = re.search(r'\\chapter\{', tex)
+        ctitle, k = read_group(tex, cm.end() - 1)
+        lm = re.compile(r'\s*\\labch\{([^}]*)\}').match(tex, k)
+        chkey = 'ch:' + lm.group(1)
+        pre = tex[:cm.start()]
+        rest = tex[lm.end():]
+        secs = list(re.finditer(r'\\section\{', rest))
+        intro = rest[:secs[0].start()]
+        self.toc = []
+        pages = []
+        self.page = 'index'
+        self.labelpage[chkey] = ('index', 'top')
+        intro_md = self.conv(pre) + self.conv(intro)
+        intro_tail = self.page_tail()
+        for n, sm in enumerate(secs):
+            title, k = read_group(rest, sm.end() - 1)
+            lm = re.compile(r'\s*\\labsec\{([^}]*)\}').match(rest, k)
+            key = 'sec:' + lm.group(1)
+            num = self.labels[key]
+            self.page = num.replace('.', '-')
+            self.page_fns, self.page_cites = [], []
+            self.labelpage[key] = (self.page, 'top')
+            self.toc.append((num, title, []))
+            end = secs[n + 1].start() if n + 1 < len(secs) else len(rest)
+            self.count('section')
+            body = self.conv(rest[lm.end():end])
+            if self.pending_margin:
+                body += ''.join(self.pending_margin); self.pending_margin = []
+            pages.append((self.page, num, title, body + self.page_tail()))
+        assert not self.thmq and not self.figq and not self.tabq and not self.lstq, \
+            f'aux 목록이 남았다: {self.thmq} {self.figq} {self.tabq} {self.lstq}'
+
+        self.out.mkdir(parents=True, exist_ok=True)
+        ctitle_plain = plain(ctitle)
+        pdfbar = ''
+        script = ''
+        if self.pdf:
+            script = "<script setup>\nimport { withBase } from 'vitepress'\n</script>\n\n"
+            pdfbar = (f' · <a :href="withBase(\'/dlbook/pdf/{self.slug}.pdf\')" target="_blank" '
+                      f'download="DLBook-{self.slug}.pdf">{self.chnum}장 PDF 내려받기</a>')
+        for n, (page, num, title, body) in enumerate(pages):
+            self.page = page
+            fm = f'---\ntitle: "{num} {plain(title)}"\npdf: false\n---\n\n'
+            bar = (f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](../index.md) › [{self.chnum}장 {esc(ctitle_plain)}](./index.md){pdfbar}\n\n</div>\n\n')
+            head = f'# {num} {self.conv(title)} {{#top}}\n\n'
+            (self.out / f'{page}.md').write_text(fm + script + '<div class="dlbook">\n\n' + self.finish(bar + head + body) + '\n</div>\n', encoding='utf-8')
+        # 장 첫 쪽
+        self.page = 'index'
+        toc_md = '\n'.join(
+            f'<li>\n\n[{num} {self.conv(t)}](./{num.replace(".", "-")}.md)\n\n<ul>\n' +
+            ''.join(f'<li>\n\n[{sn} {self.conv(st)}](./{num.replace(".", "-")}.md#{aid})\n\n</li>\n' for sn, st, aid in subs) +
+            '</ul>\n</li>' for num, t, subs in self.toc)
+        idx_md = ''
+        if self.index_terms:
+            items = ''.join(f'<li>\n\n[{self.conv(t.replace("!", " › "))}](./{p}.md#{aid})\n\n</li>\n'
+                            for t, p, aid in sorted(self.index_terms, key=lambda x: x[0]))
+            idx_md = f'\n\n## 이 장의 색인어 {{#index-terms}}\n\n<ul class="dl-index-list">\n{items}</ul>\n'
+        fm = f'---\ntitle: "{self.chnum}장 {ctitle_plain}"\npdf: false\n---\n\n'
+        bar = f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](../index.md){pdfbar}\n\n</div>\n\n'
+        head = f'# <span class="dl-chnum">{self.chnum}장</span> {self.conv(ctitle)} {{#top}}\n\n'
+        body = (intro_md + intro_tail + f'\n\n## 이 장의 구성 {{#contents}}\n\n<ul class="dl-chtoc">\n{toc_md}\n</ul>\n' + idx_md)
+        (self.out / 'index.md').write_text(fm + script + '<div class="dlbook">\n\n' + self.finish(bar + head + body) + '\n</div>\n', encoding='utf-8')
+        if self.pdf:
+            d = REPO / 'notes' / 'public' / 'dlbook' / 'pdf'
+            d.mkdir(parents=True, exist_ok=True)
+            shutil.copy(self.pdf, d / f'{self.slug}.pdf')
+        meta = {'chapter': int(self.chnum), 'slug': self.slug, 'title': ctitle_plain,
+                'sections': [{'num': num, 'title': plain(t), 'link': f'/dlbook/{self.slug}/{num.replace(".", "-")}'} for num, t, _ in self.toc],
+                'stats': dict(sorted(self.stats.items())), 'dropped_layout_commands': dict(sorted(self.dropped.items()))}
+        (self.out / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        return meta
+
+
+def plain(t):
+    """제목을 사이드바·<title> 용 평문으로."""
+    t = t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' ')
+    t = re.sub(r'\$([^$]*)\$', lambda m: re.sub(r'\\[a-zA-Z]+\s*|[{}]', '', m.group(1)), t)
+    t = re.sub(r'\\(emph|textbf|texttt|mathrm)\{([^}]*)\}', r'\2', t)
+    if '\\' in t:
+        raise ValueError('제목에 평문으로 바꾸지 못한 명령: ' + t)
+    return t.strip()
+
+
+def build_sidebar():
+    """notes/dlbook/ch*/meta.json 을 모아 사이드바 JSON 을 만든다 (config.mts 가 import)."""
+    items = [{'text': '책 소개', 'link': '/dlbook/'}]
+    for mp in sorted(OUT_ROOT.glob('ch*/meta.json')):
+        m = json.loads(mp.read_text(encoding='utf-8'))
+        items.append({'text': f"{m['chapter']}장 · {m['title']}", 'collapsed': False,
+                      'items': [{'text': '장 머리말', 'link': f"/dlbook/{m['slug']}/"}] +
+                               [{'text': f"{s['num']} {s['title']}", 'link': s['link']} for s in m['sections']]})
+    p = REPO / 'notes' / '.vitepress' / 'dlbook.sidebar.json'
+    p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def build_landing(src):
+    """책 첫 쪽(notes/dlbook/index.md): 전체 목차를 main.tex 에서 읽어 싣고, 올라온 장만 링크한다."""
+    main = (src / 'main.tex').read_text(encoding='utf-8')
+    done = {json.loads(p.read_text(encoding='utf-8'))['chapter']: json.loads(p.read_text(encoding='utf-8'))
+            for p in OUT_ROOT.glob('ch*/meta.json')}
+    def ch_title(fname):
+        t = (src / 'chapters' / f'{fname}.tex').read_text(encoding='utf-8')
+        m = re.search(r'\\chapter\*?\{', t)
+        title, _ = read_group(t, m.end() - 1)
+        return plain(title)
+    rows, vol = [], {1: 1, 2: 1, 3: 2, 4: 3, 5: 3, 6: 4, 7: 4, 8: 5, 9: 5}
+    for m in re.finditer(r'^\s*\\(dlpart|dlch|dlapx)\{([^}]*)\}(?:\{([^}]*)\})?', main, re.M):
+        kind, a, b = m.groups()
+        if kind == 'dlpart':
+            n = int(a)
+            head = f'{n}부 · {b}' if n <= 9 else b
+            sub = f' <span class="dl-vol">{vol[n]}권</span>' if n in vol else ''
+            rows.append(f'\n### {head}{sub}\n')
+        elif kind == 'dlch':
+            n = int(a); title = esc(ch_title(f'CH{a}'))
+            if n in done:
+                rows.append(f'- **[{n}장 · {title}](./{done[n]["slug"]}/index.md)**')
+            else:
+                rows.append(f'- <span class="dl-todo">{n}장 · {title}</span>')
+        else:
+            rows.append(f'- <span class="dl-todo">부록 {chr(64 + int(a))} · {esc(ch_title(b))}</span>')
+    n_done = len(done)
+    md = f"""---
+title: "{BOOK_TITLE}"
+pdf: false
+---
+
+<div class="dlbook">
+
+# {BOOK_TITLE}
+
+<p class="dl-subtitle">어떻게 만드는가 · 왜 작동하는가 · 믿을 수 있는가</p>
+
+고원준 · 성신여자대학교 AI융합학부
+
+::: warning 시범 공개
+이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. 지금은 변환 방식을 검토하기 위해 **{n_done}개 장**만 올라와 있습니다. 장·절·식·그림·정리 번호는 PDF 조판본과 같습니다. 다른 장을 가리키는 참조는 그 장이 올라오면 링크로 바뀝니다.
+:::
+
+## 목차
+{chr(10).join(rows)}
+
+## 실습 노트북
+
+각 장의 실험 코드는 [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) 저장소에 공개되어 있습니다.
+
+</div>
+"""
+    (OUT_ROOT / 'index.md').write_text(md, encoding='utf-8')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--src', required=True, type=Path, help='원고 디렉터리 (main.tex 가 있는 곳)')
+    ap.add_argument('--chapter', required=True, help='예: CH06')
+    ap.add_argument('--pdf', type=Path, help='그 장의 조판본 PDF (있으면 내려받기 링크를 단다)')
+    a = ap.parse_args()
+    meta = Converter(a.src, a.chapter, a.pdf).run()
+    build_sidebar()
+    build_landing(a.src)
+    print(json.dumps(meta, ensure_ascii=False, indent=2))
