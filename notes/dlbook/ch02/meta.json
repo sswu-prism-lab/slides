@@ -1,5 +1,8 @@
 {
   "chapter": 2,
+  "kind": "ch",
+  "label": "2장",
+  "part": null,
   "slug": "ch02",
   "title": "손실 함수는 어디서 오는가",
   "sections": [
@@ -105,8 +108,8 @@
     "tikz": 8,
     "url": 9,
     "xref": 141,
-    "xref_external": 17,
-    "xref_other_chapter": 23
+    "xref_external": 16,
+    "xref_other_chapter": 24
   },
   "dropped_layout_commands": {
     "clearpage": 7,
@@ -114,5 +117,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

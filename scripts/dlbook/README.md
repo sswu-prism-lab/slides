@@ -9,7 +9,8 @@ LaTeX(kaobook) 원고를 VitePress 노트 사이트(`notes/dlbook/`)의 페이�
 ```bash
 # 1) 변환 (원고 디렉터리 = main.tex 가 있는 곳, 통합본을 한 번 빌드해 .aux/.bcf 가 있어야 한다)
 #    이미 올라온 장도 함께 넘긴다: 두 번 돌면서 장 사이 참조를 서로 링크로 잇는다.
-python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --chapter CH05 CH06 CH07 CH08 CH09
+python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --chapter CH05 CH06 P2_closing APX_A
+#    단위 이름: CHnn(장), Pn_closing(부 마무리), APX_X(부록). 머리말 CH00 은 늘 함께 만든다.
 
 # 2) 누락 검사 (하나라도 어긋나면 종료 코드 1)
 python3 scripts/dlbook/audit.py --src /path/to/Neumann --chapter CH08
@@ -18,7 +19,8 @@ python3 scripts/dlbook/audit.py --src /path/to/Neumann --chapter CH08
 npm run notes:dev
 ```
 
-필요한 도구: Python 3, `pdftocairo`(poppler), `xelatex` + TikZ, 글꼴 TeX Gyre Pagella · Noto Serif CJK KR.
+필요한 도구: Python 3, `pdftocairo`(poppler), `xelatex` + TikZ, 글꼴 TeX Gyre Pagella · Noto Serif CJK KR,
+Node(`svgo` 4: 환경변수 `DLBOOK_SVGO` 나 저장소 `node_modules` 에 없으면 `npx` 로 받아 쓴다).
 
 ## 장 PDF
 
@@ -28,7 +30,7 @@ npm run notes:dev
 
 ```bash
 # 통합본 PDF 에서 장별 PDF 를 잘라 낸다 (pip install pymupdf)
-python3 scripts/dlbook/split_pdf.py --pdf /path/to/main.pdf --out /tmp/pdfs 5 6 7 8 9
+python3 scripts/dlbook/split_pdf.py --pdf /path/to/main.pdf --out /tmp/pdfs ch05 ch06 apx-a
 
 # dlbook-pdf 브랜치에 올린다
 git fetch origin dlbook-pdf && git worktree add -b dlbook-pdf /tmp/dlbook-pdf FETCH_HEAD
@@ -49,8 +51,12 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 | 번호 (절·항·식·그림·표·리스팅·정리류) | 다시 세지 않고 `chapters/*.aux` 에서 읽는다 → PDF 와 같다 |
 | 수식 | TeX 그대로 (main.tex 의 사용자 매크로만 전개), MathJax 가 조판 |
 | `\refsec` `\refeq` `\reffig` … | 같은 문구의 링크. 다른 장도 이미 변환돼 있으면 링크로 잇고(`chNN/labels.json`), 아직 없는 장이면 점선 밑줄의 글자로 둔다 |
-| 외부 그림(PDF) | `pdftocairo` 로 SVG (900 kB 를 넘으면 200 dpi PNG) |
-| 본문 TikZ | 원고의 `\tikzset`·색 정의를 실어 독립 문서로 조판 → SVG |
+| 외부 그림(PDF) | `pdftocairo` 로 SVG → `svgo`(`svgo.config.mjs`, 좌표 소수 2자리)로 70% 안팎 줄임. 그래도 900 kB 를 넘으면 200 dpi PNG |
+| 본문 TikZ | 원고의 `\tikzset`·색 정의를 실어 독립 문서로 조판 → SVG → `svgo` |
+| 정리류 번호 | 원고에서 직접 세고(절마다 새로, 명제·보조정리·따름정리는 정리와 번호를 나눠 씀) `.aux` 목록과 대조. `.aux` 에 기록이 빠진 환경은 센 번호를 쓰고 `inferred.json` 에 적는다 |
+| 부록 `APX_X.tex` | `notes/dlbook/apx-x/` (번호 A.1, 식 (A.1) …) |
+| 부 마무리 `Pn_closing.tex` | `notes/dlbook/partn-closing/` 한 쪽. `\section*`·`\subsection*` 은 번호 없는 제목 |
+| `longtable` | 보통 표와 같게 |
 | `\sidecite` | 본문에 번호, 올리면 여백 인용 문구, 쪽 끝에 서지. 번호는 `main.bcf` 의 첫 인용 순서(= `sorting=none`) |
 | `\marginnote`, `marginfigure` | 넓은 화면에서 본문 오른쪽에 띄움, 좁은 화면에서 본문 안 |
 | `\footnote` | 쪽 끝의 각주 (장 단위 번호) |
@@ -70,7 +76,13 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 모르는 명령이나 환경을 만나면 변환기는 **건너뛰지 않고 실패한다**. 새 장을 돌리다 멈추면
 `tex2vitepress.py` 의 `cmd()` / `env()` 에 처리를 추가한다.
 
-## 아직 지원하지 않는 것 (1–18장에 없어서 만들지 않았다)
+## 빌드 메모리
 
-- `longtable`
-- 부록(APX_*)과 부 마무리(P*_closing), 맺음말(CH99)
+수식이 많은 쪽은 MathJax 마크업이 1 MB 를 넘어, 그대로 두면 VitePress 빌드 메모리가 장 수에 비례해 불어난다.
+`notes/.vitepress/config.mts` 의 `packDlbookMath` 가 책 쪽에 한해 글자 윤곽선을 쪽마다 한 번만 두고(`<defs>`/`<use>`),
+수식 안쪽을 `v-html` 로 넘긴다. 화면은 같고, 1–18장 기준 필요한 힙이 2.5 GB 초과에서 2 GB 미만으로 내려갔다.
+
+## 아직 지원하지 않는 것
+
+- 4–9부의 장(19–57장)과 부 마무리, 맺음말(CH99): 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
+- `longtable` 의 머리·꼬리 반복 줄(`\endhead` 등)

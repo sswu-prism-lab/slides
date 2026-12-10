@@ -5,6 +5,45 @@ import dlbookSidebar from './dlbook.sidebar.json'
 // PRISM Lab lecture *notes* site (note-style weeks: W07, W08, W14, W15).
 // Slide weeks stay in Slidev under courses/; this VitePress site is deployed
 // to GitHub Pages under /slides/notes/ alongside them.
+// 책 한 쪽에는 수식이 수백 개 들어가고, MathJax 는 글자마다 윤곽선(<path>)을 통째로 다시 적는다.
+// 그대로 두면 쪽 하나가 1 MB 를 넘고, Vue 가 그 마크업을 전부 파싱해 빌드 메모리가 장 수에 비례해 불어난다
+// (18개 장에서 힙 2.5 GB 로는 빌드 실패). 그래서 책 쪽에 한해 두 가지를 한다.
+//   1. 같은 글자 윤곽선은 쪽 끝의 <defs> 에 한 번만 두고 <use> 로 가리킨다.
+//   2. 수식 안쪽 마크업은 v-html 문자열로 넘겨, Vue 가 수식 하나를 노드 하나로 다루게 한다.
+// 화면에 나오는 결과는 같다. 같은 18개 장이 힙 2 GB 안에서 빌드된다.
+function packDlbookMath(html: string): string {
+  const defs = new Map<string, string>()
+  const shared = html.replace(
+    /<path data-c="([^"]+)" d="([^"]+)"( style="[^"]*")?\s*(?:\/>|><\/path>)/g,
+    (_m, c, d, style) => {
+      let id = defs.get(d)
+      if (!id) {
+        id = 'mjg-' + defs.size.toString(36)
+        defs.set(d, id)
+      }
+      return `<use data-c="${c}" href="#${id}"${style || ''}></use>`
+    },
+  )
+  if (!defs.size) return html
+  // JS 문자열 리터럴로 만든 뒤 HTML 속성값으로 이스케이프한다.
+  const asAttr = (t: string) =>
+    t
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/\r?\n/g, '\\n')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+  const packed = shared.replace(
+    /<mjx-container([^>]*)>([\s\S]*?)<\/mjx-container>/g,
+    (_m, attrs, inner) => `<mjx-container${attrs} v-html="'${asAttr(inner)}'"></mjx-container>`,
+  )
+  const paths = [...defs].map(([d, id]) => `<path id="${id}" d="${d}"></path>`).join('')
+  return (
+    packed +
+    `<svg class="dl-math-glyphs" width="0" height="0" style="position:absolute" aria-hidden="true" v-html="'<defs>${asAttr(paths)}</defs>'"></svg>`
+  )
+}
+
 export default defineConfig({
   title: 'PRISM Lab Lecture Notes',
   description: 'Advanced Machine Learning — lecture notes and worked problem sets',
@@ -17,6 +56,14 @@ export default defineConfig({
   buildConcurrency: 4,
   markdown: {
     math: true,
+    // 『딥러닝의 이론적 배경』 쪽에만: 수식 마크업을 가볍게 만든다 (아래 packDlbookMath).
+    config(md) {
+      const render = md.render.bind(md)
+      md.render = (src: string, env?: any) => {
+        const html = render(src, env)
+        return env?.relativePath?.startsWith('dlbook/') ? packDlbookMath(html) : html
+      }
+    },
   },
   themeConfig: {
     outline: { level: [2, 3], label: '목차' },

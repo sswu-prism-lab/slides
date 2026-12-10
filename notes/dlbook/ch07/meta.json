@@ -1,5 +1,8 @@
 {
   "chapter": 7,
+  "kind": "ch",
+  "label": "7장",
+  "part": null,
   "slug": "ch07",
   "title": "초기화와 신호 전파",
   "sections": [
@@ -77,5 +80,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

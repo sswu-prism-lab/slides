@@ -1,5 +1,8 @@
 {
   "chapter": 6,
+  "kind": "ch",
+  "label": "6장",
+  "part": null,
   "slug": "ch06",
   "title": "활성 함수와 비선형성",
   "sections": [
@@ -78,5 +81,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

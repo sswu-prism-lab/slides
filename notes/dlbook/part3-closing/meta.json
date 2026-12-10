@@ -1,0 +1,28 @@
+{
+  "chapter": 3,
+  "kind": "closing",
+  "label": "3부 마무리",
+  "part": 3,
+  "slug": "part3-closing",
+  "title": "3부 마무리",
+  "sections": [],
+  "stats": {
+    "env:center": 1,
+    "env:enumerate": 4,
+    "env:quote": 3,
+    "footnote": 10,
+    "gloss": 1,
+    "inline_math": 99,
+    "section*": 5,
+    "subsection*": 7,
+    "xref": 71,
+    "xref_other_chapter": 71
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 5,
+    "hfill": 27,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

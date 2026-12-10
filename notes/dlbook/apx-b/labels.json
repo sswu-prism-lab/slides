@@ -1,0 +1,102 @@
+{
+"ch:app-prob": [
+"index",
+"top"
+],
+"sec:app-prob-measure": [
+"b-1",
+"top"
+],
+"sec:app-prob-expect": [
+"b-2",
+"top"
+],
+"thm:convergence-thms": [
+"b-2",
+"thm-convergence-thms"
+],
+"thm:hilbert-proj": [
+"b-2",
+"thm-hilbert-proj"
+],
+"thm:tower": [
+"b-2",
+"thm-tower"
+],
+"eq:tower": [
+"b-2",
+"eq-tower"
+],
+"eq:law-total-var": [
+"b-2",
+"eq-law-total-var"
+],
+"sec:app-prob-expfam": [
+"b-3",
+"top"
+],
+"thm:logpartition": [
+"b-3",
+"thm-logpartition"
+],
+"prop:mean-map": [
+"b-3",
+"prop-mean-map"
+],
+"sec:app-prob-gaussian": [
+"b-4",
+"top"
+],
+"prop:gauss-affine": [
+"b-4",
+"prop-gauss-affine"
+],
+"thm:gauss-cond": [
+"b-4",
+"thm-gauss-cond"
+],
+"sec:app-prob-info": [
+"b-5",
+"top"
+],
+"prop:info-chain": [
+"b-5",
+"prop-info-chain"
+],
+"thm:dpi": [
+"b-5",
+"thm-dpi"
+],
+"sec:app-prob-divergence": [
+"b-6",
+"top"
+],
+"thm:gibbs": [
+"b-6",
+"thm-gibbs"
+],
+"thm:dpi-f": [
+"b-6",
+"thm-dpi-f"
+],
+"thm:pinsker": [
+"b-6",
+"thm-pinsker"
+],
+"lemma:score-zero": [
+"b-6",
+"lemma-score-zero"
+],
+"prop:kl-fisher": [
+"b-6",
+"prop-kl-fisher"
+],
+"sec:app-prob-limit": [
+"b-7",
+"top"
+],
+"sec:app-prob-mc": [
+"b-8",
+"top"
+]
+}

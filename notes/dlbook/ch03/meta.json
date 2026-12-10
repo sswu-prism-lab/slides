@@ -1,5 +1,8 @@
 {
   "chapter": 3,
+  "kind": "ch",
+  "label": "3장",
+  "part": null,
   "slug": "ch03",
   "title": "경사 기반 최적화",
   "sections": [
@@ -90,5 +93,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

@@ -24,6 +24,7 @@ pdf: false
 - **[2장 · 손실 함수는 어디서 오는가](./ch02/index.md)**
 - **[3장 · 경사 기반 최적화](./ch03/index.md)**
 - **[4장 · 최적화의 지형과 진단](./ch04/index.md)**
+- **[1부 마무리](./part1-closing/index.md)**
 
 ### 2부 · 신호는 어떻게 흐르는가 <span class="dl-vol">1권</span>
 
@@ -33,6 +34,7 @@ pdf: false
 - **[8장 · 정규화 층](./ch08/index.md)**
 - **[9장 · 잔차와 깊이](./ch09/index.md)**
 - **[10장 · 정칙화](./ch10/index.md)**
+- **[2부 마무리](./part2-closing/index.md)**
 
 ### 3부 · 구조가 만드는 귀납 편향 <span class="dl-vol">2권</span>
 
@@ -44,6 +46,7 @@ pdf: false
 - **[16장 · 좌표 기반 표현과 스펙트럼 편향](./ch16/index.md)**
 - **[17장 · 조건부 계산](./ch17/index.md)**
 - **[18장 · 대칭과 등변 신경망](./ch18/index.md)**
+- **[3부 마무리](./part3-closing/index.md)**
 
 ### 4부 · 표현 <span class="dl-vol">3권</span>
 
@@ -53,6 +56,7 @@ pdf: false
 - <span class="dl-todo">22장 · 멀티모달</span>
 - <span class="dl-todo">23장 · 표현의 기하</span>
 - <span class="dl-todo">24장 · 전이·연속·메타 학습</span>
+- <span class="dl-todo">4부 마무리</span>
 
 ### 5부 · 생성 모델 <span class="dl-vol">3권</span>
 
@@ -64,6 +68,7 @@ pdf: false
 - <span class="dl-todo">30장 · 확산 표본화와 조건부 생성</span>
 - <span class="dl-todo">31장 · 흐름 정합과 정류 흐름</span>
 - <span class="dl-todo">32장 · 자기회귀 생성</span>
+- <span class="dl-todo">5부 마무리</span>
 
 ### 6부 · 일반화와 학습 동역학 <span class="dl-vol">4권</span>
 
@@ -74,6 +79,7 @@ pdf: false
 - <span class="dl-todo">37장 · 정보 관점</span>
 - <span class="dl-todo">38장 · 스케일링</span>
 - <span class="dl-todo">39장 · 기억과 데이터 기여도</span>
+- <span class="dl-todo">6부 마무리</span>
 
 ### 7부 · 통계물리의 렌즈 <span class="dl-vol">4권</span>
 
@@ -83,6 +89,7 @@ pdf: false
 - <span class="dl-todo">43장 · 평균장과 임계성</span>
 - <span class="dl-todo">44장 · 무작위 행렬</span>
 - <span class="dl-todo">45장 · 확률 과정</span>
+- <span class="dl-todo">7부 마무리</span>
 
 ### 8부 · 믿을 수 있는가 <span class="dl-vol">5권</span>
 
@@ -93,6 +100,7 @@ pdf: false
 - <span class="dl-todo">50장 · 불확실성</span>
 - <span class="dl-todo">51장 · 공정성과 편향</span>
 - <span class="dl-todo">52장 · 프라이버시와 기억</span>
+- <span class="dl-todo">8부 마무리</span>
 
 ### 9부 · 규모, 시스템, 정렬 <span class="dl-vol">5권</span>
 
@@ -101,18 +109,22 @@ pdf: false
 - <span class="dl-todo">55장 · 적응과 정렬</span>
 - <span class="dl-todo">56장 · 평가</span>
 - <span class="dl-todo">57장 · 배포·위험·문서화</span>
+- <span class="dl-todo">9부 마무리</span>
 
 ### 부록
 
-- <span class="dl-todo">부록 A · 선형대수</span>
-- <span class="dl-todo">부록 B · 확률과 정보이론</span>
-- <span class="dl-todo">부록 C · 최적화</span>
-- <span class="dl-todo">부록 D · 미분</span>
-- <span class="dl-todo">부록 E · 확률 부등식</span>
-- <span class="dl-todo">부록 F · 자주 쓰는 폐형식</span>
-- <span class="dl-todo">부록 G · 재현성 사례집</span>
-- <span class="dl-todo">부록 H · 멱법칙 적합·검증 절차</span>
-- <span class="dl-todo">부록 I · 표기 규약</span>
+
+### 부록
+
+- **[부록 A · 선형대수](./apx-a/index.md)**
+- **[부록 B · 확률과 정보이론](./apx-b/index.md)**
+- **[부록 C · 최적화](./apx-c/index.md)**
+- **[부록 D · 미분](./apx-d/index.md)**
+- **[부록 E · 확률 부등식](./apx-e/index.md)**
+- **[부록 F · 자주 쓰는 폐형식](./apx-f/index.md)**
+- **[부록 G · 재현성 사례집](./apx-g/index.md)**
+- **[부록 H · 멱법칙 적합·검증 절차](./apx-h/index.md)**
+- **[부록 I · 표기 규약](./apx-i/index.md)**
 
 ## 실습 노트북
 

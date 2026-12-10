@@ -1,0 +1,86 @@
+{
+"ch:app-opt": [
+"index",
+"top"
+],
+"sec:app-opt-convex": [
+"c-1",
+"top"
+],
+"eq:sc": [
+"c-1",
+"eq-sc"
+],
+"eq:smooth": [
+"c-1",
+"eq-smooth"
+],
+"lemma:descent": [
+"c-1",
+"lemma-descent"
+],
+"sec:app-opt-duality": [
+"c-2",
+"top"
+],
+"eq:primal": [
+"c-2",
+"eq-primal"
+],
+"thm:weak-duality": [
+"c-2",
+"thm-weak-duality"
+],
+"sec:app-opt-kkt": [
+"c-3",
+"top"
+],
+"thm:kkt": [
+"c-3",
+"thm-kkt"
+],
+"eq:kkt-primal": [
+"c-3",
+"eq-kkt-primal"
+],
+"eq:kkt-dual": [
+"c-3",
+"eq-kkt-dual"
+],
+"eq:kkt-comp": [
+"c-3",
+"eq-kkt-comp"
+],
+"eq:kkt-stat": [
+"c-3",
+"eq-kkt-stat"
+],
+"sec:app-opt-rates": [
+"c-4",
+"top"
+],
+"sec:app-opt-prox": [
+"c-5",
+"top"
+],
+"prop:subgrad-opt": [
+"c-5",
+"prop-subgrad-opt"
+],
+"prop:soft-threshold": [
+"c-5",
+"prop-soft-threshold"
+],
+"sec:app-opt-laplace": [
+"c-6",
+"top"
+],
+"thm:laplace": [
+"c-6",
+"thm-laplace"
+],
+"eq:laplace": [
+"c-6",
+"eq-laplace"
+]
+}

@@ -1,5 +1,8 @@
 {
   "chapter": 9,
+  "kind": "ch",
+  "label": "9장",
+  "part": null,
   "slug": "ch09",
   "title": "잔차와 깊이",
   "sections": [
@@ -86,5 +89,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

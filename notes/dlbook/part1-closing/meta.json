@@ -1,0 +1,29 @@
+{
+  "chapter": 1,
+  "kind": "closing",
+  "label": "1부 마무리",
+  "part": 1,
+  "slug": "part1-closing",
+  "title": "1부 마무리",
+  "sections": [],
+  "stats": {
+    "display_math": 2,
+    "env:center": 1,
+    "env:enumerate": 4,
+    "env:equation*": 2,
+    "env:quote": 1,
+    "footnote": 6,
+    "inline_math": 43,
+    "section*": 4,
+    "subsection*": 3,
+    "xref": 30,
+    "xref_other_chapter": 30
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 4,
+    "hfill": 12,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

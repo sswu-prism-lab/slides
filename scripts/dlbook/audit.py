@@ -69,7 +69,7 @@ def words(t):
 src_txt = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', notikz)
 src_txt = re.sub(r'\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}', ' ', src_txt, flags=re.S)
 while True:
-    m = re.search(r'\\begin\{tabular\}\s*\{', src_txt)
+    m = re.search(r'\\begin\{(?:tabular|longtable)\}\s*\{', src_txt)
     if not m:
         break
     _, e = T.read_group(src_txt, m.end() - 1)
@@ -78,6 +78,11 @@ src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
 # 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
 src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
 src_txt = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', src_txt)
+# 낱말이 아닌 것: 목차·쪽머리용 중복 제목, 자리 채움, 쪽 배치 인자
+src_txt = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}|\\markboth\{[^}]*\}\{[^}]*\}|\\phantom\{[^}]*\}|\\pagelayout\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}', ' ', src_txt)
+# 악센트 글자(Fr\'echet → Fréchet)는 변환기와 같은 꼴로 맞춘다
+import unicodedata
+src_txt = re.sub(r"\\(['`\"^~])\{?([A-Za-z])\}?", lambda m: unicodedata.normalize('NFC', m.group(2) + T.ACCENTS[m.group(1)]), src_txt)
 src_txt = re.sub(r'\\setcounter\{[^}]*\}\{[^}]*\}|\\\\\[[^\]]*\]', ' ', src_txt)
 src_txt = re.sub(r'\\setchapterpreamble\[[^\]]*\]\{[^}]*\}|\\lettrine\[[^\]]*\]|\[-?[\d.]+cm\]|\[[!htbp]+\]|\{l+\}', ' ', src_txt)
 src_txt = re.sub(r'\\[a-zA-Z]+\*?', ' ', src_txt)
@@ -113,7 +118,7 @@ checks = [
     ('그림 환경', n(r'\\begin\{(figure\*?|marginfigure)\}'), st.get('figure', 0)),
     ('TikZ 그림', n(r'\\begin\{tikzpicture\}'), st.get('tikz', 0)),
     ('외부 그림 파일', n(r'\\includegraphics'), st.get('graphic', 0)),
-    ('표', n(r'\\begin\{table\*?\}'), st.get('table', 0)),
+    ('표', n(r'\\begin\{(table\*?|longtable)\}'), st.get('table', 0)),
     ('코드 리스팅', len(conv.listings), st.get('listing', 0)),
     ('알고리즘', n(r'\\begin\{algorithm\}'), st.get('algorithm', 0)),
     ('알고리즘 주석(\\tcp)', n(r'\\tcp\b'), st.get('alg_comment', 0)),

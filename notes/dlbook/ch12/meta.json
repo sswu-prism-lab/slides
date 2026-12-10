@@ -1,5 +1,8 @@
 {
   "chapter": 12,
+  "kind": "ch",
+  "label": "12장",
+  "part": null,
   "slug": "ch12",
   "title": "순환과 상태",
   "sections": [
@@ -83,5 +86,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

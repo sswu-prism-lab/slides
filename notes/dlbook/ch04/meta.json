@@ -1,5 +1,8 @@
 {
   "chapter": 4,
+  "kind": "ch",
+  "label": "4장",
+  "part": null,
   "slug": "ch04",
   "title": "최적화의 지형과 진단",
   "sections": [
@@ -72,5 +75,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

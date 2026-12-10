@@ -1,5 +1,8 @@
 {
   "chapter": 5,
+  "kind": "ch",
+  "label": "5장",
+  "part": null,
   "slug": "ch05",
   "title": "순전파와 역전파",
   "sections": [
@@ -88,5 +91,6 @@
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

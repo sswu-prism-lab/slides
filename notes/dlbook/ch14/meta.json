@@ -1,5 +1,8 @@
 {
   "chapter": 14,
+  "kind": "ch",
+  "label": "14장",
+  "part": null,
   "slug": "ch14",
   "title": "상태공간 모델",
   "sections": [
@@ -86,5 +89,6 @@
     "setchapterstyle": 1,
     "small": 4,
     "vfill": 1
-  }
+  },
+  "inferred_numbers": {}
 }

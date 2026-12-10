@@ -1,0 +1,65 @@
+{
+  "chapter": 104,
+  "kind": "apx",
+  "label": "부록 D",
+  "part": null,
+  "slug": "apx-d",
+  "title": "미분",
+  "sections": [
+    {
+      "num": "D.1",
+      "title": "레이아웃 규약",
+      "link": "/dlbook/apx-d/d-1"
+    },
+    {
+      "num": "D.2",
+      "title": "야코비안",
+      "link": "/dlbook/apx-d/d-2"
+    },
+    {
+      "num": "D.3",
+      "title": "헤시안",
+      "link": "/dlbook/apx-d/d-3"
+    },
+    {
+      "num": "D.4",
+      "title": "행렬 미분 규칙",
+      "link": "/dlbook/apx-d/d-4"
+    },
+    {
+      "num": "D.5",
+      "title": "미분 불가능한 자리",
+      "link": "/dlbook/apx-d/d-5"
+    },
+    {
+      "num": "D.6",
+      "title": "기울기 추정량 두 가지",
+      "link": "/dlbook/apx-d/d-6"
+    }
+  ],
+  "stats": {
+    "display_math": 1,
+    "display_math_numbered": 7,
+    "env:definition": 6,
+    "env:equation": 7,
+    "env:equation*": 1,
+    "env:itemize": 1,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:remark": 11,
+    "env:table": 7,
+    "env:tabular": 7,
+    "env:theorem": 2,
+    "gloss": 7,
+    "index": 10,
+    "inline_math": 204,
+    "section": 6,
+    "table": 7,
+    "xref": 17,
+    "xref_other_chapter": 4
+  },
+  "dropped_layout_commands": {
+    "phantom": 5
+  },
+  "inferred_numbers": {}
+}
