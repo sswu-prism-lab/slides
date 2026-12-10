@@ -1,0 +1,76 @@
+{
+  "chapter": 4,
+  "slug": "ch04",
+  "title": "최적화의 지형과 진단",
+  "sections": [
+    {
+      "num": "4.1",
+      "title": "곡률을 쓰는 방법",
+      "link": "/dlbook/ch04/4-1"
+    },
+    {
+      "num": "4.2",
+      "title": "근접 경사법과 제약이 있는 최적화",
+      "link": "/dlbook/ch04/4-2"
+    },
+    {
+      "num": "4.3",
+      "title": "볼록성이 사라진 자리에 무엇이 남는가",
+      "link": "/dlbook/ch04/4-3"
+    },
+    {
+      "num": "4.4",
+      "title": "안장점·평탄 영역·좁은 골짜기의 실제 빈도",
+      "link": "/dlbook/ch04/4-4"
+    },
+    {
+      "num": "4.5",
+      "title": "하이퍼파라미터 탐색과 학습 실패의 진단",
+      "link": "/dlbook/ch04/4-5"
+    }
+  ],
+  "stats": {
+    "cite": 16,
+    "display_math": 9,
+    "display_math_numbered": 9,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:definition": 4,
+    "env:enumerate": 9,
+    "env:equation": 9,
+    "env:equation*": 8,
+    "env:exercise": 4,
+    "env:figure*": 5,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 6,
+    "env:proposition": 2,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 4,
+    "figure": 7,
+    "footnote": 6,
+    "gloss": 27,
+    "graphic": 6,
+    "index": 8,
+    "inline_math": 385,
+    "marginnote": 11,
+    "section": 5,
+    "subsection": 32,
+    "table": 1,
+    "tikz": 1,
+    "url": 5,
+    "xref": 147,
+    "xref_external": 22,
+    "xref_other_chapter": 47
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 3,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

@@ -110,6 +110,51 @@ def split_rows(body):
     return rows
 
 
+def split_top(s, sep):
+    """sep('\\\\' 또는 '&')으로 나누되, 중괄호·$...$·\\begin…\\end 안에서는 나누지 않는다."""
+    parts, depth, brace, math, start, i = [], 0, 0, False, 0, 0
+    while i < len(s):
+        c = s[i]
+        if s.startswith('\\begin{', i):
+            depth += 1; i += 6; continue
+        if s.startswith('\\end{', i):
+            depth -= 1; i += 4; continue
+        if depth == 0 and brace == 0 and not math and s.startswith(sep, i) and not (sep == '&' and i and s[i - 1] == '\\'):
+            parts.append(s[start:i]); i += len(sep); start = i
+            if sep == '\\\\':
+                m = re.compile(r'\s*\[[^\]]*\]').match(s, i)      # \\[2pt]
+                if m:
+                    i = start = m.end()
+            continue
+        if c == '\\':
+            i += 2; continue
+        if c == '{':
+            brace += 1
+        elif c == '}':
+            brace -= 1
+        elif c == '$':
+            math = not math
+        i += 1
+    parts.append(s[start:])
+    return parts
+
+
+def after_head(head, body):
+    """정리류·증명의 머리말 뒤에 본문을 붙인다. 본문이 곧바로 별행 수식·목록 같은 블록으로 시작하면
+    머리말과 같은 줄에 둘 수 없으므로 (문단 안에 블록이 들어가 HTML 이 깨진다) 문단을 나눈다."""
+    body = body.strip()
+    return head + ('\n\n' if re.match(r'<(div|ol|ul|figure|table|blockquote)\b', body) else ' ') + body
+
+
+def unnest_text_math(m):
+    """수식 안 \\text{…$x$…} 의 겹친 $ 를 푼다: \\text{$L$번} → {L\\text{번}}.
+    (마크다운의 수식 규칙은 겹친 $ 를 모르고 첫 $ 에서 수식을 닫아 버린다.)"""
+    def fix(mt):
+        parts = re.split(r'\$([^$]*)\$', mt.group(1))
+        return '{' + ''.join((f'\\text{{{p}}}' if p else '') if k % 2 == 0 else p for k, p in enumerate(parts)) + '}'
+    return re.sub(r'\\text\{((?:[^{}$]|\$[^$]*\$)*\$[^$]*\$(?:[^{}$]|\$[^$]*\$)*)\}', fix, m)
+
+
 def anchor(key):
     return re.sub(r'[^0-9A-Za-z가-힣]+', '-', key).strip('-')
 
@@ -140,7 +185,8 @@ def load_lists(aux_path):
     def nums(ext, kind):
         return [m.group(1) for m in re.finditer(
             r'\\@writefile\{%s\}\{\\contentsline \{%s\}\{\\numberline \{([^}]*)\}' % (ext, kind), txt)]
-    return thm, nums('lof', 'figure'), nums('lot', 'table'), nums('lol', 'lstlisting'), nums('loa', 'algocf')
+    secs = nums('toc', 'section'), nums('toc', 'subsection')
+    return thm, nums('lof', 'figure'), nums('lot', 'table'), nums('lol', 'lstlisting'), nums('loa', 'algocf'), secs
 
 
 def load_bib_order(src):
@@ -297,7 +343,7 @@ class Converter:
         self.img = self.out / 'img'
         self.pdf = pdf
         self.labels = load_labels(src)
-        self.thmq, self.figq, self.tabq, self.lstq, self.algq = load_lists(src / 'chapters' / f'{chap}.aux')
+        self.thmq, self.figq, self.tabq, self.lstq, self.algq, (self.secq, self.subq) = load_lists(src / 'chapters' / f'{chap}.aux')
         self.bibnum, self.bib = load_bib_order(src), parse_bib(src)
         self.macros = self.load_macros()
         self.math, self.code = [], []
@@ -339,6 +385,8 @@ class Converter:
             m = re.sub(r'\\([A-Za-z]+)(?![A-Za-z])',
                        lambda x: self.macros[x.group(1)] if x.group(1) in self.macros else x.group(0), m)
         m = re.sub(r'\\(nonumber|notag)\b', '', m)
+        m = unnest_text_math(m)
+        m = re.sub(r'\\text\{\s*\\bfseries\s*', r'\\textbf{', m)
         m = m.replace('\\bm{', '\\boldsymbol{')
         m = re.sub(r'\\textsc\s*\{', r'\\text{', m)      # MathJax 에는 \textsc 가 없다 (작은 대문자는 보통 글자로)
         def ref(x):
@@ -363,6 +411,7 @@ class Converter:
             body = body[:lm.start()] + body[lm.end():]
         if re.search(r'\\lab[a-z]+\{|\\label\{', body):
             raise ValueError('수식 안에 처리하지 못한 라벨: ' + body[:80])
+        body = body.replace('\\qedhere', '\\tag*{$\\square$}')       # 증명 끝 표시가 식의 번호 자리에 온다
         body = self.mathfix(body)
         body = '\n'.join(l.strip() for l in body.strip().splitlines() if l.strip())
         base = env.rstrip('*')
@@ -370,6 +419,8 @@ class Converter:
             if numbered:
                 return self.multiline_numbered(base, body_raw)
             inner = {'align': 'aligned', 'gather': 'gathered', 'multline': 'gathered'}[base]
+            if '\\tag' in body:                       # aligned·gathered 안에는 \tag 를 둘 수 없다
+                inner = {'align': 'align*', 'gather': 'gather*', 'multline': 'gather*'}[base]
             body = f'\\begin{{{inner}}}\n{body}\n\\end{{{inner}}}'
         aid = ''
         if numbered:
@@ -393,13 +444,20 @@ class Converter:
         for r in rows:
             if not r.strip():
                 continue
-            nonum = bool(re.search(r'\\(nonumber|notag)\b', r))
+            qed = '\\qedhere' in r                      # \qedhere 줄은 번호 대신 □ 를 단다 (LaTeX 도 번호를 주지 않는다)
+            r = r.replace('\\qedhere', '')
+            nonum = qed or bool(re.search(r'\\(nonumber|notag)\b', r))
             key = None
             lm = re.search(r'\\labeq\{([^}]*)\}|\\label\{eq:([^}]*)\}', r)
             if lm:
                 key = 'eq:' + (lm.group(1) or lm.group(2))
                 r = r[:lm.start()] + r[lm.end():]
             r = ' '.join(self.mathfix(r).split())
+            if qed:
+                r += ' \\tag*{$\\square$}'
+            if nonum and key:                           # 번호 없는 줄에 붙은 라벨: 위치만 등록 (번호는 aux 값 그대로)
+                self.labelpage[key] = (self.page, anchor(key))
+                self.extra_ids.append(anchor(key))
             if not nonum:
                 self.eqn += 1
                 num = f'{self.chnum}.{self.eqn}'
@@ -426,6 +484,11 @@ class Converter:
         self.labelpage[key] = (self.page, aid or anchor(key))
         return anchor(key)
 
+    def bibtxt(self, t):
+        """서지 필드를 본문에 싣는다. $…$ 는 수식으로 넘기고 나머지는 평문으로."""
+        parts = re.split(r'\$([^$]*)\$', t)
+        return ''.join(esc(detex_plain(p)) + (' ' if p.endswith(' ') else '') if k % 2 == 0 else self.inline_math(p) for k, p in enumerate(parts)).strip()
+
     # ── 인용 ──
     def cite(self, keys):
         parts = []
@@ -436,7 +499,7 @@ class Converter:
             people = bib_authors(f)
             who = people[0][0] + (' et al.' if len(people) > 1 else '') if people else ''
             year = detex_plain(f.get('year', '') or f.get('date', '')[:4]) or 'n.d.'
-            title = esc(detex_plain(f.get('title', '')))
+            title = self.bibtxt(f.get('title', ''))
             if k not in self.page_cites:
                 self.page_cites.append(k)
             self.count('cite')
@@ -449,7 +512,7 @@ class Converter:
         people = bib_authors(f)
         names = [(g + ' ' + fam).strip() for fam, g in people]
         who = ', '.join(names)
-        bits = [esc(who) + '.' if who else '', f'<em>{esc(detex_plain(f.get("title", "")))}</em>.']
+        bits = [esc(who) + '.' if who else '', f'<em>{self.bibtxt(f.get("title", ""))}</em>.']
         venue = f.get('journal') or f.get('booktitle') or f.get('publisher') or f.get('howpublished') or f.get('institution') or f.get('school') or ''
         if venue:
             v = esc(detex_plain(venue))
@@ -463,7 +526,7 @@ class Converter:
         if link:
             link = detex_plain(link).replace(' ', '')
             bits.append(f'<a href="{link}" target="_blank" rel="noreferrer">{esc(link)}</a>')
-        return f'<li id="ref-{anchor(k)}"><span class="dl-ref-num">&#91;{n}&#93;</span> ' + ' '.join(b for b in bits if b) + '</li>'
+        return f'<li id="ref-{anchor(k)}">\n\n<span class="dl-ref-num">&#91;{n}&#93;</span> ' + ' '.join(b for b in bits if b) + '\n\n</li>'
 
     # ── 본문 스캐너 ──
     def conv(self, s):
@@ -501,9 +564,13 @@ class Converter:
                     out.append(self.display_math(s[i + 2:j]))
                     i = j + 2
                 else:
-                    j = i + 1
-                    while s[j] != '$':
-                        j += 2 if s[j] == '\\' else 1
+                    j, depth = i + 1, 0
+                    while s[j] != '$' or depth > 0:
+                        if s[j] == '\\':
+                            j += 2
+                            continue
+                        depth += (s[j] == '{') - (s[j] == '}')
+                        j += 1
                     out.append(self.inline_math(s[i + 1:j]))
                     i = j + 1
             elif c == '{':
@@ -549,6 +616,20 @@ class Converter:
         return COLORS[base]
 
     def cmd(self, name, s, i):
+        # 악센트 (\'e, \"o, \^a …)와 특수 글자 (\L, \o, \ss …)
+        if name in ACCENTS and (len(name) == 1 and not name.isalpha() or name in 'cvuHk') and name not in ('.',):
+            import unicodedata
+            j = skip_ws(s, i, newlines=False)
+            if j < len(s) and s[j] == '{':
+                a, j2 = read_group(s, j)
+            elif j < len(s) and s[j].isalpha():
+                a, j2 = s[j], j + 1
+            else:
+                a = None
+            if a is not None and len(a) == 1 and a.isalpha():
+                return unicodedata.normalize('NFC', a + ACCENTS[name]), j2
+        if name in ('L', 'l', 'o', 'O', 'ss', 'ae', 'AE', 'aa', 'AA', 'i'):
+            return SPECIAL[name], skip_ws(s, i, newlines=False) if s[i:i + 1] == ' ' else i
         # 기호 하나짜리
         if len(name) == 1 and not name.isalpha():
             if name == '\\':
@@ -563,6 +644,12 @@ class Converter:
             self.dropped[name] = self.dropped.get(name, 0) + 1
             for _ in range(LAYOUT_ARG[name]):
                 _, i = read_arg(s, i)
+            return '', i
+        if name == 'setcounter':
+            a, i = read_arg(s, i); b, i = read_arg(s, i)
+            if a not in ('margintocdepth', 'tocdepth', 'secnumdepth'):      # 번호를 바꾸는 \setcounter 는 조용히 넘기면 안 된다
+                raise KeyError(f'\\setcounter{{{a}}} 는 처리하지 않는다')
+            self.dropped[name] = self.dropped.get(name, 0) + 1
             return '', i
         if name == 'setchapterpreamble':
             _, i = read_opt(s, i); _, i = read_arg(s, i)
@@ -594,6 +681,8 @@ class Converter:
             _, i = read_opt(s, i); a, i = read_arg(s, i); b, i = read_arg(s, i)
             a = re.sub(r'\\color\{[^}]*\}', '', a)
             return f'<span class="dl-lettrine">{self.conv(a)}</span>{self.conv(b)}', i
+        if name == 'qedhere':
+            return '<span class="dl-qed">□</span>', i
         if name == 'decorule':
             return '\n\n<hr class="dl-decorule">\n\n', i
         if name in ('quad', 'qquad', 'enspace'):
@@ -631,7 +720,7 @@ class Converter:
         if name == 'sidenote':
             _, i = read_opt(s, i); a, i = read_arg(s, i); self.count('sidenote')
             return f'<span class="dl-marginnote">{self.conv(a).strip()}</span>', i
-        if name in ('sidecite', 'cite', 'parencite', 'textcite'):
+        if name in ('sidecite', 'cite', 'parencite', 'textcite', 'footcite'):
             _, i = read_opt(s, i); _, i = read_opt(s, i); _, i = read_opt(s, i)
             a, i = read_arg(s, i)
             return self.cite(a), i
@@ -659,15 +748,18 @@ class Converter:
             return f'<span id="{aid}"></span>', i
         if name == 'subsection':
             t, i = read_arg(s, i)
+            num = self.subq.pop(0)                       # 번호는 .aux 목차의 출현 순서 (라벨이 없는 항도 있다)
             m = re.compile(r'\s*\\labsubsec\{([^}]*)\}').match(s, i)
-            if not m:
-                raise ValueError('\\subsection 뒤에 \\labsubsec 이 없다: ' + t)
-            i = m.end()
-            key = 'subsec:' + m.group(1)
-            aid = self.register(key)
+            if m:
+                i = m.end()
+                key = 'subsec:' + m.group(1)
+                assert self.labels[key] == num, f'항 번호 불일치 {key}: {self.labels[key]} vs {num}'
+                aid = self.register(key)
+            else:
+                aid = 'subsec-' + anchor(num)
             self.count('subsection')
-            self.toc[-1][2].append((self.labels[key], t, aid))
-            head = f'\n\n## {self.labels[key]} {self.conv(t)} {{#{aid}}}\n\n'
+            self.toc[-1][2].append((num, t, aid))
+            head = f'\n\n## {num} {self.conv(t)} {{#{aid}}}\n\n'
             if self.pending_margin:               # 제목 앞에 놓였던 여백 그림은 제목 뒤로
                 head += ''.join(self.pending_margin); self.pending_margin = []
             return head, i
@@ -701,8 +793,9 @@ class Converter:
         if env == 'proof':
             opt, j = read_opt(body, 0)
             head = self.conv(opt) if opt else '증명'
-            return (f'\n\n<div class="dl-proof">\n\n<span class="dl-proof-head">{head}</span> '
-                    f'{self.conv(body[j:]).strip()} <span class="dl-qed">□</span>\n\n</div>\n\n')
+            qed = '' if '\\qedhere' in body else ' <span class="dl-qed">□</span>'
+            inner = after_head(f'<span class="dl-proof-head">{head}</span>', self.conv(body[j:]))
+            return f'\n\n<div class="dl-proof">\n\n{inner}{qed}\n\n</div>\n\n'
         if env in ('figure', 'figure*', 'marginfigure'):
             return self.figure(env, body)
         if env in ('table', 'table*'):
@@ -761,8 +854,8 @@ class Converter:
             aid = self.register(key)
             body = body[m.end():]
         title = f' <span class="dl-thm-title">({self.conv(opt)})</span>' if opt else ''
-        return (f'\n\n<div class="dl-thm dl-{env}" id="{aid}">\n\n<span class="dl-thm-head">{name} {num}</span>{title} '
-                f'{self.conv(body).strip()}\n\n</div>\n\n')
+        inner = after_head(f'<span class="dl-thm-head">{name} {num}</span>{title}', self.conv(body))
+        return f'\n\n<div class="dl-thm dl-{env}" id="{aid}">\n\n{inner}\n\n</div>\n\n'
 
     # ── 알고리즘 (algorithm2e → HTML: 검색·복사가 되도록 그림이 아니라 글자로 옮긴다) ──
     ALG_IO = {'KwIn': '입력', 'KwOut': '출력', 'KwData': '입력', 'KwResult': '출력', 'KwHyper': '하이퍼파라미터'}
@@ -928,16 +1021,29 @@ class Converter:
 \begin{tikzpicture}%s\end{tikzpicture}
 \end{document}
 ''') % (libs or 'arrows.meta', colors, tikzset, macros, body)
-        with tempfile.TemporaryDirectory() as td:
-            (Path(td) / 'f.tex').write_text(tex, encoding='utf-8')
-            r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-halt-on-error', 'f.tex'], cwd=td,
-                               capture_output=True, text=True)
-            if r.returncode != 0:
-                sys.stderr.write(r.stdout[-3000:])
-                raise RuntimeError(f'TikZ 조판 실패: {name}')
-            subprocess.run(['pdftocairo', '-svg', str(Path(td) / 'f.pdf'), str(self.img / (name + '.svg'))], check=True)
+        # 같은 그림을 다시 조판하지 않도록 조판 결과를 내용 해시로 캐시한다.
+        import hashlib
+        cdir = Path(tempfile.gettempdir()) / 'dlbook-tikz-cache'
+        cdir.mkdir(parents=True, exist_ok=True)
+        sha = hashlib.sha1(tex.encode()).hexdigest()
+        hit = next((c for c in (cdir / (sha + '.svg'), cdir / (sha + '.png')) if c.exists()), None)
+        if hit is None:
+            with tempfile.TemporaryDirectory() as td:
+                (Path(td) / 'f.tex').write_text(tex, encoding='utf-8')
+                r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-halt-on-error', 'f.tex'], cwd=td,
+                                   capture_output=True, text=True)
+                if r.returncode != 0:
+                    sys.stderr.write(r.stdout[-3000:])
+                    raise RuntimeError(f'TikZ 조판 실패: {name}')
+                hit = cdir / (sha + '.svg')
+                subprocess.run(['pdftocairo', '-svg', str(Path(td) / 'f.pdf'), str(hit)], check=True)
+                if hit.stat().st_size > 900_000:      # 음영·점이 아주 많은 그림은 SVG 가 수십 MB 가 된다 → 고해상도 PNG
+                    hit.unlink()
+                    hit = cdir / (sha + '.png')
+                    subprocess.run(['pdftocairo', '-png', '-r', '220', '-singlefile', str(Path(td) / 'f.pdf'), str(hit.with_suffix(''))], check=True)
+        shutil.copy(hit, self.img / (name + hit.suffix))
         self.count('tikz')
-        return f'<img src="./img/{name}.svg" alt="" loading="lazy">'
+        return f'<img src="./img/{name}{hit.suffix}" alt="" loading="lazy">'
 
     def figure(self, env, body):
         _, j = read_opt(body, 0)
@@ -991,7 +1097,8 @@ class Converter:
             aid = self.register(key)
             body = body[:m.start()] + body[m.end():]
         cm = re.search(r'\\caption\s*(?=[\[{])', body)
-        cap, k2 = read_arg(body, cm.end())
+        _, k1 = read_opt(body, cm.end())
+        cap, k2 = read_arg(body, k1)
         body = body[:cm.start()] + body[k2:]
         self.count('table')
         return (f'\n\n<div class="dl-table" id="{aid}">\n<div class="dl-table-cap">\n\n<span class="dl-cap-label">표 {num}</span> '
@@ -1005,7 +1112,7 @@ class Converter:
         align = {'l': 'left', 'c': 'center', 'r': 'right'}
         rows, head, in_head = [], [], '\\midrule' in body
         body = body[j:]
-        for raw in re.split(r'\\\\(?:\[[^\]]*\])?', body):
+        for raw in split_top(body, '\\\\'):
             if '\\midrule' in raw:
                 in_head = False
             row = re.sub(r'\\(toprule|midrule|bottomrule|hline)\b', '', raw).strip()
@@ -1013,7 +1120,7 @@ class Converter:
                 continue
             if '\\multicolumn' in row or '\\cmidrule' in row:
                 raise NotImplementedError('multicolumn/cmidrule 표는 아직 지원하지 않는다')
-            cells = re.split(r'(?<!\\)&', row)
+            cells = split_top(row, '&')
             tag = 'th' if in_head else 'td'
             tr = '<tr>' + ''.join(
                 f'<{tag}{" class=\"dl-vbar\"" if k in vbar else ""} style="text-align:{align.get(cols[k] if k < len(cols) else "l", "left")}">\n\n{self.conv(c.strip()).strip()}\n\n</{tag}>'
@@ -1096,7 +1203,8 @@ class Converter:
             if kind == 'd':
                 return '$$\n' + tex + '\n$$'
             nxt = body[m.end():m.end() + 1]
-            return '$' + tex + '$' + ('&#8203;' if nxt.isdigit() else '')
+            # 닫는 $ 바로 뒤에 숫자나 또 다른 수식($)이 오면 마크다운이 수식 경계를 잘못 읽는다 → 폭 없는 공백을 끼운다
+            return '$' + tex + '$' + ('&#8203;' if nxt.isdigit() or nxt == '@' else '')
         body = re.sub(r'@@M(\d+)@@', math, body)
         body = re.sub(r'@@C(\d+)@@', lambda m: self.code[int(m.group(1))], body)
         return body.strip() + '\n'
@@ -1134,19 +1242,23 @@ class Converter:
         intro_tail = self.page_tail()
         for n, sm in enumerate(secs):
             title, k = read_group(rest, sm.end() - 1)
+            num = self.secq.pop(0)
             lm = re.compile(r'\s*\\labsec\{([^}]*)\}').match(rest, k)
-            key = 'sec:' + lm.group(1)
-            num = self.labels[key]
             self.page = num.replace('.', '-')
             self.page_fns, self.page_cites = [], []
-            self.labelpage[key] = (self.page, 'top')
+            if lm:
+                key = 'sec:' + lm.group(1)
+                assert self.labels[key] == num, f'절 번호 불일치 {key}: {self.labels[key]} vs {num}'
+                self.labelpage[key] = (self.page, 'top')
+                k = lm.end()
             self.toc.append((num, title, []))
             end = secs[n + 1].start() if n + 1 < len(secs) else len(rest)
             self.count('section')
-            body = self.conv(rest[lm.end():end])
+            body = self.conv(rest[k:end])
             if self.pending_margin:
                 body += ''.join(self.pending_margin); self.pending_margin = []
             pages.append((self.page, num, title, body + self.page_tail()))
+        assert not self.subq and not self.secq, f'aux 목차가 남았다: {self.secq} {self.subq}'
         assert not self.thmq and not self.figq and not self.tabq and not self.lstq and not self.algq, \
             f'aux 목록이 남았다: {self.thmq} {self.figq} {self.tabq} {self.lstq} {self.algq}'
 

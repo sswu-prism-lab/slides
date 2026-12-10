@@ -177,6 +177,7 @@
 .dlbook .dl-fnref a { text-decoration: none; font-weight: 600; }
 .dlbook .dl-refs ul { list-style: none; padding-left: 0; margin: 0; }
 .dlbook .dl-refs li { margin: 0.3rem 0; line-height: 1.55; overflow-wrap: anywhere; }
+.dlbook .dl-refs li p { margin: 0; line-height: 1.55; }
 .dlbook .dl-ref-num { font-weight: 700; margin-right: 0.3em; }
 .dlbook .dl-fn:target, .dlbook .dl-refs li:target { background: var(--dl-violet-soft); }
 
