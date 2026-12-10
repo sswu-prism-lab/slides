@@ -71,7 +71,9 @@
     "gloss": 10,
     "inline_math": 480,
     "section": 11,
-    "table": 11
+    "table": 11,
+    "xref": 0,
+    "xref_in_math": 0
   },
   "dropped_layout_commands": {
     "clearpage": 3,

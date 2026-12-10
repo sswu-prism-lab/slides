@@ -59,7 +59,8 @@
     "inline_math": 191,
     "section": 6,
     "table": 2,
-    "xref": 16
+    "xref": 16,
+    "xref_in_math": 0
   },
   "dropped_layout_commands": {
     "footnotesize": 1,

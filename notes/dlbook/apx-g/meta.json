@@ -62,8 +62,9 @@
     "subsection": 13,
     "table": 6,
     "xref": 71,
-    "xref_external": 28,
-    "xref_other_chapter": 32
+    "xref_external": 26,
+    "xref_in_math": 0,
+    "xref_other_chapter": 34
   },
   "dropped_layout_commands": {
     "centering": 6,

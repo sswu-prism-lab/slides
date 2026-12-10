@@ -185,7 +185,7 @@ jobs:
         run: |
           mkdir -p dist/notes/dlbook/pdf
           if git fetch --depth=1 origin dlbook-pdf; then
-            git archive FETCH_HEAD | tar -x -C dist/notes/dlbook/pdf --wildcards 'ch*.pdf'
+            git archive FETCH_HEAD | tar -x -C dist/notes/dlbook/pdf --wildcards '*.pdf'
             ls -la dist/notes/dlbook/pdf
           else
             echo "::warning::dlbook-pdf 브랜치를 가져오지 못했습니다. 장 PDF 없이 배포합니다."

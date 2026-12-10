@@ -80,8 +80,8 @@
     "tikz": 4,
     "url": 6,
     "xref": 169,
-    "xref_external": 1,
-    "xref_other_chapter": 27
+    "xref_in_math": 0,
+    "xref_other_chapter": 28
   },
   "dropped_layout_commands": {
     "centering": 2,

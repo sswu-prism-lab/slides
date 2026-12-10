@@ -341,9 +341,9 @@ LABS = {'labch': 'ch', 'labsec': 'sec', 'labsubsec': 'subsec', 'labfig': 'fig', 
         'labexample': 'example', 'labexercise': 'exercise', 'labalg': 'alg', 'labcor': 'cor', 'labassum': 'assum'}
 # 조판 전용 명령: 웹에는 대응물이 없어 의도적으로 버린다 (감사 보고서에 개수를 적는다).
 LAYOUT_NOARG = {'clearpage', 'newpage', 'vfill', 'hfill', 'centering', 'medskip', 'bigskip', 'smallskip',
-                'noindent', 'margintoc', 'par', 'small', 'footnotesize', 'scriptsize', 'normalsize', 'large',
+                'noindent', 'allowbreak', 'margintoc', 'par', 'small', 'footnotesize', 'scriptsize', 'normalsize', 'large',
                 'tiny', 'raggedright', 'normalfont', 'toprule', 'midrule', 'bottomrule', 'relax'}
-LAYOUT_ARG = {'phantom': 1, 'setchapterstyle': 1, 'vspace': 1, 'hspace': 1, 'pagelayout': 1, 'setlength': 2}
+LAYOUT_ARG = {'phantom': 1, 'marginpar': 1, 'setchapterstyle': 1, 'vspace': 1, 'hspace': 1, 'pagelayout': 1, 'setlength': 2}
 COLORS = {'swviolet': '#582f82', 'okOrange': '#E69F00', 'okSky': '#56B4E9', 'okGreen': '#009E73',
           'okYellow': '#F0E442', 'okBlue': '#0072B2', 'okVerm': '#D55E00', 'okPurple': '#CC79A7',
           'black': 'inherit', 'red': '#c0392b', 'blue': '#0072B2', 'gray': '#777'}
@@ -808,6 +808,13 @@ class Converter:
                 raise KeyError(f'aux 에 없는 라벨: {key}')
             self.count('xref')
             return self.ref(key, fmt.format(n=self.labels[key])), i
+        if name == 'hyperref':                       # \hyperref[라벨]{글}: 라벨로 가는 링크
+            key, i = read_opt(s, i); a, i = read_arg(s, i)
+            text = self.conv(a)
+            self.count('xref')
+            if key is None or '}' in text or '|' in text:
+                return text, i
+            return self.ref(key, text), i
         if name in ('ref', 'ref*'):
             a, i = read_arg(s, i)
             if a not in self.labels:
@@ -941,10 +948,16 @@ class Converter:
             opt, j = read_opt(body, 0)
             title = {'dlcaution': '주의', 'dlconvention': '집필 규약'}.get(env, '')
             if opt:
-                m = re.search(r'title\s*=\s*(\{.*\}|[^,]*)', opt, re.S)
+                m = re.search(r'title\s*=\s*', opt)
                 if m:
-                    t = m.group(1).strip()
-                    title = self.conv(t[1:-1] if t.startswith('{') else t)
+                    k, depth = m.end(), 0                  # 값은 중괄호 밖의 쉼표까지
+                    while k < len(opt) and not (opt[k] == ',' and depth == 0):
+                        depth += {'{': 1, '}': -1}.get(opt[k], 0)
+                        k += 2 if opt[k] == '\\' else 1
+                    t = opt[m.end():k].strip()
+                    if t.startswith('{') and read_group(t, 0)[1] == len(t):
+                        t = t[1:-1]                        # 값 전체를 감싼 중괄호만 벗긴다
+                    title = self.conv(t)
             th = f'<div class="dl-box-title">{title}</div>\n\n' if title else ''
             return f'\n\n<div class="dl-box dl-{env}">\n{th}\n{self.conv(body[j:]).strip()}\n\n</div>\n\n'
         raise KeyError(f'처리하지 않는 환경 {env}')
@@ -991,9 +1004,10 @@ class Converter:
         'If': ('if {c} then', 2), 'uIf': ('if {c} then', 2), 'ElseIf': ('else if {c} then', 2), 'uElseIf': ('else if {c} then', 2),
         'Else': ('else', 1), 'uElse': ('else', 1), 'For': ('for {c} do', 2), 'ForEach': ('foreach {c} do', 2),
         'ForAll': ('forall {c} do', 2), 'While': ('while {c} do', 2),
+        'Switch': ('switch {c} do', 2), 'Case': ('case {c} do', 2), 'uCase': ('case {c} do', 2), 'Other': ('otherwise do', 1),
     }
     ALG_LINE = {'lIf': 'if {c} then', 'lElseIf': 'else if {c} then', 'lElse': 'else', 'lFor': 'for {c} do',
-                'lForEach': 'foreach {c} do', 'lWhile': 'while {c} do'}
+                'lForEach': 'foreach {c} do', 'lWhile': 'while {c} do', 'lCase': 'case {c} do', 'lOther': 'otherwise do'}
 
     def alg_kw(self, fmt, cond=None):
         out = []
@@ -1073,6 +1087,13 @@ class Converter:
                     body = body[:tm.start()] + body[te:]
                     self.count('alg_comment')
                 out.append(self.alg_line(self.alg_kw(self.ALG_LINE[name], cond) + ' ' + self.conv(body).strip(), cmt))
+            elif name == 'Repeat':                   # \Repeat{끝 조건}{본문}: repeat … until 조건
+                flush()
+                i = m.end()
+                cond, i = read_arg(s, i); body, i = read_arg(s, i)
+                out.append(self.alg_line(self.alg_kw('repeat')))
+                out.append(f'<div class="dl-alg-block">\n{self.alg_body(body)}</div>\n')
+                out.append(self.alg_line(self.alg_kw('until {c}', cond)))
             elif name == 'eIf':
                 flush()
                 i = m.end()
@@ -1329,11 +1350,12 @@ class Converter:
             for c in split_top(row, '&'):
                 c = c.strip()
                 span, al = 1, align.get(cols[col] if col < len(cols) else 'l', 'left')
-                m = re.match(r'\\multicolumn\s*\{(\d+)\}\s*\{([^}]*)\}\s*(?=\{)', c)
+                m = re.match(r'\\multicolumn\s*\{(\d+)\}\s*(?=\{)', c)
                 if m:
                     span = int(m.group(1))
-                    al = align.get((re.findall(r'[lcr]', m.group(2)) or ['l'])[0], 'left')
-                    c, k = read_group(c, m.end())
+                    mspec, k = read_group(c, m.end())             # 열 지정에 @{} 같은 중괄호가 들어갈 수 있다
+                    al = align.get((re.findall(r'[lcr]', re.sub(r'\{[^}]*\}', '', mspec)) or ['l'])[0], 'left')
+                    c, k = read_group(c, skip_ws(c, k))
                     self.count('multicolumn')
                 cls = {'dl-vbar'} if (col + span - 1) in vbar else set()
                 cells.append({'col': col, 'span': span, 'align': al, 'html': self.conv(c).strip(), 'cls': cls})
@@ -1388,6 +1410,19 @@ class Converter:
             return f'\\VERB{{{len(self.code_inline)-1}}}'
         tex = re.sub(r'\\verb(.)(.*?)\1', verb, tex)
         tex = re.sub(r'(?<!\\)%.*\n[ \t]*', '', tex)        # 주석
+        # 장 머리에서 정의한 인자 없는 매크로(\providecommand{\gsame}{…})는 정의를 걷어 내고 쓰인 곳에 펼친다.
+        local = {}
+        while True:
+            m = re.search(r'\\(?:providecommand|newcommand|renewcommand)\s*\{\\([A-Za-z]+)\}\s*(?=\{)', tex)
+            if not m:
+                break
+            body, e = read_group(tex, m.end())
+            if '#' in body:
+                raise NotImplementedError(f'인자가 있는 장 내부 매크로 \\{m.group(1)} 는 지원하지 않는다')
+            local[m.group(1)] = body
+            tex = tex[:m.start()] + tex[e:]
+        for name, body in local.items():
+            tex = re.sub(r'\\' + name + r'(?![A-Za-z])', lambda _m: '{' + body + '}', tex)
         return tex
 
     # ── 페이지 마무리 ──
@@ -1541,9 +1576,14 @@ class Converter:
             (self.out / f'{page}.md').write_text(fm + script + '<div class="dlbook">\n\n' + self.finish(bar + head + body) + '\n</div>\n', encoding='utf-8')
         # 장 첫 쪽
         self.page = 'index'
+        def toc_title(t):                            # 제목 속 참조는 목차에서 글자만 (링크 안의 링크가 되지 않게, 개수도 두 번 세지 않게)
+            keep = {k: self.stats.get(k, 0) for k in ('xref', 'xref_in_math')}
+            r = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', self.conv(t))
+            self.stats.update(keep)
+            return r
         toc_md = '\n'.join(
-            f'<li>\n\n[{num} {self.conv(t)}](./{num.replace(".", "-").lower()}.md)\n\n<ul>\n' +
-            ''.join(f'<li>\n\n[{sn} {self.conv(st)}](./{num.replace(".", "-").lower()}.md#{aid})\n\n</li>\n' for sn, st, aid in subs) +
+            f'<li>\n\n[{num} {toc_title(t)}](./{num.replace(".", "-").lower()}.md)\n\n<ul>\n' +
+            ''.join(f'<li>\n\n[{sn} {toc_title(st)}](./{num.replace(".", "-").lower()}.md#{aid})\n\n</li>\n' for sn, st, aid in subs) +
             '</ul>\n</li>' for num, t, subs in self.toc)
         idx_md = ''
         if self.index_terms:
@@ -1680,8 +1720,9 @@ def build_landing(src, preface=None, afterword=None):
             else:
                 rows.append(f'- <span class="dl-todo">{n}장 · {title}</span>')
         else:
-            if not seen_apx:
-                rows.append('\n### 부록\n'); seen_apx = True
+            if not seen_apx and not any(r.strip().startswith('### 부록') for r in rows):   # main.tex 에 부록 표지(\dlpart)가 없을 때만 제목을 넣는다
+                rows.append('\n### 부록\n')
+            seen_apx = True
             u = unit_info(b)
             if u['slug'] in extra:
                 rows.append(f'- **[{u["label"]} · {esc(ch_title(b))}](./{u["slug"]}/index.md)**')

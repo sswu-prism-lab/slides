@@ -1,0 +1,37 @@
+{
+  "chapter": 7,
+  "kind": "closing",
+  "label": "7부 마무리",
+  "part": 7,
+  "slug": "part7-closing",
+  "title": "7부 마무리",
+  "sections": [],
+  "stats": {
+    "env:enumerate": 5,
+    "env:figure*": 1,
+    "env:quote": 1,
+    "env:table": 1,
+    "env:tabular": 1,
+    "figure": 1,
+    "footnote": 6,
+    "inline_math": 69,
+    "multicolumn": 3,
+    "section*": 6,
+    "subsection*": 4,
+    "table": 1,
+    "tikz": 1,
+    "xref": 99,
+    "xref_other_chapter": 97
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 6,
+    "bigskip": 1,
+    "centering": 1,
+    "markboth": 1,
+    "noindent": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "small": 1
+  },
+  "inferred_numbers": {}
+}

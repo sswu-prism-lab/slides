@@ -1,0 +1,96 @@
+{
+  "chapter": 42,
+  "kind": "ch",
+  "label": "42장",
+  "part": null,
+  "slug": "ch42",
+  "title": "이징 모델과 스핀 유리",
+  "sections": [
+    {
+      "num": "42.1",
+      "title": "이징 모델과 상전이",
+      "link": "/dlbook/ch42/42-1"
+    },
+    {
+      "num": "42.2",
+      "title": "임계 온도와 임계 지수",
+      "link": "/dlbook/ch42/42-2"
+    },
+    {
+      "num": "42.3",
+      "title": "역이징 문제와 볼츠만 학습",
+      "link": "/dlbook/ch42/42-3"
+    },
+    {
+      "num": "42.4",
+      "title": "스핀 유리와 다중 골짜기 지형",
+      "link": "/dlbook/ch42/42-4"
+    },
+    {
+      "num": "42.5",
+      "title": "가드너 용량과 복제법",
+      "link": "/dlbook/ch42/42-5"
+    },
+    {
+      "num": "42.6",
+      "title": "홉필드 망과 연상 기억 — 현대 홉필드는 어텐션이다",
+      "link": "/dlbook/ch42/42-6"
+    },
+    {
+      "num": "42.7",
+      "title": "용량과 오기억",
+      "link": "/dlbook/ch42/42-7"
+    }
+  ],
+  "stats": {
+    "alg_line": 28,
+    "algorithm": 2,
+    "cite": 31,
+    "display_math": 13,
+    "display_math_numbered": 33,
+    "env:algorithm": 2,
+    "env:align": 1,
+    "env:align*": 2,
+    "env:definition": 9,
+    "env:enumerate": 14,
+    "env:equation": 32,
+    "env:equation*": 11,
+    "env:exercise": 7,
+    "env:figure": 2,
+    "env:figure*": 10,
+    "env:itemize": 2,
+    "env:kaobox": 14,
+    "env:marginfigure": 7,
+    "env:proof": 6,
+    "env:proposition": 2,
+    "env:table": 5,
+    "env:tabular": 5,
+    "env:theorem": 5,
+    "env_numbered_multiline": 1,
+    "figure": 19,
+    "footnote": 7,
+    "gloss": 24,
+    "graphic": 8,
+    "index": 15,
+    "inline_math": 747,
+    "multicolumn": 3,
+    "section": 7,
+    "subsection": 50,
+    "table": 5,
+    "tikz": 11,
+    "url": 7,
+    "xref": 175,
+    "xref_in_math": 0,
+    "xref_other_chapter": 34
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 8,
+    "marginpar": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

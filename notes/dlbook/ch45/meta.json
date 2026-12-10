@@ -1,0 +1,81 @@
+{
+  "chapter": 45,
+  "kind": "ch",
+  "label": "45장",
+  "part": null,
+  "slug": "ch45",
+  "title": "확률 과정",
+  "sections": [
+    {
+      "num": "45.1",
+      "title": "브라운 운동과 랑주뱅 방정식",
+      "link": "/dlbook/ch45/45-1"
+    },
+    {
+      "num": "45.2",
+      "title": "SGD를 확률 미분방정식으로 읽기",
+      "link": "/dlbook/ch45/45-2"
+    },
+    {
+      "num": "45.3",
+      "title": "정상 분포와 학습률–배치의 온도 대응",
+      "link": "/dlbook/ch45/45-3"
+    },
+    {
+      "num": "45.4",
+      "title": "임계성과 멱법칙 — 어디까지가 진짜인가",
+      "link": "/dlbook/ch45/45-4"
+    },
+    {
+      "num": "45.5",
+      "title": "재규격화군과 딥러닝의 유비 — 어디까지가 비유인가",
+      "link": "/dlbook/ch45/45-5"
+    }
+  ],
+  "stats": {
+    "alg_line": 21,
+    "algorithm": 1,
+    "cite": 16,
+    "display_math": 7,
+    "display_math_numbered": 16,
+    "env:algorithm": 1,
+    "env:definition": 3,
+    "env:enumerate": 11,
+    "env:equation": 16,
+    "env:equation*": 7,
+    "env:exercise": 5,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 8,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 3,
+    "env:table": 5,
+    "env:tabular": 5,
+    "env:theorem": 4,
+    "figure": 14,
+    "footnote": 5,
+    "gloss": 8,
+    "graphic": 6,
+    "index": 14,
+    "inline_math": 412,
+    "section": 5,
+    "subsection": 37,
+    "table": 5,
+    "tikz": 8,
+    "url": 5,
+    "xref": 103,
+    "xref_in_math": 0,
+    "xref_other_chapter": 30
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 4,
+    "footnotesize": 5,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 5,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

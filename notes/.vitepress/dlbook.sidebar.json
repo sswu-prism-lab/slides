@@ -1558,6 +1558,208 @@
     ]
   },
   {
+    "text": "7부 · 통계물리의 렌즈",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "40장 · 앙상블과 자유 에너지",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch40/"
+          },
+          {
+            "text": "40.1 볼츠만 분포와 분배함수",
+            "link": "/dlbook/ch40/40-1"
+          },
+          {
+            "text": "40.2 온도가 분포를 어떻게 바꾸는가",
+            "link": "/dlbook/ch40/40-2"
+          },
+          {
+            "text": "40.3 자유 에너지 = 에너지 - 온도·엔트로피",
+            "link": "/dlbook/ch40/40-3"
+          },
+          {
+            "text": "40.4 자유 에너지와 베이지안 증거의 대응",
+            "link": "/dlbook/ch40/40-4"
+          },
+          {
+            "text": "40.5 손실 지형을 에너지 지형으로 읽기",
+            "link": "/dlbook/ch40/40-5"
+          }
+        ]
+      },
+      {
+        "text": "41장 · 최대엔트로피",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch41/"
+          },
+          {
+            "text": "41.1 제약과 라그랑주 승수",
+            "link": "/dlbook/ch41/41-1"
+          },
+          {
+            "text": "41.2 지수족이 나오는 필연",
+            "link": "/dlbook/ch41/41-2"
+          },
+          {
+            "text": "41.3 최대엔트로피와 최대우도의 쌍대성",
+            "link": "/dlbook/ch41/41-3"
+          },
+          {
+            "text": "41.4 제약을 걸어도 만족되지 않는 경우",
+            "link": "/dlbook/ch41/41-4"
+          }
+        ]
+      },
+      {
+        "text": "42장 · 이징 모델과 스핀 유리",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch42/"
+          },
+          {
+            "text": "42.1 이징 모델과 상전이",
+            "link": "/dlbook/ch42/42-1"
+          },
+          {
+            "text": "42.2 임계 온도와 임계 지수",
+            "link": "/dlbook/ch42/42-2"
+          },
+          {
+            "text": "42.3 역이징 문제와 볼츠만 학습",
+            "link": "/dlbook/ch42/42-3"
+          },
+          {
+            "text": "42.4 스핀 유리와 다중 골짜기 지형",
+            "link": "/dlbook/ch42/42-4"
+          },
+          {
+            "text": "42.5 가드너 용량과 복제법",
+            "link": "/dlbook/ch42/42-5"
+          },
+          {
+            "text": "42.6 홉필드 망과 연상 기억 — 현대 홉필드는 어텐션이다",
+            "link": "/dlbook/ch42/42-6"
+          },
+          {
+            "text": "42.7 용량과 오기억",
+            "link": "/dlbook/ch42/42-7"
+          }
+        ]
+      },
+      {
+        "text": "43장 · 평균장과 임계성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch43/"
+          },
+          {
+            "text": "43.1 평균장 근사의 유도",
+            "link": "/dlbook/ch43/43-1"
+          },
+          {
+            "text": "43.2 자기무모순 방정식과 그 해의 분기",
+            "link": "/dlbook/ch43/43-2"
+          },
+          {
+            "text": "43.3 혼돈의 가장자리",
+            "link": "/dlbook/ch43/43-3"
+          },
+          {
+            "text": "43.4 깊이 방향 상관 길이와 학습 가능성",
+            "link": "/dlbook/ch43/43-4"
+          },
+          {
+            "text": "43.5 캐비티 방법과 근사 메시지 전달",
+            "link": "/dlbook/ch43/43-5"
+          },
+          {
+            "text": "43.6 동역학적 평균장 이론 — 학습 궤적의 축약",
+            "link": "/dlbook/ch43/43-6"
+          },
+          {
+            "text": "43.7 평균장이 틀리는 경우",
+            "link": "/dlbook/ch43/43-7"
+          }
+        ]
+      },
+      {
+        "text": "44장 · 무작위 행렬",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch44/"
+          },
+          {
+            "text": "44.1 마르첸코–파스투르 법칙",
+            "link": "/dlbook/ch44/44-1"
+          },
+          {
+            "text": "44.2 반원 법칙과 스펙트럼 밀도",
+            "link": "/dlbook/ch44/44-2"
+          },
+          {
+            "text": "44.3 가중치 행렬 스펙트럼으로 학습 상태 진단하기",
+            "link": "/dlbook/ch44/44-3"
+          },
+          {
+            "text": "44.4 헤시안 스펙트럼",
+            "link": "/dlbook/ch44/44-4"
+          },
+          {
+            "text": "44.5 무작위 행렬로 본 초기화와 등거리성",
+            "link": "/dlbook/ch44/44-5"
+          }
+        ]
+      },
+      {
+        "text": "45장 · 확률 과정",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch45/"
+          },
+          {
+            "text": "45.1 브라운 운동과 랑주뱅 방정식",
+            "link": "/dlbook/ch45/45-1"
+          },
+          {
+            "text": "45.2 SGD를 확률 미분방정식으로 읽기",
+            "link": "/dlbook/ch45/45-2"
+          },
+          {
+            "text": "45.3 정상 분포와 학습률–배치의 온도 대응",
+            "link": "/dlbook/ch45/45-3"
+          },
+          {
+            "text": "45.4 임계성과 멱법칙 — 어디까지가 진짜인가",
+            "link": "/dlbook/ch45/45-4"
+          },
+          {
+            "text": "45.5 재규격화군과 딥러닝의 유비 — 어디까지가 비유인가",
+            "link": "/dlbook/ch45/45-5"
+          }
+        ]
+      },
+      {
+        "text": "7부 마무리",
+        "link": "/dlbook/part7-closing/"
+      }
+    ]
+  },
+  {
     "text": "부록",
     "collapsed": false,
     "items": [

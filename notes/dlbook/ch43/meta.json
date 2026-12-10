@@ -1,0 +1,95 @@
+{
+  "chapter": 43,
+  "kind": "ch",
+  "label": "43장",
+  "part": null,
+  "slug": "ch43",
+  "title": "평균장과 임계성",
+  "sections": [
+    {
+      "num": "43.1",
+      "title": "평균장 근사의 유도",
+      "link": "/dlbook/ch43/43-1"
+    },
+    {
+      "num": "43.2",
+      "title": "자기무모순 방정식과 그 해의 분기",
+      "link": "/dlbook/ch43/43-2"
+    },
+    {
+      "num": "43.3",
+      "title": "혼돈의 가장자리",
+      "link": "/dlbook/ch43/43-3"
+    },
+    {
+      "num": "43.4",
+      "title": "깊이 방향 상관 길이와 학습 가능성",
+      "link": "/dlbook/ch43/43-4"
+    },
+    {
+      "num": "43.5",
+      "title": "캐비티 방법과 근사 메시지 전달",
+      "link": "/dlbook/ch43/43-5"
+    },
+    {
+      "num": "43.6",
+      "title": "동역학적 평균장 이론 — 학습 궤적의 축약",
+      "link": "/dlbook/ch43/43-6"
+    },
+    {
+      "num": "43.7",
+      "title": "평균장이 틀리는 경우",
+      "link": "/dlbook/ch43/43-7"
+    }
+  ],
+  "stats": {
+    "alg_line": 8,
+    "algorithm": 1,
+    "cite": 20,
+    "display_math": 3,
+    "display_math_numbered": 16,
+    "env:algorithm": 1,
+    "env:definition": 4,
+    "env:enumerate": 15,
+    "env:equation": 16,
+    "env:equation*": 3,
+    "env:exercise": 7,
+    "env:figure": 3,
+    "env:figure*": 8,
+    "env:itemize": 1,
+    "env:kaobox": 11,
+    "env:marginfigure": 6,
+    "env:proof": 5,
+    "env:proposition": 6,
+    "env:table": 5,
+    "env:tabular": 5,
+    "env:theorem": 2,
+    "figure": 17,
+    "footnote": 7,
+    "gloss": 18,
+    "graphic": 8,
+    "index": 15,
+    "inline_math": 541,
+    "section": 7,
+    "subsection": 51,
+    "table": 5,
+    "tikz": 9,
+    "url": 7,
+    "xref": 160,
+    "xref_in_math": 0,
+    "xref_other_chapter": 39
+  },
+  "dropped_layout_commands": {
+    "allowbreak": 3,
+    "centering": 5,
+    "clearpage": 6,
+    "footnotesize": 1,
+    "marginpar": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "small": 4,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -81,6 +81,7 @@
     "tikz": 5,
     "url": 7,
     "xref": 148,
+    "xref_in_math": 0,
     "xref_other_chapter": 34
   },
   "dropped_layout_commands": {
