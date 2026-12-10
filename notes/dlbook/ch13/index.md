@@ -28,7 +28,7 @@ import { withBase } from 'vitepress'
 </div>
 <div class="dl-fn" id="fn-2">
 
-<a class="dl-fn-num" href="#fnref-2">†</a> 이 장에서 ‘토큰<span class="gloss">token</span>’은 시퀀스의 원소를 가리키는 관용어로 쓴다. 텍스트라면 부분단어, 이미지라면 패치([11.8.6항](../ch11/11-8.md#subsec-11-8-6))가 토큰이다. 토큰화 자체는 <span class="dl-xref-ext" title="다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.">19장</span>의 주제다.
+<a class="dl-fn-num" href="#fnref-2">†</a> 이 장에서 ‘토큰<span class="gloss">token</span>’은 시퀀스의 원소를 가리키는 관용어로 쓴다. 텍스트라면 부분단어, 이미지라면 패치([11.8.6항](../ch11/11-8.md#subsec-11-8-6))가 토큰이다. 토큰화 자체는 [19장](../ch19/index.md)의 주제다.
 
 </div>
 </div>

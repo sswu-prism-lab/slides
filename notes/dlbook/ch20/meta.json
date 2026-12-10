@@ -1,0 +1,91 @@
+{
+  "chapter": 20,
+  "kind": "ch",
+  "label": "20장",
+  "part": null,
+  "slug": "ch20",
+  "title": "임베딩과 거리",
+  "sections": [
+    {
+      "num": "20.1",
+      "title": "내적·코사인·유클리드 거리의 관계",
+      "link": "/dlbook/ch20/20-1"
+    },
+    {
+      "num": "20.2",
+      "title": "정규화가 바꾸는 기하",
+      "link": "/dlbook/ch20/20-2"
+    },
+    {
+      "num": "20.3",
+      "title": "차원의 저주와 유효 차원",
+      "link": "/dlbook/ch20/20-3"
+    },
+    {
+      "num": "20.4",
+      "title": "이방성과 임베딩 붕괴",
+      "link": "/dlbook/ch20/20-4"
+    },
+    {
+      "num": "20.5",
+      "title": "근사 최근접 이웃 탐색과 벡터 검색",
+      "link": "/dlbook/ch20/20-5"
+    },
+    {
+      "num": "20.6",
+      "title": "임베딩 산술과 그 재현성 문제",
+      "link": "/dlbook/ch20/20-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 17,
+    "algorithm": 2,
+    "cite": 17,
+    "display_math": 1,
+    "display_math_numbered": 7,
+    "env:algorithm": 2,
+    "env:center": 1,
+    "env:definition": 3,
+    "env:enumerate": 6,
+    "env:equation": 7,
+    "env:equation*": 1,
+    "env:example": 1,
+    "env:exercise": 6,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 4,
+    "env:proposition": 3,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 1,
+    "figure": 10,
+    "footnote": 6,
+    "gloss": 9,
+    "graphic": 7,
+    "index": 3,
+    "inline_math": 306,
+    "listing": 2,
+    "marginnote": 1,
+    "section": 6,
+    "subsection": 40,
+    "table": 1,
+    "tikz": 3,
+    "url": 6,
+    "xref": 72,
+    "xref_external": 4,
+    "xref_other_chapter": 20
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 4,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

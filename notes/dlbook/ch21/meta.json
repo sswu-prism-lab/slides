@@ -1,0 +1,113 @@
+{
+  "chapter": 21,
+  "kind": "ch",
+  "label": "21장",
+  "part": null,
+  "slug": "ch21",
+  "title": "자기지도 학습",
+  "sections": [
+    {
+      "num": "21.1",
+      "title": "대조 학습과 InfoNCE",
+      "link": "/dlbook/ch21/21-1"
+    },
+    {
+      "num": "21.2",
+      "title": "온도와 후보 수가 하는 일",
+      "link": "/dlbook/ch21/21-2"
+    },
+    {
+      "num": "21.3",
+      "title": "정렬과 균일성의 두 힘",
+      "link": "/dlbook/ch21/21-3"
+    },
+    {
+      "num": "21.4",
+      "title": "음성 없는 방법: BYOL·SimSiam과 붕괴 방지",
+      "link": "/dlbook/ch21/21-4"
+    },
+    {
+      "num": "21.5",
+      "title": "중복 감소: Barlow Twins·VICReg",
+      "link": "/dlbook/ch21/21-5"
+    },
+    {
+      "num": "21.6",
+      "title": "군집 기반 자기지도 — DeepCluster·SwAV",
+      "link": "/dlbook/ch21/21-6"
+    },
+    {
+      "num": "21.7",
+      "title": "마스크 복원: MAE와 BERT 계열",
+      "link": "/dlbook/ch21/21-7"
+    },
+    {
+      "num": "21.8",
+      "title": "증강 설계가 곧 사전 지식의 주입",
+      "link": "/dlbook/ch21/21-8"
+    },
+    {
+      "num": "21.9",
+      "title": "자기지도는 언제 작동하는가 — 이론적 보장의 조건",
+      "link": "/dlbook/ch21/21-9"
+    },
+    {
+      "num": "21.10",
+      "title": "자기지도 표현을 무엇으로 평가할 것인가",
+      "link": "/dlbook/ch21/21-10"
+    }
+  ],
+  "stats": {
+    "alg_comment": 26,
+    "alg_line": 55,
+    "algorithm": 7,
+    "cite": 29,
+    "display_math": 3,
+    "display_math_numbered": 11,
+    "env:algorithm": 7,
+    "env:align": 2,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 2,
+    "env:enumerate": 10,
+    "env:equation": 8,
+    "env:equation*": 2,
+    "env:exercise": 9,
+    "env:figure": 1,
+    "env:figure*": 10,
+    "env:marginfigure": 3,
+    "env:proof": 3,
+    "env:proposition": 3,
+    "env:remark": 1,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 2,
+    "figure": 14,
+    "footnote": 10,
+    "gloss": 4,
+    "graphic": 10,
+    "index": 5,
+    "inline_math": 433,
+    "listing": 5,
+    "marginnote": 2,
+    "section": 10,
+    "subsection": 69,
+    "table": 2,
+    "tikz": 4,
+    "url": 10,
+    "xref": 120,
+    "xref_external": 1,
+    "xref_other_chapter": 29
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 8,
+    "medskip": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1
+  },
+  "inferred_numbers": {}
+}

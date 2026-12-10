@@ -62,7 +62,10 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 | `\footnote` | 쪽 끝의 각주 (장 단위 번호) |
 | `\index` | 보이지 않는 위치 표시 + 장 첫 쪽의 색인어 목록 |
 | `\mycmt{…}` | 기존 노트의 `.gloss` (위첨자 영문 병기) |
-| 머리말 `CH00.tex` | `notes/dlbook/preface.md` (변환할 때마다 함께 만든다) |
+| 머리말 `CH00.tex`, 맺음말 `CH99.tex` | `notes/dlbook/preface.md`, `afterword.md` (변환할 때마다 함께 만든다) |
+| 책 첫 쪽의 일러두기·저작권·제작 방식·버전 | `scripts/dlbook/about.md` (손으로 고치는 글. 변환할 때 첫 쪽 끝에 붙는다) |
+| 수식 모드에 싸인 참조 `$\refeq{…}$` | 본문 참조(링크)로 싣는다 |
+| 그림 환경 안의 `\def\이름{…}` | TikZ 조판에 함께 넘긴다 |
 | 표의 `\multicolumn`·`\cmidrule` | `colspan` 과 부분 밑줄 |
 | 수식 안의 `\sidecite`·`\mycmt` | 번호 글자 `[n]` · 위첨자 글자 (인용은 쪽 끝 참고문헌에도 오른다) |
 | TikZ 안의 `\refsec` 등 | 조판 전에 번호 문구로 바꾼다 |
@@ -84,5 +87,5 @@ git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
 
 ## 아직 지원하지 않는 것
 
-- 4–9부의 장(19–57장)과 부 마무리, 맺음말(CH99): 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
+- 5–9부의 장(25–57장)과 부 마무리: 아직 돌려 보지 않았다. 새 구성을 만나면 변환이 멈춘다.
 - `longtable` 의 머리·꼬리 반복 줄(`\endhead` 등)

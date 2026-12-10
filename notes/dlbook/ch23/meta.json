@@ -1,0 +1,88 @@
+{
+  "chapter": 23,
+  "kind": "ch",
+  "label": "23장",
+  "part": null,
+  "slug": "ch23",
+  "title": "표현의 기하",
+  "sections": [
+    {
+      "num": "23.1",
+      "title": "신경 붕괴 NC1–NC4",
+      "link": "/dlbook/ch23/23-1"
+    },
+    {
+      "num": "23.2",
+      "title": "단체 등각 밀착 프레임",
+      "link": "/dlbook/ch23/23-2"
+    },
+    {
+      "num": "23.3",
+      "title": "붕괴는 좋은가 나쁜가",
+      "link": "/dlbook/ch23/23-3"
+    },
+    {
+      "num": "23.4",
+      "title": "내재 차원 추정",
+      "link": "/dlbook/ch23/23-4"
+    },
+    {
+      "num": "23.5",
+      "title": "위상으로 표현 보기",
+      "link": "/dlbook/ch23/23-5"
+    },
+    {
+      "num": "23.6",
+      "title": "다양체 가설을 어떻게 검증할 것인가",
+      "link": "/dlbook/ch23/23-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 2,
+    "alg_line": 11,
+    "algorithm": 1,
+    "cite": 9,
+    "display_math": 1,
+    "env:algorithm": 1,
+    "env:center": 3,
+    "env:definition": 3,
+    "env:enumerate": 6,
+    "env:equation*": 1,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 2,
+    "env:proposition": 1,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 2,
+    "figure": 9,
+    "footnote": 6,
+    "gloss": 3,
+    "graphic": 7,
+    "index": 4,
+    "inline_math": 211,
+    "listing": 2,
+    "marginnote": 2,
+    "section": 6,
+    "subsection": 39,
+    "table": 1,
+    "tikz": 2,
+    "url": 6,
+    "xref": 51,
+    "xref_external": 1,
+    "xref_other_chapter": 10
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 2,
+    "medskip": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
