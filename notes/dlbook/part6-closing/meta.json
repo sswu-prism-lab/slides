@@ -1,0 +1,27 @@
+{
+  "chapter": 6,
+  "kind": "closing",
+  "label": "6부 마무리",
+  "part": 6,
+  "slug": "part6-closing",
+  "title": "6부 마무리",
+  "sections": [],
+  "stats": {
+    "env:enumerate": 4,
+    "env:figure*": 1,
+    "figure": 1,
+    "footnote": 7,
+    "inline_math": 65,
+    "section*": 6,
+    "subsection*": 4,
+    "tikz": 1,
+    "xref": 79,
+    "xref_other_chapter": 79
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 6,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

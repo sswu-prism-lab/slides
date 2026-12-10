@@ -1,0 +1,100 @@
+{
+  "chapter": 34,
+  "kind": "ch",
+  "label": "34장",
+  "part": null,
+  "slug": "ch34",
+  "title": "암묵적 정칙화",
+  "sections": [
+    {
+      "num": "34.1",
+      "title": "SGD는 여러 해 중 무엇을 고르는가",
+      "link": "/dlbook/ch34/34-1"
+    },
+    {
+      "num": "34.2",
+      "title": "SGD의 연속 극한과 암묵적 기울기 정칙화",
+      "link": "/dlbook/ch34/34-2"
+    },
+    {
+      "num": "34.3",
+      "title": "평평한 최솟값과 자유 에너지",
+      "link": "/dlbook/ch34/34-3"
+    },
+    {
+      "num": "34.4",
+      "title": "평평함 측정의 재매개변수화 문제",
+      "link": "/dlbook/ch34/34-4"
+    },
+    {
+      "num": "34.5",
+      "title": "첨예도 인식 최소화",
+      "link": "/dlbook/ch34/34-5"
+    },
+    {
+      "num": "34.6",
+      "title": "최소 노름 편향과 마진 최대화",
+      "link": "/dlbook/ch34/34-6"
+    },
+    {
+      "num": "34.7",
+      "title": "해의 공간은 어떻게 생겼는가 — 모드 연결성과 순열 대칭",
+      "link": "/dlbook/ch34/34-7"
+    },
+    {
+      "num": "34.8",
+      "title": "학습률과 배치 크기의 온도 해석",
+      "link": "/dlbook/ch34/34-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 13,
+    "algorithm": 2,
+    "cite": 23,
+    "display_math_numbered": 40,
+    "env:algorithm": 2,
+    "env:align": 2,
+    "env:center": 2,
+    "env:definition": 5,
+    "env:dlcaution": 15,
+    "env:dlconvention": 5,
+    "env:enumerate": 16,
+    "env:equation": 35,
+    "env:exercise": 8,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 7,
+    "env:proposition": 4,
+    "env:remark": 2,
+    "env:table*": 2,
+    "env:tabular": 2,
+    "env:theorem": 5,
+    "env_numbered_multiline": 2,
+    "figure": 10,
+    "footnote": 9,
+    "gloss": 17,
+    "graphic": 9,
+    "index": 17,
+    "inline_math": 622,
+    "listing": 1,
+    "marginnote": 4,
+    "section": 8,
+    "subsection": 56,
+    "table": 2,
+    "tikz": 1,
+    "url": 8,
+    "xref": 157,
+    "xref_other_chapter": 5
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 4,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,79 @@
+{
+  "chapter": 36,
+  "kind": "ch",
+  "label": "36장",
+  "part": null,
+  "slug": "ch36",
+  "title": "학습의 상전이",
+  "sections": [
+    {
+      "num": "36.1",
+      "title": "그로킹 — 암기 뒤에 오는 일반화",
+      "link": "/dlbook/ch36/36-1"
+    },
+    {
+      "num": "36.2",
+      "title": "그로킹의 기제: 가중치 감쇠·표현 정리·회로 형성",
+      "link": "/dlbook/ch36/36-2"
+    },
+    {
+      "num": "36.3",
+      "title": "창발 능력은 실재하는가 — 지표가 만드는 착시",
+      "link": "/dlbook/ch36/36-3"
+    },
+    {
+      "num": "36.4",
+      "title": "학습 곡선의 단계 구조와 그 예측 가능성",
+      "link": "/dlbook/ch36/36-4"
+    },
+    {
+      "num": "36.5",
+      "title": "상전이를 물리의 임계 현상과 나란히 놓기",
+      "link": "/dlbook/ch36/36-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 3,
+    "alg_line": 16,
+    "algorithm": 2,
+    "cite": 12,
+    "display_math_numbered": 8,
+    "env:algorithm": 2,
+    "env:center": 2,
+    "env:corollary": 1,
+    "env:definition": 3,
+    "env:dlcaution": 11,
+    "env:dlconvention": 3,
+    "env:enumerate": 9,
+    "env:equation": 8,
+    "env:exercise": 4,
+    "env:figure*": 5,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 1,
+    "env:proposition": 1,
+    "env:remark": 1,
+    "env:theorem": 1,
+    "figure": 7,
+    "footnote": 5,
+    "gloss": 5,
+    "graphic": 6,
+    "index": 12,
+    "inline_math": 268,
+    "marginnote": 2,
+    "section": 5,
+    "subsection": 34,
+    "tikz": 1,
+    "url": 5,
+    "xref": 66,
+    "xref_other_chapter": 6
+  },
+  "dropped_layout_commands": {
+    "clearpage": 3,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
