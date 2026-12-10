@@ -54,14 +54,18 @@ export default defineConfig({
   // Render few pages at a time: the pages carry a lot of SVG math, and the
   // default of 64 runs the build out of memory.
   buildConcurrency: 4,
+  // 쪽 목록(해시 맵)과 사이트 설정을 쪽마다 HTML 에 넣지 않고 파일 하나로 뺀다.
+  // 넣어 두면 쪽 하나에 100–260 kB 가 붙어, 쪽 수의 제곱으로 사이트가 커진다.
+  metaChunk: true,
   markdown: {
     math: true,
-    // 『딥러닝의 이론적 배경』 쪽에만: 수식 마크업을 가볍게 만든다 (아래 packDlbookMath).
+    // 모든 쪽의 수식 마크업을 가볍게 만든다 (위 packDlbookMath). 처음에는 『딥러닝의 이론적 배경』 쪽에만
+    // 썼고, 다른 노트 564쪽에서도 글·수식 개수가 그대로이고 화면이 픽셀까지 같은 것을 확인한 뒤 넓혔다.
     config(md) {
       const render = md.render.bind(md)
       md.render = (src: string, env?: any) => {
         const html = render(src, env)
-        return env?.relativePath?.startsWith('dlbook/') ? packDlbookMath(html) : html
+        return packDlbookMath(html)
       }
     },
   },
