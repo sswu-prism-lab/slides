@@ -10,6 +10,7 @@ audit.py — 변환 누락 검사. 원고(TeX)와 생성된 페이지(md)를 서
   3. 코드: 리스팅의 모든 줄이 그대로 있는가
   4. 개수: 환경·명령별 개수가 원고와 변환 결과에서 같은가
   5. 그림: 참조하는 그림 파일이 모두 존재하는가
+  6. 인용 번호: 원고에서 직접 센 첫 인용 순서와 main.bcf 의 순서가 같은가
 """
 import argparse, json, re, sys
 from collections import Counter
@@ -44,11 +45,19 @@ if miss_math:
     fail.append(f'인라인 수식 누락 {sum(miss_math.values())}건: {list(miss_math)[:5]}')
 disp = re.findall(r'\\begin\{(equation\*?|align\*?|gather\*?)\}(.*?)\\end\{\1\}', notikz, re.S)
 md_flat = re.sub(r'\s+', '', md)
-miss_disp = []
+miss_disp, numbered_rows = [], 0
 for env, body in disp:
     body = re.sub(r'\\labeq\{[^}]*\}', '', body)
-    if re.sub(r'\s+', '', conv.mathfix(body)) not in md_flat:
-        miss_disp.append(body.strip()[:60])
+    if env in ('align', 'gather'):               # 번호 있는 여러 줄 식: 줄마다 번호, 줄 단위로 대조
+        rows = [r for r in re.split(r'\\\\(?![a-zA-Z])', body) if r.strip()]
+        numbered_rows += sum(1 for r in rows if not re.search(r'\\(nonumber|notag)\b', r))
+        parts = rows
+    else:
+        numbered_rows += env == 'equation'
+        parts = [body]
+    for part in parts:
+        if re.sub(r'\s+', '', conv.mathfix(part)) not in md_flat:
+            miss_disp.append(part.strip()[:60])
 if miss_disp:
     fail.append(f'별행 수식 누락 {len(miss_disp)}건: {miss_disp[:3]}')
 
@@ -57,6 +66,12 @@ def words(t):
     return Counter(re.findall(r'[가-힣]+|[A-Za-z]{2,}|\d+', t))
 src_txt = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', notikz)
 src_txt = re.sub(r'\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}', ' ', src_txt, flags=re.S)
+while True:
+    m = re.search(r'\\begin\{tabular\}\s*\{', src_txt)
+    if not m:
+        break
+    _, e = T.read_group(src_txt, m.end() - 1)
+    src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
 src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
 # 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
 src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
@@ -88,7 +103,7 @@ def n(pat, text=tex):
 checks = [
     ('절(section)', n(r'\\section\{'), st.get('section', 0)),
     ('항(subsection)', n(r'\\subsection\{'), st.get('subsection', 0)),
-    ('번호 있는 식', n(r'\\begin\{equation\}'), st.get('display_math_numbered', 0)),
+    ('번호 있는 식 (줄 단위)', numbered_rows, st.get('display_math_numbered', 0)),
     ('번호 없는 별행 식', n(r'\\begin\{(equation\*|align\*|gather\*)\}'), st.get('display_math', 0)),
     ('인라인 수식 (TikZ 밖)', len(inline), sum(md_inline.values())),
     ('그림 환경', n(r'\\begin\{(figure\*?|marginfigure)\}'), st.get('figure', 0)),
@@ -127,6 +142,13 @@ for name, s_, w_ in checks:
 for src_ in re.findall(r'<img src="\./img/([^"]+)"', md):
     if not (out / 'img' / src_).exists():
         fail.append('그림 파일 없음: ' + src_)
+
+# 6. 인용 번호
+direct = T.source_cite_order(a.src)
+bad = [k for k in set(direct) | set(conv.bibnum) if direct.get(k) != conv.bibnum.get(k)]
+print(f'\n인용 번호: 원고 직접 계수 {len(direct)}건, main.bcf {len(conv.bibnum)}건, 불일치 {len(bad)}건')
+if bad:
+    fail.append(f'인용 번호 불일치 {len(bad)}건: {bad[:5]}')
 
 print(f'\n낱말(종류/총수): 원고 {len(sw)}/{sum(sw.values())}, 웹 {len(mw)}/{sum(mw.values())}')
 print('조판 전용이라 버린 명령:', meta['dropped_layout_commands'])

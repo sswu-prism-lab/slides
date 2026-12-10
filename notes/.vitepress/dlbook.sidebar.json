@@ -4,6 +4,48 @@
     "link": "/dlbook/"
   },
   {
+    "text": "5장 · 순전파와 역전파",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch05/"
+      },
+      {
+        "text": "5.1 계산 그래프와 연쇄법칙",
+        "link": "/dlbook/ch05/5-1"
+      },
+      {
+        "text": "5.2 역모드 자동미분이 정방향보다 싼 이유",
+        "link": "/dlbook/ch05/5-2"
+      },
+      {
+        "text": "5.3 벡터–야코비안 곱으로 다시 쓰기",
+        "link": "/dlbook/ch05/5-3"
+      },
+      {
+        "text": "5.4 헤시안–벡터 곱과 이중 역전파",
+        "link": "/dlbook/ch05/5-4"
+      },
+      {
+        "text": "5.5 미분 불가능 지점과 하위기울기",
+        "link": "/dlbook/ch05/5-5"
+      },
+      {
+        "text": "5.6 메모리–계산 트레이드오프와 기울기 체크포인팅",
+        "link": "/dlbook/ch05/5-6"
+      },
+      {
+        "text": "5.7 수치 미분으로 검산하기",
+        "link": "/dlbook/ch05/5-7"
+      },
+      {
+        "text": "5.8 정지 기울기가 등장하는 자리들",
+        "link": "/dlbook/ch05/5-8"
+      }
+    ]
+  },
+  {
     "text": "6장 · 활성 함수와 비선형성",
     "collapsed": false,
     "items": [
@@ -38,6 +80,44 @@
       {
         "text": "6.7 출력층 활성과 손실의 짝짓기",
         "link": "/dlbook/ch06/6-7"
+      }
+    ]
+  },
+  {
+    "text": "7장 · 초기화와 신호 전파",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch07/"
+      },
+      {
+        "text": "7.1 층을 지날 때 분산은 어떻게 변하는가",
+        "link": "/dlbook/ch07/7-1"
+      },
+      {
+        "text": "7.2 Xavier와 He 초기화",
+        "link": "/dlbook/ch07/7-2"
+      },
+      {
+        "text": "7.3 야코비안 스펙트럼과 동역학적 등거리성",
+        "link": "/dlbook/ch07/7-3"
+      },
+      {
+        "text": "7.4 혼돈의 가장자리와 학습 가능한 최대 깊이",
+        "link": "/dlbook/ch07/7-4"
+      },
+      {
+        "text": "7.5 직교 초기화와 스펙트럼 정규화",
+        "link": "/dlbook/ch07/7-5"
+      },
+      {
+        "text": "7.6 기울기 소실과 폭발",
+        "link": "/dlbook/ch07/7-6"
+      },
+      {
+        "text": "7.7 잔차 분기의 스케일링과 깊은 트랜스포머",
+        "link": "/dlbook/ch07/7-7"
       }
     ]
   }

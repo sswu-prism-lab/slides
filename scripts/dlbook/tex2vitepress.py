@@ -127,12 +127,34 @@ def load_lists(aux_path):
 def load_bib_order(src):
     """참고문헌 번호. kaobiblio 는 sorting=none 이므로 번호는 '책 전체에서 처음 인용된 순서'다.
     그 순서는 main.bcf 의 citekey 목록에 그대로 적혀 있다 (biber 가 읽는 입력).
-    main.bbl 은 biber 를 다시 돌리지 않으면 낡은 채로 남으므로 쓰지 않는다."""
+    main.bbl 은 biber 를 다시 돌리지 않으면 낡은 채로 남으므로 쓰지 않는다.
+    audit.py 가 원고에서 직접 센 순서(source_cite_order)와 이 값이 같은지 대조한다."""
     txt = (src / 'main.bcf').read_text(encoding='utf-8', errors='replace')
     order = {}
     for k in re.findall(r'<bcf:citekey order="\d+"[^>]*>([^<]+)</bcf:citekey>', txt):
         if k not in order:
             order[k] = len(order) + 1
+    return order
+
+
+def source_cite_order(src):
+    """main.tex 가 싣는 순서대로 원고를 읽어 인용 키의 첫 등장 순서를 직접 센다 (biber·bcf 없이)."""
+    main = re.sub(r'(?<!\\)%.*', '', (src / 'main.tex').read_text(encoding='utf-8'))
+    files = []
+    for m in re.finditer(r'\\(dlch|dlplain|dlapx|include|input)\{([^}]*)\}(?:\{([^}]*)\})?', main):
+        k, a, b = m.groups()
+        f = {'dlch': f'chapters/CH{a}', 'dlplain': f'chapters/{a}', 'dlapx': f'chapters/{b}'}.get(k, a)
+        p = src / (f if f.endswith('.tex') else f + '.tex')
+        if p.exists() and 'bookconfig' not in f:
+            files.append(p)
+    pat = re.compile(r'\\(?:sidecite|cite|parencite|textcite|footcite|citeauthor\*?|nocite)(?:\[[^\]]*\])*\{([^}]*)\}')
+    order = {}
+    for p in files:
+        t = re.sub(r'(?<!\\)%.*', '', p.read_text(encoding='utf-8'))
+        for m in pat.finditer(t):
+            for k in m.group(1).split(','):
+                if k.strip() and k.strip() not in order:
+                    order[k.strip()] = len(order) + 1
     return order
 
 
@@ -268,6 +290,13 @@ class Converter:
         self.dropped, self.stats = {}, {}
         self.tikz_n = 0
         self.pending_margin = []
+        self.extra_ids = []
+        # 이미 변환된 다른 장의 라벨 위치 (장 사이 참조를 링크로 잇는 데 쓴다)
+        self.other = {}
+        for lp in OUT_ROOT.glob('ch*/labels.json'):
+            if lp.parent.name != self.slug:
+                for k, (pg, aid) in json.loads(lp.read_text(encoding='utf-8')).items():
+                    self.other[k] = (lp.parent.name, pg, aid)
 
     # ── 사용자 수학 매크로 (main.tex 의 인자 없는 \newcommand / \providecommand) ──
     def load_macros(self):
@@ -305,6 +334,9 @@ class Converter:
 
     def display_math(self, body, env='equation*', numbered=False):
         key = None
+        body_raw = body
+        if numbered and env in ('align', 'gather', 'multline', 'alignat', 'flalign'):
+            return self.multiline_numbered(env, body_raw)
         lm = re.search(r'\\labeq\{([^}]*)\}|\\label\{eq:([^}]*)\}', body)
         if lm:
             key = 'eq:' + (lm.group(1) or lm.group(2))
@@ -316,7 +348,7 @@ class Converter:
         base = env.rstrip('*')
         if base in ('align', 'gather', 'multline', 'alignat', 'flalign'):
             if numbered:
-                raise NotImplementedError(f'번호 있는 {env} 는 아직 지원하지 않는다')
+                return self.multiline_numbered(base, body_raw)
             inner = {'align': 'aligned', 'gather': 'gathered', 'multline': 'gathered'}[base]
             body = f'\\begin{{{inner}}}\n{body}\n\\end{{{inner}}}'
         aid = ''
@@ -331,6 +363,53 @@ class Converter:
         self.math.append(('d', body))
         self.count('display_math_numbered' if numbered else 'display_math')
         return f'\n\n<div class="dl-eq"{aid}>\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
+
+    def multiline_numbered(self, base, body):
+        """번호 있는 align/gather: \\nonumber·\\notag 가 없는 줄마다 번호가 붙는다 (LaTeX 와 같은 규칙)."""
+        if base not in ('align', 'gather'):
+            raise NotImplementedError(f'번호 있는 {base} 는 아직 지원하지 않는다')
+        rows, depth, start, i = [], 0, 0, 0
+        while i < len(body):                       # 최상위의 \\ 로만 줄을 나눈다 (pmatrix·cases 안은 건드리지 않음)
+            if body.startswith('\\begin{', i):
+                depth += 1
+            elif body.startswith('\\end{', i):
+                depth -= 1
+            elif body.startswith('\\\\', i) and depth == 0:
+                rows.append(body[start:i]); i += 2; start = i
+                continue
+            elif body[i] == '\\':
+                i += 2
+                continue
+            i += 1
+        rows.append(body[start:])
+        out, first_id = [], ''
+        for r in rows:
+            if not r.strip():
+                continue
+            nonum = bool(re.search(r'\\(nonumber|notag)\b', r))
+            key = None
+            lm = re.search(r'\\labeq\{([^}]*)\}|\\label\{eq:([^}]*)\}', r)
+            if lm:
+                key = 'eq:' + (lm.group(1) or lm.group(2))
+                r = r[:lm.start()] + r[lm.end():]
+            r = ' '.join(self.mathfix(r).split())
+            if not nonum:
+                self.eqn += 1
+                num = f'{self.chnum}.{self.eqn}'
+                if key:
+                    assert self.labels.get(key) == num, f'식 번호 불일치 {key}: aux={self.labels.get(key)} 계산={num}'
+                    self.labelpage[key] = (self.page, anchor(key))
+                    first_id = first_id or anchor(key)
+                    self.extra_ids.append(anchor(key))
+                r += f' \\tag{{{num}}}'
+                self.count('display_math_numbered')
+            out.append(r)
+        ids = self.extra_ids; self.extra_ids = []
+        spans = ''.join(f'<span id="{x}"></span>' for x in ids[1:])
+        aid = f' id="{ids[0]}"' if ids else ''
+        self.math.append(('d', f'\\begin{{{base}}}\n' + ' \\\\\n'.join(out) + f'\n\\end{{{base}}}'))
+        self.count('env_numbered_multiline')
+        return f'\n\n<div class="dl-eq"{aid}>{spans}\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
 
     # ── 참조 ──
     def ref(self, key, text):
@@ -796,7 +875,9 @@ class Converter:
 
     def tabular(self, body):
         spec, j = read_arg(body, 0)
-        cols = re.findall(r'[lcrpX]', re.sub(r'\{[^}]*\}', '', spec))
+        flat = re.sub(r'\{[^}]*\}', '', spec)
+        cols = re.findall(r'[lcrpX]', flat)
+        vbar = {len(re.findall(r'[lcrpX]', flat[:m.start()])) - 1 for m in re.finditer(r'\|', flat)}   # 세로줄이 뒤따르는 열
         align = {'l': 'left', 'c': 'center', 'r': 'right'}
         rows, head, in_head = [], [], '\\midrule' in body
         body = body[j:]
@@ -811,7 +892,7 @@ class Converter:
             cells = re.split(r'(?<!\\)&', row)
             tag = 'th' if in_head else 'td'
             tr = '<tr>' + ''.join(
-                f'<{tag} style="text-align:{align.get(cols[k] if k < len(cols) else "l", "left")}">\n\n{self.conv(c.strip()).strip()}\n\n</{tag}>'
+                f'<{tag}{" class=\"dl-vbar\"" if k in vbar else ""} style="text-align:{align.get(cols[k] if k < len(cols) else "l", "left")}">\n\n{self.conv(c.strip()).strip()}\n\n</{tag}>'
                 for k, c in enumerate(cells)) + '</tr>'
             (head if in_head else rows).append(tr)
         thead = '<thead>\n' + '\n'.join(head) + '\n</thead>\n' if head else ''
@@ -865,6 +946,11 @@ class Converter:
                 if key.startswith('sec:') and page != self.page:
                     target = f'./{page}.md'
                 return f'[{text}]({target})'
+            if key in self.other:
+                slug, page, aid = self.other[key]
+                frag = '' if key.startswith(('sec:', 'ch:')) else f'#{aid}'
+                self.count('xref_other_chapter')
+                return f'[{text}](../{slug}/{page}.md{frag})'
             self.count('xref_external')
             return f'<span class="dl-xref-ext" title="다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.">{text}</span>'
         body = re.sub(r'@@R\{([^|}]*)\|([^}]*)\}@@', ref, body)
@@ -899,7 +985,7 @@ class Converter:
                 t += f'<div class="dl-fn" id="fn-{k}">\n\n<a class="dl-fn-num" href="#fnref-{k}">{esc(fnmark(k))}</a> {txt}\n\n</div>\n'
             t += '</div>\n'
         if self.page_cites:
-            t += '\n\n<div class="dl-refs">\n<div class="dl-tail-title">이 절의 참고문헌</div>\n<ul>\n'
+            t += '\n\n<div class="dl-refs">\n<div class="dl-tail-title">참고문헌</div>\n<ul>\n'
             for k in sorted(self.page_cites, key=lambda x: self.bibnum[x]):
                 t += self.bib_entry_html(k) + '\n'
             t += '</ul>\n</div>\n'
@@ -977,6 +1063,7 @@ class Converter:
         meta = {'chapter': int(self.chnum), 'slug': self.slug, 'title': ctitle_plain,
                 'sections': [{'num': num, 'title': plain(t), 'link': f'/dlbook/{self.slug}/{num.replace(".", "-")}'} for num, t, _ in self.toc],
                 'stats': dict(sorted(self.stats.items())), 'dropped_layout_commands': dict(sorted(self.dropped.items()))}
+        (self.out / 'labels.json').write_text(json.dumps(self.labelpage, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
         (self.out / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         return meta
 
@@ -1062,10 +1149,20 @@ pdf: false
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True, type=Path, help='원고 디렉터리 (main.tex 가 있는 곳)')
-    ap.add_argument('--chapter', required=True, help='예: CH06')
-    ap.add_argument('--pdf', type=Path, help='그 장의 조판본 PDF (있으면 내려받기 링크를 단다)')
+    ap.add_argument('--chapter', required=True, nargs='+', help='예: CH05 CH06 CH07')
+    ap.add_argument('--pdf-dir', type=Path, help='장별 조판본 PDF 가 chNN.pdf 이름으로 있는 디렉터리')
     a = ap.parse_args()
-    meta = Converter(a.src, a.chapter, a.pdf).run()
+    # 두 번 돈다: 첫 번째에서 각 장의 라벨 위치(labels.json)를 만들고, 두 번째에서 장 사이 참조를 링크로 잇는다.
+    for rnd in (1, 2):
+        for ch in a.chapter:
+            slug = f'ch{int(ch[2:]):02d}'
+            pdf = (a.pdf_dir / f'{slug}.pdf') if a.pdf_dir and (a.pdf_dir / f'{slug}.pdf').exists() else None
+            if (OUT_ROOT / slug / 'img').exists():
+                shutil.rmtree(OUT_ROOT / slug / 'img')
+            for old in (OUT_ROOT / slug).glob('*.md'):
+                old.unlink()
+            meta = Converter(a.src, ch, pdf).run()
+            if rnd == 2:
+                print(ch, json.dumps(meta['stats'], ensure_ascii=False))
     build_sidebar()
     build_landing(a.src)
-    print(json.dumps(meta, ensure_ascii=False, indent=2))

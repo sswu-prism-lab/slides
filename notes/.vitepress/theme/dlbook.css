@@ -12,9 +12,17 @@
   --dl-rule: var(--vp-c-divider);
 }
 .dark .dlbook {
-  --dl-violet: #b99ad9;
-  --dl-violet-soft: rgba(185, 154, 217, 0.12);
+  /* 다크 모드: 어두운 배경에서 읽히도록 보라를 밝고 연하게, 상자 바탕은 조금 더 진하게 */
+  --dl-violet: #cdbdea;
+  --dl-violet-soft: rgba(205, 189, 234, 0.13);
+  --dl-green-soft: rgba(0, 158, 115, 0.16);
+  --dl-yellow-soft: rgba(230, 159, 0, 0.14);
+  --dl-sky-soft: rgba(86, 180, 233, 0.15);
 }
+.dark .dlbook .dl-exercise .dl-thm-head { background: #6f4a9c; }
+.dark .dlbook .dl-example .dl-thm-head { background: #9a7b10; }
+.dark .dlbook .dl-dlcaution .dl-box-title { color: #f0975a; }
+.dark .dlbook figure.dl-fig img { background: #f4f4f6; }
 
 /* 제목 */
 .dlbook h1, .dlbook h2, .dlbook h3 { color: var(--dl-violet); }
@@ -117,6 +125,7 @@
 .dlbook table.dl-tabular th, .dlbook table.dl-tabular td { border: 0; padding: 0.35rem 0.9rem; background: transparent; }
 .dlbook table.dl-tabular tr { border: 0; background: transparent; }
 .dlbook table.dl-tabular thead tr { border-bottom: 1px solid var(--vp-c-text-1); }
+.dlbook table.dl-tabular .dl-vbar { border-right: 1px solid var(--vp-c-text-2); }
 .dlbook table.dl-tabular p { margin: 0; line-height: 1.5; }
 
 /* 코드 리스팅 */

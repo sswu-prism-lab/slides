@@ -1,0 +1,82 @@
+{
+  "chapter": 7,
+  "slug": "ch07",
+  "title": "초기화와 신호 전파",
+  "sections": [
+    {
+      "num": "7.1",
+      "title": "층을 지날 때 분산은 어떻게 변하는가",
+      "link": "/dlbook/ch07/7-1"
+    },
+    {
+      "num": "7.2",
+      "title": "Xavier와 He 초기화",
+      "link": "/dlbook/ch07/7-2"
+    },
+    {
+      "num": "7.3",
+      "title": "야코비안 스펙트럼과 동역학적 등거리성",
+      "link": "/dlbook/ch07/7-3"
+    },
+    {
+      "num": "7.4",
+      "title": "혼돈의 가장자리와 학습 가능한 최대 깊이",
+      "link": "/dlbook/ch07/7-4"
+    },
+    {
+      "num": "7.5",
+      "title": "직교 초기화와 스펙트럼 정규화",
+      "link": "/dlbook/ch07/7-5"
+    },
+    {
+      "num": "7.6",
+      "title": "기울기 소실과 폭발",
+      "link": "/dlbook/ch07/7-6"
+    },
+    {
+      "num": "7.7",
+      "title": "잔차 분기의 스케일링과 깊은 트랜스포머",
+      "link": "/dlbook/ch07/7-7"
+    }
+  ],
+  "stats": {
+    "cite": 10,
+    "display_math": 7,
+    "display_math_numbered": 15,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:enumerate": 11,
+    "env:equation": 13,
+    "env:equation*": 6,
+    "env:example": 4,
+    "env:exercise": 4,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 2,
+    "env:proposition": 2,
+    "env_numbered_multiline": 1,
+    "figure": 12,
+    "footnote": 7,
+    "gloss": 13,
+    "graphic": 8,
+    "index": 1,
+    "inline_math": 552,
+    "listing": 2,
+    "section": 7,
+    "subsection": 47,
+    "tikz": 4,
+    "url": 7,
+    "xref": 146,
+    "xref_external": 10,
+    "xref_other_chapter": 20
+  },
+  "dropped_layout_commands": {
+    "clearpage": 5,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}
