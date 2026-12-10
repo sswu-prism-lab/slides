@@ -1,6 +1,6 @@
 # W7 · 시각과 언어
 
-> 🌐 [English version](../lecture-7-en/)
+> 🌐 [English version](../lecture-7-en/) · 슬라이드: [W7 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-7/) · [W7 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-7-ko/)
 
 2부의 마지막 주입니다. 지금까지 뉴런, 학습, 신경망을 차례로 보았습니다. 이번 주에는 그 재료들이 모여 실제로 무엇을 해내는지를 두 가지 능력, **보는 것**과 **말하는 것**으로 살펴봅니다. 뇌가 세상을 보는 방식이 어떻게 이미지 인식 신경망의 설계도가 되었는지, 그리고 낱말의 뜻을 숫자로 옮기는 생각이 어떻게 오늘의 대화형 AI로 이어지는지를 따라갑니다.
 

@@ -1,6 +1,6 @@
 # W6 · How Machines Learn
 
-> 🌐 [한국어판](../lecture-6/)
+> 🌐 [한국어판](../lecture-6/) · Slides: [W6 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-6/) · [W6 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-6-ko/)
 
 In Week 5 we saw that the brain learns by "adjusting by the amount it was wrong". This week we work hands-on with the perceptron, the first machine to learn by the same principle. We then follow the history in which great expectation and deep disappointment came twice before neural networks returned to center stage in 2012, and we look at how to check that a machine has really "learned".
 

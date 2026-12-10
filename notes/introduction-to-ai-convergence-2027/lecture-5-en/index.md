@@ -1,6 +1,6 @@
 # W5 · How the Brain Learns
 
-> 🌐 [한국어판](../lecture-5/)
+> 🌐 [한국어판](../lecture-5/) · Slides: [W5 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-5/) · [W5 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-5-ko/)
 
 Week 4 asked "why learn?" This week asks "**how** do we learn?" We follow the laws of learning that psychologists found in animal behavior, the traces of learning that neuroscientists found at the synapse, and the remarkable discovery that dopamine in the brain performs the same computation as a learning algorithm in AI.
 
