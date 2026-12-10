@@ -1,6 +1,6 @@
 # W5 · 뇌의 학습
 
-> 🌐 [English version](../lecture-5-en/)
+> 🌐 [English version](../lecture-5-en/) · 슬라이드: [W5 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-5/) · [W5 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-5-ko/)
 
 4주차에 "왜 배우는가"를 다뤘다면, 이번 주는 "**어떻게** 배우는가"입니다. 심리학자들이 동물의 행동에서 찾아낸 학습의 법칙, 신경과학자들이 시냅스에서 찾아낸 학습의 흔적, 그리고 뇌 속의 도파민이 AI의 학습 알고리즘과 똑같은 계산을 하고 있다는 놀라운 발견까지 따라갑니다.
 

@@ -1,6 +1,6 @@
 # W7 · Vision and Language
 
-> 🌐 [한국어판](../lecture-7/)
+> 🌐 [한국어판](../lecture-7/) · Slides: [W7 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-7/) · [W7 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-7-ko/)
 
 This is the last week of Part 2. So far we have looked at neurons, learning, and neural networks in turn. This week we see what those ingredients actually achieve when put together, through two abilities: **seeing** and **speaking**. We follow how the way the brain sees the world became the blueprint for image-recognition networks, and how the idea of turning the meaning of words into numbers leads to today's conversational AI.
 
