@@ -1,6 +1,6 @@
 # W12 · Limits and Responsibility
 
-> 🌐 [한국어판](../lecture-12/)
+> 🌐 [한국어판](../lecture-12/) · Slides: [W12 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-12/) · [W12 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-12-ko/)
 
 So far we have mostly learned what AI can do. This week we look at the other side: what AI can get wrong, who is responsible for those failures, and the question we have put off for several weeks, "does a machine really understand?" Finally we bring all of this together into one practical question: which things do we hand over to AI, and which do we not?
 

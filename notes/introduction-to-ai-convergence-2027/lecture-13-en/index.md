@@ -1,6 +1,6 @@
 # W13 · AI Convergence in Practice, and the Road Ahead
 
-> 🌐 [한국어판](../lecture-13/)
+> 🌐 [한국어판](../lecture-13/) · Slides: [W13 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-13/) · [W13 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-13-ko/)
 
 This is the last week with a lecture. In Week 1 we first met the term "AI convergence", and over the eleven weeks since we have learned where intelligence came from, how machines learn, and how to use today's AI and what to watch out for. This week we see how all of that is put to work in real settings, return to the brain, where this course began, to close the circle, and talk about what to prepare over the next four years.
 
