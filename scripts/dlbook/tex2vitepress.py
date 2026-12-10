@@ -3,7 +3,7 @@
 tex2vitepress.py — 『딥러닝의 이론적 배경』(kaobook 원고) 한 장을 VitePress 페이지로 변환한다.
 
     python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --chapter CH06 \
-        [--pdf /path/to/ch06.pdf]
+        
 
 원칙
   * TeX 원고가 원본이다. 이 스크립트의 출력(notes/dlbook/chNN/*.md, img/)은 생성물이다.
@@ -91,6 +91,25 @@ def read_env_body(s, i, env):
             j = ne + len(e)
 
 
+def split_rows(body):
+    """여러 줄 수식을 최상위의 \\\\ 로만 나눈다 (aligned·pmatrix·cases 안의 줄바꿈은 건드리지 않는다)."""
+    rows, depth, start, i = [], 0, 0, 0
+    while i < len(body):
+        if body.startswith('\\begin{', i):
+            depth += 1
+        elif body.startswith('\\end{', i):
+            depth -= 1
+        elif body.startswith('\\\\', i) and depth == 0:
+            rows.append(body[start:i]); i += 2; start = i
+            continue
+        elif body[i] == '\\':
+            i += 2
+            continue
+        i += 1
+    rows.append(body[start:])
+    return rows
+
+
 def anchor(key):
     return re.sub(r'[^0-9A-Za-z가-힣]+', '-', key).strip('-')
 
@@ -121,7 +140,7 @@ def load_lists(aux_path):
     def nums(ext, kind):
         return [m.group(1) for m in re.finditer(
             r'\\@writefile\{%s\}\{\\contentsline \{%s\}\{\\numberline \{([^}]*)\}' % (ext, kind), txt)]
-    return thm, nums('lof', 'figure'), nums('lot', 'table'), nums('lol', 'lstlisting')
+    return thm, nums('lof', 'figure'), nums('lot', 'table'), nums('lol', 'lstlisting'), nums('loa', 'algocf')
 
 
 def load_bib_order(src):
@@ -278,7 +297,7 @@ class Converter:
         self.img = self.out / 'img'
         self.pdf = pdf
         self.labels = load_labels(src)
-        self.thmq, self.figq, self.tabq, self.lstq = load_lists(src / 'chapters' / f'{chap}.aux')
+        self.thmq, self.figq, self.tabq, self.lstq, self.algq = load_lists(src / 'chapters' / f'{chap}.aux')
         self.bibnum, self.bib = load_bib_order(src), parse_bib(src)
         self.macros = self.load_macros()
         self.math, self.code = [], []
@@ -321,6 +340,7 @@ class Converter:
                        lambda x: self.macros[x.group(1)] if x.group(1) in self.macros else x.group(0), m)
         m = re.sub(r'\\(nonumber|notag)\b', '', m)
         m = m.replace('\\bm{', '\\boldsymbol{')
+        m = re.sub(r'\\textsc\s*\{', r'\\text{', m)      # MathJax 에는 \textsc 가 없다 (작은 대문자는 보통 글자로)
         def ref(x):
             return self.labels.get(x.group(1), '??')
         m = re.sub(r'\\ref\*?\{([^}]*)\}', ref, m)
@@ -368,20 +388,7 @@ class Converter:
         """번호 있는 align/gather: \\nonumber·\\notag 가 없는 줄마다 번호가 붙는다 (LaTeX 와 같은 규칙)."""
         if base not in ('align', 'gather'):
             raise NotImplementedError(f'번호 있는 {base} 는 아직 지원하지 않는다')
-        rows, depth, start, i = [], 0, 0, 0
-        while i < len(body):                       # 최상위의 \\ 로만 줄을 나눈다 (pmatrix·cases 안은 건드리지 않음)
-            if body.startswith('\\begin{', i):
-                depth += 1
-            elif body.startswith('\\end{', i):
-                depth -= 1
-            elif body.startswith('\\\\', i) and depth == 0:
-                rows.append(body[start:i]); i += 2; start = i
-                continue
-            elif body[i] == '\\':
-                i += 2
-                continue
-            i += 1
-        rows.append(body[start:])
+        rows = split_rows(body)
         out, first_id = [], ''
         for r in rows:
             if not r.strip():
@@ -589,6 +596,12 @@ class Converter:
             return f'<span class="dl-lettrine">{self.conv(a)}</span>{self.conv(b)}', i
         if name == 'decorule':
             return '\n\n<hr class="dl-decorule">\n\n', i
+        if name in ('quad', 'qquad', 'enspace'):
+            return '\u2003' if name != 'enspace' else '\u2002', i
+        if name == 'KwTo':
+            return '<span class="dl-alg-kw">to</span>', i
+        if name in ('Return', 'KwRet'):
+            return '<span class="dl-alg-kw">return</span> ', i
         if name in ('dots', 'ldots'):
             return '…', i
         if name == 'S':
@@ -698,6 +711,8 @@ class Converter:
             return self.tabular(body)
         if env == 'tikzpicture':
             return f'\n\n<div class="dl-fig">{self.tikz(body)}</div>\n\n'
+        if env == 'algorithm':
+            return self.algorithm(body)
         if env == 'center':
             return f'\n\n<div class="dl-center">\n\n{self.conv(body).strip()}\n\n</div>\n\n'
         if env == 'quote':
@@ -748,6 +763,115 @@ class Converter:
         title = f' <span class="dl-thm-title">({self.conv(opt)})</span>' if opt else ''
         return (f'\n\n<div class="dl-thm dl-{env}" id="{aid}">\n\n<span class="dl-thm-head">{name} {num}</span>{title} '
                 f'{self.conv(body).strip()}\n\n</div>\n\n')
+
+    # ── 알고리즘 (algorithm2e → HTML: 검색·복사가 되도록 그림이 아니라 글자로 옮긴다) ──
+    ALG_IO = {'KwIn': '입력', 'KwOut': '출력', 'KwData': '입력', 'KwResult': '출력', 'KwHyper': '하이퍼파라미터'}
+    # 블록 명령: 이름 → (머리 서식, 인자 수, 한 줄형 여부). 원고는 vlined 라 end 를 찍지 않는다.
+    ALG_BLOCK = {
+        'If': ('if {c} then', 2), 'uIf': ('if {c} then', 2), 'ElseIf': ('else if {c} then', 2), 'uElseIf': ('else if {c} then', 2),
+        'Else': ('else', 1), 'uElse': ('else', 1), 'For': ('for {c} do', 2), 'ForEach': ('foreach {c} do', 2),
+        'ForAll': ('forall {c} do', 2), 'While': ('while {c} do', 2),
+    }
+    ALG_LINE = {'lIf': 'if {c} then', 'lElseIf': 'else if {c} then', 'lElse': 'else', 'lFor': 'for {c} do',
+                'lForEach': 'foreach {c} do', 'lWhile': 'while {c} do'}
+
+    def alg_kw(self, fmt, cond=None):
+        out = []
+        for part in re.split(r'(\{c\})', fmt):
+            if part == '{c}':
+                out.append(self.conv(cond).strip())
+            elif part.strip():
+                out.append(f'<span class="dl-alg-kw">{part.strip()}</span>')
+        return ' '.join(out)
+
+    def alg_line(self, html, cmt=''):
+        self.count('alg_line')
+        c = f' <span class="dl-alg-cmt">// {cmt}</span>' if cmt else ''
+        return f'<div class="dl-alg-line">\n\n{html}{c}\n\n</div>\n'
+
+    def alg_body(self, s):
+        out, i, n, cur = [], 0, len(s), ''
+        def flush(cmt=''):
+            nonlocal cur
+            if cur.strip() or cmt:
+                out.append(self.alg_line(self.conv(cur).strip(), cmt))
+            cur = ''
+        while i < n:
+            m = re.compile(r'\\([A-Za-z]+)(\*?)').match(s, i)
+            name = m.group(1) if m else None
+            if name in self.ALG_BLOCK:
+                flush()
+                fmt, nargs = self.ALG_BLOCK[name]
+                i = m.end()
+                cond = None
+                if nargs == 2:
+                    cond, i = read_arg(s, i)
+                body, i = read_arg(s, i)
+                out.append(self.alg_line(self.alg_kw(fmt, cond)))
+                out.append(f'<div class="dl-alg-block">\n{self.alg_body(body)}</div>\n')
+            elif name in self.ALG_LINE:
+                flush()
+                i = m.end()
+                cond = None
+                if '{c}' in self.ALG_LINE[name]:
+                    cond, i = read_arg(s, i)
+                body, i = read_arg(s, i)
+                out.append(self.alg_line(self.alg_kw(self.ALG_LINE[name], cond) + ' ' + self.conv(body).strip()))
+            elif name == 'eIf':
+                flush()
+                i = m.end()
+                cond, i = read_arg(s, i); a, i = read_arg(s, i); b, i = read_arg(s, i)
+                out.append(self.alg_line(self.alg_kw('if {c} then', cond)))
+                out.append(f'<div class="dl-alg-block">\n{self.alg_body(a)}</div>\n')
+                out.append(self.alg_line(self.alg_kw('else')))
+                out.append(f'<div class="dl-alg-block">\n{self.alg_body(b)}</div>\n')
+            elif name == 'tcp':
+                i = m.end()
+                _, i = read_opt(s, i)
+                c, i = read_arg(s, i)
+                self.count('alg_comment')
+                flush(self.conv(c).strip())
+            elif name in self.ALG_IO:
+                flush()
+                i = m.end()
+                a, i = read_arg(s, i)
+                out.append(f'<div class="dl-alg-io">\n\n<span class="dl-alg-kw">{self.ALG_IO[name]}:</span> {self.conv(a).strip()}\n\n</div>\n')
+            elif s.startswith('\\;', i):
+                i += 2; flush()
+            elif s[i] == '\n':
+                i += 1; flush()
+            elif s[i] == '$':                     # 수식은 통째로 (안의 \; 나 줄바꿈에 걸리지 않게)
+                j = i + 1
+                while s[j] != '$':
+                    j += 2 if s[j] == '\\' else 1
+                cur += s[i:j + 1]; i = j + 1
+            elif s[i] == '{':
+                g, j = read_group(s, i)
+                cur += s[i:j]; i = j
+            elif m:
+                cur += m.group(0); i = m.end()
+            else:
+                cur += s[i]; i += 1
+        flush()
+        return ''.join(out)
+
+    def algorithm(self, body):
+        _, j = read_opt(body, 0)
+        body = body[j:]
+        num = self.algq.pop(0)
+        cm = re.search(r'\\caption\s*(?=\{)', body)
+        cap, k2 = read_arg(body, cm.end())
+        body = body[:cm.start()] + body[k2:]
+        aid = f'alg-{anchor(num)}'
+        m = re.search(r'\\labalg\{([^}]*)\}', body)
+        if m:
+            key = 'alg:' + m.group(1)
+            assert self.labels.get(key) == num, f'알고리즘 번호 불일치 {key}: {self.labels.get(key)} vs {num}'
+            aid = self.register(key)
+            body = body[:m.start()] + body[m.end():]
+        self.count('algorithm')
+        return (f'\n\n<div class="dl-alg" id="{aid}">\n<div class="dl-alg-cap">\n\n<span class="dl-cap-label">알고리즘 {num}</span> '
+                f'{self.conv(cap).strip()}\n\n</div>\n<div class="dl-alg-body">\n{self.alg_body(body)}</div>\n</div>\n\n')
 
     # ── 그림 ──
     def graphic(self, name):
@@ -1023,8 +1147,8 @@ class Converter:
             if self.pending_margin:
                 body += ''.join(self.pending_margin); self.pending_margin = []
             pages.append((self.page, num, title, body + self.page_tail()))
-        assert not self.thmq and not self.figq and not self.tabq and not self.lstq, \
-            f'aux 목록이 남았다: {self.thmq} {self.figq} {self.tabq} {self.lstq}'
+        assert not self.thmq and not self.figq and not self.tabq and not self.lstq and not self.algq, \
+            f'aux 목록이 남았다: {self.thmq} {self.figq} {self.tabq} {self.lstq} {self.algq}'
 
         self.out.mkdir(parents=True, exist_ok=True)
         ctitle_plain = plain(ctitle)
@@ -1056,10 +1180,6 @@ class Converter:
         head = f'# <span class="dl-chnum">{self.chnum}장</span> {self.conv(ctitle)} {{#top}}\n\n'
         body = (intro_md + intro_tail + f'\n\n## 이 장의 구성 {{#contents}}\n\n<ul class="dl-chtoc">\n{toc_md}\n</ul>\n' + idx_md)
         (self.out / 'index.md').write_text(fm + script + '<div class="dlbook">\n\n' + self.finish(bar + head + body) + '\n</div>\n', encoding='utf-8')
-        if self.pdf:
-            d = REPO / 'notes' / 'public' / 'dlbook' / 'pdf'
-            d.mkdir(parents=True, exist_ok=True)
-            shutil.copy(self.pdf, d / f'{self.slug}.pdf')
         meta = {'chapter': int(self.chnum), 'slug': self.slug, 'title': ctitle_plain,
                 'sections': [{'num': num, 'title': plain(t), 'link': f'/dlbook/{self.slug}/{num.replace(".", "-")}'} for num, t, _ in self.toc],
                 'stats': dict(sorted(self.stats.items())), 'dropped_layout_commands': dict(sorted(self.dropped.items()))}
@@ -1150,13 +1270,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True, type=Path, help='원고 디렉터리 (main.tex 가 있는 곳)')
     ap.add_argument('--chapter', required=True, nargs='+', help='예: CH05 CH06 CH07')
-    ap.add_argument('--pdf-dir', type=Path, help='장별 조판본 PDF 가 chNN.pdf 이름으로 있는 디렉터리')
+    ap.add_argument('--no-pdf', action='store_true', help='장 PDF 내려받기 링크를 달지 않는다 (dlbook-pdf 브랜치에 그 장의 PDF 가 없을 때)')
     a = ap.parse_args()
     # 두 번 돈다: 첫 번째에서 각 장의 라벨 위치(labels.json)를 만들고, 두 번째에서 장 사이 참조를 링크로 잇는다.
     for rnd in (1, 2):
         for ch in a.chapter:
             slug = f'ch{int(ch[2:]):02d}'
-            pdf = (a.pdf_dir / f'{slug}.pdf') if a.pdf_dir and (a.pdf_dir / f'{slug}.pdf').exists() else None
+            pdf = not a.no_pdf          # PDF 자체는 dlbook-pdf 브랜치에 있고, 배포 워크플로가 사이트에 싣는다
             if (OUT_ROOT / slug / 'img').exists():
                 shutil.rmtree(OUT_ROOT / slug / 'img')
             for old in (OUT_ROOT / slug).glob('*.md'):

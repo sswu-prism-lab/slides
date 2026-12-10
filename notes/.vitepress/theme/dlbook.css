@@ -56,7 +56,7 @@
 
 /* 수식: 번호 있는 식은 링크 대상이 된다 */
 .dlbook .dl-eq { margin: 0.4rem 0; border-radius: 6px; }
-.dlbook .dl-eq:target, .dlbook .dl-thm:target, .dlbook figure:target, .dlbook .dl-table:target {
+.dlbook .dl-eq:target, .dlbook .dl-thm:target, .dlbook figure:target, .dlbook .dl-table:target, .dlbook .dl-alg:target {
   background: var(--dl-violet-soft); box-shadow: 0 0 0 6px var(--dl-violet-soft);
 }
 
@@ -127,6 +127,28 @@
 .dlbook table.dl-tabular thead tr { border-bottom: 1px solid var(--vp-c-text-1); }
 .dlbook table.dl-tabular .dl-vbar { border-right: 1px solid var(--vp-c-text-2); }
 .dlbook table.dl-tabular p { margin: 0; line-height: 1.5; }
+
+/* 알고리즘 (algorithm2e 의 ruled·vlined·linesnumbered 모양) */
+.dlbook .dl-alg {
+  margin: 1.4rem 0; border-top: 2px solid var(--vp-c-text-1); border-bottom: 2px solid var(--vp-c-text-1);
+  overflow-x: auto;
+}
+.dlbook .dl-alg-cap { padding: 0.35rem 0.2rem; border-bottom: 1px solid var(--vp-c-text-1); font-size: 0.95em; }
+.dlbook .dl-alg-cap p, .dlbook .dl-alg-io p, .dlbook .dl-alg-line p { margin: 0; line-height: 1.75; }
+.dlbook .dl-alg-body { padding: 0.4rem 0.2rem 0.5rem; counter-reset: dl-alg; font-size: 0.95em; }
+.dlbook .dl-alg-io { padding-left: 2.2rem; }
+.dlbook .dl-alg-line { position: relative; padding-left: 2.2rem; counter-increment: dl-alg; }
+.dlbook .dl-alg-line::before {
+  content: counter(dl-alg); position: absolute; left: 0; width: 1.5rem; text-align: right;
+  font-size: 0.8em; color: var(--vp-c-text-3); line-height: 2.1;
+}
+.dlbook .dl-alg-block { margin-left: 2.75rem; padding-left: 0.95rem; border-left: 1px solid var(--vp-c-text-2); }
+.dlbook .dl-alg-block .dl-alg-line { padding-left: 0; position: static; }
+.dlbook .dl-alg-block .dl-alg-line::before { left: 0.2rem; }
+.dlbook .dl-alg-body { position: relative; }
+.dlbook .dl-alg-kw { font-weight: 700; }
+.dlbook .dl-alg-cmt { float: right; color: var(--vp-c-text-2); margin-left: 1.5rem; }
+.dlbook .dl-alg-line::after { content: ''; display: block; clear: both; }
 
 /* 코드 리스팅 */
 .dlbook .dl-lst { margin: 1.2rem 0; }

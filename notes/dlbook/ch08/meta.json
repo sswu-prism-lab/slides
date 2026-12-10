@@ -1,0 +1,97 @@
+{
+  "chapter": 8,
+  "slug": "ch08",
+  "title": "정규화 층",
+  "sections": [
+    {
+      "num": "8.1",
+      "title": "배치 정규화의 정의와 학습·추론의 비대칭",
+      "link": "/dlbook/ch08/8-1"
+    },
+    {
+      "num": "8.2",
+      "title": "배치 정규화는 왜 듣는가 — 내부 공변량 변화 설명의 반증",
+      "link": "/dlbook/ch08/8-2"
+    },
+    {
+      "num": "8.3",
+      "title": "층 정규화·그룹 정규화·인스턴스 정규화",
+      "link": "/dlbook/ch08/8-3"
+    },
+    {
+      "num": "8.4",
+      "title": "RMSNorm, 그리고 Pre-LN과 Post-LN",
+      "link": "/dlbook/ch08/8-4"
+    },
+    {
+      "num": "8.5",
+      "title": "정규화와 가중치 감쇠가 만드는 유효 학습률",
+      "link": "/dlbook/ch08/8-5"
+    },
+    {
+      "num": "8.6",
+      "title": "가중치 정규화와 노름 성장",
+      "link": "/dlbook/ch08/8-6"
+    },
+    {
+      "num": "8.7",
+      "title": "배치 통계에 기대는 것의 대가",
+      "link": "/dlbook/ch08/8-7"
+    },
+    {
+      "num": "8.8",
+      "title": "정규화 없이 학습하기",
+      "link": "/dlbook/ch08/8-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 18,
+    "alg_line": 69,
+    "algorithm": 7,
+    "cite": 20,
+    "display_math": 13,
+    "display_math_numbered": 13,
+    "env:algorithm": 7,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:enumerate": 13,
+    "env:equation": 12,
+    "env:equation*": 12,
+    "env:example": 3,
+    "env:exercise": 4,
+    "env:figure": 2,
+    "env:figure*": 8,
+    "env:gather": 1,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 5,
+    "env:proposition": 5,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env_numbered_multiline": 1,
+    "figure": 14,
+    "footnote": 8,
+    "gloss": 23,
+    "graphic": 9,
+    "index": 8,
+    "inline_math": 800,
+    "listing": 6,
+    "marginnote": 14,
+    "section": 8,
+    "subsection": 54,
+    "table": 1,
+    "tikz": 5,
+    "url": 8,
+    "xref": 177,
+    "xref_other_chapter": 8
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 6,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

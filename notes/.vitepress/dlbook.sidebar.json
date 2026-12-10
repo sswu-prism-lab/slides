@@ -120,5 +120,85 @@
         "link": "/dlbook/ch07/7-7"
       }
     ]
+  },
+  {
+    "text": "8장 · 정규화 층",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch08/"
+      },
+      {
+        "text": "8.1 배치 정규화의 정의와 학습·추론의 비대칭",
+        "link": "/dlbook/ch08/8-1"
+      },
+      {
+        "text": "8.2 배치 정규화는 왜 듣는가 — 내부 공변량 변화 설명의 반증",
+        "link": "/dlbook/ch08/8-2"
+      },
+      {
+        "text": "8.3 층 정규화·그룹 정규화·인스턴스 정규화",
+        "link": "/dlbook/ch08/8-3"
+      },
+      {
+        "text": "8.4 RMSNorm, 그리고 Pre-LN과 Post-LN",
+        "link": "/dlbook/ch08/8-4"
+      },
+      {
+        "text": "8.5 정규화와 가중치 감쇠가 만드는 유효 학습률",
+        "link": "/dlbook/ch08/8-5"
+      },
+      {
+        "text": "8.6 가중치 정규화와 노름 성장",
+        "link": "/dlbook/ch08/8-6"
+      },
+      {
+        "text": "8.7 배치 통계에 기대는 것의 대가",
+        "link": "/dlbook/ch08/8-7"
+      },
+      {
+        "text": "8.8 정규화 없이 학습하기",
+        "link": "/dlbook/ch08/8-8"
+      }
+    ]
+  },
+  {
+    "text": "9장 · 잔차와 깊이",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "장 머리말",
+        "link": "/dlbook/ch09/"
+      },
+      {
+        "text": "9.1 잔차 연결의 정의와 항등 경로",
+        "link": "/dlbook/ch09/9-1"
+      },
+      {
+        "text": "9.2 항등 경로가 기울기 흐름에 하는 일",
+        "link": "/dlbook/ch09/9-2"
+      },
+      {
+        "text": "9.3 잔차망을 얕은 망의 앙상블로 읽기",
+        "link": "/dlbook/ch09/9-3"
+      },
+      {
+        "text": "9.4 확률적 깊이·고속도로망·DenseNet",
+        "link": "/dlbook/ch09/9-4"
+      },
+      {
+        "text": "9.5 깊이의 연속 극한",
+        "link": "/dlbook/ch09/9-5"
+      },
+      {
+        "text": "9.6 수반법과 상수 메모리 역전파",
+        "link": "/dlbook/ch09/9-6"
+      },
+      {
+        "text": "9.7 안정성 관점의 아키텍처 설계",
+        "link": "/dlbook/ch09/9-7"
+      }
+    ]
   }
 ]

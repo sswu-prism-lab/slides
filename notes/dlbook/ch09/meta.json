@@ -1,0 +1,91 @@
+{
+  "chapter": 9,
+  "slug": "ch09",
+  "title": "잔차와 깊이",
+  "sections": [
+    {
+      "num": "9.1",
+      "title": "잔차 연결의 정의와 항등 경로",
+      "link": "/dlbook/ch09/9-1"
+    },
+    {
+      "num": "9.2",
+      "title": "항등 경로가 기울기 흐름에 하는 일",
+      "link": "/dlbook/ch09/9-2"
+    },
+    {
+      "num": "9.3",
+      "title": "잔차망을 얕은 망의 앙상블로 읽기",
+      "link": "/dlbook/ch09/9-3"
+    },
+    {
+      "num": "9.4",
+      "title": "확률적 깊이·고속도로망·DenseNet",
+      "link": "/dlbook/ch09/9-4"
+    },
+    {
+      "num": "9.5",
+      "title": "깊이의 연속 극한",
+      "link": "/dlbook/ch09/9-5"
+    },
+    {
+      "num": "9.6",
+      "title": "수반법과 상수 메모리 역전파",
+      "link": "/dlbook/ch09/9-6"
+    },
+    {
+      "num": "9.7",
+      "title": "안정성 관점의 아키텍처 설계",
+      "link": "/dlbook/ch09/9-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 16,
+    "algorithm": 2,
+    "cite": 13,
+    "display_math": 10,
+    "display_math_numbered": 7,
+    "env:algorithm": 2,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:enumerate": 11,
+    "env:equation": 7,
+    "env:equation*": 9,
+    "env:example": 4,
+    "env:exercise": 4,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 3,
+    "env:proposition": 3,
+    "env:quote": 2,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "figure": 12,
+    "footnote": 7,
+    "gloss": 20,
+    "graphic": 8,
+    "index": 5,
+    "inline_math": 581,
+    "marginnote": 3,
+    "section": 7,
+    "subsection": 47,
+    "table": 1,
+    "tikz": 4,
+    "url": 7,
+    "xref": 132,
+    "xref_external": 4,
+    "xref_other_chapter": 14
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}
