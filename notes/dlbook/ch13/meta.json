@@ -1,0 +1,112 @@
+{
+  "chapter": 13,
+  "slug": "ch13",
+  "title": "어텐션과 트랜스포머",
+  "sections": [
+    {
+      "num": "13.1",
+      "title": "질의·키·값: 미분 가능한 소프트 검색",
+      "link": "/dlbook/ch13/13-1"
+    },
+    {
+      "num": "13.2",
+      "title": "스케일 인자 d의 정체: 로짓 분산과 소프트맥스 포화",
+      "link": "/dlbook/ch13/13-2"
+    },
+    {
+      "num": "13.3",
+      "title": "다중 헤드는 무엇을 나누는가",
+      "link": "/dlbook/ch13/13-3"
+    },
+    {
+      "num": "13.4",
+      "title": "위치 정보: 절대·상대·RoPE·ALiBi",
+      "link": "/dlbook/ch13/13-4"
+    },
+    {
+      "num": "13.5",
+      "title": "인과 마스킹과 자기회귀 생성",
+      "link": "/dlbook/ch13/13-5"
+    },
+    {
+      "num": "13.6",
+      "title": "교차 어텐션과 조건부 주입",
+      "link": "/dlbook/ch13/13-6"
+    },
+    {
+      "num": "13.7",
+      "title": "이차 복잡도의 벽",
+      "link": "/dlbook/ch13/13-7"
+    },
+    {
+      "num": "13.8",
+      "title": "트랜스포머 블록 해부",
+      "link": "/dlbook/ch13/13-8"
+    },
+    {
+      "num": "13.9",
+      "title": "어텐션 싱크와 소프트맥스의 병리",
+      "link": "/dlbook/ch13/13-9"
+    },
+    {
+      "num": "13.10",
+      "title": "MLP 층을 키–값 기억으로 읽기",
+      "link": "/dlbook/ch13/13-10"
+    },
+    {
+      "num": "13.11",
+      "title": "어텐션 가중치는 설명이 아니다",
+      "link": "/dlbook/ch13/13-11"
+    },
+    {
+      "num": "13.12",
+      "title": "파라미터·연산량·키–값 캐시를 계산하기",
+      "link": "/dlbook/ch13/13-12"
+    }
+  ],
+  "stats": {
+    "cite": 48,
+    "display_math": 25,
+    "display_math_numbered": 15,
+    "env:center": 12,
+    "env:definition": 4,
+    "env:enumerate": 16,
+    "env:equation": 15,
+    "env:equation*": 23,
+    "env:example": 9,
+    "env:exercise": 4,
+    "env:figure": 4,
+    "env:figure*": 12,
+    "env:gather*": 2,
+    "env:marginlisting": 2,
+    "env:proof": 5,
+    "env:proposition": 1,
+    "env:remark": 1,
+    "env:table*": 5,
+    "env:tabular": 13,
+    "env:theorem": 4,
+    "figure": 16,
+    "footnote": 15,
+    "gloss": 23,
+    "graphic": 12,
+    "index": 6,
+    "inline_math": 864,
+    "listing": 3,
+    "marginnote": 4,
+    "multicolumn": 1,
+    "section": 12,
+    "subsection": 85,
+    "table": 5,
+    "tikz": 4,
+    "url": 12,
+    "xref": 259,
+    "xref_external": 26,
+    "xref_other_chapter": 53
+  },
+  "dropped_layout_commands": {
+    "clearpage": 7,
+    "medskip": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1
+  }
+}

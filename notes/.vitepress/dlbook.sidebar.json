@@ -4,464 +4,768 @@
     "link": "/dlbook/"
   },
   {
-    "text": "1장 · 학습의 정식화와 함수 근사",
+    "text": "들어가며",
+    "link": "/dlbook/preface"
+  },
+  {
+    "text": "1부 · 학습이라는 문제",
     "collapsed": false,
     "items": [
       {
-        "text": "장 머리말",
-        "link": "/dlbook/ch01/"
+        "text": "1장 · 학습의 정식화와 함수 근사",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch01/"
+          },
+          {
+            "text": "1.1 데이터 생성 분포와 위험",
+            "link": "/dlbook/ch01/1-1"
+          },
+          {
+            "text": "1.2 베이즈 최적 예측기와 도달 불가능한 하한",
+            "link": "/dlbook/ch01/1-2"
+          },
+          {
+            "text": "1.3 지도·비지도·자기지도의 경계가 흐려지는 시점",
+            "link": "/dlbook/ch01/1-3"
+          },
+          {
+            "text": "1.4 가설 공간과 귀납 편향",
+            "link": "/dlbook/ch01/1-4"
+          },
+          {
+            "text": "1.5 `공짜 점심은 없다' 정리",
+            "link": "/dlbook/ch01/1-5"
+          },
+          {
+            "text": "1.6 근사 오차·추정 오차·최적화 오차의 삼분할",
+            "link": "/dlbook/ch01/1-6"
+          },
+          {
+            "text": "1.7 보편 근사 정리",
+            "link": "/dlbook/ch01/1-7"
+          },
+          {
+            "text": "1.8 깊이가 주는 표현 효율",
+            "link": "/dlbook/ch01/1-8"
+          },
+          {
+            "text": "1.9 딥러닝이 잘 실패하는 문제들",
+            "link": "/dlbook/ch01/1-9"
+          }
+        ]
       },
       {
-        "text": "1.1 데이터 생성 분포와 위험",
-        "link": "/dlbook/ch01/1-1"
+        "text": "2장 · 손실 함수는 어디서 오는가",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch02/"
+          },
+          {
+            "text": "2.1 최대우도 추정과 음의 로그우도",
+            "link": "/dlbook/ch02/2-1"
+          },
+          {
+            "text": "2.2 제곱오차",
+            "link": "/dlbook/ch02/2-2"
+          },
+          {
+            "text": "2.3 교차엔트로피",
+            "link": "/dlbook/ch02/2-3"
+          },
+          {
+            "text": "2.4 소프트맥스와 온도",
+            "link": "/dlbook/ch02/2-4"
+          },
+          {
+            "text": "2.5 KL발산·교차엔트로피·엔트로피의 삼각관계",
+            "link": "/dlbook/ch02/2-5"
+          },
+          {
+            "text": "2.6 지수족과 정준 연결 함수",
+            "link": "/dlbook/ch02/2-6"
+          },
+          {
+            "text": "2.7 적정 채점 규칙",
+            "link": "/dlbook/ch02/2-7"
+          },
+          {
+            "text": "2.8 레이블 평활, 포컬 손실, 클래스 불균형",
+            "link": "/dlbook/ch02/2-8"
+          },
+          {
+            "text": "2.9 강건 손실과 잡음 레이블",
+            "link": "/dlbook/ch02/2-9"
+          },
+          {
+            "text": "2.10 순위·대조·거리 기반 손실",
+            "link": "/dlbook/ch02/2-10"
+          },
+          {
+            "text": "2.11 MAP 추정과 정칙화 항의 대응",
+            "link": "/dlbook/ch02/2-11"
+          },
+          {
+            "text": "2.12 손실 선택의 지도",
+            "link": "/dlbook/ch02/2-12"
+          }
+        ]
       },
       {
-        "text": "1.2 베이즈 최적 예측기와 도달 불가능한 하한",
-        "link": "/dlbook/ch01/1-2"
+        "text": "3장 · 경사 기반 최적화",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch03/"
+          },
+          {
+            "text": "3.1 경사하강과 확률적 근사",
+            "link": "/dlbook/ch03/3-1"
+          },
+          {
+            "text": "3.2 수렴 보장의 기초",
+            "link": "/dlbook/ch03/3-2"
+          },
+          {
+            "text": "3.3 모멘텀과 네스테로프",
+            "link": "/dlbook/ch03/3-3"
+          },
+          {
+            "text": "3.4 적응적 방법",
+            "link": "/dlbook/ch03/3-4"
+          },
+          {
+            "text": "3.5 학습률 스케줄",
+            "link": "/dlbook/ch03/3-5"
+          },
+          {
+            "text": "3.6 초기 곡률과 Adam의 분산 추정",
+            "link": "/dlbook/ch03/3-6"
+          },
+          {
+            "text": "3.7 배치 크기와 학습률의 선형 규칙",
+            "link": "/dlbook/ch03/3-7"
+          },
+          {
+            "text": "3.8 기울기 잡음 스케일과 임계 배치 크기",
+            "link": "/dlbook/ch03/3-8"
+          }
+        ]
       },
       {
-        "text": "1.3 지도·비지도·자기지도의 경계가 흐려지는 시점",
-        "link": "/dlbook/ch01/1-3"
-      },
-      {
-        "text": "1.4 가설 공간과 귀납 편향",
-        "link": "/dlbook/ch01/1-4"
-      },
-      {
-        "text": "1.5 `공짜 점심은 없다' 정리",
-        "link": "/dlbook/ch01/1-5"
-      },
-      {
-        "text": "1.6 근사 오차·추정 오차·최적화 오차의 삼분할",
-        "link": "/dlbook/ch01/1-6"
-      },
-      {
-        "text": "1.7 보편 근사 정리",
-        "link": "/dlbook/ch01/1-7"
-      },
-      {
-        "text": "1.8 깊이가 주는 표현 효율",
-        "link": "/dlbook/ch01/1-8"
-      },
-      {
-        "text": "1.9 딥러닝이 잘 실패하는 문제들",
-        "link": "/dlbook/ch01/1-9"
+        "text": "4장 · 최적화의 지형과 진단",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch04/"
+          },
+          {
+            "text": "4.1 곡률을 쓰는 방법",
+            "link": "/dlbook/ch04/4-1"
+          },
+          {
+            "text": "4.2 근접 경사법과 제약이 있는 최적화",
+            "link": "/dlbook/ch04/4-2"
+          },
+          {
+            "text": "4.3 볼록성이 사라진 자리에 무엇이 남는가",
+            "link": "/dlbook/ch04/4-3"
+          },
+          {
+            "text": "4.4 안장점·평탄 영역·좁은 골짜기의 실제 빈도",
+            "link": "/dlbook/ch04/4-4"
+          },
+          {
+            "text": "4.5 하이퍼파라미터 탐색과 학습 실패의 진단",
+            "link": "/dlbook/ch04/4-5"
+          }
+        ]
       }
     ]
   },
   {
-    "text": "2장 · 손실 함수는 어디서 오는가",
+    "text": "2부 · 신호는 어떻게 흐르는가",
     "collapsed": false,
     "items": [
       {
-        "text": "장 머리말",
-        "link": "/dlbook/ch02/"
+        "text": "5장 · 순전파와 역전파",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch05/"
+          },
+          {
+            "text": "5.1 계산 그래프와 연쇄법칙",
+            "link": "/dlbook/ch05/5-1"
+          },
+          {
+            "text": "5.2 역모드 자동미분이 정방향보다 싼 이유",
+            "link": "/dlbook/ch05/5-2"
+          },
+          {
+            "text": "5.3 벡터–야코비안 곱으로 다시 쓰기",
+            "link": "/dlbook/ch05/5-3"
+          },
+          {
+            "text": "5.4 헤시안–벡터 곱과 이중 역전파",
+            "link": "/dlbook/ch05/5-4"
+          },
+          {
+            "text": "5.5 미분 불가능 지점과 하위기울기",
+            "link": "/dlbook/ch05/5-5"
+          },
+          {
+            "text": "5.6 메모리–계산 트레이드오프와 기울기 체크포인팅",
+            "link": "/dlbook/ch05/5-6"
+          },
+          {
+            "text": "5.7 수치 미분으로 검산하기",
+            "link": "/dlbook/ch05/5-7"
+          },
+          {
+            "text": "5.8 정지 기울기가 등장하는 자리들",
+            "link": "/dlbook/ch05/5-8"
+          }
+        ]
       },
       {
-        "text": "2.1 최대우도 추정과 음의 로그우도",
-        "link": "/dlbook/ch02/2-1"
+        "text": "6장 · 활성 함수와 비선형성",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch06/"
+          },
+          {
+            "text": "6.1 왜 비선형이 필요한가",
+            "link": "/dlbook/ch06/6-1"
+          },
+          {
+            "text": "6.2 포화형 활성: 시그모이드와 tanh",
+            "link": "/dlbook/ch06/6-2"
+          },
+          {
+            "text": "6.3 ReLU와 그 계열 — 죽은 뉴런 문제",
+            "link": "/dlbook/ch06/6-3"
+          },
+          {
+            "text": "6.4 매끄러운 게이팅형 활성: GELU·SiLU·Swish",
+            "link": "/dlbook/ch06/6-4"
+          },
+          {
+            "text": "6.5 게이팅 단위: GLU·SwiGLU·GeGLU",
+            "link": "/dlbook/ch06/6-5"
+          },
+          {
+            "text": "6.6 활성 함수와 초기화·정규화의 결합",
+            "link": "/dlbook/ch06/6-6"
+          },
+          {
+            "text": "6.7 출력층 활성과 손실의 짝짓기",
+            "link": "/dlbook/ch06/6-7"
+          }
+        ]
       },
       {
-        "text": "2.2 제곱오차",
-        "link": "/dlbook/ch02/2-2"
+        "text": "7장 · 초기화와 신호 전파",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch07/"
+          },
+          {
+            "text": "7.1 층을 지날 때 분산은 어떻게 변하는가",
+            "link": "/dlbook/ch07/7-1"
+          },
+          {
+            "text": "7.2 Xavier와 He 초기화",
+            "link": "/dlbook/ch07/7-2"
+          },
+          {
+            "text": "7.3 야코비안 스펙트럼과 동역학적 등거리성",
+            "link": "/dlbook/ch07/7-3"
+          },
+          {
+            "text": "7.4 혼돈의 가장자리와 학습 가능한 최대 깊이",
+            "link": "/dlbook/ch07/7-4"
+          },
+          {
+            "text": "7.5 직교 초기화와 스펙트럼 정규화",
+            "link": "/dlbook/ch07/7-5"
+          },
+          {
+            "text": "7.6 기울기 소실과 폭발",
+            "link": "/dlbook/ch07/7-6"
+          },
+          {
+            "text": "7.7 잔차 분기의 스케일링과 깊은 트랜스포머",
+            "link": "/dlbook/ch07/7-7"
+          }
+        ]
       },
       {
-        "text": "2.3 교차엔트로피",
-        "link": "/dlbook/ch02/2-3"
+        "text": "8장 · 정규화 층",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch08/"
+          },
+          {
+            "text": "8.1 배치 정규화의 정의와 학습·추론의 비대칭",
+            "link": "/dlbook/ch08/8-1"
+          },
+          {
+            "text": "8.2 배치 정규화는 왜 듣는가 — 내부 공변량 변화 설명의 반증",
+            "link": "/dlbook/ch08/8-2"
+          },
+          {
+            "text": "8.3 층 정규화·그룹 정규화·인스턴스 정규화",
+            "link": "/dlbook/ch08/8-3"
+          },
+          {
+            "text": "8.4 RMSNorm, 그리고 Pre-LN과 Post-LN",
+            "link": "/dlbook/ch08/8-4"
+          },
+          {
+            "text": "8.5 정규화와 가중치 감쇠가 만드는 유효 학습률",
+            "link": "/dlbook/ch08/8-5"
+          },
+          {
+            "text": "8.6 가중치 정규화와 노름 성장",
+            "link": "/dlbook/ch08/8-6"
+          },
+          {
+            "text": "8.7 배치 통계에 기대는 것의 대가",
+            "link": "/dlbook/ch08/8-7"
+          },
+          {
+            "text": "8.8 정규화 없이 학습하기",
+            "link": "/dlbook/ch08/8-8"
+          }
+        ]
       },
       {
-        "text": "2.4 소프트맥스와 온도",
-        "link": "/dlbook/ch02/2-4"
+        "text": "9장 · 잔차와 깊이",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch09/"
+          },
+          {
+            "text": "9.1 잔차 연결의 정의와 항등 경로",
+            "link": "/dlbook/ch09/9-1"
+          },
+          {
+            "text": "9.2 항등 경로가 기울기 흐름에 하는 일",
+            "link": "/dlbook/ch09/9-2"
+          },
+          {
+            "text": "9.3 잔차망을 얕은 망의 앙상블로 읽기",
+            "link": "/dlbook/ch09/9-3"
+          },
+          {
+            "text": "9.4 확률적 깊이·고속도로망·DenseNet",
+            "link": "/dlbook/ch09/9-4"
+          },
+          {
+            "text": "9.5 깊이의 연속 극한",
+            "link": "/dlbook/ch09/9-5"
+          },
+          {
+            "text": "9.6 수반법과 상수 메모리 역전파",
+            "link": "/dlbook/ch09/9-6"
+          },
+          {
+            "text": "9.7 안정성 관점의 아키텍처 설계",
+            "link": "/dlbook/ch09/9-7"
+          }
+        ]
       },
       {
-        "text": "2.5 KL발산·교차엔트로피·엔트로피의 삼각관계",
-        "link": "/dlbook/ch02/2-5"
-      },
-      {
-        "text": "2.6 지수족과 정준 연결 함수",
-        "link": "/dlbook/ch02/2-6"
-      },
-      {
-        "text": "2.7 적정 채점 규칙",
-        "link": "/dlbook/ch02/2-7"
-      },
-      {
-        "text": "2.8 레이블 평활, 포컬 손실, 클래스 불균형",
-        "link": "/dlbook/ch02/2-8"
-      },
-      {
-        "text": "2.9 강건 손실과 잡음 레이블",
-        "link": "/dlbook/ch02/2-9"
-      },
-      {
-        "text": "2.10 순위·대조·거리 기반 손실",
-        "link": "/dlbook/ch02/2-10"
-      },
-      {
-        "text": "2.11 MAP 추정과 정칙화 항의 대응",
-        "link": "/dlbook/ch02/2-11"
-      },
-      {
-        "text": "2.12 손실 선택의 지도",
-        "link": "/dlbook/ch02/2-12"
+        "text": "10장 · 정칙화",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch10/"
+          },
+          {
+            "text": "10.1 드롭아웃과 추론 시 스케일 보정",
+            "link": "/dlbook/ch10/10-1"
+          },
+          {
+            "text": "10.2 드롭아웃을 베이지안 근사로 읽기",
+            "link": "/dlbook/ch10/10-2"
+          },
+          {
+            "text": "10.3 가중치 감쇠, L2, 그리고 AdamW의 분리",
+            "link": "/dlbook/ch10/10-3"
+          },
+          {
+            "text": "10.4 데이터 증강이 정칙화인 이유",
+            "link": "/dlbook/ch10/10-4"
+          },
+          {
+            "text": "10.5 Mixup·CutMix와 그 이론적 해석",
+            "link": "/dlbook/ch10/10-5"
+          },
+          {
+            "text": "10.6 잡음 주입: 입력·가중치·기울기·레이블",
+            "link": "/dlbook/ch10/10-6"
+          },
+          {
+            "text": "10.7 조기 종료의 암묵적 정칙화",
+            "link": "/dlbook/ch10/10-7"
+          },
+          {
+            "text": "10.8 정칙화 항이 아니라 최적화 궤적이 만드는 정칙화",
+            "link": "/dlbook/ch10/10-8"
+          }
+        ]
       }
     ]
   },
   {
-    "text": "3장 · 경사 기반 최적화",
+    "text": "3부 · 구조가 만드는 귀납 편향",
     "collapsed": false,
     "items": [
       {
-        "text": "장 머리말",
-        "link": "/dlbook/ch03/"
-      },
-      {
-        "text": "3.1 경사하강과 확률적 근사",
-        "link": "/dlbook/ch03/3-1"
-      },
-      {
-        "text": "3.2 수렴 보장의 기초",
-        "link": "/dlbook/ch03/3-2"
-      },
-      {
-        "text": "3.3 모멘텀과 네스테로프",
-        "link": "/dlbook/ch03/3-3"
-      },
-      {
-        "text": "3.4 적응적 방법",
-        "link": "/dlbook/ch03/3-4"
-      },
-      {
-        "text": "3.5 학습률 스케줄",
-        "link": "/dlbook/ch03/3-5"
-      },
-      {
-        "text": "3.6 초기 곡률과 Adam의 분산 추정",
-        "link": "/dlbook/ch03/3-6"
-      },
-      {
-        "text": "3.7 배치 크기와 학습률의 선형 규칙",
-        "link": "/dlbook/ch03/3-7"
-      },
-      {
-        "text": "3.8 기울기 잡음 스케일과 임계 배치 크기",
-        "link": "/dlbook/ch03/3-8"
-      }
-    ]
-  },
-  {
-    "text": "4장 · 최적화의 지형과 진단",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch04/"
-      },
-      {
-        "text": "4.1 곡률을 쓰는 방법",
-        "link": "/dlbook/ch04/4-1"
-      },
-      {
-        "text": "4.2 근접 경사법과 제약이 있는 최적화",
-        "link": "/dlbook/ch04/4-2"
-      },
-      {
-        "text": "4.3 볼록성이 사라진 자리에 무엇이 남는가",
-        "link": "/dlbook/ch04/4-3"
-      },
-      {
-        "text": "4.4 안장점·평탄 영역·좁은 골짜기의 실제 빈도",
-        "link": "/dlbook/ch04/4-4"
-      },
-      {
-        "text": "4.5 하이퍼파라미터 탐색과 학습 실패의 진단",
-        "link": "/dlbook/ch04/4-5"
-      }
-    ]
-  },
-  {
-    "text": "5장 · 순전파와 역전파",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch05/"
-      },
-      {
-        "text": "5.1 계산 그래프와 연쇄법칙",
-        "link": "/dlbook/ch05/5-1"
-      },
-      {
-        "text": "5.2 역모드 자동미분이 정방향보다 싼 이유",
-        "link": "/dlbook/ch05/5-2"
-      },
-      {
-        "text": "5.3 벡터–야코비안 곱으로 다시 쓰기",
-        "link": "/dlbook/ch05/5-3"
-      },
-      {
-        "text": "5.4 헤시안–벡터 곱과 이중 역전파",
-        "link": "/dlbook/ch05/5-4"
-      },
-      {
-        "text": "5.5 미분 불가능 지점과 하위기울기",
-        "link": "/dlbook/ch05/5-5"
-      },
-      {
-        "text": "5.6 메모리–계산 트레이드오프와 기울기 체크포인팅",
-        "link": "/dlbook/ch05/5-6"
-      },
-      {
-        "text": "5.7 수치 미분으로 검산하기",
-        "link": "/dlbook/ch05/5-7"
-      },
-      {
-        "text": "5.8 정지 기울기가 등장하는 자리들",
-        "link": "/dlbook/ch05/5-8"
-      }
-    ]
-  },
-  {
-    "text": "6장 · 활성 함수와 비선형성",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch06/"
-      },
-      {
-        "text": "6.1 왜 비선형이 필요한가",
-        "link": "/dlbook/ch06/6-1"
-      },
-      {
-        "text": "6.2 포화형 활성: 시그모이드와 tanh",
-        "link": "/dlbook/ch06/6-2"
-      },
-      {
-        "text": "6.3 ReLU와 그 계열 — 죽은 뉴런 문제",
-        "link": "/dlbook/ch06/6-3"
-      },
-      {
-        "text": "6.4 매끄러운 게이팅형 활성: GELU·SiLU·Swish",
-        "link": "/dlbook/ch06/6-4"
-      },
-      {
-        "text": "6.5 게이팅 단위: GLU·SwiGLU·GeGLU",
-        "link": "/dlbook/ch06/6-5"
-      },
-      {
-        "text": "6.6 활성 함수와 초기화·정규화의 결합",
-        "link": "/dlbook/ch06/6-6"
-      },
-      {
-        "text": "6.7 출력층 활성과 손실의 짝짓기",
-        "link": "/dlbook/ch06/6-7"
-      }
-    ]
-  },
-  {
-    "text": "7장 · 초기화와 신호 전파",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch07/"
-      },
-      {
-        "text": "7.1 층을 지날 때 분산은 어떻게 변하는가",
-        "link": "/dlbook/ch07/7-1"
-      },
-      {
-        "text": "7.2 Xavier와 He 초기화",
-        "link": "/dlbook/ch07/7-2"
-      },
-      {
-        "text": "7.3 야코비안 스펙트럼과 동역학적 등거리성",
-        "link": "/dlbook/ch07/7-3"
-      },
-      {
-        "text": "7.4 혼돈의 가장자리와 학습 가능한 최대 깊이",
-        "link": "/dlbook/ch07/7-4"
-      },
-      {
-        "text": "7.5 직교 초기화와 스펙트럼 정규화",
-        "link": "/dlbook/ch07/7-5"
-      },
-      {
-        "text": "7.6 기울기 소실과 폭발",
-        "link": "/dlbook/ch07/7-6"
-      },
-      {
-        "text": "7.7 잔차 분기의 스케일링과 깊은 트랜스포머",
-        "link": "/dlbook/ch07/7-7"
-      }
-    ]
-  },
-  {
-    "text": "8장 · 정규화 층",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch08/"
-      },
-      {
-        "text": "8.1 배치 정규화의 정의와 학습·추론의 비대칭",
-        "link": "/dlbook/ch08/8-1"
-      },
-      {
-        "text": "8.2 배치 정규화는 왜 듣는가 — 내부 공변량 변화 설명의 반증",
-        "link": "/dlbook/ch08/8-2"
-      },
-      {
-        "text": "8.3 층 정규화·그룹 정규화·인스턴스 정규화",
-        "link": "/dlbook/ch08/8-3"
-      },
-      {
-        "text": "8.4 RMSNorm, 그리고 Pre-LN과 Post-LN",
-        "link": "/dlbook/ch08/8-4"
-      },
-      {
-        "text": "8.5 정규화와 가중치 감쇠가 만드는 유효 학습률",
-        "link": "/dlbook/ch08/8-5"
-      },
-      {
-        "text": "8.6 가중치 정규화와 노름 성장",
-        "link": "/dlbook/ch08/8-6"
-      },
-      {
-        "text": "8.7 배치 통계에 기대는 것의 대가",
-        "link": "/dlbook/ch08/8-7"
-      },
-      {
-        "text": "8.8 정규화 없이 학습하기",
-        "link": "/dlbook/ch08/8-8"
-      }
-    ]
-  },
-  {
-    "text": "9장 · 잔차와 깊이",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch09/"
-      },
-      {
-        "text": "9.1 잔차 연결의 정의와 항등 경로",
-        "link": "/dlbook/ch09/9-1"
-      },
-      {
-        "text": "9.2 항등 경로가 기울기 흐름에 하는 일",
-        "link": "/dlbook/ch09/9-2"
-      },
-      {
-        "text": "9.3 잔차망을 얕은 망의 앙상블로 읽기",
-        "link": "/dlbook/ch09/9-3"
-      },
-      {
-        "text": "9.4 확률적 깊이·고속도로망·DenseNet",
-        "link": "/dlbook/ch09/9-4"
-      },
-      {
-        "text": "9.5 깊이의 연속 극한",
-        "link": "/dlbook/ch09/9-5"
-      },
-      {
-        "text": "9.6 수반법과 상수 메모리 역전파",
-        "link": "/dlbook/ch09/9-6"
-      },
-      {
-        "text": "9.7 안정성 관점의 아키텍처 설계",
-        "link": "/dlbook/ch09/9-7"
-      }
-    ]
-  },
-  {
-    "text": "10장 · 정칙화",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch10/"
-      },
-      {
-        "text": "10.1 드롭아웃과 추론 시 스케일 보정",
-        "link": "/dlbook/ch10/10-1"
-      },
-      {
-        "text": "10.2 드롭아웃을 베이지안 근사로 읽기",
-        "link": "/dlbook/ch10/10-2"
-      },
-      {
-        "text": "10.3 가중치 감쇠, L2, 그리고 AdamW의 분리",
-        "link": "/dlbook/ch10/10-3"
-      },
-      {
-        "text": "10.4 데이터 증강이 정칙화인 이유",
-        "link": "/dlbook/ch10/10-4"
-      },
-      {
-        "text": "10.5 Mixup·CutMix와 그 이론적 해석",
-        "link": "/dlbook/ch10/10-5"
-      },
-      {
-        "text": "10.6 잡음 주입: 입력·가중치·기울기·레이블",
-        "link": "/dlbook/ch10/10-6"
-      },
-      {
-        "text": "10.7 조기 종료의 암묵적 정칙화",
-        "link": "/dlbook/ch10/10-7"
-      },
-      {
-        "text": "10.8 정칙화 항이 아니라 최적화 궤적이 만드는 정칙화",
-        "link": "/dlbook/ch10/10-8"
-      }
-    ]
-  },
-  {
-    "text": "11장 · 합성곱",
-    "collapsed": false,
-    "items": [
-      {
-        "text": "장 머리말",
-        "link": "/dlbook/ch11/"
-      },
-      {
-        "text": "11.1 지역성·가중치 공유·평행이동 등변",
-        "link": "/dlbook/ch11/11-1"
-      },
-      {
-        "text": "11.2 수용장의 성장과 팽창 합성곱",
-        "link": "/dlbook/ch11/11-2"
-      },
-      {
-        "text": "11.3 스트라이드·풀링·다운샘플링이 버리는 것",
-        "link": "/dlbook/ch11/11-3"
-      },
-      {
-        "text": "11.4 1×1 합성곱과 채널 혼합",
-        "link": "/dlbook/ch11/11-4"
-      },
-      {
-        "text": "11.5 분리 가능 합성곱과 계산 효율",
-        "link": "/dlbook/ch11/11-5"
-      },
-      {
-        "text": "11.6 전치 합성곱과 업샘플링",
-        "link": "/dlbook/ch11/11-6"
-      },
-      {
-        "text": "11.7 평행이동 등변은 어디까지 참인가",
-        "link": "/dlbook/ch11/11-7"
-      },
-      {
-        "text": "11.8 합성곱을 어텐션의 특수 경우로 보기",
-        "link": "/dlbook/ch11/11-8"
-      },
-      {
-        "text": "11.9 CNN 설계 계보와 그 안의 원칙",
-        "link": "/dlbook/ch11/11-9"
+        "text": "11장 · 합성곱",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch11/"
+          },
+          {
+            "text": "11.1 지역성·가중치 공유·평행이동 등변",
+            "link": "/dlbook/ch11/11-1"
+          },
+          {
+            "text": "11.2 수용장의 성장과 팽창 합성곱",
+            "link": "/dlbook/ch11/11-2"
+          },
+          {
+            "text": "11.3 스트라이드·풀링·다운샘플링이 버리는 것",
+            "link": "/dlbook/ch11/11-3"
+          },
+          {
+            "text": "11.4 1×1 합성곱과 채널 혼합",
+            "link": "/dlbook/ch11/11-4"
+          },
+          {
+            "text": "11.5 분리 가능 합성곱과 계산 효율",
+            "link": "/dlbook/ch11/11-5"
+          },
+          {
+            "text": "11.6 전치 합성곱과 업샘플링",
+            "link": "/dlbook/ch11/11-6"
+          },
+          {
+            "text": "11.7 평행이동 등변은 어디까지 참인가",
+            "link": "/dlbook/ch11/11-7"
+          },
+          {
+            "text": "11.8 합성곱을 어텐션의 특수 경우로 보기",
+            "link": "/dlbook/ch11/11-8"
+          },
+          {
+            "text": "11.9 CNN 설계 계보와 그 안의 원칙",
+            "link": "/dlbook/ch11/11-9"
+          }
+        ]
+      },
+      {
+        "text": "12장 · 순환과 상태",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch12/"
+          },
+          {
+            "text": "12.1 상태 갱신식과 시간 전개",
+            "link": "/dlbook/ch12/12-1"
+          },
+          {
+            "text": "12.2 시간 역전파와 절단",
+            "link": "/dlbook/ch12/12-2"
+          },
+          {
+            "text": "12.3 기울기 소실의 선형대수",
+            "link": "/dlbook/ch12/12-3"
+          },
+          {
+            "text": "12.4 게이팅 메커니즘",
+            "link": "/dlbook/ch12/12-4"
+          },
+          {
+            "text": "12.5 기울기 클리핑이 실제로 하는 일",
+            "link": "/dlbook/ch12/12-5"
+          },
+          {
+            "text": "12.6 인코더–디코더와 어텐션의 기원",
+            "link": "/dlbook/ch12/12-6"
+          },
+          {
+            "text": "12.7 순환의 근본 한계: 시퀀스 방향 병렬화 불가",
+            "link": "/dlbook/ch12/12-7"
+          }
+        ]
+      },
+      {
+        "text": "13장 · 어텐션과 트랜스포머",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch13/"
+          },
+          {
+            "text": "13.1 질의·키·값: 미분 가능한 소프트 검색",
+            "link": "/dlbook/ch13/13-1"
+          },
+          {
+            "text": "13.2 스케일 인자 d의 정체: 로짓 분산과 소프트맥스 포화",
+            "link": "/dlbook/ch13/13-2"
+          },
+          {
+            "text": "13.3 다중 헤드는 무엇을 나누는가",
+            "link": "/dlbook/ch13/13-3"
+          },
+          {
+            "text": "13.4 위치 정보: 절대·상대·RoPE·ALiBi",
+            "link": "/dlbook/ch13/13-4"
+          },
+          {
+            "text": "13.5 인과 마스킹과 자기회귀 생성",
+            "link": "/dlbook/ch13/13-5"
+          },
+          {
+            "text": "13.6 교차 어텐션과 조건부 주입",
+            "link": "/dlbook/ch13/13-6"
+          },
+          {
+            "text": "13.7 이차 복잡도의 벽",
+            "link": "/dlbook/ch13/13-7"
+          },
+          {
+            "text": "13.8 트랜스포머 블록 해부",
+            "link": "/dlbook/ch13/13-8"
+          },
+          {
+            "text": "13.9 어텐션 싱크와 소프트맥스의 병리",
+            "link": "/dlbook/ch13/13-9"
+          },
+          {
+            "text": "13.10 MLP 층을 키–값 기억으로 읽기",
+            "link": "/dlbook/ch13/13-10"
+          },
+          {
+            "text": "13.11 어텐션 가중치는 설명이 아니다",
+            "link": "/dlbook/ch13/13-11"
+          },
+          {
+            "text": "13.12 파라미터·연산량·키–값 캐시를 계산하기",
+            "link": "/dlbook/ch13/13-12"
+          }
+        ]
+      },
+      {
+        "text": "14장 · 상태공간 모델",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch14/"
+          },
+          {
+            "text": "14.1 연속 시간 SSM과 이산화",
+            "link": "/dlbook/ch14/14-1"
+          },
+          {
+            "text": "14.2 HiPPO: 과거를 다항식으로 압축하기",
+            "link": "/dlbook/ch14/14-2"
+          },
+          {
+            "text": "14.3 대각·저계수 구조와 계산 가능한 커널",
+            "link": "/dlbook/ch14/14-3"
+          },
+          {
+            "text": "14.4 선택적 훑기",
+            "link": "/dlbook/ch14/14-4"
+          },
+          {
+            "text": "14.5 병렬 접두 훑기",
+            "link": "/dlbook/ch14/14-5"
+          },
+          {
+            "text": "14.6 선형 어텐션과 SSM의 동치",
+            "link": "/dlbook/ch14/14-6"
+          },
+          {
+            "text": "14.7 어텐션 대 SSM",
+            "link": "/dlbook/ch14/14-7"
+          }
+        ]
+      },
+      {
+        "text": "15장 · 그래프",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch15/"
+          },
+          {
+            "text": "15.1 메시지 전달의 일반형",
+            "link": "/dlbook/ch15/15-1"
+          },
+          {
+            "text": "15.2 집계 가중치의 세 가지 답",
+            "link": "/dlbook/ch15/15-2"
+          },
+          {
+            "text": "15.3 표현력의 상한",
+            "link": "/dlbook/ch15/15-3"
+          },
+          {
+            "text": "15.4 과평활과 과압축",
+            "link": "/dlbook/ch15/15-4"
+          },
+          {
+            "text": "15.5 스펙트럼 GNN과 그래프 푸리에",
+            "link": "/dlbook/ch15/15-5"
+          },
+          {
+            "text": "15.6 그래프 트랜스포머와 위치·구조 인코딩",
+            "link": "/dlbook/ch15/15-6"
+          },
+          {
+            "text": "15.7 지식 그래프와 관계 임베딩",
+            "link": "/dlbook/ch15/15-7"
+          },
+          {
+            "text": "15.8 그래프 풀링과 계층적 표현",
+            "link": "/dlbook/ch15/15-8"
+          }
+        ]
+      },
+      {
+        "text": "16장 · 좌표 기반 표현과 스펙트럼 편향",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch16/"
+          },
+          {
+            "text": "16.1 좌표를 입력으로 받는 망: 암묵 신경 표현",
+            "link": "/dlbook/ch16/16-1"
+          },
+          {
+            "text": "16.2 스펙트럼 편향과 주파수 원리",
+            "link": "/dlbook/ch16/16-2"
+          },
+          {
+            "text": "16.3 푸리에 특징과 위치 인코딩의 통일",
+            "link": "/dlbook/ch16/16-3"
+          },
+          {
+            "text": "16.4 주기 활성과 SIREN",
+            "link": "/dlbook/ch16/16-4"
+          },
+          {
+            "text": "16.5 응용: 신경 방사장과 좌표 기반 생성",
+            "link": "/dlbook/ch16/16-5"
+          }
+        ]
+      },
+      {
+        "text": "17장 · 조건부 계산",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch17/"
+          },
+          {
+            "text": "17.1 전문가 혼합과 라우팅",
+            "link": "/dlbook/ch17/17-1"
+          },
+          {
+            "text": "17.2 라우팅 붕괴와 부하 균형 손실",
+            "link": "/dlbook/ch17/17-2"
+          },
+          {
+            "text": "17.3 상위 k 라우팅의 미분 불가능성 우회",
+            "link": "/dlbook/ch17/17-3"
+          },
+          {
+            "text": "17.4 용량 계수와 토큰 낙오",
+            "link": "/dlbook/ch17/17-4"
+          },
+          {
+            "text": "17.5 조기 종료와 적응 계산 시간",
+            "link": "/dlbook/ch17/17-5"
+          },
+          {
+            "text": "17.6 희소 활성화와 실제 처리량의 괴리",
+            "link": "/dlbook/ch17/17-6"
+          }
+        ]
+      },
+      {
+        "text": "18장 · 대칭과 등변 신경망",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "장 머리말",
+            "link": "/dlbook/ch18/"
+          },
+          {
+            "text": "18.1 군·작용·궤도·안정자",
+            "link": "/dlbook/ch18/18-1"
+          },
+          {
+            "text": "18.2 불변과 등변을 혼동하지 않기",
+            "link": "/dlbook/ch18/18-2"
+          },
+          {
+            "text": "18.3 집합에 대한 신경망과 순열 불변 보편 표현",
+            "link": "/dlbook/ch18/18-3"
+          },
+          {
+            "text": "18.4 군 평균과 풀링",
+            "link": "/dlbook/ch18/18-4"
+          },
+          {
+            "text": "18.5 군 표현론 최소 지식",
+            "link": "/dlbook/ch18/18-5"
+          },
+          {
+            "text": "18.6 스티어러블 CNN과 구면 CNN",
+            "link": "/dlbook/ch18/18-6"
+          },
+          {
+            "text": "18.7 연속군에서의 근사",
+            "link": "/dlbook/ch18/18-7"
+          },
+          {
+            "text": "18.8 기하 딥러닝의 통합 관점",
+            "link": "/dlbook/ch18/18-8"
+          }
+        ]
       }
     ]
   }

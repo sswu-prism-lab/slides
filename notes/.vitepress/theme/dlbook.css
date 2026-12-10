@@ -127,6 +127,7 @@
 .dlbook table.dl-tabular tr { border: 0; background: transparent; }
 .dlbook table.dl-tabular thead tr { border-bottom: 1px solid var(--vp-c-text-1); }
 .dlbook table.dl-tabular .dl-vbar { border-right: 1px solid var(--vp-c-text-2); }
+.dlbook table.dl-tabular .dl-cmid { border-bottom: 1px solid var(--vp-c-text-2); }
 .dlbook table.dl-tabular p { margin: 0; line-height: 1.5; }
 
 /* 알고리즘 (algorithm2e 의 ruled·vlined·linesnumbered 모양) */

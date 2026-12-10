@@ -1,0 +1,93 @@
+{
+  "chapter": 15,
+  "slug": "ch15",
+  "title": "그래프",
+  "sections": [
+    {
+      "num": "15.1",
+      "title": "메시지 전달의 일반형",
+      "link": "/dlbook/ch15/15-1"
+    },
+    {
+      "num": "15.2",
+      "title": "집계 가중치의 세 가지 답",
+      "link": "/dlbook/ch15/15-2"
+    },
+    {
+      "num": "15.3",
+      "title": "표현력의 상한",
+      "link": "/dlbook/ch15/15-3"
+    },
+    {
+      "num": "15.4",
+      "title": "과평활과 과압축",
+      "link": "/dlbook/ch15/15-4"
+    },
+    {
+      "num": "15.5",
+      "title": "스펙트럼 GNN과 그래프 푸리에",
+      "link": "/dlbook/ch15/15-5"
+    },
+    {
+      "num": "15.6",
+      "title": "그래프 트랜스포머와 위치·구조 인코딩",
+      "link": "/dlbook/ch15/15-6"
+    },
+    {
+      "num": "15.7",
+      "title": "지식 그래프와 관계 임베딩",
+      "link": "/dlbook/ch15/15-7"
+    },
+    {
+      "num": "15.8",
+      "title": "그래프 풀링과 계층적 표현",
+      "link": "/dlbook/ch15/15-8"
+    }
+  ],
+  "stats": {
+    "cite": 27,
+    "display_math": 5,
+    "display_math_numbered": 3,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 4,
+    "env:enumerate": 12,
+    "env:equation": 3,
+    "env:equation*": 3,
+    "env:example": 8,
+    "env:exercise": 4,
+    "env:figure": 2,
+    "env:figure*": 11,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 4,
+    "env:table": 2,
+    "env:table*": 2,
+    "env:tabular": 4,
+    "env:theorem": 4,
+    "figure": 14,
+    "footnote": 9,
+    "gloss": 25,
+    "graphic": 9,
+    "index": 14,
+    "inline_math": 529,
+    "marginnote": 1,
+    "section": 8,
+    "subsection": 60,
+    "table": 4,
+    "tikz": 5,
+    "url": 8,
+    "xref": 143,
+    "xref_other_chapter": 26
+  },
+  "dropped_layout_commands": {
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 3,
+    "vfill": 1
+  }
+}

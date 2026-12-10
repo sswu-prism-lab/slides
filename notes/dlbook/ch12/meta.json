@@ -1,0 +1,87 @@
+{
+  "chapter": 12,
+  "slug": "ch12",
+  "title": "순환과 상태",
+  "sections": [
+    {
+      "num": "12.1",
+      "title": "상태 갱신식과 시간 전개",
+      "link": "/dlbook/ch12/12-1"
+    },
+    {
+      "num": "12.2",
+      "title": "시간 역전파와 절단",
+      "link": "/dlbook/ch12/12-2"
+    },
+    {
+      "num": "12.3",
+      "title": "기울기 소실의 선형대수",
+      "link": "/dlbook/ch12/12-3"
+    },
+    {
+      "num": "12.4",
+      "title": "게이팅 메커니즘",
+      "link": "/dlbook/ch12/12-4"
+    },
+    {
+      "num": "12.5",
+      "title": "기울기 클리핑이 실제로 하는 일",
+      "link": "/dlbook/ch12/12-5"
+    },
+    {
+      "num": "12.6",
+      "title": "인코더–디코더와 어텐션의 기원",
+      "link": "/dlbook/ch12/12-6"
+    },
+    {
+      "num": "12.7",
+      "title": "순환의 근본 한계: 시퀀스 방향 병렬화 불가",
+      "link": "/dlbook/ch12/12-7"
+    }
+  ],
+  "stats": {
+    "cite": 23,
+    "display_math": 10,
+    "display_math_numbered": 4,
+    "env:align*": 2,
+    "env:center": 1,
+    "env:definition": 2,
+    "env:enumerate": 8,
+    "env:equation": 4,
+    "env:equation*": 7,
+    "env:example": 6,
+    "env:exercise": 3,
+    "env:figure*": 10,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:marginlisting": 3,
+    "env:proof": 2,
+    "env:proposition": 2,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 2,
+    "figure": 11,
+    "footnote": 8,
+    "gloss": 28,
+    "graphic": 8,
+    "index": 17,
+    "inline_math": 387,
+    "listing": 4,
+    "marginnote": 8,
+    "section": 7,
+    "subsection": 49,
+    "table": 1,
+    "tikz": 3,
+    "url": 7,
+    "xref": 123,
+    "xref_external": 2,
+    "xref_other_chapter": 53
+  },
+  "dropped_layout_commands": {
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  }
+}

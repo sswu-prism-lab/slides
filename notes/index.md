@@ -27,6 +27,6 @@ hero:
       text: Intro to AI Convergence - Notes
       link: /introduction-to-ai-convergence-2027/
     - theme: alt
-      text: 딥러닝의 이론적 배경 (교재)
+      text: 딥러닝의 이론적 배경
       link: /dlbook/
 ---
