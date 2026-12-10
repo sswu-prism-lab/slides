@@ -1,6 +1,6 @@
 # W10 · Building with AI
 
-> 🌐 [한국어판](../lecture-10/)
+> 🌐 [한국어판](../lecture-10/) · Slides: [W10 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-10/) · [W10 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-10-ko/)
 
 Last week we saw how a large language model works. From this week on we **build things** with it. A conversational AI writes not only prose but also program code. Even without having learned to code, you can now describe something in words and get a working web page. This week we learn how software gets made, what changes and what stays the same when you build with AI, and we begin planning the team project.
 

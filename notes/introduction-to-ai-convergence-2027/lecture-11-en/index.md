@@ -1,6 +1,6 @@
 # W11 · Open Models and the Ecosystem
 
-> 🌐 [한국어판](../lecture-11/)
+> 🌐 [한국어판](../lecture-11/) · Slides: [W11 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-11/) · [W11 (Korean)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-11-ko/)
 
 So far we have used conversational AI services run by companies. But many AI models are released so that anyone can download them and run them on their own computer. This week we learn what it means for a model to be "open", what to read when choosing an open model, and how to read the leaderboards that claim to tell us "which model is best". It is a week for developing an eye for choosing the tools for your project.
 

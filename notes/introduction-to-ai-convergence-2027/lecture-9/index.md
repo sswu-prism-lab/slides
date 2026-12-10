@@ -1,6 +1,6 @@
 # W9 · 거대 언어 모델은 어떻게 작동하는가
 
-> 🌐 [English version](../lecture-9-en/)
+> 🌐 [English version](../lecture-9-en/) · 슬라이드: [W9 (English)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-9/) · [W9 (한국어)](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/lecture-9-ko/)
 
 3부의 첫 주입니다. 2주차에 "언어 모델은 다음에 올 말을 예측한다"는 한 문장으로 출발했습니다. 그 뒤 2부에서 뉴런, 학습, 신경망, 낱말 벡터를 차례로 배웠습니다. 이제 그 재료를 모두 써서, 대화형 AI의 속에서 실제로 무슨 일이 일어나는지를 수식 없이 끝까지 따라가 봅니다. 원리를 알면 왜 어떤 질문에는 잘 답하고 어떤 질문에는 틀리는지, 질문을 어떻게 써야 하는지가 보입니다.
 
