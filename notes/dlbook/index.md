@@ -3,6 +3,10 @@ title: "딥러닝의 이론적 배경"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 # 딥러닝의 이론적 배경
@@ -12,8 +16,10 @@ pdf: false
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ::: info 웹판 안내
-이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. **57개 장**과 부 마무리, 부록이 모두 올라와 있으며, 각 장과 부록의 첫 쪽에서 PDF를 내려받을 수 있습니다.
+이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. **57개 장**과 부 마무리, 부록이 모두 올라와 있습니다.
 :::
+
+<p class="dl-bookpdf"><a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a> <span class="dl-bookpdf-note">(2,178쪽, 약 47 MB)</span></p>
 
 ## 목차
 - **[들어가며](./preface.md)**

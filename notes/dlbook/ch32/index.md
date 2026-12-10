@@ -11,7 +11,7 @@ import { withBase } from 'vitepress'
 
 <div class="dl-pagebar">
 
-[딥러닝의 이론적 배경](../index.md) · <a :href="withBase('/dlbook/pdf/ch32.pdf')" target="_blank" download="DLBook-ch32.pdf">32장 PDF 내려받기</a>
+[딥러닝의 이론적 배경](../index.md) · <a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>
 
 </div>
 

@@ -22,25 +22,24 @@ npm run notes:dev
 필요한 도구: Python 3, `pdftocairo`(poppler), `xelatex` + TikZ, 글꼴 TeX Gyre Pagella · Noto Serif CJK KR,
 Node(`svgo` 4: 환경변수 `DLBOOK_SVGO` 나 저장소 `node_modules` 에 없으면 `npx` 로 받아 쓴다).
 
-## 장 PDF
+## 책 전체 PDF
 
-장 PDF 는 한 장에 8 MB 안팎이라 `main` 에 넣지 않는다. 이력이 분리된 `dlbook-pdf` 브랜치에 `chNN.pdf` 로 두고,
-배포 워크플로가 사이트의 `notes/dlbook/pdf/` 로 복사한다. 쪽 머리의 "장 PDF 내려받기"가 그 파일을 가리킨다.
+PDF 는 책 전체 한 파일(`DLBook.pdf`, 통합본 `main.pdf` 그대로)만 둔다. 장별로 자르면 파일마다 책 전체 기준의
+한글 글꼴 조각이 되풀이해 들어가 66개에 529 MB 가 되었기 때문이다 (통합본은 47 MB).
+
+파일은 `main` 에 넣지 않고 이력이 분리된 `dlbook-book-pdf` 브랜치에 두며, 배포 워크플로가 사이트의
+`notes/dlbook/pdf/DLBook.pdf` 로 복사한다. 책 첫 쪽과 각 쪽 머리의 "책 전체 PDF 내려받기"가 그 파일을 가리킨다.
 (`notes:dev` 로 미리 볼 때는 이 링크가 404 다.)
 
 ```bash
-# 통합본 PDF 에서 장별 PDF 를 잘라 낸다 (pip install pymupdf)
-python3 scripts/dlbook/split_pdf.py --pdf /path/to/main.pdf --out /tmp/pdfs ch05 ch06 apx-a
-
-# dlbook-pdf 브랜치에 올린다
-git fetch origin dlbook-pdf && git worktree add -b dlbook-pdf /tmp/dlbook-pdf FETCH_HEAD
-cp /tmp/pdfs/*.pdf /tmp/dlbook-pdf/ && cd /tmp/dlbook-pdf
-git add -A && git commit -m "Update chapter PDFs" && git push origin dlbook-pdf
+# 통합본을 다시 조판했을 때: 브랜치의 파일을 바꿔 올린다
+git fetch origin dlbook-book-pdf && git worktree add /tmp/dlbook-book-pdf FETCH_HEAD
+cp /path/to/main.pdf /tmp/dlbook-book-pdf/DLBook.pdf && cd /tmp/dlbook-book-pdf
+git add -A && git commit -m "Update book PDF" && git push origin HEAD:dlbook-book-pdf
 ```
 
-통합본을 다시 조판할 때마다 브랜치가 그만큼 커진다. 부담이 되면 그 브랜치를 새 고아 커밋으로
-덮어쓰거나(강제 푸시), GitHub 릴리스 첨부로 옮기고 워크플로의 해당 단계를 `gh release download` 로 바꾼다.
-아직 PDF 를 올리지 않은 장은 변환할 때 `--no-pdf` 를 주면 링크가 달리지 않는다.
+올릴 때마다 브랜치 이력이 47 MB 씩 커진다. 부담이 되면 브랜치를 지우고 새 고아 커밋으로 다시 만든다.
+`--no-pdf` 를 주면 내려받기 링크가 달리지 않는다.
 
 ## 무엇을 어떻게 옮기는가
 

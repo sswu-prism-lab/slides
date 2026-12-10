@@ -197,3 +197,7 @@
   .dlbook .dl-cite-pop { display: none !important; }
   .dlbook .dl-thm, .dlbook .dl-box, .dlbook figure.dl-fig, .dlbook .dl-table, .dlbook .dl-lst { break-inside: avoid; }
 }
+
+/* 책 첫 쪽의 책 전체 PDF 내려받기 */
+.dlbook .dl-bookpdf { margin: 1rem 0 0; font-weight: 600; }
+.dlbook .dl-bookpdf-note { font-weight: 400; font-size: 0.9em; color: var(--vp-c-text-2); }
