@@ -1,0 +1,91 @@
+{
+  "chapter": 19,
+  "kind": "ch",
+  "label": "19장",
+  "part": null,
+  "slug": "ch19",
+  "title": "표현 학습이란 무엇인가",
+  "sections": [
+    {
+      "num": "19.1",
+      "title": "특징 공학에서 표현 학습으로",
+      "link": "/dlbook/ch19/19-1"
+    },
+    {
+      "num": "19.2",
+      "title": "층을 따라 무엇이 달라지는가",
+      "link": "/dlbook/ch19/19-2"
+    },
+    {
+      "num": "19.3",
+      "title": "프로브의 함정: 프로브가 대신 계산해 버릴 때",
+      "link": "/dlbook/ch19/19-3"
+    },
+    {
+      "num": "19.4",
+      "title": "표현 유사도 측정 — CKA·SVCCA와 그 함정",
+      "link": "/dlbook/ch19/19-4"
+    },
+    {
+      "num": "19.5",
+      "title": "얽힘과 풀림, 그리고 그 정의의 모호함",
+      "link": "/dlbook/ch19/19-5"
+    },
+    {
+      "num": "19.6",
+      "title": "전이 가능한 표현의 조건",
+      "link": "/dlbook/ch19/19-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 28,
+    "algorithm": 3,
+    "cite": 27,
+    "display_math": 3,
+    "display_math_numbered": 7,
+    "env:algorithm": 3,
+    "env:center": 1,
+    "env:definition": 5,
+    "env:enumerate": 6,
+    "env:equation": 7,
+    "env:equation*": 3,
+    "env:example": 2,
+    "env:exercise": 6,
+    "env:figure": 1,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 2,
+    "env:proposition": 5,
+    "env:remark": 1,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 1,
+    "figure": 12,
+    "footnote": 6,
+    "gloss": 13,
+    "graphic": 7,
+    "index": 10,
+    "inline_math": 366,
+    "listing": 2,
+    "section": 6,
+    "subsection": 43,
+    "table": 1,
+    "tikz": 5,
+    "url": 6,
+    "xref": 87,
+    "xref_external": 4,
+    "xref_other_chapter": 25
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 4,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

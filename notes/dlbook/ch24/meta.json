@@ -1,0 +1,93 @@
+{
+  "chapter": 24,
+  "kind": "ch",
+  "label": "24장",
+  "part": null,
+  "slug": "ch24",
+  "title": "전이·연속·메타 학습",
+  "sections": [
+    {
+      "num": "24.1",
+      "title": "무엇이 전이되는가",
+      "link": "/dlbook/ch24/24-1"
+    },
+    {
+      "num": "24.2",
+      "title": "미세조정이 표현을 무엇으로 바꾸는가",
+      "link": "/dlbook/ch24/24-2"
+    },
+    {
+      "num": "24.3",
+      "title": "파국적 망각과 그 정량화",
+      "link": "/dlbook/ch24/24-3"
+    },
+    {
+      "num": "24.4",
+      "title": "연속 학습의 세 계열: 정칙화·리플레이·구조",
+      "link": "/dlbook/ch24/24-4"
+    },
+    {
+      "num": "24.5",
+      "title": "메타 학습: MAML과 프로토타입 망",
+      "link": "/dlbook/ch24/24-5"
+    },
+    {
+      "num": "24.6",
+      "title": "문맥 내 학습을 메타 학습으로 읽기",
+      "link": "/dlbook/ch24/24-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 26,
+    "alg_line": 92,
+    "algorithm": 8,
+    "cite": 27,
+    "display_math": 10,
+    "display_math_numbered": 17,
+    "env:algorithm": 8,
+    "env:align": 1,
+    "env:center": 3,
+    "env:definition": 7,
+    "env:enumerate": 7,
+    "env:equation": 14,
+    "env:equation*": 10,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:remark": 5,
+    "env:table": 2,
+    "env:table*": 1,
+    "env:tabular": 3,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 13,
+    "footnote": 6,
+    "gloss": 4,
+    "graphic": 7,
+    "index": 14,
+    "inline_math": 681,
+    "listing": 4,
+    "section": 6,
+    "subsection": 40,
+    "table": 3,
+    "tikz": 6,
+    "url": 6,
+    "xref": 145,
+    "xref_external": 3,
+    "xref_in_math": 1,
+    "xref_other_chapter": 31
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 4,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

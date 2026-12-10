@@ -38,7 +38,9 @@ notikz = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', ' ', tex, flag
 # 2. 수식
 def norm(m):
     return re.sub(r'\s+', ' ', conv.mathfix(m)).strip()
-inline = [norm(m) for m in re.findall(r'(?<!\\)\$((?:\\.|[^$\\])+)\$', notikz)]
+# $\refeq{…}$ 처럼 수식 모드에 싸인 참조는 웹에서 본문 참조가 되므로 수식으로 세지 않는다
+inline = [norm(m) for m in re.findall(r'(?<!\\)\$((?:\\.|[^$\\])+)\$', notikz)
+          if not re.fullmatch(r'\\(ref[a-z]*\*?|eqref)\{[^}]*\}', m.strip())]
 md_inline = Counter(re.findall(r'(?<![$\\])\$((?:\\.|[^$\\\n])+)\$(?!\$)', md))
 need = Counter(inline)
 miss_math = {k: v - md_inline[k] for k, v in need.items() if md_inline[k] < v}
@@ -77,6 +79,12 @@ while True:
 src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
 # 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
 src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
+while True:                                       # 그림 안의 \def\이름{좌표…} 는 낱말이 아니다
+    m = re.search(r'\\def\\[A-Za-z]+\s*(?=\{)', src_txt)
+    if not m:
+        break
+    _, e = T.read_group(src_txt, m.end())
+    src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
 src_txt = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', src_txt)
 # 낱말이 아닌 것: 목차·쪽머리용 중복 제목, 자리 채움, 쪽 배치 인자
 src_txt = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}|\\markboth\{[^}]*\}\{[^}]*\}|\\phantom\{[^}]*\}|\\pagelayout\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}', ' ', src_txt)

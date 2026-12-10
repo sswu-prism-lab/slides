@@ -425,6 +425,15 @@ class Converter:
                 nums.append(str(self.bibnum[k]))
             t = '[' + ', '.join(nums) + ']'
             return f'\\text{{{t}}}' if wrap else t
+        def mref(x):
+            name, key = x.group(1), x.group(2)
+            if name in REFS:
+                pre, fmt = REFS[name]
+                self.count('xref'); self.count('xref_in_math')
+                return '\\text{' + fmt.format(n=self.labels[f'{pre}:{key}']).replace('&nbsp;', ' ') + '}'
+            return x.group(0)
+        if '\\ref' in m:
+            m = re.sub(r'\\(ref[a-z]+)\{([^}]*)\}', mref, m)
         if '\\mycmt' in m:                          # 수식 안의 영문 병기 → 위첨자 글자
             def gl(x):
                 self.count('gloss')
@@ -626,7 +635,12 @@ class Converter:
                             continue
                         depth += (s[j] == '{') - (s[j] == '}')
                         j += 1
-                    out.append(self.inline_math(s[i + 1:j]))
+                    inner = s[i + 1:j].strip()
+                    if re.fullmatch(r'\\(ref[a-z]*\*?|eqref)\{[^}]*\}', inner):   # $\refeq{…}$: 수식 모드에 싸인 참조
+                        self.count('xref_in_math')
+                        out.append(self.conv(inner))
+                    else:
+                        out.append(self.inline_math(inner))
                     i = j + 1
             elif c == '{':
                 inner, i = read_group(s, i)
@@ -1039,6 +1053,10 @@ class Converter:
                 out.append(f'<div class="dl-alg-io">\n\n<span class="dl-alg-kw">{self.ALG_IO[name]}:</span> {self.conv(a).strip()}\n\n</div>\n')
             elif s.startswith('\\;', i):
                 i += 2; flush()
+            elif s.startswith('\\\n', i):              # 줄 끝의 \<줄바꿈> = 제어 공백
+                cur += ' '; i += 2; flush()
+            elif s[i] == '\\' and not m:                # \  \, \% 같은 기호 명령은 통째로
+                cur += s[i:i + 2]; i += 2
             elif s[i] == '\n':
                 i += 1; flush()
             elif s[i] == '$':                     # 수식은 통째로 (안의 \; 나 줄바꿈에 걸리지 않게)
@@ -1098,7 +1116,7 @@ class Converter:
         self.count('graphic')
         return f'<img src="./img/{dst.name}" alt="" loading="lazy">'
 
-    def tikz(self, body):
+    def tikz(self, body, defs=''):
         """본문 TikZ 를 독립 문서로 조판해 SVG 로 만든다."""
         self.img.mkdir(parents=True, exist_ok=True)
         self.tikz_n += 1
@@ -1136,9 +1154,9 @@ class Converter:
 \tikzset{%s}
 %s
 \begin{document}
-\begin{tikzpicture}%s\end{tikzpicture}
+%s\begin{tikzpicture}%s\end{tikzpicture}
 \end{document}
-''') % (libs or 'arrows.meta', colors, tikzset, macros, body)
+''') % (libs or 'arrows.meta', colors, tikzset, macros, defs, body)
         # 같은 그림을 다시 조판하지 않도록 조판 결과를 내용 해시로 캐시한다.
         import hashlib
         cdir = Path(tempfile.gettempdir()) / 'dlbook-tikz-cache'
@@ -1182,13 +1200,22 @@ class Converter:
             _, k = read_opt(body, k)
             cap, k2 = read_arg(body, k)
             body = body[:cm.start()] + body[k2:]
+        defs = ''                                    # 그림 안에서 정의한 매크로(\def\CurveA{…})는 TikZ 조판에 함께 넘긴다
+        while True:
+            dm = re.search(r'\\def\\[A-Za-z]+\s*(?=\{)', body)
+            tm0 = re.search(r'\\begin\{tikzpicture\}', body)
+            if not dm or (tm0 and dm.start() > tm0.start()):
+                break
+            _, de = read_group(body, dm.end())
+            defs += body[dm.start():de] + '\n'
+            body = body[:dm.start()] + body[de:]
         pics = []
         while True:
             tm = re.search(r'\\begin\{tikzpicture\}', body)
             gm = re.search(r'\\includegraphics', body)
             if tm and (not gm or tm.start() < gm.start()):
                 tb, e = read_env_body(body, tm.end(), 'tikzpicture')
-                pics.append(self.tikz(tb)); body = body[:tm.start()] + body[e:]
+                pics.append(self.tikz(tb, defs)); body = body[:tm.start()] + body[e:]
             elif gm:
                 k = gm.end(); _, k = read_opt(body, k); a, k = read_arg(body, k)
                 pics.append(self.graphic(a)); body = body[:gm.start()] + body[k:]
@@ -1517,9 +1544,9 @@ def book_parts(src):
     return parts
 
 
-def build_preface(src):
-    """머리말 CH00.tex (\\chapter*{들어가며}) → notes/dlbook/preface.md"""
-    p = src / 'chapters' / 'CH00.tex'
+def build_plain(src, stem, page):
+    """번호 없는 한 쪽짜리 글: 머리말 CH00.tex(들어가며) → preface.md, 맺음말 CH99.tex(맺으며) → afterword.md"""
+    p = src / 'chapters' / f'{stem}.tex'
     if not p.exists():
         return None
     c = Converter(src, 'CH00', False)
@@ -1527,16 +1554,16 @@ def build_preface(src):
     m = re.search(r'\\chapter\*?\{', tex)
     title, k = read_group(tex, m.end() - 1)
     body = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}', '', tex[k:])
-    c.page, c.toc = 'preface', []
+    c.page, c.toc = page, []
     html = c.conv(body) + c.page_tail()
     fm = f'---\ntitle: "{plain(title)}"\npdf: false\n---\n\n'
     bar = f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](./index.md)\n\n</div>\n\n'
-    (OUT_ROOT / 'preface.md').write_text(
+    (OUT_ROOT / f'{page}.md').write_text(
         fm + '<div class="dlbook">\n\n' + c.finish(bar + f'# {c.conv(title)} {{#top}}\n\n' + html) + '\n</div>\n', encoding='utf-8')
     return plain(title)
 
 
-def build_sidebar(src, preface=None):
+def build_sidebar(src, preface=None, afterword=None):
     """notes/dlbook/ch*/meta.json 을 모아 사이드바 JSON 을 만든다 (config.mts 가 import).
     부 → 장 → 절의 3단. 장 묶음은 접어 두고, 지금 읽는 장만 VitePress 가 펼친다."""
     metas = [json.loads(mp.read_text(encoding='utf-8')) for mp in sorted(OUT_ROOT.glob('*/meta.json'))]
@@ -1558,11 +1585,13 @@ def build_sidebar(src, preface=None):
             items.append({'text': f'{n}부 · {title}', 'collapsed': False, 'items': group})
     if apx:
         items.append({'text': '부록', 'collapsed': False, 'items': [unit(m) for m in apx]})
+    if afterword:
+        items.append({'text': afterword, 'link': '/dlbook/afterword'})
     p = REPO / 'notes' / '.vitepress' / 'dlbook.sidebar.json'
     p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_landing(src, preface=None):
+def build_landing(src, preface=None, afterword=None):
     """책 첫 쪽(notes/dlbook/index.md): 전체 목차를 main.tex 에서 읽어 싣고, 올라온 장만 링크한다."""
     main = (src / 'main.tex').read_text(encoding='utf-8')
     metas = [json.loads(p.read_text(encoding='utf-8')) for p in OUT_ROOT.glob('*/meta.json')]
@@ -1605,6 +1634,7 @@ def build_landing(src, preface=None):
             else:
                 rows.append(f'- <span class="dl-todo">{u["label"]} · {esc(ch_title(b))}</span>')
     n_done = len(done)
+    about = Path(__file__).with_name('about.md').read_text(encoding='utf-8').strip()   # 일러두기·저작권·제작 방식·버전 (손으로 고치는 글)
     n_extra = len(extra)
     md = f"""---
 title: "{BOOK_TITLE}"
@@ -1617,18 +1647,20 @@ pdf: false
 
 <p class="dl-subtitle">어떻게 만드는가 · 왜 작동하는가 · 믿을 수 있는가</p>
 
-고원준 · 성신여자대학교 AI융합학부
+> 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-::: warning 시범 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. 지금은 변환 방식을 검토하기 위해 **{n_done}개 장**만 올라와 있습니다. 장·절·식·그림·정리 번호는 PDF 조판본과 같습니다. 다른 장을 가리키는 참조는 그 장이 올라오면 링크로 바뀝니다.
+::: info 순차 공개
+이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **{n_done}개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
 :::
 
 ## 목차
 {('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}
-
+{(chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''}
 ## 실습 노트북
 
 각 장의 실험 코드는 [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) 저장소에 공개되어 있습니다.
+
+{about}
 
 </div>
 """
@@ -1654,6 +1686,7 @@ if __name__ == '__main__':
             meta = Converter(a.src, ch, pdf).run()
             if rnd == 2:
                 print(ch, json.dumps(meta['stats'], ensure_ascii=False))
-    preface = build_preface(a.src)
-    build_sidebar(a.src, preface)
-    build_landing(a.src, preface)
+    preface = build_plain(a.src, 'CH00', 'preface')
+    afterword = build_plain(a.src, 'CH99', 'afterword')
+    build_sidebar(a.src, preface, afterword)
+    build_landing(a.src, preface, afterword)

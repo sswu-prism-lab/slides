@@ -782,6 +782,240 @@
     ]
   },
   {
+    "text": "4부 · 표현",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "19장 · 표현 학습이란 무엇인가",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch19/"
+          },
+          {
+            "text": "19.1 특징 공학에서 표현 학습으로",
+            "link": "/dlbook/ch19/19-1"
+          },
+          {
+            "text": "19.2 층을 따라 무엇이 달라지는가",
+            "link": "/dlbook/ch19/19-2"
+          },
+          {
+            "text": "19.3 프로브의 함정: 프로브가 대신 계산해 버릴 때",
+            "link": "/dlbook/ch19/19-3"
+          },
+          {
+            "text": "19.4 표현 유사도 측정 — CKA·SVCCA와 그 함정",
+            "link": "/dlbook/ch19/19-4"
+          },
+          {
+            "text": "19.5 얽힘과 풀림, 그리고 그 정의의 모호함",
+            "link": "/dlbook/ch19/19-5"
+          },
+          {
+            "text": "19.6 전이 가능한 표현의 조건",
+            "link": "/dlbook/ch19/19-6"
+          }
+        ]
+      },
+      {
+        "text": "20장 · 임베딩과 거리",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch20/"
+          },
+          {
+            "text": "20.1 내적·코사인·유클리드 거리의 관계",
+            "link": "/dlbook/ch20/20-1"
+          },
+          {
+            "text": "20.2 정규화가 바꾸는 기하",
+            "link": "/dlbook/ch20/20-2"
+          },
+          {
+            "text": "20.3 차원의 저주와 유효 차원",
+            "link": "/dlbook/ch20/20-3"
+          },
+          {
+            "text": "20.4 이방성과 임베딩 붕괴",
+            "link": "/dlbook/ch20/20-4"
+          },
+          {
+            "text": "20.5 근사 최근접 이웃 탐색과 벡터 검색",
+            "link": "/dlbook/ch20/20-5"
+          },
+          {
+            "text": "20.6 임베딩 산술과 그 재현성 문제",
+            "link": "/dlbook/ch20/20-6"
+          }
+        ]
+      },
+      {
+        "text": "21장 · 자기지도 학습",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch21/"
+          },
+          {
+            "text": "21.1 대조 학습과 InfoNCE",
+            "link": "/dlbook/ch21/21-1"
+          },
+          {
+            "text": "21.2 온도와 후보 수가 하는 일",
+            "link": "/dlbook/ch21/21-2"
+          },
+          {
+            "text": "21.3 정렬과 균일성의 두 힘",
+            "link": "/dlbook/ch21/21-3"
+          },
+          {
+            "text": "21.4 음성 없는 방법: BYOL·SimSiam과 붕괴 방지",
+            "link": "/dlbook/ch21/21-4"
+          },
+          {
+            "text": "21.5 중복 감소: Barlow Twins·VICReg",
+            "link": "/dlbook/ch21/21-5"
+          },
+          {
+            "text": "21.6 군집 기반 자기지도 — DeepCluster·SwAV",
+            "link": "/dlbook/ch21/21-6"
+          },
+          {
+            "text": "21.7 마스크 복원: MAE와 BERT 계열",
+            "link": "/dlbook/ch21/21-7"
+          },
+          {
+            "text": "21.8 증강 설계가 곧 사전 지식의 주입",
+            "link": "/dlbook/ch21/21-8"
+          },
+          {
+            "text": "21.9 자기지도는 언제 작동하는가 — 이론적 보장의 조건",
+            "link": "/dlbook/ch21/21-9"
+          },
+          {
+            "text": "21.10 자기지도 표현을 무엇으로 평가할 것인가",
+            "link": "/dlbook/ch21/21-10"
+          }
+        ]
+      },
+      {
+        "text": "22장 · 멀티모달",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch22/"
+          },
+          {
+            "text": "22.1 공유 공간 정렬의 목적함수",
+            "link": "/dlbook/ch22/22-1"
+          },
+          {
+            "text": "22.2 CLIP의 대조 목적과 배치 구성",
+            "link": "/dlbook/ch22/22-2"
+          },
+          {
+            "text": "22.3 모달리티 격차",
+            "link": "/dlbook/ch22/22-3"
+          },
+          {
+            "text": "22.4 오디오·비디오·표 형식 모달리티와 토크나이제이션",
+            "link": "/dlbook/ch22/22-4"
+          },
+          {
+            "text": "22.5 제로샷 분류·검색·캡션",
+            "link": "/dlbook/ch22/22-5"
+          },
+          {
+            "text": "22.6 융합 시점: 초기·중기·후기",
+            "link": "/dlbook/ch22/22-6"
+          },
+          {
+            "text": "22.7 한쪽 모달리티가 지배할 때",
+            "link": "/dlbook/ch22/22-7"
+          }
+        ]
+      },
+      {
+        "text": "23장 · 표현의 기하",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch23/"
+          },
+          {
+            "text": "23.1 신경 붕괴 NC1–NC4",
+            "link": "/dlbook/ch23/23-1"
+          },
+          {
+            "text": "23.2 단체 등각 밀착 프레임",
+            "link": "/dlbook/ch23/23-2"
+          },
+          {
+            "text": "23.3 붕괴는 좋은가 나쁜가",
+            "link": "/dlbook/ch23/23-3"
+          },
+          {
+            "text": "23.4 내재 차원 추정",
+            "link": "/dlbook/ch23/23-4"
+          },
+          {
+            "text": "23.5 위상으로 표현 보기",
+            "link": "/dlbook/ch23/23-5"
+          },
+          {
+            "text": "23.6 다양체 가설을 어떻게 검증할 것인가",
+            "link": "/dlbook/ch23/23-6"
+          }
+        ]
+      },
+      {
+        "text": "24장 · 전이·연속·메타 학습",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "머리말",
+            "link": "/dlbook/ch24/"
+          },
+          {
+            "text": "24.1 무엇이 전이되는가",
+            "link": "/dlbook/ch24/24-1"
+          },
+          {
+            "text": "24.2 미세조정이 표현을 무엇으로 바꾸는가",
+            "link": "/dlbook/ch24/24-2"
+          },
+          {
+            "text": "24.3 파국적 망각과 그 정량화",
+            "link": "/dlbook/ch24/24-3"
+          },
+          {
+            "text": "24.4 연속 학습의 세 계열: 정칙화·리플레이·구조",
+            "link": "/dlbook/ch24/24-4"
+          },
+          {
+            "text": "24.5 메타 학습: MAML과 프로토타입 망",
+            "link": "/dlbook/ch24/24-5"
+          },
+          {
+            "text": "24.6 문맥 내 학습을 메타 학습으로 읽기",
+            "link": "/dlbook/ch24/24-6"
+          }
+        ]
+      },
+      {
+        "text": "4부 마무리",
+        "link": "/dlbook/part4-closing/"
+      }
+    ]
+  },
+  {
     "text": "부록",
     "collapsed": false,
     "items": [
@@ -1156,5 +1390,9 @@
         ]
       }
     ]
+  },
+  {
+    "text": "맺으며",
+    "link": "/dlbook/afterword"
   }
 ]

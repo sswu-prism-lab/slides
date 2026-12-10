@@ -1,0 +1,90 @@
+{
+  "chapter": 22,
+  "kind": "ch",
+  "label": "22장",
+  "part": null,
+  "slug": "ch22",
+  "title": "멀티모달",
+  "sections": [
+    {
+      "num": "22.1",
+      "title": "공유 공간 정렬의 목적함수",
+      "link": "/dlbook/ch22/22-1"
+    },
+    {
+      "num": "22.2",
+      "title": "CLIP의 대조 목적과 배치 구성",
+      "link": "/dlbook/ch22/22-2"
+    },
+    {
+      "num": "22.3",
+      "title": "모달리티 격차",
+      "link": "/dlbook/ch22/22-3"
+    },
+    {
+      "num": "22.4",
+      "title": "오디오·비디오·표 형식 모달리티와 토크나이제이션",
+      "link": "/dlbook/ch22/22-4"
+    },
+    {
+      "num": "22.5",
+      "title": "제로샷 분류·검색·캡션",
+      "link": "/dlbook/ch22/22-5"
+    },
+    {
+      "num": "22.6",
+      "title": "융합 시점: 초기·중기·후기",
+      "link": "/dlbook/ch22/22-6"
+    },
+    {
+      "num": "22.7",
+      "title": "한쪽 모달리티가 지배할 때",
+      "link": "/dlbook/ch22/22-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 7,
+    "algorithm": 1,
+    "cite": 9,
+    "display_math_numbered": 3,
+    "env:algorithm": 1,
+    "env:center": 3,
+    "env:definition": 3,
+    "env:enumerate": 7,
+    "env:equation": 3,
+    "env:exercise": 7,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proposition": 3,
+    "env:remark": 1,
+    "env:table": 1,
+    "env:tabular": 1,
+    "figure": 10,
+    "footnote": 7,
+    "gloss": 1,
+    "graphic": 8,
+    "index": 5,
+    "inline_math": 143,
+    "listing": 2,
+    "marginnote": 2,
+    "section": 7,
+    "subsection": 47,
+    "table": 1,
+    "tikz": 2,
+    "url": 7,
+    "xref": 71,
+    "xref_external": 3,
+    "xref_other_chapter": 16
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 3,
+    "medskip": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
