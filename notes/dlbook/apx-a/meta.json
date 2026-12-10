@@ -60,7 +60,8 @@
     "inline_math": 339,
     "section": 7,
     "table": 3,
-    "xref": 23
+    "xref": 23,
+    "xref_in_math": 0
   },
   "dropped_layout_commands": {
     "setchapterstyle": 1,

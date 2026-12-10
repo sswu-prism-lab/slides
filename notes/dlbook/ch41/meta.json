@@ -1,0 +1,76 @@
+{
+  "chapter": 41,
+  "kind": "ch",
+  "label": "41장",
+  "part": null,
+  "slug": "ch41",
+  "title": "최대엔트로피",
+  "sections": [
+    {
+      "num": "41.1",
+      "title": "제약과 라그랑주 승수",
+      "link": "/dlbook/ch41/41-1"
+    },
+    {
+      "num": "41.2",
+      "title": "지수족이 나오는 필연",
+      "link": "/dlbook/ch41/41-2"
+    },
+    {
+      "num": "41.3",
+      "title": "최대엔트로피와 최대우도의 쌍대성",
+      "link": "/dlbook/ch41/41-3"
+    },
+    {
+      "num": "41.4",
+      "title": "제약을 걸어도 만족되지 않는 경우",
+      "link": "/dlbook/ch41/41-4"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 22,
+    "algorithm": 2,
+    "cite": 8,
+    "display_math_numbered": 26,
+    "env:algorithm": 2,
+    "env:align": 4,
+    "env:definition": 2,
+    "env:dlcaution": 2,
+    "env:enumerate": 4,
+    "env:equation": 21,
+    "env:exercise": 4,
+    "env:figure*": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 1,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 3,
+    "env_numbered_multiline": 4,
+    "figure": 9,
+    "footnote": 3,
+    "gloss": 5,
+    "graphic": 4,
+    "index": 9,
+    "inline_math": 373,
+    "listing": 1,
+    "section": 4,
+    "subsection": 27,
+    "table": 2,
+    "tikz": 5,
+    "url": 3,
+    "xref": 76,
+    "xref_in_math": 0,
+    "xref_other_chapter": 6
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

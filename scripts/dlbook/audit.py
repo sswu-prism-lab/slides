@@ -33,6 +33,14 @@ meta = json.loads((out / 'meta.json').read_text(encoding='utf-8'))
 fail = []
 
 # TikZ 본문은 그림(SVG)이 되므로 낱말 대조에서 뺀다.
+# 장 안에서만 쓰는 인자 없는 매크로(\providecommand{\X}{본문})는 본문으로 펼쳐서 센다
+while True:
+    m = re.search(r'\\(?:provide|new|renew)command\*?\{\\([A-Za-z]+)\}\s*(?=\{)', tex)
+    if not m:
+        break
+    body, e = T.read_group(tex, m.end())
+    tex = tex[:m.start()] + tex[e:]
+    tex = re.sub(r'\\' + m.group(1) + r'(?![A-Za-z])', lambda _: '{' + body + '}', tex)
 notikz = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', ' ', tex, flags=re.S)
 # \caption[짧은 제목]{…} 의 짧은 제목은 목차용 중복이다 (그 안의 수식도 세지 않는다)
 notikz = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', notikz)
@@ -83,7 +91,7 @@ while True:
     src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
 src_txt = re.sub(r'\\(begin|end)\{[^}]*\}(\[[^\]]*\])?', ' ', src_txt)
 # 낱말이 아닌 인자: 라벨·참조·인용 키, 그림 파일명, 조판 인자
-src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
+src_txt = re.sub(r'\\(lab[a-z]+|ref[a-z]*\*?|eqref|label|sidecite|cite|includegraphics|setchapterstyle|LSTBLOCK|VERB|color|textcolor)(\[[^\]]*\])*\{[^}]*\}', ' ', src_txt)
 while True:                                       # 그림 안의 \def\이름{좌표…} 는 낱말이 아니다
     m = re.search(r'\\def\\[A-Za-z]+\s*(?=\{)', src_txt)
     if not m:
@@ -91,6 +99,14 @@ while True:                                       # 그림 안의 \def\이름{�
     _, e = T.read_group(src_txt, m.end())
     src_txt = src_txt[:m.start()] + ' ' + src_txt[e:]
 src_txt = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', src_txt)
+while True:                                       # \texorpdfstring{본문}{PDF 책갈피용}: 둘째 인자는 조판되지 않는다
+    m = re.search(r'\\texorpdfstring\s*(?=\{)', src_txt)
+    if not m:
+        break
+    g1, e1 = T.read_group(src_txt, m.end())
+    _, e2 = T.read_group(src_txt, T.skip_ws(src_txt, e1))
+    src_txt = src_txt[:m.start()] + g1 + src_txt[e2:]
+src_txt = re.sub(r'\\hyperref\[[^\]]*\]', ' ', src_txt)
 # 장 첫 글자 장식 \lettrine{학}{습}을 → 학습을 (웹에서도 한 낱말로 이어진다)
 src_txt = re.sub(r'\\lettrine(?:\[[^\]]*\])?\{(?:\\color\{[^}]*\})?([^{}]*)\}\{([^{}]*)\}', r'\1\2', src_txt)
 # 낱말이 아닌 것: 목차·쪽머리용 중복 제목, 자리 채움, 쪽 배치 인자
@@ -153,7 +169,7 @@ for env, (name, _) in T.THM.items():
     if c or st.get('env:' + env):
         checks.append((name, c, st.get('env:' + env, 0)))
 caps = ' '.join(opt or '' for opt, _ in conv.listings)
-xr = n(r'\\(ref[a-z]+|ref\*?|eqref)\{', notikz) + n(r'\\(ref[a-z]+|ref\*?|eqref)\{', caps)
+xr = n(r'\\(ref[a-z]+|ref\*?|eqref)\{', notikz) + n(r'\\hyperref\[', notikz) + n(r'\\(ref[a-z]+|ref\*?|eqref)\{', caps)
 checks.append(('상호참조', xr, st.get('xref', 0)))
 # 제목 속 수식은 장 목차에도 한 번 더 실리므로 웹 쪽이 더 많을 수 있다 (누락 여부는 위 2번이 본다).
 AT_LEAST = {'인라인 수식 (TikZ 밖)'}

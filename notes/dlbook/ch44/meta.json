@@ -1,0 +1,85 @@
+{
+  "chapter": 44,
+  "kind": "ch",
+  "label": "44장",
+  "part": null,
+  "slug": "ch44",
+  "title": "무작위 행렬",
+  "sections": [
+    {
+      "num": "44.1",
+      "title": "마르첸코–파스투르 법칙",
+      "link": "/dlbook/ch44/44-1"
+    },
+    {
+      "num": "44.2",
+      "title": "반원 법칙과 스펙트럼 밀도",
+      "link": "/dlbook/ch44/44-2"
+    },
+    {
+      "num": "44.3",
+      "title": "가중치 행렬 스펙트럼으로 학습 상태 진단하기",
+      "link": "/dlbook/ch44/44-3"
+    },
+    {
+      "num": "44.4",
+      "title": "헤시안 스펙트럼",
+      "link": "/dlbook/ch44/44-4"
+    },
+    {
+      "num": "44.5",
+      "title": "무작위 행렬로 본 초기화와 등거리성",
+      "link": "/dlbook/ch44/44-5"
+    }
+  ],
+  "stats": {
+    "alg_line": 13,
+    "algorithm": 1,
+    "cite": 22,
+    "display_math": 5,
+    "display_math_numbered": 16,
+    "env:algorithm": 1,
+    "env:center": 1,
+    "env:definition": 4,
+    "env:enumerate": 12,
+    "env:equation": 16,
+    "env:equation*": 5,
+    "env:exercise": 5,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 6,
+    "env:proof": 4,
+    "env:proposition": 5,
+    "env:remark": 5,
+    "env:table": 3,
+    "env:table*": 2,
+    "env:tabular": 5,
+    "env:theorem": 4,
+    "figure": 15,
+    "footnote": 5,
+    "gloss": 12,
+    "graphic": 6,
+    "index": 5,
+    "inline_math": 420,
+    "marginnote": 6,
+    "section": 5,
+    "subsection": 35,
+    "table": 5,
+    "tikz": 9,
+    "url": 5,
+    "xref": 85,
+    "xref_in_math": 0,
+    "xref_other_chapter": 16
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 4,
+    "footnotesize": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

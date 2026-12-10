@@ -78,6 +78,7 @@
     "section": 10,
     "table": 3,
     "xref": 36,
+    "xref_in_math": 0,
     "xref_other_chapter": 2
   },
   "dropped_layout_commands": {

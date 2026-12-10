@@ -63,6 +63,7 @@
     "section": 7,
     "table": 1,
     "xref": 37,
+    "xref_in_math": 0,
     "xref_other_chapter": 7
   },
   "dropped_layout_commands": {

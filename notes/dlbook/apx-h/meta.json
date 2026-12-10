@@ -54,7 +54,8 @@
     "inline_math": 145,
     "section": 6,
     "table": 4,
-    "xref": 5
+    "xref": 5,
+    "xref_in_math": 0
   },
   "dropped_layout_commands": {
     "small": 4

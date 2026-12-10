@@ -12,7 +12,7 @@ pdf: false
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
 ::: info 순차 공개
-이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **39개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
+이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. 지금은 **45개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.
 :::
 
 ## 목차
@@ -83,13 +83,13 @@ pdf: false
 
 ### 7부 · 통계물리의 렌즈 <span class="dl-vol">4권</span>
 
-- <span class="dl-todo">40장 · 앙상블과 자유 에너지</span>
-- <span class="dl-todo">41장 · 최대엔트로피</span>
-- <span class="dl-todo">42장 · 이징 모델과 스핀 유리</span>
-- <span class="dl-todo">43장 · 평균장과 임계성</span>
-- <span class="dl-todo">44장 · 무작위 행렬</span>
-- <span class="dl-todo">45장 · 확률 과정</span>
-- <span class="dl-todo">7부 마무리</span>
+- **[40장 · 앙상블과 자유 에너지](./ch40/index.md)**
+- **[41장 · 최대엔트로피](./ch41/index.md)**
+- **[42장 · 이징 모델과 스핀 유리](./ch42/index.md)**
+- **[43장 · 평균장과 임계성](./ch43/index.md)**
+- **[44장 · 무작위 행렬](./ch44/index.md)**
+- **[45장 · 확률 과정](./ch45/index.md)**
+- **[7부 마무리](./part7-closing/index.md)**
 
 ### 8부 · 믿을 수 있는가 <span class="dl-vol">5권</span>
 
@@ -110,9 +110,6 @@ pdf: false
 - <span class="dl-todo">56장 · 평가</span>
 - <span class="dl-todo">57장 · 배포·위험·문서화</span>
 - <span class="dl-todo">9부 마무리</span>
-
-### 부록
-
 
 ### 부록
 

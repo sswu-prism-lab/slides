@@ -83,8 +83,9 @@
     "table": 1,
     "url": 7,
     "xref": 183,
-    "xref_external": 3,
-    "xref_other_chapter": 35
+    "xref_external": 2,
+    "xref_in_math": 0,
+    "xref_other_chapter": 36
   },
   "dropped_layout_commands": {
     "centering": 1,
