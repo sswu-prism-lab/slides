@@ -15,7 +15,7 @@ import { withBase } from 'vitepress'
 
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-<p class="dl-bookpdf"><a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a> <span class="dl-bookpdf-note">(2,178쪽, 약 47 MB)</span></p>
+<p class="dl-bookpdf"><a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a> <span class="dl-bookpdf-note">(2,178쪽, 약 47 MB, 현재 PDF 버전 조정 중)</span></p>
 
 ## 목차
 - **[들어가며](./preface.md)**
