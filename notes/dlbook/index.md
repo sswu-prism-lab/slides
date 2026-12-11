@@ -145,6 +145,8 @@ import { withBase } from 'vitepress'
 
 ## 저작권
 
+<a class="dl-cc-badge" href="https://creativecommons.org/licenses/by-nc-nd/2.0/kr/" target="_blank" rel="license noopener"><img src="https://licensebuttons.net/l/by-nc-nd/2.0/kr/88x31.png" alt="CC BY-NC-ND 2.0 KR" width="88" height="31"></a>
+
 **CC BY-NC-ND** 이용자는 원저작자를 표시하며, 비영리 목적으로, 이 저작물을 변형하지 않은 상태로 복제, 배포, 전송, 전시, 공연 및 방송할 수 있습니다. 이용자가 이 저작물을 재이용하거나 배포하는 경우, 이러한 이용허락조건을 명확히 나타내어야 합니다. 다만, 저작권자로부터 별도의 허락을 얻은 경우에는 이러한 조건들이 적용되지 않습니다.
 
 저작권법에 따른 이용자의 권리는 위의 내용에 의하여 영향을 받지 않습니다.
