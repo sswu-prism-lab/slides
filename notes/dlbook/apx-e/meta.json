@@ -58,6 +58,7 @@
     }
   ],
   "stats": {
+    "autolink": 3,
     "display_math": 3,
     "display_math_numbered": 14,
     "env:corollary": 2,
@@ -80,7 +81,7 @@
     "table": 3,
     "xref": 36,
     "xref_in_math": 0,
-    "xref_other_chapter": 21
+    "xref_other_chapter": 23
   },
   "dropped_layout_commands": {
     "small": 3

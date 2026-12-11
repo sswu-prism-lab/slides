@@ -62,7 +62,7 @@ A.3 특잇값 분해
 
 </td><td style="text-align:left">
 
-4부(표현) $\cdot$ [§44.3](../ch44/44-3.md)(가중치 스펙트럼) $\cdot$ [§54](../ch54/index.md)(저계수 적응)
+[4부](../index.md#part4)(표현) $\cdot$ [§44.3](../ch44/44-3.md)(가중치 스펙트럼) $\cdot$ [§54](../ch54/index.md)(저계수 적응)
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -89,7 +89,7 @@ A.6 자주 쓰는 행렬 항등식
 
 </td><td style="text-align:left">
 
-부록 B.4(가우시안 조건부) $\cdot$ [§4.1](../ch04/4-1.md)(자연 기울기)
+[부록 B.4](../apx-b/b-4.md)(가우시안 조건부) $\cdot$ [§4.1](../ch04/4-1.md)(자연 기울기)
 
 </td></tr>
 <tr><td style="text-align:left">

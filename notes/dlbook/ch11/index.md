@@ -25,12 +25,12 @@ import { withBase } from 'vitepress'
 <div class="dl-tail-title">각주</div>
 <div class="dl-fn" id="fn-1">
 
-<a class="dl-fn-num" href="#fnref-1">&#42;</a> 이 장은 부록 A(선형대수)와 부록 D(미분)를 전제하며, [5.3.2항](../ch05/5-3.md#subsec-5-3-2)의 VJP와 [1.4절](../ch01/1-4.md)의 귀납 편향 논의를 자주 회수한다.
+<a class="dl-fn-num" href="#fnref-1">&#42;</a> 이 장은 [부록 A](../apx-a/index.md)(선형대수)와 [부록 D](../apx-d/index.md)(미분)를 전제하며, [5.3.2항](../ch05/5-3.md#subsec-5-3-2)의 VJP와 [1.4절](../ch01/1-4.md)의 귀납 편향 논의를 자주 회수한다.
 
 </div>
 <div class="dl-fn" id="fn-2">
 
-<a class="dl-fn-num" href="#fnref-2">†</a> 선형대수의 $\ker(A)$는 이 책에서 커널이라 부르지 않고 영공간으로 확정하였다(부록 I). 커널 함수 $\kappa$와 합성곱 커널이 한 장에 함께 등장하는 곳은 이 장뿐이므로 구분은 여기서 한 번으로 끝낸다. 35장(NTK)의 커널은 커널 함수 $\kappa$ 쪽 계보이며 합성곱 커널과는 무관하다.
+<a class="dl-fn-num" href="#fnref-2">†</a> 선형대수의 $\ker(A)$는 이 책에서 커널이라 부르지 않고 영공간으로 확정하였다([부록 I](../apx-i/index.md)). 커널 함수 $\kappa$와 합성곱 커널이 한 장에 함께 등장하는 곳은 이 장뿐이므로 구분은 여기서 한 번으로 끝낸다. [35장](../ch35/index.md)(NTK)의 커널은 커널 함수 $\kappa$ 쪽 계보이며 합성곱 커널과는 무관하다.
 
 </div>
 </div>

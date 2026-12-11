@@ -400,6 +400,7 @@ class Converter:
         self.math, self.code = [], []
         self.labelpage = {}           # label key → (page, anchor id)
         self.unresolved_secmarks = []  # §번호 가운데 책에 그 장·절·항이 없는 것
+        self.up = '../'               # 다른 단위로 가는 상대 경로의 앞머리 (들어가며·맺으며는 './')
         self.page = 'index'
         self.eqn = self.fn = self.idxn = 0
         self.page_fns, self.page_cites = [], []
@@ -989,7 +990,7 @@ class Converter:
                     if t.startswith('{') and read_group(t, 0)[1] == len(t):
                         t = t[1:-1]                        # 값 전체를 감싼 중괄호만 벗긴다
                     title = self.conv(t)
-            if '@@M' in title:                       # 수식이 든 제목은 마크다운 문단으로 넣어야 수식이 풀린다
+            if '@@M' in title or '@@R' in title:     # 수식이나 참조가 든 제목은 마크다운 문단으로 넣어야 수식이 풀린다
                 title = f'\n\n{title}\n\n'
             th = f'<div class="dl-box-title">{title}</div>\n\n' if title else ''
             return f'\n\n<div class="dl-box dl-{env}">\n{th}\n{self.conv(body[j:]).strip()}\n\n</div>\n\n'
@@ -1487,10 +1488,11 @@ class Converter:
                 slug, page, aid = self.other[key]
                 frag = '' if key.startswith(('sec:', 'ch:')) else f'#{aid}'
                 self.count('xref_other_chapter')
-                return f'[{text}](../{slug}/{page}.md{frag})'
+                return f'[{text}]({self.up}{slug}/{page}.md{frag})'
             self.count('xref_external')
             return f'<span class="dl-xref-ext" title="다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.">{text}</span>'
         body = re.sub(r'@@R\{([^|}]*)\|([^}]*)\}@@', ref, body)
+        body = self.autolink(body, ref)
         lines, blank = [], True
         for ln in body.split('\n'):
             ln = ln.strip()
@@ -1514,6 +1516,56 @@ class Converter:
         body = re.sub(r'@@M(\d+)@@', math, body)
         body = re.sub(r'@@C(\d+)@@', lambda m: self.code[int(m.group(1))], body)
         return body.strip() + '\n'
+
+    # 손으로 적은 참조("10장", "3.2절", "5.5.7항", "부록 B.4", "3부", "3부 마무리")를 링크로 잇는다.
+    # 링크·태그·수식·코드·제목·참고문헌 안은 건드리지 않고, 책에 없는 번호는 글자 그대로 둔다.
+    AUTO_SKIP = re.compile(
+        r'```.*?```|@@[A-Z]\d+@@|`[^`\n]*`|!?\[[^\]\n]*\]\([^)\n]*\)'
+        r'|<span class="dl-cite".*?</span>\s*</span>|<span class="dl-thm-head">.*?</span>'
+        r'|<div class="dl-box-title">.*?</div>'      # 상자 제목은 한 줄 HTML 이라 마크다운 링크가 풀리지 않는다
+        r'|^[^\n]*dl-ref-num[^\n]*$|^#{1,6} [^\n]*$|<[^>\n]+>', re.S | re.M)
+    AUTO_REF = re.compile(
+        r'(?P<apx>부록 ?(?P<al>[A-I])(?P<as>(?:\.\d+){0,2})(?![A-Za-z\d]))'
+        r'|(?P<closing>(?<![\d.])(?P<cn>[1-9])부 마무리)'
+        r'|(?P<sub>(?<![\d.§A-Za-z])(?P<sn>(?:\d{1,2}|[A-I])\.\d{1,2}\.\d{1,2})항)'
+        r'|(?P<sec>(?<![\d.§A-Za-z])(?P<en>(?:\d{1,2}|[A-I])\.\d{1,2})절)'
+        r'|(?P<ch>(?<![\d.§])(?P<hn>\d{1,2})장(?![치씩]))'
+        r'|(?P<part>(?<![\d.])(?P<pn>[1-9])부(?![터분]))')
+
+    def autolink(self, body, resolve):
+        class Hit:                                   # finish() 의 ref() 가 받는 모양(m.group(1), m.group(2))
+            def __init__(self, key, text): self.g = (None, key, text)
+            def group(self, k): return self.g[k]
+        def link(m):
+            text = m.group(0)
+            if m.group('apx'):
+                num = m.group('al') + m.group('as')
+                key = ('ch', 'sec', 'subsec')[num.count('.')] + ':#' + num
+            elif m.group('closing'):
+                slug = f'part{m.group("cn")}-closing'
+                if not (OUT_ROOT / slug).is_dir():
+                    return text
+                self.count('autolink')
+                return f'[{text}]({self.up}{slug}/index.md)' if self.unit.get('slug') != slug or self.up == './' else text
+            elif m.group('sub'):
+                key = 'subsec:#' + m.group('sn')
+            elif m.group('sec'):
+                key = 'sec:#' + m.group('en')
+            elif m.group('ch'):
+                key = 'ch:#' + m.group('hn')
+            else:
+                self.count('autolink')
+                return f'[{text}]({self.up}index.md#part{m.group("pn")})'
+            if key not in self.labelpage and key not in self.other:
+                self.count('autolink_unresolved')
+                return text
+            self.count('autolink')
+            return resolve(Hit(key, text))
+        out, pos = [], 0
+        for sk in self.AUTO_SKIP.finditer(body):
+            out.append(self.AUTO_REF.sub(link, body[pos:sk.start()])); out.append(sk.group(0)); pos = sk.end()
+        out.append(self.AUTO_REF.sub(link, body[pos:]))
+        return ''.join(out)
 
     def page_tail(self):
         t = ''
@@ -1630,6 +1682,7 @@ class Converter:
         def toc_title(t):                            # 제목 속 참조는 목차에서 글자만 (링크 안의 링크가 되지 않게, 개수도 두 번 세지 않게)
             keep = {k: self.stats.get(k, 0) for k in ('xref', 'xref_in_math')}
             r = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', self.conv(t))
+            r = re.sub(r'@@R\{[^|}]*\|([^}]*)\}@@', r'\1', r)      # 아직 풀리지 않은 참조 자리표도 글자만
             self.stats.update(keep)
             return r
         toc_md = '\n'.join(
@@ -1709,6 +1762,7 @@ def build_plain(src, stem, page):
     title, k = read_group(tex, m.end() - 1)
     body = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}', '', tex[k:])
     c.page, c.toc = page, []
+    c.up = './'
     html = c.conv(body) + c.page_tail()
     fm = f'---\ntitle: "{plain(title)}"\npdf: false\n---\n\n'
     bar = f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](./index.md)\n\n</div>\n\n'
@@ -1772,7 +1826,7 @@ def build_landing(src, preface=None, afterword=None):
             n = int(a)
             head = f'{n}부 · {b}' if n <= 9 else b
             sub = f' <span class="dl-vol">{vol[n]}권</span>' if n in vol else ''
-            rows.append(f'\n### {head}{sub}\n')
+            rows.append(f'\n### {head}{sub} {{#part{n}}}\n' if n <= 9 else f'\n### {head}{sub}\n')   # #partN: 본문의 "N부" 가 가리키는 곳
         elif kind == 'dlch':
             n = int(a); title = esc(ch_title(f'CH{a}'))
             if n in done:

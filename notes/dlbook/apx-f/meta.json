@@ -43,6 +43,7 @@
     }
   ],
   "stats": {
+    "autolink": 8,
     "display_math": 5,
     "display_math_numbered": 34,
     "env:align": 3,
@@ -65,7 +66,7 @@
     "table": 1,
     "xref": 37,
     "xref_in_math": 0,
-    "xref_other_chapter": 40
+    "xref_other_chapter": 47
   },
   "dropped_layout_commands": {
     "small": 1
