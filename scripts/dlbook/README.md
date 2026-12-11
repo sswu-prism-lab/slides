@@ -31,6 +31,23 @@ PDF 는 책 전체 한 파일(`DLBook.pdf`, 통합본 `main.pdf` 그대로)만 �
 `notes/dlbook/pdf/DLBook.pdf` 로 복사한다. 책 첫 쪽과 각 쪽 머리의 "책 전체 PDF 내려받기"가 그 파일을 가리킨다.
 (`notes:dev` 로 미리 볼 때는 이 링크가 404 다.)
 
+### 통합본 조판
+
+원고의 `./build.sh all` 은 첫 pdflatex 가 0 이 아닌 값으로 끝나면 멈추는데, 원고에는 여백 항목을 흘려보내려고
+`\clearpage` 앞에 둔 빈 `\marginpar` 때문에 `Float(s) lost` 오류가 12건 나서 늘 첫 패스에서 멈춘다. 그러면 biber 가
+돌지 않아 인용이 키 그대로 찍히고 목차도 빠진다. 아래처럼 단계를 직접 이어 돌린다 (2026-12 기준 패스 하나에 15–18분).
+
+```bash
+# Ubuntu 24.04: apt-get install texlive-lang-korean texlive-lang-cjk biber texlive-bibtex-extra texlive-latex-extra \
+#   texlive-science texlive-fonts-extra texlive-pictures texlive-publishers texlive-plain-generic
+export extra_mem_top=10000000 extra_mem_bot=10000000
+P="pdflatex -interaction=nonstopmode -file-line-error main.tex"
+rm -f main.mw; $P; biber main
+for i in 1 2 3; do rm -f main.mw; $P; done      # 목차가 들어가며 쪽이 밀린다. 쪽수가 멎을 때까지
+makeindex main.idx; rm -f main.mw; $P            # 색인은 자동으로 다시 만들어지지 않는다
+grep -c 'Citation.*undefined\|Reference.*undefined\|Please (re)run Biber' main.log   # 0 이어야 한다
+```
+
 ```bash
 # 통합본을 다시 조판했을 때: 브랜치의 파일을 바꿔 올린다
 git fetch origin dlbook-book-pdf && git worktree add /tmp/dlbook-book-pdf FETCH_HEAD

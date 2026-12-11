@@ -22,8 +22,8 @@ BOOK_TITLE = '딥러닝의 이론적 배경'
 # 책 전체 PDF 하나만 둔다 (장별 PDF 는 같은 글꼴을 파일마다 되풀이해 담아 66개에 529 MB 였다).
 # 파일은 dlbook-book-pdf 브랜치에 있고, 배포 워크플로가 사이트의 이 경로에 싣는다.
 BOOK_PDF = '/dlbook/pdf/DLBook.pdf'
-# 책 첫 쪽의 PDF 링크 옆 괄호 끝에 붙는 안내. 통합본을 다시 조판해 올리면 '' 로 비운다.
-BOOK_PDF_STATUS = ', 현재 PDF 버전 조정 중'
+# 책 첫 쪽의 PDF 링크 옆 괄호 끝에 붙는 안내 (예: ', 현재 PDF 버전 조정 중'). 없으면 ''.
+BOOK_PDF_STATUS = ''
 BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>')
 
 # ───────────────────────── 낮은 수준 읽기 도구 ─────────────────────────
