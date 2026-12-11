@@ -3,6 +3,14 @@
 "index",
 "top"
 ],
+"ch:#H": [
+"index",
+"top"
+],
+"sec:#H.1": [
+"h-1",
+"top"
+],
 "sec:app-pl-why": [
 "h-1",
 "top"
@@ -11,8 +19,16 @@
 "h-1",
 "prop-fake-powerlaw"
 ],
+"sec:#H.2": [
+"h-2",
+"top"
+],
 "sec:app-pl-def": [
 "h-2",
+"top"
+],
+"sec:#H.3": [
+"h-3",
 "top"
 ],
 "sec:app-pl-procedure": [
@@ -23,8 +39,16 @@
 "h-3",
 "eq-hill"
 ],
+"sec:#H.4": [
+"h-4",
+"top"
+],
 "sec:app-pl-report": [
 "h-4",
+"top"
+],
+"sec:#H.5": [
+"h-5",
 "top"
 ],
 "sec:app-pl-scaling": [
@@ -34,6 +58,10 @@
 "eq:scaling-form": [
 "h-5",
 "eq-scaling-form"
+],
+"sec:#H.6": [
+"h-6",
+"top"
 ],
 "sec:app-pl-checklist": [
 "h-6",

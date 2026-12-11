@@ -60,11 +60,12 @@
     "env_numbered_multiline": 5,
     "index": 14,
     "inline_math": 348,
+    "secmark": 33,
     "section": 7,
     "table": 1,
     "xref": 37,
     "xref_in_math": 0,
-    "xref_other_chapter": 7
+    "xref_other_chapter": 40
   },
   "dropped_layout_commands": {
     "small": 1

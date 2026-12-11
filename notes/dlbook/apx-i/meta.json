@@ -70,10 +70,12 @@
     "env:tabular": 10,
     "gloss": 10,
     "inline_math": 480,
+    "secmark": 91,
     "section": 11,
     "table": 11,
     "xref": 0,
-    "xref_in_math": 0
+    "xref_in_math": 0,
+    "xref_other_chapter": 91
   },
   "dropped_layout_commands": {
     "clearpage": 3,

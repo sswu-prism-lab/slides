@@ -3,6 +3,14 @@
 "index",
 "top"
 ],
+"ch:#D": [
+"index",
+"top"
+],
+"sec:#D.1": [
+"d-1",
+"top"
+],
 "sec:app-diff-layout": [
 "d-1",
 "top"
@@ -10,6 +18,10 @@
 "def:layout": [
 "d-1",
 "def-layout"
+],
+"sec:#D.2": [
+"d-2",
+"top"
 ],
 "sec:app-diff-jacobian": [
 "d-2",
@@ -35,6 +47,10 @@
 "d-2",
 "prop-backprop-vjp"
 ],
+"sec:#D.3": [
+"d-3",
+"top"
+],
 "sec:app-diff-hessian": [
 "d-3",
 "top"
@@ -55,12 +71,24 @@
 "d-3",
 "eq-ggn"
 ],
+"sec:#D.4": [
+"d-4",
+"top"
+],
 "sec:app-diff-rules": [
 "d-4",
 "top"
 ],
+"sec:#D.5": [
+"d-5",
+"top"
+],
 "sec:app-diff-nonsmooth": [
 "d-5",
+"top"
+],
+"sec:#D.6": [
+"d-6",
 "top"
 ],
 "sec:app-diff-estimators": [

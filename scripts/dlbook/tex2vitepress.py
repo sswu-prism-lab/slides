@@ -152,6 +152,16 @@ def after_head(head, body):
     return head + ('\n\n' if re.match(r'<(div|ol|ul|figure|table|blockquote)\b', body) else ' ') + body
 
 
+def tex_quotes(t):
+    """TeX 식 따옴표 ``…'' 를 본문과 같은 “…” 로. (평문 제목, 서지 제목, 수식 안 \\text 에 쓴다.)"""
+    return t.replace('``', '“').replace("''", '”')
+
+
+def math_text_quotes(m):
+    """수식 안 \\text{…} 속의 ``…'' 만 “…” 로 바꾼다. \\text 밖의 '' 는 미분 기호(f'')이므로 건드리지 않는다."""
+    return re.sub(r'\\text\{((?:[^{}]|\{[^{}]*\})*)\}', lambda k: '\\text{' + tex_quotes(k.group(1)) + '}', m)
+
+
 def unnest_text_math(m):
     """수식 안 \\text{…$x$…} 의 겹친 $ 를 푼다: \\text{$L$번} → {L\\text{번}}.
     (마크다운의 수식 규칙은 겹친 $ 를 모르고 첫 $ 에서 수식을 닫아 버린다.)"""
@@ -304,7 +314,7 @@ def detex_plain(t):
     t = re.sub(r"\\(['`\"^~=.]|[cvuHk](?![a-zA-Z]))\s*\{?\\?([a-zA-Zı])\}?", acc, t)
     t = re.sub(r'\\(ss|o|O|l|L|ae|AE|aa|AA|i|&|_|%|\$|#)(?![a-zA-Z])\s*', lambda m: SPECIAL[m.group(1)], t)
     t = re.sub(r'\\url\s*\{([^}]*)\}', r'\1', t)
-    t = t.replace('~', ' ').replace('--', '–')
+    t = tex_quotes(t.replace('~', ' ').replace('--', '–'))
     t = re.sub(r'\\(emph|textit|textbf|textsc|mathrm|text)\s*', '', t)
     t = t.replace('{', '').replace('}', '')
     return re.sub(r'\s+', ' ', t).strip()
@@ -389,6 +399,7 @@ class Converter:
         self.macros = self.load_macros()
         self.math, self.code = [], []
         self.labelpage = {}           # label key → (page, anchor id)
+        self.unresolved_secmarks = []  # §번호 가운데 책에 그 장·절·항이 없는 것
         self.page = 'index'
         self.eqn = self.fn = self.idxn = 0
         self.page_fns, self.page_cites = [], []
@@ -471,7 +482,7 @@ class Converter:
 
     def inline_math(self, m):
         m = re.sub(r'\s+', ' ', self.mathfix(m)).strip()
-        self.math.append(('i', m))
+        self.math.append(('i', math_text_quotes(m)))
         self.count('inline_math')
         return f'@@M{len(self.math)-1}@@'
 
@@ -506,7 +517,7 @@ class Converter:
                 self.labelpage[key] = (self.page, anchor(key))
                 aid = f' id="{anchor(key)}"'
             body += f' \\tag{{{num}}}'
-        self.math.append(('d', body))
+        self.math.append(('d', math_text_quotes(body)))
         self.count('display_math_numbered' if numbered else 'display_math')
         return f'\n\n<div class="dl-eq"{aid}>\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
 
@@ -547,7 +558,7 @@ class Converter:
         ids = self.extra_ids; self.extra_ids = []
         spans = ''.join(f'<span id="{x}"></span>' for x in ids[1:])
         aid = f' id="{ids[0]}"' if ids else ''
-        self.math.append(('d', f'\\begin{{{base}}}\n' + ' \\\\\n'.join(out) + f'\n\\end{{{base}}}'))
+        self.math.append(('d', math_text_quotes(f'\\begin{{{base}}}\n' + ' \\\\\n'.join(out) + f'\n\\end{{{base}}}')))
         self.count('env_numbered_multiline')
         return f'\n\n<div class="dl-eq"{aid}>{spans}\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
 
@@ -780,7 +791,14 @@ class Converter:
         if name in ('dots', 'ldots'):
             return '…', i
         if name == 'S':
-            return '§', i
+            # §2.4.2, §3.2, §10장, §A.4 처럼 번호가 바로 붙으면 그 장·절·항으로 가는 링크로 만든다.
+            m = re.compile(r'[\s~]*(\d+|[A-I](?=\.\d))((?:\.\d+){0,2})').match(s, i)
+            if not m:
+                return '§', i
+            num = m.group(1) + m.group(2)
+            kind = ('ch', 'sec', 'subsec')[num.count('.')]
+            self.count('secmark')
+            return self.ref(f'{kind}:#{num}', '§' + num), m.end()
         if name == 'LaTeX':
             return 'LaTeX', i
         if name == 'url':
@@ -851,6 +869,7 @@ class Converter:
                 aid = self.register(key)
             else:
                 aid = 'subsec-' + anchor(num)
+            self.labelpage['subsec:#' + num] = (self.page, aid)
             self.count('subsection')
             self.toc[-1][2].append((num, t, aid))
             head = f'\n\n## {num} {self.conv(t)} {{#{aid}}}\n\n'
@@ -1460,6 +1479,10 @@ class Converter:
                 if key.startswith('sec:') and page != self.page:
                     target = f'./{page}.md'
                 return f'[{text}]({target})'
+            if ':#' in key and key not in self.other:   # § 번호가 가리키는 장·절·항이 책에 없다: 글자 그대로 둔다
+                self.count('secmark_unresolved')
+                self.unresolved_secmarks.append(text)
+                return text
             if key in self.other:
                 slug, page, aid = self.other[key]
                 frag = '' if key.startswith(('sec:', 'ch:')) else f'#{aid}'
@@ -1559,6 +1582,9 @@ class Converter:
         self.page = 'index'
         if chkey:
             self.labelpage[chkey] = ('index', 'top')
+        # 번호로 찾는 자리표 (본문의 §2.4.2 같은 표기를 링크로 잇는 데 쓴다): 장·절·항
+        if self.unit['kind'] in ('ch', 'apx'):
+            self.labelpage['ch:#' + self.chnum] = ('index', 'top')
         intro_md = self.conv(pre) + self.conv(intro)
         intro_tail = self.page_tail()
         for n, sm in enumerate(secs):
@@ -1567,6 +1593,7 @@ class Converter:
             lm = re.compile(r'\s*\\labsec\{([^}]*)\}').match(rest, k)
             self.page = num.replace('.', '-').lower()
             self.page_fns, self.page_cites = [], []
+            self.labelpage['sec:#' + num] = (self.page, 'top')
             if lm:
                 key = 'sec:' + lm.group(1)
                 assert self.labels[key] == num, f'절 번호 불일치 {key}: {self.labels[key]} vs {num}'
@@ -1627,6 +1654,8 @@ class Converter:
                 'slug': self.slug, 'title': ctitle_plain,
                 'sections': [{'num': num, 'title': plain(t), 'link': f'/dlbook/{self.slug}/{num.replace(".", "-").lower()}'} for num, t, _ in self.toc],
                 'stats': dict(sorted(self.stats.items())), 'dropped_layout_commands': dict(sorted(self.dropped.items()))}
+        if self.unresolved_secmarks:
+            print(f'  [§ 미해결] {self.unit["label"]}: {sorted(set(self.unresolved_secmarks))}', file=sys.stderr)
         (self.out / 'inferred.json').write_text(json.dumps(self.inferred, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
         meta['inferred_numbers'] = self.inferred
         (self.out / 'labels.json').write_text(json.dumps(self.labelpage, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
@@ -1643,7 +1672,7 @@ def plain(t):
         g1, e1 = read_group(t, m.end())
         _, e2 = read_group(t, skip_ws(t, e1))
         t = t[:m.start()] + g1 + t[e2:]
-    t = t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' ')
+    t = tex_quotes(t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' '))
     t = re.sub(r'\\(boldmath|unboldmath)\s*', '', t)
     sym = {'times': '×', 'cdot': '·', 'to': '→', 'infty': '∞', 'ell': 'ℓ', 'leq': '≤', 'geq': '≥', 'neq': '≠', 'pm': '±'}
     def m2t(m):

@@ -3,6 +3,14 @@
 "index",
 "top"
 ],
+"ch:#G": [
+"index",
+"top"
+],
+"sec:#G.1": [
+"g-1",
+"top"
+],
 "sec:app-repro-list": [
 "g-1",
 "top"
@@ -10,6 +18,10 @@
 "tab:app-repro-all": [
 "g-1",
 "tab-app-repro-all"
+],
+"sec:#G.2": [
+"g-2",
+"top"
 ],
 "sec:app-repro-check": [
 "g-2",
@@ -19,6 +31,10 @@
 "g-2",
 "tab-app-repro-checklist"
 ],
+"sec:#G.3": [
+"g-3",
+"top"
+],
 "sec:app-repro-cases": [
 "g-3",
 "top"
@@ -27,7 +43,15 @@
 "g-3",
 "subsec-app-repro-01"
 ],
+"subsec:#G.3.1": [
+"g-3",
+"subsec-app-repro-01"
+],
 "subsec:app-repro-02": [
+"g-3",
+"subsec-app-repro-02"
+],
+"subsec:#G.3.2": [
 "g-3",
 "subsec-app-repro-02"
 ],
@@ -35,7 +59,15 @@
 "g-3",
 "subsec-app-repro-03"
 ],
+"subsec:#G.3.3": [
+"g-3",
+"subsec-app-repro-03"
+],
 "subsec:app-repro-04": [
+"g-3",
+"subsec-app-repro-04"
+],
+"subsec:#G.3.4": [
 "g-3",
 "subsec-app-repro-04"
 ],
@@ -43,7 +75,15 @@
 "g-3",
 "subsec-app-repro-05"
 ],
+"subsec:#G.3.5": [
+"g-3",
+"subsec-app-repro-05"
+],
 "subsec:app-repro-06": [
+"g-3",
+"subsec-app-repro-06"
+],
+"subsec:#G.3.6": [
 "g-3",
 "subsec-app-repro-06"
 ],
@@ -51,7 +91,15 @@
 "g-3",
 "subsec-app-repro-07"
 ],
+"subsec:#G.3.7": [
+"g-3",
+"subsec-app-repro-07"
+],
 "subsec:app-repro-08": [
+"g-3",
+"subsec-app-repro-08"
+],
+"subsec:#G.3.8": [
 "g-3",
 "subsec-app-repro-08"
 ],
@@ -59,7 +107,15 @@
 "g-3",
 "subsec-app-repro-09"
 ],
+"subsec:#G.3.9": [
+"g-3",
+"subsec-app-repro-09"
+],
 "subsec:app-repro-10": [
+"g-3",
+"subsec-app-repro-10"
+],
+"subsec:#G.3.10": [
 "g-3",
 "subsec-app-repro-10"
 ],
@@ -67,13 +123,29 @@
 "g-3",
 "subsec-app-repro-11"
 ],
+"subsec:#G.3.11": [
+"g-3",
+"subsec-app-repro-11"
+],
 "subsec:app-repro-12": [
+"g-3",
+"subsec-app-repro-12"
+],
+"subsec:#G.3.12": [
 "g-3",
 "subsec-app-repro-12"
 ],
 "subsec:app-repro-13": [
 "g-3",
 "subsec-app-repro-13"
+],
+"subsec:#G.3.13": [
+"g-3",
+"subsec-app-repro-13"
+],
+"sec:#G.4": [
+"g-4",
+"top"
 ],
 "sec:app-repro-mapsec": [
 "g-4",
@@ -83,6 +155,10 @@
 "g-4",
 "tab-app-repro-map"
 ],
+"sec:#G.5": [
+"g-5",
+"top"
+],
 "sec:app-repro-dist": [
 "g-5",
 "top"
@@ -91,8 +167,16 @@
 "g-5",
 "tab-app-repro-dist"
 ],
+"sec:#G.6": [
+"g-6",
+"top"
+],
 "sec:app-repro-struct": [
 "g-6",
+"top"
+],
+"sec:#G.7": [
+"g-7",
 "top"
 ],
 "sec:app-repro-kindsec": [
@@ -103,6 +187,10 @@
 "g-7",
 "tab-app-repro-kind"
 ],
+"sec:#G.8": [
+"g-8",
+"top"
+],
 "sec:app-repro-more": [
 "g-8",
 "top"
@@ -110,6 +198,10 @@
 "tab:app-repro-cand": [
 "g-8",
 "tab-app-repro-cand"
+],
+"sec:#G.9": [
+"g-9",
+"top"
 ],
 "sec:app-repro-use": [
 "g-9",

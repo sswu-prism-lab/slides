@@ -53,11 +53,12 @@
     "gloss": 7,
     "index": 10,
     "inline_math": 204,
+    "secmark": 15,
     "section": 6,
     "table": 7,
     "xref": 17,
     "xref_in_math": 0,
-    "xref_other_chapter": 4
+    "xref_other_chapter": 19
   },
   "dropped_layout_commands": {
     "phantom": 5

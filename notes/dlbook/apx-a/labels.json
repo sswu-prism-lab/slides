@@ -3,6 +3,14 @@
 "index",
 "top"
 ],
+"ch:#A": [
+"index",
+"top"
+],
+"sec:#A.1": [
+"a-1",
+"top"
+],
 "sec:app-linalg-rank": [
 "a-1",
 "top"
@@ -18,6 +26,10 @@
 "prop:rank-identities": [
 "a-1",
 "prop-rank-identities"
+],
+"sec:#A.2": [
+"a-2",
+"top"
 ],
 "sec:app-linalg-eig": [
 "a-2",
@@ -43,6 +55,10 @@
 "a-2",
 "thm-perron"
 ],
+"sec:#A.3": [
+"a-3",
+"top"
+],
 "sec:app-linalg-svd": [
 "a-3",
 "top"
@@ -58,6 +74,10 @@
 "prop:pinv-lsq": [
 "a-3",
 "prop-pinv-lsq"
+],
+"sec:#A.4": [
+"a-4",
+"top"
 ],
 "sec:app-linalg-norm": [
 "a-4",
@@ -79,6 +99,10 @@
 "a-4",
 "eq-rho-le-sigma"
 ],
+"sec:#A.5": [
+"a-5",
+"top"
+],
 "sec:app-linalg-cond": [
 "a-5",
 "top"
@@ -86,6 +110,10 @@
 "prop:cond-amplify": [
 "a-5",
 "prop-cond-amplify"
+],
+"sec:#A.6": [
+"a-6",
+"top"
 ],
 "sec:app-linalg-identities": [
 "a-6",
@@ -102,6 +130,10 @@
 "prop:kron": [
 "a-6",
 "prop-kron"
+],
+"sec:#A.7": [
+"a-7",
+"top"
 ],
 "sec:app-linalg-proj": [
 "a-7",

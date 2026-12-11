@@ -75,11 +75,12 @@
     "gloss": 4,
     "index": 13,
     "inline_math": 240,
+    "secmark": 20,
     "section": 10,
     "table": 3,
     "xref": 36,
     "xref_in_math": 0,
-    "xref_other_chapter": 2
+    "xref_other_chapter": 21
   },
   "dropped_layout_commands": {
     "small": 3

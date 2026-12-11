@@ -63,6 +63,7 @@
     "index": 5,
     "inline_math": 420,
     "marginnote": 6,
+    "secmark": 1,
     "section": 5,
     "subsection": 35,
     "table": 5,
@@ -70,7 +71,7 @@
     "url": 5,
     "xref": 85,
     "xref_in_math": 0,
-    "xref_other_chapter": 16
+    "xref_other_chapter": 17
   },
   "dropped_layout_commands": {
     "centering": 5,

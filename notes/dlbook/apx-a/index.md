@@ -44,7 +44,7 @@ A.1 벡터공간, 부분공간, 계수
 
 </td><td style="text-align:left">
 
-§2.4.2(소프트맥스 야코비안의 계수) $\cdot$ §5.3
+[§2.4.2](../ch02/2-4.md#subsec-2-4-2)(소프트맥스 야코비안의 계수) $\cdot$ [§5.3](../ch05/5-3.md)
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -53,7 +53,7 @@ A.2 고윳값 분해
 
 </td><td style="text-align:left">
 
-§3.2(수렴률) $\cdot$ §4장(최적화 지형) $\cdot$ §7.5 $\cdot$ §15.5
+[§3.2](../ch03/3-2.md)(수렴률) $\cdot$ [§4](../ch04/index.md)장(최적화 지형) $\cdot$ [§7.5](../ch07/7-5.md) $\cdot$ [§15.5](../ch15/15-5.md)
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -62,7 +62,7 @@ A.3 특잇값 분해
 
 </td><td style="text-align:left">
 
-4부(표현) $\cdot$ §44.3(가중치 스펙트럼) $\cdot$ §54(저계수 적응)
+4부(표현) $\cdot$ [§44.3](../ch44/44-3.md)(가중치 스펙트럼) $\cdot$ [§54](../ch54/index.md)(저계수 적응)
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -71,7 +71,7 @@ A.4 노름
 
 </td><td style="text-align:left">
 
-§10장(정칙화) $\cdot$ §12.3(소실과 폭발) $\cdot$ §48장
+[§10](../ch10/index.md)장(정칙화) $\cdot$ [§12.3](../ch12/12-3.md)(소실과 폭발) $\cdot$ [§48](../ch48/index.md)장
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -80,7 +80,7 @@ A.5 조건수
 
 </td><td style="text-align:left">
 
-§3.2.2 $\cdot$ §3.3.1 $\cdot$ §8장(정규화 층의 동기)
+[§3.2.2](../ch03/3-2.md#subsec-3-2-2) $\cdot$ [§3.3.1](../ch03/3-3.md#subsec-3-3-1) $\cdot$ [§8](../ch08/index.md)장(정규화 층의 동기)
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -89,7 +89,7 @@ A.6 자주 쓰는 행렬 항등식
 
 </td><td style="text-align:left">
 
-부록 B.4(가우시안 조건부) $\cdot$ §4.1(자연 기울기)
+부록 B.4(가우시안 조건부) $\cdot$ [§4.1](../ch04/4-1.md)(자연 기울기)
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -98,7 +98,7 @@ A.7 사영, 최소제곱, 능형회귀
 
 </td><td style="text-align:left">
 
-§2.11(MAP와 능형회귀) $\cdot$ §34장(암묵적 정칙화)
+[§2.11](../ch02/2-11.md)(MAP와 능형회귀) $\cdot$ [§34](../ch34/index.md)장(암묵적 정칙화)
 
 </td></tr>
 </tbody>

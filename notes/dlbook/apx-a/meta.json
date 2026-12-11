@@ -58,10 +58,12 @@
     "gloss": 27,
     "index": 33,
     "inline_math": 339,
+    "secmark": 43,
     "section": 7,
     "table": 3,
     "xref": 23,
-    "xref_in_math": 0
+    "xref_in_math": 0,
+    "xref_other_chapter": 43
   },
   "dropped_layout_commands": {
     "setchapterstyle": 1,

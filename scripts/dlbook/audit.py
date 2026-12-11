@@ -73,7 +73,7 @@ for env, body in disp:
         numbered_rows += env == 'equation'
         parts = [body.replace('\\qedhere', '')]
     for part in parts:
-        if re.sub(r'\s+', '', conv.mathfix(part)) not in md_flat:
+        if re.sub(r'\s+', '', T.math_text_quotes(conv.mathfix(part))) not in md_flat:   # \text 속 ``…'' 는 웹판에서 “…”
             miss_disp.append(part.strip()[:60])
 if miss_disp:
     fail.append(f'별행 수식 누락 {len(miss_disp)}건: {miss_disp[:3]}')
