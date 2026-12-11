@@ -1795,7 +1795,7 @@ import {{ withBase }} from 'vitepress'
 
 ## 목차
 {('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}
-{(chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''}
+{(chr(10) + '<!-- 앞 목록과 떼어 놓는다: 빈 줄만 두면 한 목록으로 이어져 부록 항목의 줄 간격이 넓어진다 -->' + chr(10) + chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''}
 ## 실습 노트북
 
 각 장의 실험 코드는 [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) 저장소에 공개되어 있습니다.

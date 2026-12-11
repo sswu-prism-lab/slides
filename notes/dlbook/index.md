@@ -129,6 +129,8 @@ import { withBase } from 'vitepress'
 - **[부록 H · 멱법칙 적합·검증 절차](./apx-h/index.md)**
 - **[부록 I · 표기 규약](./apx-i/index.md)**
 
+<!-- 앞 목록과 떼어 놓는다: 빈 줄만 두면 한 목록으로 이어져 부록 항목의 줄 간격이 넓어진다 -->
+
 - **[맺으며](./afterword.md)**
 
 ## 실습 노트북
