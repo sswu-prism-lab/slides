@@ -1766,12 +1766,6 @@ def build_landing(src, preface=None, afterword=None):
         pm = re.search(r'Pages:\s+(\d+)', info)
         mb = round((src / 'main.pdf').stat().st_size / 1e6)
         pdf_note = f' <span class="dl-bookpdf-note">({int(pm.group(1)):,}쪽, 약 {mb} MB)</span>' if pm else ''
-    if any('dl-todo' in r for r in rows):
-        notice = ('::: info 순차 공개\n이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. '
-                  f'지금은 **{n_done}개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.\n:::')
-    else:                                        # 모든 장이 올라온 뒤
-        notice = ('::: info 웹판 안내\n이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. '
-                  f'**{n_done}개 장**과 부 마무리, 부록이 모두 올라와 있습니다.\n:::')
     md = f"""---
 title: "{BOOK_TITLE}"
 pdf: false
@@ -1788,8 +1782,6 @@ import {{ withBase }} from 'vitepress'
 <p class="dl-subtitle">어떻게 만드는가 · 왜 작동하는가 · 믿을 수 있는가</p>
 
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
-
-{notice}
 
 <p class="dl-bookpdf">{BOOK_PDF_LINK}{pdf_note}</p>
 
