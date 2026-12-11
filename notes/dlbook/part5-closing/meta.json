@@ -7,6 +7,7 @@
   "title": "5부 마무리",
   "sections": [],
   "stats": {
+    "autolink": 26,
     "env:enumerate": 4,
     "env:figure*": 1,
     "figure": 1,
@@ -16,7 +17,7 @@
     "subsection*": 4,
     "tikz": 1,
     "xref": 73,
-    "xref_other_chapter": 73
+    "xref_other_chapter": 95
   },
   "dropped_layout_commands": {
     "addcontentsline": 5,

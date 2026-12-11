@@ -7,6 +7,7 @@
   "title": "3부 마무리",
   "sections": [],
   "stats": {
+    "autolink": 21,
     "env:center": 1,
     "env:enumerate": 4,
     "env:quote": 3,
@@ -16,7 +17,7 @@
     "section*": 5,
     "subsection*": 7,
     "xref": 71,
-    "xref_other_chapter": 71
+    "xref_other_chapter": 82
   },
   "dropped_layout_commands": {
     "addcontentsline": 5,

@@ -3,6 +3,14 @@
 "index",
 "top"
 ],
+"ch:#F": [
+"index",
+"top"
+],
+"sec:#F.1": [
+"f-1",
+"top"
+],
 "sec:app-closed-gaussint": [
 "f-1",
 "top"
@@ -35,6 +43,10 @@
 "f-1",
 "prop-gauss-ce"
 ],
+"sec:#F.2": [
+"f-2",
+"top"
+],
 "sec:app-closed-gausskl": [
 "f-2",
 "top"
@@ -54,6 +66,10 @@
 "eq:vae-kl": [
 "f-2",
 "eq-vae-kl"
+],
+"sec:#F.3": [
+"f-3",
+"top"
 ],
 "sec:app-closed-softmax": [
 "f-3",
@@ -87,6 +103,10 @@
 "f-3",
 "prop-softmax-temp"
 ],
+"sec:#F.4": [
+"f-4",
+"top"
+],
 "sec:app-closed-sigmoid": [
 "f-4",
 "top"
@@ -99,6 +119,10 @@
 "f-4",
 "prop-tanh"
 ],
+"sec:#F.5": [
+"f-5",
+"top"
+],
 "sec:app-closed-norm": [
 "f-5",
 "top"
@@ -106,6 +130,10 @@
 "prop:layernorm": [
 "f-5",
 "prop-layernorm"
+],
+"sec:#F.6": [
+"f-6",
+"top"
 ],
 "sec:app-closed-diffusion": [
 "f-6",
@@ -146,6 +174,10 @@
 "prop:rectified": [
 "f-6",
 "prop-rectified"
+],
+"sec:#F.7": [
+"f-7",
+"top"
 ],
 "sec:app-closed-misc": [
 "f-7",

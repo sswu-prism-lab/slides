@@ -51,6 +51,7 @@
     "alg_comment": 5,
     "alg_line": 45,
     "algorithm": 6,
+    "autolink": 9,
     "cite": 40,
     "display_math_numbered": 9,
     "env:algorithm": 6,
@@ -83,7 +84,7 @@
     "url": 8,
     "xref": 90,
     "xref_in_math": 0,
-    "xref_other_chapter": 6
+    "xref_other_chapter": 14
   },
   "dropped_layout_commands": {
     "addcontentsline": 1,

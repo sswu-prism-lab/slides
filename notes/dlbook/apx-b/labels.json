@@ -3,8 +3,20 @@
 "index",
 "top"
 ],
+"ch:#B": [
+"index",
+"top"
+],
+"sec:#B.1": [
+"b-1",
+"top"
+],
 "sec:app-prob-measure": [
 "b-1",
+"top"
+],
+"sec:#B.2": [
+"b-2",
 "top"
 ],
 "sec:app-prob-expect": [
@@ -31,6 +43,10 @@
 "b-2",
 "eq-law-total-var"
 ],
+"sec:#B.3": [
+"b-3",
+"top"
+],
 "sec:app-prob-expfam": [
 "b-3",
 "top"
@@ -42,6 +58,10 @@
 "prop:mean-map": [
 "b-3",
 "prop-mean-map"
+],
+"sec:#B.4": [
+"b-4",
+"top"
 ],
 "sec:app-prob-gaussian": [
 "b-4",
@@ -55,6 +75,10 @@
 "b-4",
 "thm-gauss-cond"
 ],
+"sec:#B.5": [
+"b-5",
+"top"
+],
 "sec:app-prob-info": [
 "b-5",
 "top"
@@ -66,6 +90,10 @@
 "thm:dpi": [
 "b-5",
 "thm-dpi"
+],
+"sec:#B.6": [
+"b-6",
+"top"
 ],
 "sec:app-prob-divergence": [
 "b-6",
@@ -91,8 +119,16 @@
 "b-6",
 "prop-kl-fisher"
 ],
+"sec:#B.7": [
+"b-7",
+"top"
+],
 "sec:app-prob-limit": [
 "b-7",
+"top"
+],
+"sec:#B.8": [
+"b-8",
 "top"
 ],
 "sec:app-prob-mc": [

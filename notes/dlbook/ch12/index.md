@@ -25,7 +25,7 @@ import { withBase } from 'vitepress'
 <div class="dl-tail-title">각주</div>
 <div class="dl-fn" id="fn-1">
 
-<a class="dl-fn-num" href="#fnref-1">&#42;</a> 이 장은 [5.1절](../ch05/5-1.md)(연쇄법칙과 시간 전개), [7.6절](../ch07/7-6.md)(신호 전파의 스펙트럼 분석), [9.2절](../ch09/9-2.md)(잔차 연결)를 회수한다. 기호는 부록 I를 따르며, 이 장에서 $T$는 온도가 아니라 시퀀스 길이이다.
+<a class="dl-fn-num" href="#fnref-1">&#42;</a> 이 장은 [5.1절](../ch05/5-1.md)(연쇄법칙과 시간 전개), [7.6절](../ch07/7-6.md)(신호 전파의 스펙트럼 분석), [9.2절](../ch09/9-2.md)(잔차 연결)를 회수한다. 기호는 [부록 I](../apx-i/index.md)를 따르며, 이 장에서 $T$는 온도가 아니라 시퀀스 길이이다.
 
 </div>
 </div>

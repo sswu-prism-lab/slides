@@ -36,6 +36,7 @@
     "alg_comment": 3,
     "alg_line": 14,
     "algorithm": 2,
+    "autolink": 14,
     "cite": 16,
     "display_math": 1,
     "display_math_numbered": 3,
@@ -66,7 +67,7 @@
     "tikz": 4,
     "xref": 59,
     "xref_in_math": 0,
-    "xref_other_chapter": 2
+    "xref_other_chapter": 13
   },
   "dropped_layout_commands": {
     "addcontentsline": 2,

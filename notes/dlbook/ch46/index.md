@@ -19,7 +19,7 @@ import { withBase } from 'vitepress'
 
 <span class="dl-lettrine">모</span>델이 무언가를 맞혔다. 그 다음에 오는 질문은 거의 언제나 같다. <em>왜 그렇게 답했는가?</em> 이 장은 그 질문에 답하려는 도구들을 다루고, 동시에 <strong>그 도구들이 답한다고 주장하는 것과 실제로 답하는 것 사이의 간격</strong>을 잰다.
 
-8부 전체를 관통하는 문장을 여기서 놓는다.
+[8부](../index.md#part8) 전체를 관통하는 문장을 여기서 놓는다.
 
 <div class="dl-box dl-kaobox">
 <div class="dl-box-title">8부가 세우는 것</div>
@@ -33,7 +33,7 @@ import { withBase } from 'vitepress'
 <div class="dl-table" id="tab-46-1-1-grade">
 <div class="dl-table-cap">
 
-<span class="dl-cap-label">표 46.1</span> 8부의 보고 등급. 어떤 주장을 하려면 무엇이 반드시 함께 와야 하는가. 세 표지가 8부 전체에서 반복된다.
+<span class="dl-cap-label">표 46.1</span> [8부](../index.md#part8)의 보고 등급. 어떤 주장을 하려면 무엇이 반드시 함께 와야 하는가. 세 표지가 [8부](../index.md#part8) 전체에서 반복된다.
 
 </div>
 <table class="dl-tabular">

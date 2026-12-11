@@ -73,7 +73,7 @@ for env, body in disp:
         numbered_rows += env == 'equation'
         parts = [body.replace('\\qedhere', '')]
     for part in parts:
-        if re.sub(r'\s+', '', conv.mathfix(part)) not in md_flat:
+        if re.sub(r'\s+', '', T.math_text_quotes(conv.mathfix(part))) not in md_flat:   # \text 속 ``…'' 는 웹판에서 “…”
             miss_disp.append(part.strip()[:60])
 if miss_disp:
     fail.append(f'별행 수식 누락 {len(miss_disp)}건: {miss_disp[:3]}')
@@ -82,6 +82,7 @@ if miss_disp:
 def words(t):
     return Counter(re.findall(r'[가-힣]+|[A-Za-z]{2,}|\d+', t))
 src_txt = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', notikz)
+src_txt = re.sub(r'\\S(?![a-zA-Z])', '§', src_txt)          # §번호는 웹판에서 링크가 된다 (§ 를 남겨 아래 split_ref 가 건드리지 않게)
 src_txt = re.sub(r'\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}', ' ', src_txt, flags=re.S)
 while True:
     m = re.search(r'\\begin\{(?:tabular|longtable)\}\s*\{', src_txt)
@@ -129,6 +130,10 @@ md_txt = re.sub(r'(?ms)^\$\$\n.*?\n\$\$$', ' ', md)          # 별행 수식은 
 md_txt = re.sub(r'(?<![$\\])\$(?:\\.|[^$\\\n])+\$', ' ', md_txt)
 md_txt = re.sub(r'&#(\d+);', lambda m: chr(int(m.group(1))), md_txt)
 md_txt = re.sub(r'<span class="dl-lettrine">([^<]*)</span>', r'\1', md_txt)
+# 손으로 적은 참조("10장에서")는 웹판에서 "[10장](…)에서" 로 링크가 되어 조사와 떨어진다.
+# 양쪽 모두 참조 뒤를 띄워 같은 낱말로 센다.
+split_ref = lambda t: T.Converter.AUTO_REF.sub(lambda m: m.group(0) + ' ', t)
+src_txt, md_txt = split_ref(src_txt), split_ref(md_txt)
 sw, mw = words(src_txt), words(md_txt)
 miss_w = {k: v - mw[k] for k, v in sw.items() if mw[k] < v}
 if miss_w:

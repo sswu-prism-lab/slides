@@ -45,6 +45,7 @@
   "stats": {
     "alg_line": 8,
     "algorithm": 1,
+    "autolink": 5,
     "cite": 20,
     "display_math": 3,
     "display_math_numbered": 16,

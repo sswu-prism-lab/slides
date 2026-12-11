@@ -22,6 +22,8 @@ BOOK_TITLE = '딥러닝의 이론적 배경'
 # 책 전체 PDF 하나만 둔다 (장별 PDF 는 같은 글꼴을 파일마다 되풀이해 담아 66개에 529 MB 였다).
 # 파일은 dlbook-book-pdf 브랜치에 있고, 배포 워크플로가 사이트의 이 경로에 싣는다.
 BOOK_PDF = '/dlbook/pdf/DLBook.pdf'
+# 책 첫 쪽의 PDF 링크 옆 괄호 끝에 붙는 안내. 통합본을 다시 조판해 올리면 '' 로 비운다.
+BOOK_PDF_STATUS = ', 현재 PDF 버전 조정 중'
 BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>')
 
 # ───────────────────────── 낮은 수준 읽기 도구 ─────────────────────────
@@ -148,6 +150,16 @@ def after_head(head, body):
     머리말과 같은 줄에 둘 수 없으므로 (문단 안에 블록이 들어가 HTML 이 깨진다) 문단을 나눈다."""
     body = body.strip()
     return head + ('\n\n' if re.match(r'<(div|ol|ul|figure|table|blockquote)\b', body) else ' ') + body
+
+
+def tex_quotes(t):
+    """TeX 식 따옴표 ``…'' 를 본문과 같은 “…” 로. (평문 제목, 서지 제목, 수식 안 \\text 에 쓴다.)"""
+    return t.replace('``', '“').replace("''", '”')
+
+
+def math_text_quotes(m):
+    """수식 안 \\text{…} 속의 ``…'' 만 “…” 로 바꾼다. \\text 밖의 '' 는 미분 기호(f'')이므로 건드리지 않는다."""
+    return re.sub(r'\\text\{((?:[^{}]|\{[^{}]*\})*)\}', lambda k: '\\text{' + tex_quotes(k.group(1)) + '}', m)
 
 
 def unnest_text_math(m):
@@ -302,7 +314,7 @@ def detex_plain(t):
     t = re.sub(r"\\(['`\"^~=.]|[cvuHk](?![a-zA-Z]))\s*\{?\\?([a-zA-Zı])\}?", acc, t)
     t = re.sub(r'\\(ss|o|O|l|L|ae|AE|aa|AA|i|&|_|%|\$|#)(?![a-zA-Z])\s*', lambda m: SPECIAL[m.group(1)], t)
     t = re.sub(r'\\url\s*\{([^}]*)\}', r'\1', t)
-    t = t.replace('~', ' ').replace('--', '–')
+    t = tex_quotes(t.replace('~', ' ').replace('--', '–'))
     t = re.sub(r'\\(emph|textit|textbf|textsc|mathrm|text)\s*', '', t)
     t = t.replace('{', '').replace('}', '')
     return re.sub(r'\s+', ' ', t).strip()
@@ -387,6 +399,8 @@ class Converter:
         self.macros = self.load_macros()
         self.math, self.code = [], []
         self.labelpage = {}           # label key → (page, anchor id)
+        self.unresolved_secmarks = []  # §번호 가운데 책에 그 장·절·항이 없는 것
+        self.up = '../'               # 다른 단위로 가는 상대 경로의 앞머리 (들어가며·맺으며는 './')
         self.page = 'index'
         self.eqn = self.fn = self.idxn = 0
         self.page_fns, self.page_cites = [], []
@@ -469,7 +483,7 @@ class Converter:
 
     def inline_math(self, m):
         m = re.sub(r'\s+', ' ', self.mathfix(m)).strip()
-        self.math.append(('i', m))
+        self.math.append(('i', math_text_quotes(m)))
         self.count('inline_math')
         return f'@@M{len(self.math)-1}@@'
 
@@ -504,7 +518,7 @@ class Converter:
                 self.labelpage[key] = (self.page, anchor(key))
                 aid = f' id="{anchor(key)}"'
             body += f' \\tag{{{num}}}'
-        self.math.append(('d', body))
+        self.math.append(('d', math_text_quotes(body)))
         self.count('display_math_numbered' if numbered else 'display_math')
         return f'\n\n<div class="dl-eq"{aid}>\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
 
@@ -545,7 +559,7 @@ class Converter:
         ids = self.extra_ids; self.extra_ids = []
         spans = ''.join(f'<span id="{x}"></span>' for x in ids[1:])
         aid = f' id="{ids[0]}"' if ids else ''
-        self.math.append(('d', f'\\begin{{{base}}}\n' + ' \\\\\n'.join(out) + f'\n\\end{{{base}}}'))
+        self.math.append(('d', math_text_quotes(f'\\begin{{{base}}}\n' + ' \\\\\n'.join(out) + f'\n\\end{{{base}}}')))
         self.count('env_numbered_multiline')
         return f'\n\n<div class="dl-eq"{aid}>{spans}\n\n@@M{len(self.math)-1}@@\n\n</div>\n\n'
 
@@ -778,7 +792,14 @@ class Converter:
         if name in ('dots', 'ldots'):
             return '…', i
         if name == 'S':
-            return '§', i
+            # §2.4.2, §3.2, §10장, §A.4 처럼 번호가 바로 붙으면 그 장·절·항으로 가는 링크로 만든다.
+            m = re.compile(r'[\s~]*(\d+|[A-I](?=\.\d))((?:\.\d+){0,2})').match(s, i)
+            if not m:
+                return '§', i
+            num = m.group(1) + m.group(2)
+            kind = ('ch', 'sec', 'subsec')[num.count('.')]
+            self.count('secmark')
+            return self.ref(f'{kind}:#{num}', '§' + num), m.end()
         if name == 'LaTeX':
             return 'LaTeX', i
         if name == 'url':
@@ -849,6 +870,7 @@ class Converter:
                 aid = self.register(key)
             else:
                 aid = 'subsec-' + anchor(num)
+            self.labelpage['subsec:#' + num] = (self.page, aid)
             self.count('subsection')
             self.toc[-1][2].append((num, t, aid))
             head = f'\n\n## {num} {self.conv(t)} {{#{aid}}}\n\n'
@@ -968,7 +990,7 @@ class Converter:
                     if t.startswith('{') and read_group(t, 0)[1] == len(t):
                         t = t[1:-1]                        # 값 전체를 감싼 중괄호만 벗긴다
                     title = self.conv(t)
-            if '@@M' in title:                       # 수식이 든 제목은 마크다운 문단으로 넣어야 수식이 풀린다
+            if '@@M' in title or '@@R' in title:     # 수식이나 참조가 든 제목은 마크다운 문단으로 넣어야 수식이 풀린다
                 title = f'\n\n{title}\n\n'
             th = f'<div class="dl-box-title">{title}</div>\n\n' if title else ''
             return f'\n\n<div class="dl-box dl-{env}">\n{th}\n{self.conv(body[j:]).strip()}\n\n</div>\n\n'
@@ -1458,14 +1480,19 @@ class Converter:
                 if key.startswith('sec:') and page != self.page:
                     target = f'./{page}.md'
                 return f'[{text}]({target})'
+            if ':#' in key and key not in self.other:   # § 번호가 가리키는 장·절·항이 책에 없다: 글자 그대로 둔다
+                self.count('secmark_unresolved')
+                self.unresolved_secmarks.append(text)
+                return text
             if key in self.other:
                 slug, page, aid = self.other[key]
                 frag = '' if key.startswith(('sec:', 'ch:')) else f'#{aid}'
                 self.count('xref_other_chapter')
-                return f'[{text}](../{slug}/{page}.md{frag})'
+                return f'[{text}]({self.up}{slug}/{page}.md{frag})'
             self.count('xref_external')
             return f'<span class="dl-xref-ext" title="다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.">{text}</span>'
         body = re.sub(r'@@R\{([^|}]*)\|([^}]*)\}@@', ref, body)
+        body = self.autolink(body, ref)
         lines, blank = [], True
         for ln in body.split('\n'):
             ln = ln.strip()
@@ -1489,6 +1516,56 @@ class Converter:
         body = re.sub(r'@@M(\d+)@@', math, body)
         body = re.sub(r'@@C(\d+)@@', lambda m: self.code[int(m.group(1))], body)
         return body.strip() + '\n'
+
+    # 손으로 적은 참조("10장", "3.2절", "5.5.7항", "부록 B.4", "3부", "3부 마무리")를 링크로 잇는다.
+    # 링크·태그·수식·코드·제목·참고문헌 안은 건드리지 않고, 책에 없는 번호는 글자 그대로 둔다.
+    AUTO_SKIP = re.compile(
+        r'```.*?```|@@[A-Z]\d+@@|`[^`\n]*`|!?\[[^\]\n]*\]\([^)\n]*\)'
+        r'|<span class="dl-cite".*?</span>\s*</span>|<span class="dl-thm-head">.*?</span>'
+        r'|<div class="dl-box-title">.*?</div>'      # 상자 제목은 한 줄 HTML 이라 마크다운 링크가 풀리지 않는다
+        r'|^[^\n]*dl-ref-num[^\n]*$|^#{1,6} [^\n]*$|<[^>\n]+>', re.S | re.M)
+    AUTO_REF = re.compile(
+        r'(?P<apx>부록 ?(?P<al>[A-I])(?P<as>(?:\.\d+){0,2})(?![A-Za-z\d]))'
+        r'|(?P<closing>(?<![\d.])(?P<cn>[1-9])부 마무리)'
+        r'|(?P<sub>(?<![\d.§A-Za-z])(?P<sn>(?:\d{1,2}|[A-I])\.\d{1,2}\.\d{1,2})항)'
+        r'|(?P<sec>(?<![\d.§A-Za-z])(?P<en>(?:\d{1,2}|[A-I])\.\d{1,2})절)'
+        r'|(?P<ch>(?<![\d.§])(?P<hn>\d{1,2})장(?![치씩]))'
+        r'|(?P<part>(?<![\d.])(?P<pn>[1-9])부(?![터분]))')
+
+    def autolink(self, body, resolve):
+        class Hit:                                   # finish() 의 ref() 가 받는 모양(m.group(1), m.group(2))
+            def __init__(self, key, text): self.g = (None, key, text)
+            def group(self, k): return self.g[k]
+        def link(m):
+            text = m.group(0)
+            if m.group('apx'):
+                num = m.group('al') + m.group('as')
+                key = ('ch', 'sec', 'subsec')[num.count('.')] + ':#' + num
+            elif m.group('closing'):
+                slug = f'part{m.group("cn")}-closing'
+                if not (OUT_ROOT / slug).is_dir():
+                    return text
+                self.count('autolink')
+                return f'[{text}]({self.up}{slug}/index.md)' if self.unit.get('slug') != slug or self.up == './' else text
+            elif m.group('sub'):
+                key = 'subsec:#' + m.group('sn')
+            elif m.group('sec'):
+                key = 'sec:#' + m.group('en')
+            elif m.group('ch'):
+                key = 'ch:#' + m.group('hn')
+            else:
+                self.count('autolink')
+                return f'[{text}]({self.up}index.md#part{m.group("pn")})'
+            if key not in self.labelpage and key not in self.other:
+                self.count('autolink_unresolved')
+                return text
+            self.count('autolink')
+            return resolve(Hit(key, text))
+        out, pos = [], 0
+        for sk in self.AUTO_SKIP.finditer(body):
+            out.append(self.AUTO_REF.sub(link, body[pos:sk.start()])); out.append(sk.group(0)); pos = sk.end()
+        out.append(self.AUTO_REF.sub(link, body[pos:]))
+        return ''.join(out)
 
     def page_tail(self):
         t = ''
@@ -1557,6 +1634,9 @@ class Converter:
         self.page = 'index'
         if chkey:
             self.labelpage[chkey] = ('index', 'top')
+        # 번호로 찾는 자리표 (본문의 §2.4.2 같은 표기를 링크로 잇는 데 쓴다): 장·절·항
+        if self.unit['kind'] in ('ch', 'apx'):
+            self.labelpage['ch:#' + self.chnum] = ('index', 'top')
         intro_md = self.conv(pre) + self.conv(intro)
         intro_tail = self.page_tail()
         for n, sm in enumerate(secs):
@@ -1565,6 +1645,7 @@ class Converter:
             lm = re.compile(r'\s*\\labsec\{([^}]*)\}').match(rest, k)
             self.page = num.replace('.', '-').lower()
             self.page_fns, self.page_cites = [], []
+            self.labelpage['sec:#' + num] = (self.page, 'top')
             if lm:
                 key = 'sec:' + lm.group(1)
                 assert self.labels[key] == num, f'절 번호 불일치 {key}: {self.labels[key]} vs {num}'
@@ -1601,6 +1682,7 @@ class Converter:
         def toc_title(t):                            # 제목 속 참조는 목차에서 글자만 (링크 안의 링크가 되지 않게, 개수도 두 번 세지 않게)
             keep = {k: self.stats.get(k, 0) for k in ('xref', 'xref_in_math')}
             r = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', self.conv(t))
+            r = re.sub(r'@@R\{[^|}]*\|([^}]*)\}@@', r'\1', r)      # 아직 풀리지 않은 참조 자리표도 글자만
             self.stats.update(keep)
             return r
         toc_md = '\n'.join(
@@ -1625,6 +1707,8 @@ class Converter:
                 'slug': self.slug, 'title': ctitle_plain,
                 'sections': [{'num': num, 'title': plain(t), 'link': f'/dlbook/{self.slug}/{num.replace(".", "-").lower()}'} for num, t, _ in self.toc],
                 'stats': dict(sorted(self.stats.items())), 'dropped_layout_commands': dict(sorted(self.dropped.items()))}
+        if self.unresolved_secmarks:
+            print(f'  [§ 미해결] {self.unit["label"]}: {sorted(set(self.unresolved_secmarks))}', file=sys.stderr)
         (self.out / 'inferred.json').write_text(json.dumps(self.inferred, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
         meta['inferred_numbers'] = self.inferred
         (self.out / 'labels.json').write_text(json.dumps(self.labelpage, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
@@ -1641,7 +1725,7 @@ def plain(t):
         g1, e1 = read_group(t, m.end())
         _, e2 = read_group(t, skip_ws(t, e1))
         t = t[:m.start()] + g1 + t[e2:]
-    t = t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' ')
+    t = tex_quotes(t.replace('$\\cdot$', '·').replace('---', '—').replace('--', '–').replace('~', ' '))
     t = re.sub(r'\\(boldmath|unboldmath)\s*', '', t)
     sym = {'times': '×', 'cdot': '·', 'to': '→', 'infty': '∞', 'ell': 'ℓ', 'leq': '≤', 'geq': '≥', 'neq': '≠', 'pm': '±'}
     def m2t(m):
@@ -1678,6 +1762,7 @@ def build_plain(src, stem, page):
     title, k = read_group(tex, m.end() - 1)
     body = re.sub(r'\\addcontentsline\{[^}]*\}\{[^}]*\}\{[^}]*\}', '', tex[k:])
     c.page, c.toc = page, []
+    c.up = './'
     html = c.conv(body) + c.page_tail()
     fm = f'---\ntitle: "{plain(title)}"\npdf: false\n---\n\n'
     bar = f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](./index.md)\n\n</div>\n\n'
@@ -1741,7 +1826,7 @@ def build_landing(src, preface=None, afterword=None):
             n = int(a)
             head = f'{n}부 · {b}' if n <= 9 else b
             sub = f' <span class="dl-vol">{vol[n]}권</span>' if n in vol else ''
-            rows.append(f'\n### {head}{sub}\n')
+            rows.append(f'\n### {head}{sub} {{#part{n}}}\n' if n <= 9 else f'\n### {head}{sub}\n')   # #partN: 본문의 "N부" 가 가리키는 곳
         elif kind == 'dlch':
             n = int(a); title = esc(ch_title(f'CH{a}'))
             if n in done:
@@ -1765,13 +1850,7 @@ def build_landing(src, preface=None, afterword=None):
         info = subprocess.run(['pdfinfo', str(src / 'main.pdf')], capture_output=True, text=True).stdout
         pm = re.search(r'Pages:\s+(\d+)', info)
         mb = round((src / 'main.pdf').stat().st_size / 1e6)
-        pdf_note = f' <span class="dl-bookpdf-note">({int(pm.group(1)):,}쪽, 약 {mb} MB)</span>' if pm else ''
-    if any('dl-todo' in r for r in rows):
-        notice = ('::: info 순차 공개\n이 웹판은 LaTeX 원고에서 자동 변환한 것으로, 장을 차례로 올리고 있습니다. '
-                  f'지금은 **{n_done}개 장**이 올라와 있습니다. 아직 올라오지 않은 장을 가리키는 참조는 번호만 보이고, 그 장이 올라오면 링크로 바뀝니다.\n:::')
-    else:                                        # 모든 장이 올라온 뒤
-        notice = ('::: info 웹판 안내\n이 웹판은 LaTeX 원고에서 자동 변환한 것입니다. '
-                  f'**{n_done}개 장**과 부 마무리, 부록이 모두 올라와 있습니다.\n:::')
+        pdf_note = f' <span class="dl-bookpdf-note">({int(pm.group(1)):,}쪽, 약 {mb} MB{BOOK_PDF_STATUS})</span>' if pm else ''
     md = f"""---
 title: "{BOOK_TITLE}"
 pdf: false
@@ -1789,13 +1868,11 @@ import {{ withBase }} from 'vitepress'
 
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-{notice}
-
 <p class="dl-bookpdf">{BOOK_PDF_LINK}{pdf_note}</p>
 
 ## 목차
 {('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}
-{(chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''}
+{(chr(10) + '<!-- 앞 목록과 떼어 놓는다: 빈 줄만 두면 한 목록으로 이어져 부록 항목의 줄 간격이 넓어진다 -->' + chr(10) + chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''}
 ## 실습 노트북
 
 각 장의 실험 코드는 [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) 저장소에 공개되어 있습니다.

@@ -7,6 +7,7 @@
   "title": "2부 마무리",
   "sections": [],
   "stats": {
+    "autolink": 56,
     "display_math": 1,
     "env:center": 2,
     "env:enumerate": 3,
@@ -20,7 +21,7 @@
     "subsection*": 5,
     "tikz": 1,
     "xref": 78,
-    "xref_other_chapter": 78
+    "xref_other_chapter": 109
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,
