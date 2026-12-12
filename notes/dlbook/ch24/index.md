@@ -15,7 +15,7 @@ import { withBase } from 'vitepress'
 
 </div>
 
-# <span class="dl-chnum">24장</span> 전이·연속·메타 학습 {#top}
+# <span class="dl-chnum">24장</span> 전이$\cdot$연속$\cdot$메타 학습 {#top}
 
 <span class="dl-lettrine">이</span>미 배운 것을 다시 쓰는 일에 관한 장이다. 표현을 만들었으니(21 – [22장](../ch22/index.md)) 그것을 옮겨 쓰고, 재는 도구를 갖췄으니(19 – [20장](../ch20/index.md), [23장](../ch23/index.md)) 옮기는 동안 무엇이 남고 무엇이 지워지는지 재야 한다. <strong>[4부](../index.md#part4)의 첫 장에서 만든 도구가 [4부](../index.md#part4)의 마지막 장에서 계측기가 되는 것</strong>이 이 부의 설계이며, 이 장이 그 회수 지점이다.
 
@@ -146,7 +146,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[24.4 연속 학습의 세 계열: 정칙화·리플레이·구조](./24-4.md)
+[24.4 연속 학습의 세 계열: 정칙화$\cdot$리플레이$\cdot$구조](./24-4.md)
 
 <ul>
 <li>

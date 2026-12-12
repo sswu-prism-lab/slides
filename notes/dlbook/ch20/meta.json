@@ -67,7 +67,7 @@
     "gloss": 9,
     "graphic": 7,
     "index": 3,
-    "inline_math": 306,
+    "inline_math": 321,
     "listing": 2,
     "marginnote": 1,
     "section": 6,
@@ -75,7 +75,7 @@
     "table": 1,
     "tikz": 3,
     "url": 6,
-    "xref": 72,
+    "xref": 73,
     "xref_in_math": 0,
     "xref_other_chapter": 25
   },
