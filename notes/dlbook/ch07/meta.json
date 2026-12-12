@@ -66,15 +66,15 @@
     "gloss": 13,
     "graphic": 8,
     "index": 1,
-    "inline_math": 552,
+    "inline_math": 557,
     "listing": 2,
     "section": 7,
     "subsection": 47,
     "tikz": 4,
     "url": 7,
-    "xref": 146,
+    "xref": 148,
     "xref_in_math": 0,
-    "xref_other_chapter": 52
+    "xref_other_chapter": 53
   },
   "dropped_layout_commands": {
     "clearpage": 5,

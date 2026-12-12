@@ -259,7 +259,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[5.6.5 활성$\cdot$파라미터$\cdot$옵티마이저 상태 메모리의 구분](./5-6.md#subsec-5-6-5)
+[5.6.5 활성$\cdot$파라미터$\cdot$최적화기 상태 메모리의 구분](./5-6.md#subsec-5-6-5)
 
 </li>
 <li>

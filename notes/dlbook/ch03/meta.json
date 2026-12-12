@@ -82,13 +82,13 @@
     "subsection": 50,
     "table": 1,
     "url": 7,
-    "xref": 184,
+    "xref": 186,
     "xref_in_math": 0,
-    "xref_other_chapter": 38
+    "xref_other_chapter": 40
   },
   "dropped_layout_commands": {
     "centering": 1,
-    "clearpage": 4,
+    "clearpage": 5,
     "medskip": 6,
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
