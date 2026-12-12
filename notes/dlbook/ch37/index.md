@@ -97,7 +97,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[37.2.6 절대값 해석의 금지와 상대 비교의 유효성](./37-2.md#subsec-37-2-6)
+[37.2.6 절댓값 해석의 금지와 상대 비교의 유효성](./37-2.md#subsec-37-2-6)
 
 </li>
 <li>

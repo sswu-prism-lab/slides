@@ -78,7 +78,7 @@
     "gloss": 17,
     "graphic": 9,
     "index": 17,
-    "inline_math": 622,
+    "inline_math": 625,
     "listing": 1,
     "marginnote": 4,
     "section": 8,
@@ -86,9 +86,9 @@
     "table": 2,
     "tikz": 1,
     "url": 8,
-    "xref": 157,
+    "xref": 159,
     "xref_in_math": 0,
-    "xref_other_chapter": 9
+    "xref_other_chapter": 11
   },
   "dropped_layout_commands": {
     "centering": 2,

@@ -67,7 +67,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[36.2 그로킹의 기제: 가중치 감쇠$\cdot$표현 정리$\cdot$회로 형성](./36-2.md)
+[36.2 그로킹의 기제: 가중치 감쇠$\cdot$표현 재조직$\cdot$회로 형성](./36-2.md)
 
 <ul>
 <li>
@@ -92,7 +92,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[36.2.5 노름$\cdot$표현 구조$\cdot$정확도의 인과 순서 확인](./36-2.md#subsec-36-2-5)
+[36.2.5 노름$\cdot$표현 구조$\cdot$정확도의 시간 순서 확인](./36-2.md#subsec-36-2-5)
 
 </li>
 <li>
