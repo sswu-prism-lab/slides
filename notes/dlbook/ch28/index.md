@@ -104,7 +104,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[28.2.6 유한 용량 판별자는 밀도비를 추정하지 못한다](./28-2.md#subsec-28-2-6)
+[28.2.6 용량이 맞지 않는 판별자는 밀도비를 제대로 추정하지 못한다](./28-2.md#subsec-28-2-6)
 
 </li>
 <li>
@@ -126,7 +126,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[28.3.2 세 가지 진단 도구](./28-3.md#subsec-28-3-2)
+[28.3.2 세 가지 진단 관점](./28-3.md#subsec-28-3-2)
 
 </li>
 <li>
@@ -151,14 +151,14 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[28.3.7 FID로는 부분 붕괴를 잡지 못한다](./28-3.md#subsec-28-3-7)
+[28.3.7 FID 하나로는 붕괴와 흐림을 구별하지 못한다](./28-3.md#subsec-28-3-7)
 
 </li>
 </ul>
 </li>
 <li>
 
-[28.4 Wasserstein GAN과 립시츠 제약](./28-4.md)
+[28.4 바서슈타인 GAN과 립시츠 제약](./28-4.md)
 
 <ul>
 <li>
