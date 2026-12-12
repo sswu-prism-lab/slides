@@ -13,13 +13,13 @@
     "env:kaobox": 1,
     "env:table": 3,
     "env:tabular": 3,
-    "inline_math": 47,
+    "inline_math": 46,
     "multicolumn": 5,
     "section*": 6,
     "subsection*": 4,
     "table_nocaption": 3,
-    "xref": 81,
-    "xref_other_chapter": 88
+    "xref": 82,
+    "xref_other_chapter": 89
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,

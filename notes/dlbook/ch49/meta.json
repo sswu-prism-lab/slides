@@ -64,15 +64,15 @@
     "gloss": 7,
     "graphic": 7,
     "index": 13,
-    "inline_math": 681,
+    "inline_math": 679,
     "section": 6,
     "section*": 1,
     "subsection": 42,
     "table": 19,
     "tikz": 6,
-    "xref": 53,
+    "xref": 55,
     "xref_in_math": 0,
-    "xref_other_chapter": 10
+    "xref_other_chapter": 12
   },
   "dropped_layout_commands": {
     "addcontentsline": 1,

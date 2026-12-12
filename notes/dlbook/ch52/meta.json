@@ -59,15 +59,15 @@
     "gloss": 4,
     "graphic": 6,
     "index": 14,
-    "inline_math": 703,
+    "inline_math": 691,
     "section": 5,
     "section*": 2,
     "subsection": 35,
     "table": 21,
     "tikz": 4,
-    "xref": 59,
+    "xref": 71,
     "xref_in_math": 0,
-    "xref_other_chapter": 13
+    "xref_other_chapter": 25
   },
   "dropped_layout_commands": {
     "addcontentsline": 2,

@@ -92,7 +92,5 @@
     "setchapterstyle": 1,
     "vfill": 1
   },
-  "inferred_numbers": {
-    "prop:29.2.1-post": "29.2.2"
-  }
+  "inferred_numbers": {}
 }

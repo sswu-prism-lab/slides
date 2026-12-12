@@ -349,7 +349,7 @@ THM = {  # 환경 → (표시 이름, 라벨 접두어)
     'remark': ('비고', 'remark'), 'example': ('예제', 'example'), 'exercise': ('연습', 'exercise'),
 }
 REFS = {  # \refX → (접두어, 서식)
-    'refch': ('ch', '{n}장'), 'refsec': ('sec', '{n}절'), 'refsubsec': ('subsec', '{n}항'),
+    'refch': ('ch', '{n}장'), 'refapx': ('ch', '부록 {n}'), 'refsec': ('sec', '{n}절'), 'refsubsec': ('subsec', '{n}항'),
     'reffig': ('fig', '그림 {n}'), 'reftab': ('tab', '표 {n}'), 'refeq': ('eq', '식&nbsp;({n})'),
     'refdef': ('def', '정의&nbsp;{n}'), 'refthm': ('thm', '정리&nbsp;{n}'), 'refprop': ('prop', '명제&nbsp;{n}'),
     'reflemma': ('lemma', '보조정리&nbsp;{n}'), 'refremark': ('remark', '비고&nbsp;{n}'),

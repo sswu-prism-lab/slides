@@ -12,12 +12,12 @@
     "env:figure*": 1,
     "figure": 1,
     "footnote": 7,
-    "inline_math": 65,
+    "inline_math": 60,
     "section*": 6,
     "subsection*": 4,
     "tikz": 1,
-    "xref": 79,
-    "xref_other_chapter": 95
+    "xref": 84,
+    "xref_other_chapter": 100
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,

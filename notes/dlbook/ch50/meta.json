@@ -80,16 +80,16 @@
     "gloss": 4,
     "graphic": 10,
     "index": 15,
-    "inline_math": 1290,
+    "inline_math": 1286,
     "multicolumn": 4,
     "section": 9,
     "section*": 2,
     "subsection": 63,
     "table": 32,
     "tikz": 15,
-    "xref": 135,
+    "xref": 139,
     "xref_in_math": 0,
-    "xref_other_chapter": 11
+    "xref_other_chapter": 15
   },
   "dropped_layout_commands": {
     "addcontentsline": 2,
@@ -102,7 +102,5 @@
     "small": 28,
     "vfill": 1
   },
-  "inferred_numbers": {
-    "prop:50.6.3-brier": "50.6.2"
-  }
+  "inferred_numbers": {}
 }

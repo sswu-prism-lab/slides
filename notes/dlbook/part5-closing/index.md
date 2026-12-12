@@ -60,7 +60,7 @@ import { withBase } from 'vitepress'
 <ol class="dl-list">
 <li>
 
-ELBO 항등식을 젠슨 부등식 없이 KL의 정의만으로 유도하라([26.2.1항](../ch26/26-2.md#subsec-26-2-1)).
+ELBO 항등식을 옌센 부등식 없이 KL의 정의만으로 유도하라([26.2.1항](../ch26/26-2.md#subsec-26-2-1)).
 
 </li>
 <li>

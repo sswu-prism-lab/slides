@@ -58,10 +58,9 @@
     "gloss": 13,
     "index": 17,
     "inline_math": 191,
-    "secmark": 23,
     "section": 6,
     "table": 2,
-    "xref": 16,
+    "xref": 39,
     "xref_in_math": 0,
     "xref_other_chapter": 27
   },
@@ -69,7 +68,5 @@
     "footnotesize": 1,
     "small": 1
   },
-  "inferred_numbers": {
-    "definition@C.2.1": "C.2.1"
-  }
+  "inferred_numbers": {}
 }
