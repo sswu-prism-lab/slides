@@ -172,7 +172,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[1.5.3 $|X|=3$일 때의 정리](./1-5.md#subsec-1-5-3)
+[1.5.3 $|\mathcal{X}|=3$일 때의 정리](./1-5.md#subsec-1-5-3)
 
 </li>
 <li>
@@ -221,7 +221,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[1.7.3 폭 유계$\cdot$깊이가 무한한 경우](./1-7.md#subsec-1-7-3)
+[1.7.3 폭이 유계이고 깊이가 무한한 경우](./1-7.md#subsec-1-7-3)
 
 </li>
 <li>
@@ -275,7 +275,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[1.9 딥러닝이 잘 실패하는 문제들](./1-9.md)
+[1.9 딥러닝이 자주 실패하는 문제들](./1-9.md)
 
 <ul>
 <li>
