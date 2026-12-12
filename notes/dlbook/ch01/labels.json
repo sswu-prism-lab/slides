@@ -107,9 +107,9 @@
 "1-2",
 "eq-CH01-SEC1-conditional-risk"
 ],
-"lemma:CH01-SEC1-Bayes-optimal-predictor": [
+"def:CH01-SEC1-Bayes-optimal-predictor": [
 "1-2",
-"lemma-CH01-SEC1-Bayes-optimal-predictor"
+"def-CH01-SEC1-Bayes-optimal-predictor"
 ],
 "eq:CH01-SEC1-SUBSEC2-decomposition-of-erm": [
 "1-2",
