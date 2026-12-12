@@ -409,7 +409,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[13.9.4 첫 토큰 제거 시 생성이 붕괴하는 현상](./13-9.md#subsec-13-9-4)
+[13.9.4 어텐션 싱크의 관찰과 첫 토큰 축출 실험](./13-9.md#subsec-13-9-4)
 
 </li>
 <li>

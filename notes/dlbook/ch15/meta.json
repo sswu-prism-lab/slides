@@ -83,9 +83,9 @@
     "table": 4,
     "tikz": 5,
     "url": 8,
-    "xref": 147,
+    "xref": 150,
     "xref_in_math": 0,
-    "xref_other_chapter": 47
+    "xref_other_chapter": 49
   },
   "dropped_layout_commands": {
     "clearpage": 5,
