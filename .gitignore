@@ -10,3 +10,5 @@ notes/.vitepress/cache
 _*.tar.gz
 _to_delete/
 .deck-cache
+
+__pycache__/

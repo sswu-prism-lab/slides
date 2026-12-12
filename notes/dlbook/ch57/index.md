@@ -191,12 +191,12 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[라벨 되먹임](./57-3.md#idx-11)
+[레드팀](./57-1.md#idx-2)
 
 </li>
 <li>
 
-[레드팀](./57-1.md#idx-2)
+[레이블 되먹임](./57-3.md#idx-11)
 
 </li>
 <li>

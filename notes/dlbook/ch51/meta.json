@@ -68,16 +68,16 @@
     "gloss": 4,
     "graphic": 7,
     "index": 14,
-    "inline_math": 872,
+    "inline_math": 869,
     "multicolumn": 5,
     "section": 6,
     "section*": 2,
     "subsection": 42,
     "table": 22,
     "tikz": 8,
-    "xref": 69,
+    "xref": 72,
     "xref_in_math": 0,
-    "xref_other_chapter": 7
+    "xref_other_chapter": 10
   },
   "dropped_layout_commands": {
     "addcontentsline": 2,
