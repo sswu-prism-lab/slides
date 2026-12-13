@@ -54,7 +54,7 @@
   ],
   "stats": {
     "autolink": 4,
-    "cite": 6,
+    "cite": 11,
     "display_math": 126,
     "display_math_numbered": 7,
     "env:align": 1,
@@ -84,19 +84,19 @@
     "env_numbered_multiline": 1,
     "figure": 16,
     "footnote": 31,
-    "gloss": 120,
+    "gloss": 121,
     "graphic": 7,
     "index": 27,
-    "inline_math": 1270,
+    "inline_math": 1288,
     "marginnote": 83,
     "section": 9,
     "subsection": 44,
     "table": 12,
     "tikz": 10,
     "url": 6,
-    "xref": 104,
+    "xref": 112,
     "xref_in_math": 0,
-    "xref_other_chapter": 9
+    "xref_other_chapter": 12
   },
   "dropped_layout_commands": {
     "clearpage": 8,

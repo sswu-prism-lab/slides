@@ -56,15 +56,15 @@
     "gloss": 2,
     "graphic": 6,
     "index": 8,
-    "inline_math": 352,
+    "inline_math": 353,
     "section": 5,
     "subsection": 33,
     "table": 3,
     "tikz": 1,
     "url": 5,
-    "xref": 100,
+    "xref": 101,
     "xref_in_math": 0,
-    "xref_other_chapter": 33
+    "xref_other_chapter": 34
   },
   "dropped_layout_commands": {
     "centering": 3,

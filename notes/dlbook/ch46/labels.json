@@ -743,9 +743,9 @@
 "46-8",
 "subsec-46-8-4"
 ],
-"prop:46.8.4-invariance": [
+"remark:46.8.4-invariance": [
 "46-8",
-"prop-46-8-4-invariance"
+"remark-46-8-4-invariance"
 ],
 "eq:46.8.4-mask": [
 "46-8",
