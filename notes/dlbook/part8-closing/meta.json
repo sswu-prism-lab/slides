@@ -7,7 +7,7 @@
   "title": "8부 마무리",
   "sections": [],
   "stats": {
-    "autolink": 9,
+    "autolink": 2,
     "env:enumerate": 5,
     "env:itemize": 1,
     "env:kaobox": 1,
@@ -18,8 +18,8 @@
     "section*": 6,
     "subsection*": 4,
     "table_nocaption": 3,
-    "xref": 82,
-    "xref_other_chapter": 89
+    "xref": 91,
+    "xref_other_chapter": 91
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,

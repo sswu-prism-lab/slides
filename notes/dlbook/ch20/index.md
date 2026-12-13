@@ -169,7 +169,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[20.4.4 축별 분산 불균형에서 평균 코사인의 하한](./20-4.md#subsec-20-4-4)
+[20.4.4 축별 분산 불균형과 평균 코사인](./20-4.md#subsec-20-4-4)
 
 </li>
 <li>

@@ -46,7 +46,7 @@
     "alg_comment": 4,
     "alg_line": 7,
     "algorithm": 1,
-    "autolink": 3,
+    "autolink": 2,
     "cite": 9,
     "display_math_numbered": 3,
     "env:algorithm": 1,
@@ -75,9 +75,9 @@
     "table": 1,
     "tikz": 2,
     "url": 7,
-    "xref": 71,
+    "xref": 73,
     "xref_in_math": 0,
-    "xref_other_chapter": 20
+    "xref_other_chapter": 21
   },
   "dropped_layout_commands": {
     "centering": 1,

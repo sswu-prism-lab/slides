@@ -13,7 +13,7 @@
     },
     {
       "num": "33.2",
-      "title": "VC 차원·라데마허 복잡도의 공허한 한계",
+      "title": "VC 차원·라데마허 복잡도의 공허한 경계",
       "link": "/dlbook/ch33/33-2"
     },
     {
@@ -51,9 +51,9 @@
     "alg_comment": 2,
     "alg_line": 13,
     "algorithm": 2,
-    "autolink": 14,
+    "autolink": 2,
     "cite": 17,
-    "display_math": 3,
+    "display_math": 2,
     "display_math_numbered": 23,
     "env:algorithm": 2,
     "env:center": 3,
@@ -63,7 +63,7 @@
     "env:dlnote": 1,
     "env:enumerate": 16,
     "env:equation": 23,
-    "env:equation*": 3,
+    "env:equation*": 2,
     "env:exercise": 8,
     "env:figure": 1,
     "env:figure*": 7,
@@ -80,7 +80,7 @@
     "gloss": 2,
     "graphic": 7,
     "index": 9,
-    "inline_math": 420,
+    "inline_math": 445,
     "listing": 1,
     "marginnote": 9,
     "section": 8,
@@ -88,7 +88,7 @@
     "table": 2,
     "tikz": 1,
     "url": 7,
-    "xref": 99,
+    "xref": 112,
     "xref_in_math": 0,
     "xref_other_chapter": 25
   },

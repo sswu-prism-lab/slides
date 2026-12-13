@@ -148,7 +148,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[47.3.5 소형 모델에 SAE 를 학습시켜 특징 사전 얻기](./47-3.md#subsec-47-3-5)
+[47.3.5 소형 모델에 SAE를 학습시켜 특징 사전 얻기](./47-3.md#subsec-47-3-5)
 
 </li>
 <li>
@@ -165,7 +165,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[47.4 인과 개입 — 활성 패치와 경로 절제](./47-4.md)
+[47.4 인과 개입 — 활성 패치와 경로 패치](./47-4.md)
 
 <ul>
 <li>
@@ -175,7 +175,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[47.4.2 경로 절제와 매개 분석](./47-4.md#subsec-47-4-2)
+[47.4.2 경로 패치와 매개 분석](./47-4.md#subsec-47-4-2)
 
 </li>
 <li>

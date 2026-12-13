@@ -75,16 +75,16 @@
     "gloss": 22,
     "graphic": 8,
     "index": 14,
-    "inline_math": 623,
+    "inline_math": 632,
     "listing": 5,
     "marginnote": 22,
     "section": 8,
     "subsection": 50,
     "table": 1,
     "url": 7,
-    "xref": 183,
+    "xref": 186,
     "xref_in_math": 0,
-    "xref_other_chapter": 38
+    "xref_other_chapter": 40
   },
   "dropped_layout_commands": {
     "centering": 1,

@@ -36,7 +36,7 @@ import { withBase } from 'vitepress'
 <img src="./img/fig_48_1_5.svg" alt="" loading="lazy">
 <figcaption>
 
-<span class="dl-cap-label">그림 48.1</span> (a) 같은 크기의 섭동이라도 방향이 정해지면 결과가 갈린다 — 무작위 부호, FGSM, PGD. (b) 가중치를 모르는 전이 공격의 성공률. (c) 선형 모델에서는 폐형식 예측이 FGSM$\cdot$PGD 와 자리끝까지 일치한다. (d) $\varepsilon=0.2$의 적대적 예제 — 눈으로는 원본과 구별되지 않는다.
+<span class="dl-cap-label">그림 48.1</span> (a) 같은 크기의 섭동이라도 방향이 정해지면 결과가 갈린다 — 무작위 부호, FGSM, PGD. (b) 가중치를 모르는 전이 공격의 성공률. (c) 선형 모델에서는 폐형식 예측이 FGSM$\cdot$PGD와 자리끝까지 일치한다. (d) $\varepsilon=0.2$의 적대적 예제 — 눈으로는 원본과 구별되지 않는다.
 
 </figcaption>
 </figure>
@@ -234,12 +234,12 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[48.5.4 평활 분산과 인증 반경의 관계 계산](./48-5.md#subsec-48-5-4)
+[48.5.4 평활 잡음 크기와 인증 반경의 관계 계산](./48-5.md#subsec-48-5-4)
 
 </li>
 <li>
 
-[48.5.5 평활 분산에 따른 인증 반경과 정확도의 교환](./48-5.md#subsec-48-5-5)
+[48.5.5 평활 잡음 크기에 따른 인증 반경과 정확도의 교환](./48-5.md#subsec-48-5-5)
 
 </li>
 <li>
@@ -313,7 +313,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[48.7.3 등척 부등식으로 본 고차원에서의 필연성](./48-7.md#subsec-48-7-3)
+[48.7.3 등주 부등식으로 본 고차원에서의 필연성](./48-7.md#subsec-48-7-3)
 
 </li>
 <li>

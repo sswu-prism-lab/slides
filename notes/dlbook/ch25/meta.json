@@ -28,7 +28,7 @@
     },
     {
       "num": "25.5",
-      "title": "모드 포괄과 모드 추구",
+      "title": "질량 포괄과 모드 추구",
       "link": "/dlbook/ch25/25-5"
     },
     {
@@ -41,7 +41,7 @@
     "alg_comment": 14,
     "alg_line": 46,
     "algorithm": 4,
-    "autolink": 19,
+    "autolink": 9,
     "cite": 18,
     "display_math": 5,
     "display_math_numbered": 10,
@@ -67,7 +67,7 @@
     "gloss": 2,
     "graphic": 6,
     "index": 11,
-    "inline_math": 405,
+    "inline_math": 419,
     "listing": 4,
     "marginnote": 1,
     "section": 6,
@@ -75,9 +75,9 @@
     "table": 3,
     "tikz": 3,
     "url": 5,
-    "xref": 110,
+    "xref": 122,
     "xref_in_math": 0,
-    "xref_other_chapter": 40
+    "xref_other_chapter": 42
   },
   "dropped_layout_commands": {
     "centering": 3,

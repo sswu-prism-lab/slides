@@ -23,7 +23,7 @@
     },
     {
       "num": "35.4",
-      "title": "게으른 영역의 판별 기준 — 파라미터 이동량",
+      "title": "게으른 영역의 판별 기준 — 파라미터 이동량과 그 한계",
       "link": "/dlbook/ch35/35-4"
     },
     {
@@ -41,7 +41,6 @@
     "alg_comment": 5,
     "alg_line": 14,
     "algorithm": 2,
-    "autolink": 9,
     "cite": 21,
     "display_math_numbered": 12,
     "env:algorithm": 2,
@@ -69,7 +68,7 @@
     "gloss": 4,
     "graphic": 7,
     "index": 16,
-    "inline_math": 483,
+    "inline_math": 487,
     "listing": 1,
     "marginnote": 4,
     "multicolumn": 2,
@@ -78,9 +77,9 @@
     "table": 2,
     "tikz": 1,
     "url": 6,
-    "xref": 93,
+    "xref": 103,
     "xref_in_math": 0,
-    "xref_other_chapter": 10
+    "xref_other_chapter": 11
   },
   "dropped_layout_commands": {
     "centering": 2,

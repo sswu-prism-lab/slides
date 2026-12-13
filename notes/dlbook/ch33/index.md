@@ -72,7 +72,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[33.2 VC 차원$\cdot$라데마허 복잡도의 공허한 한계](./33-2.md)
+[33.2 VC 차원$\cdot$라데마허 복잡도의 공허한 경계](./33-2.md)
 
 <ul>
 <li>

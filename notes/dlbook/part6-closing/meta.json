@@ -7,7 +7,7 @@
   "title": "6부 마무리",
   "sections": [],
   "stats": {
-    "autolink": 21,
+    "autolink": 5,
     "env:enumerate": 4,
     "env:figure*": 1,
     "figure": 1,
@@ -16,8 +16,8 @@
     "section*": 6,
     "subsection*": 4,
     "tikz": 1,
-    "xref": 84,
-    "xref_other_chapter": 100
+    "xref": 109,
+    "xref_other_chapter": 109
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,

@@ -13,7 +13,7 @@
     },
     {
       "num": "36.2",
-      "title": "그로킹의 기제: 가중치 감쇠·표현 정리·회로 형성",
+      "title": "그로킹의 기제: 가중치 감쇠·표현 재조직·회로 형성",
       "link": "/dlbook/ch36/36-2"
     },
     {
@@ -36,8 +36,8 @@
     "alg_comment": 3,
     "alg_line": 16,
     "algorithm": 2,
-    "autolink": 12,
-    "cite": 12,
+    "autolink": 2,
+    "cite": 13,
     "display_math_numbered": 8,
     "env:algorithm": 2,
     "env:center": 2,
@@ -60,13 +60,13 @@
     "gloss": 5,
     "graphic": 6,
     "index": 12,
-    "inline_math": 268,
+    "inline_math": 269,
     "marginnote": 2,
     "section": 5,
     "subsection": 34,
     "tikz": 1,
     "url": 5,
-    "xref": 66,
+    "xref": 78,
     "xref_in_math": 0,
     "xref_other_chapter": 15
   },
