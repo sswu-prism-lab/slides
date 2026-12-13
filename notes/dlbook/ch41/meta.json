@@ -55,7 +55,7 @@
     "gloss": 5,
     "graphic": 4,
     "index": 9,
-    "inline_math": 363,
+    "inline_math": 368,
     "listing": 1,
     "section": 4,
     "subsection": 27,
@@ -64,7 +64,7 @@
     "url": 3,
     "xref": 86,
     "xref_in_math": 0,
-    "xref_other_chapter": 20
+    "xref_other_chapter": 21
   },
   "dropped_layout_commands": {
     "centering": 2,
