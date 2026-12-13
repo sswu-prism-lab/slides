@@ -17,7 +17,7 @@ import { withBase } from 'vitepress'
 
 # 8부 마무리 {#top}
 
-[8부](../index.md#part8)는 일곱 장에 걸쳐 하나의 규율을 세웠다. <strong>모든 신뢰성 주장에 함께 와야 할 정보를 붙일 것.</strong> 이 부의 주제들은 하나같이 “좋다”고 말하기 쉽고 검증하기 어려워서, 규율이 없으면 논의가 형용사의 교환으로 끝난다.
+[8부](../index.md#part8)는 일곱 장에 걸쳐 하나의 규율을 세웠다. <strong>모든 신뢰성 주장에 함께 와야 할 정보를 붙이라.</strong> 이 부의 주제들은 하나같이 “좋다”고 말하기 쉽고 검증하기 어려워서, 규율이 없으면 논의가 형용사의 교환으로 끝난다.
 
 실패의 목록을 먼저 적는다. <strong>일곱 장에서 같은 형식의 실패를 일곱 번 만났다.</strong> 하나의 수로 요약하는 순간 서로 다른 실패가 같은 값으로 접혔다. 귀속의 질량과 적중이 순위를 뒤집었고([46.1.6항](../ch46/46-1.md#subsec-46-1-6)), 완전 절제가 두 층을 같아 보이게 만들었으며([47.4.7항](../ch47/47-4.md#subsec-47-4-7)), 약한 공격이 방어를 강해 보이게 했고([48.3.5항](../ch48/48-3.md#subsec-48-3-5)), 입력 분포 거리가 개념 변화에 반응하지 않았으며([49.1.5항](../ch49/49-1.md#subsec-49-1-5)), ECE 하나가 상수 예측기와 좋은 모델을 가르지 못했고([50.6.1항](../ch50/50-6.md#subsec-50-6-1)), 주변부 공정성 지표가 부분군의 격차를 감췄으며([51.5.5항](../ch51/51-5.md#subsec-51-5-5)), 평균 공격 정확도가 집중된 프라이버시 위험을 감췄다([52.1.3항](../ch52/52-1.md#subsec-52-1-3)).
 
@@ -34,15 +34,15 @@ import { withBase } from 'vitepress'
 <thead>
 <tr><th style="text-align:left">
 
-주장 유형
+<strong>주장 유형</strong>
 
 </th><th style="text-align:left">
 
-필수 동반 정보
+<strong>필수 동반 정보</strong>
 
 </th><th style="text-align:center">
 
-근거
+<strong>근거</strong>
 
 </th></tr>
 </thead>
@@ -345,15 +345,15 @@ $(\nu,c,B,T,q)$, 회계 방법, 집단별 성능 <span style="color:#009E73"><st
 <thead>
 <tr><th style="text-align:center">
 
-&#35;
+<strong>&#35;</strong>
 
 </th><th style="text-align:left">
 
-오해
+<strong>오해</strong>
 
 </th><th style="text-align:left">
 
-어디를 보라
+<strong>어디를 보라</strong>
 
 </th></tr>
 </thead>
@@ -485,7 +485,7 @@ $(\nu,c,B,T,q)$, 회계 방법, 집단별 성능 <span style="color:#009E73"><st
 </li>
 <li>
 
-<strong>불확실성 분해</strong>([50.1.1항](../ch50/50-1.md#subsec-50-1-1)). 예측 엔트로피 $=$ 우연적 $+$ 인식적. 상호정보량의 정의에서 두 줄이면 나오지만, <em>읽는 법</em>이 어려운 식이다.
+<strong>불확실성 분해</strong>([50.1.1항](../ch50/50-1.md#subsec-50-1-1)). 예측 엔트로피 $=$ 우연적 $+$ 인식적. 상호정보의 정의에서 두 줄이면 나오지만, <em>읽는 법</em>이 어려운 식이다.
 
 </li>
 <li>
@@ -529,7 +529,7 @@ $(\nu,c,B,T,q)$, 회계 방법, 집단별 성능 <span style="color:#009E73"><st
 <ol class="dl-list">
 <li>
 
-ECE의 구간 의존성. 같은 예측의 ECE가 구간 수에 따라 얼마나 달라지는지, 그리고 그 편향이 $O(\sqrt{B/n})$ 인 이유([50.6.4항](../ch50/50-6.md#subsec-50-6-4)).
+ECE의 구간 의존성. 같은 예측의 ECE가 구간 수에 따라 얼마나 달라지는지, 그리고 그 편향이 $O(\sqrt{B/n})$인 이유([50.6.4항](../ch50/50-6.md#subsec-50-6-4)).
 
 </li>
 <li>
@@ -544,7 +544,7 @@ ECE의 구간 의존성. 같은 예측의 ECE가 구간 수에 따라 얼마나 
 </li>
 <li>
 
-거부 임계값. 비용 행렬 $(C_\mathrm{FP},C_\mathrm{FN},C_\mathrm{rej})$에서 거부 구간을 유도하라([50.8.4항](../ch50/50-8.md#subsec-50-8-4)).
+거부 임곗값. 비용 행렬 $(C_\mathrm{FP},C_\mathrm{FN},C_\mathrm{rej})$에서 거부 구간을 유도하라([50.8.4항](../ch50/50-8.md#subsec-50-8-4)).
 
 </li>
 <li>
@@ -656,15 +656,15 @@ ECE의 구간 의존성. 같은 예측의 ECE가 구간 수에 따라 얼마나 
 <thead>
 <tr><th style="text-align:left">
 
-여기서 심은 것
+<strong>여기서 심은 것</strong>
 
 </th><th style="text-align:left">
 
-저기서 갚는 곳
+<strong>저기서 갚는 곳</strong>
 
 </th><th style="text-align:left">
 
-무엇이 드러나는가
+<strong>무엇이 드러나는가</strong>
 
 </th></tr>
 </thead>

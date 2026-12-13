@@ -32,15 +32,6 @@ import { withBase } from 'vitepress'
 
 </div>
 
-<figure class="dl-fig dl-fig-wide" id="fig-48-1-5-fig">
-<img src="./img/fig_48_1_5.svg" alt="" loading="lazy">
-<figcaption>
-
-<span class="dl-cap-label">그림 48.1</span> (a) 같은 크기의 섭동이라도 방향이 정해지면 결과가 갈린다 — 무작위 부호, FGSM, PGD. (b) 가중치를 모르는 전이 공격의 성공률. (c) 선형 모델에서는 폐형식 예측이 FGSM$\cdot$PGD와 자리끝까지 일치한다. (d) $\varepsilon=0.2$의 적대적 예제 — 눈으로는 원본과 구별되지 않는다.
-
-</figcaption>
-</figure>
-
 ## 이 장의 구성 {#contents}
 
 <ul class="dl-chtoc">
@@ -172,7 +163,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[48.4 적대적 학습과 강건성–정확도 트레이드오프](./48-4.md)
+[48.4 적대적 학습과 강건성–정확도 절충](./48-4.md)
 
 <ul>
 <li>
@@ -182,7 +173,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[48.4.2 트레이드오프가 필연인 경우를 보이는 장난감 구성](./48-4.md#subsec-48-4-2)
+[48.4.2 절충이 필연인 경우를 보이는 장난감 구성](./48-4.md#subsec-48-4-2)
 
 </li>
 <li>

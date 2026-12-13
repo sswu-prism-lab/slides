@@ -206,7 +206,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[15.4.7 ‘깊은 GNN이 안 되는 이유’를 하나로 말하지 말 것](./15-4.md#subsec-15-4-7)
+[15.4.7 ‘깊은 GNN이 안 되는 이유’를 하나로 말하지 말라](./15-4.md#subsec-15-4-7)
 
 </li>
 <li>

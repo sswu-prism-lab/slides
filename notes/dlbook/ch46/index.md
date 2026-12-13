@@ -40,15 +40,15 @@ import { withBase } from 'vitepress'
 <thead>
 <tr><th style="text-align:left">
 
-표지
+<strong>표지</strong>
 
 </th><th style="text-align:left">
 
-뜻
+<strong>뜻</strong>
 
 </th><th style="text-align:left">
 
-이 장에서의 자리
+<strong>이 장에서의 자리</strong>
 
 </th></tr>
 </thead>
@@ -99,15 +99,6 @@ import { withBase } from 'vitepress'
 이 장의 서술에는 장치가 하나 있다. <strong>정답을 아는 과제를 만든다.</strong> 16$\times$&#8203;16 영상의 네 사분면에 3$\times$&#8203;3 얼룩을 놓고, 레이블을 <em>0번 사분면 얼룩의 부호만으로</em> 정한다(사분면은 Q0–Q3로 센다). 나머지 셋은 방해 요인이다. 그러면 “옳은 귀속”이 화소 아홉 개로 정확히 정의되고, 귀속 방법을 그럴듯함이 아니라 <em>적중률</em>로 채점할 수 있다. 이 장의 수치는 대부분 그 과제에서 나온다. [46.4.4항](./46-4.md#subsec-46-4-4), [46.4.5항](./46-4.md#subsec-46-4-5), [46.6.5항](./46-6.md#subsec-46-6-5)은 다른 과제를 쓴다.
 
 순서는 이렇다. 가장 단순한 기울기 계열에서 시작해([46.1절](./46-1.md)), 공리로 그것을 고치고([46.2절](./46-2.md)), 그 공리가 숨기고 있던 선택을 드러내고([46.3절](./46-3.md)), 배분 이론의 관점을 보고([46.4절](./46-4.md)), 구조마다 다른 도구들을 견주고([46.5절](./46-5.md)), 설명의 다른 형식인 반사실을 다루고([46.6절](./46-6.md)), 마지막 두 절에서 <strong>이 모든 것을 어떻게 채점할 것인가</strong>를 세운다([46.7절](./46-7.md), [46.8절](./46-8.md)).
-
-<figure class="dl-fig dl-fig-wide" id="fig-46-1-6-fig">
-<img src="./img/fig_46_1_6.svg" alt="" loading="lazy">
-<figcaption>
-
-<span class="dl-cap-label">그림 46.1</span> (a) 포화 함수에서 기울기$\times$입력은 0을 주고 통합 기울기는 1을 준다. (b) 정답을 아는 과제에서 다섯 방법을 채점한 결과 — 질량 순위와 적중 순위가 어긋난다. (c) 레이블과 무관한 사분면으로 새는 질량. (d) SmoothGrad의 잡음 폭이 방법 간 차이보다 크게 움직인다.
-
-</figcaption>
-</figure>
 
 ## 이 장의 구성 {#contents}
 

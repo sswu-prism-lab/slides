@@ -259,7 +259,7 @@ import { withBase } from 'vitepress'
 <ul>
 <li>
 
-[19.6.1 공변량$\cdot$레이블$\cdot$과제 이동으로 나눈 전이 설정](./19-6.md#subsec-19-6-1)
+[19.6.1 공변량$\cdot$레이블$\cdot$과제 변화로 나눈 전이 설정](./19-6.md#subsec-19-6-1)
 
 </li>
 <li>
@@ -306,12 +306,12 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[공변량 이동](./19-6.md#idx-8)
+[공변량 변화](./19-6.md#idx-8)
 
 </li>
 <li>
 
-[과제 이동](./19-6.md#idx-10)
+[과제 변화](./19-6.md#idx-10)
 
 </li>
 <li>
@@ -321,7 +321,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[레이블 이동](./19-6.md#idx-9)
+[레이블 변화](./19-6.md#idx-9)
 
 </li>
 <li>

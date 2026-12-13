@@ -102,7 +102,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[26.2.6 ELBO로 모델을 비교하지 말 것](./26-2.md#subsec-26-2-6)
+[26.2.6 ELBO로 모델을 비교하지 말라](./26-2.md#subsec-26-2-6)
 
 </li>
 <li>

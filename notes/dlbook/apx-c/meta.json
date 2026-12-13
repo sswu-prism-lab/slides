@@ -65,6 +65,7 @@
     "xref_other_chapter": 27
   },
   "dropped_layout_commands": {
+    "centering": 2,
     "footnotesize": 1,
     "small": 1
   },

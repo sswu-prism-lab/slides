@@ -61,6 +61,7 @@
     "xref_other_chapter": 25
   },
   "dropped_layout_commands": {
+    "centering": 7,
     "phantom": 5
   },
   "inferred_numbers": {}

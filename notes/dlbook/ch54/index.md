@@ -58,7 +58,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[54.1.6 비트 수에 따른 perplexity와 다운스트림 능력의 동시 측정](./54-1.md#subsec-54-1-6)
+[54.1.6 비트 수에 따른 퍼플렉시티와 다운스트림 능력의 동시 측정](./54-1.md#subsec-54-1-6)
 
 </li>
 <li>

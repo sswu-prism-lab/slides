@@ -32,15 +32,6 @@ import { withBase } from 'vitepress'
 
 </div>
 
-<figure class="dl-fig dl-fig-wide" id="fig-49-1-5-fig">
-<img src="./img/fig_49_1_5.svg" alt="" loading="lazy">
-<figcaption>
-
-<span class="dl-cap-label">그림 49.1</span> (a) 공변량 변화는 모델이 오설정일 때에만 해롭다. (b) 레이블 변화는 목표 레이블 없이 BBSE로 고쳐진다. (c) 개념 변화에서는 중요도 가중이 아무 일도 하지 못한다. (d) 저하 폭과 레이블 없이 회복되는 몫.
-
-</figcaption>
-</figure>
-
 ## 이 장의 구성 {#contents}
 
 <ul class="dl-chtoc">

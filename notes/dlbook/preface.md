@@ -21,7 +21,7 @@ pdf: false
 
 이 책은 가급적 수리적으로 엄밀하게 작성하려고 하였으며, 딥러닝의 다양한 이론적 배경들을 순차적으로 서술하고자 하였습니다. 그러나, 책의 범위를 심하게 넘어서는 증명 등은 참고문헌으로 돌렸음을 밝힙니다. 또한, 중요한 예제들에 대해서는 <code v-pre>Python</code>으로 작성한 <code v-pre>Jupyter Notebook</code> 실험을 함께 수록하였습니다. 모든 코드는 <code v-pre>GitHub</code> 리포지토리<sup class="dl-fnref"><a href="#fn-1" id="fnref-1">&#42;</a></sup>를 통해 공개하였습니다.
 
-이 책은 이미 기초적인 수학, 머신러닝, 딥러닝에 어느 정도는 익숙한 대학원생 및 연구자를 독자로 가정하지만, 충분한 끈기를 갖춘 도전적인 학부생이라면 이 책을 읽을 수 있을 것입니다. 만약 학부생이 독자라면 처음부터 이 책의 전체를 탐독하기보다는 1, [2부](./index.md#part2) 전체, [3부](./index.md#part3)에서는 [11](./ch11/index.md)–[15장](./ch15/index.md), [4부](./index.md#part4)에서는 [19](./ch19/index.md)–[21장](./ch21/index.md), [5부](./index.md#part5)에서는 [25](./ch25/index.md), [26](./ch26/index.md), [29장](./ch29/index.md), [6부](./index.md#part6)에서는 [33](./ch33/index.md), [34장](./ch34/index.md), [8부](./index.md#part8)에서는 [46](./ch46/index.md), [48장](./ch48/index.md)을 먼저 골라 읽는 것을 권합니다.
+이 책은 이미 기초적인 수학, 기계학습, 딥러닝에 어느 정도는 익숙한 대학원생 및 연구자를 독자로 가정하지만, 충분한 끈기를 갖춘 도전적인 학부생이라면 이 책을 읽을 수 있을 것입니다. 만약 학부생이 독자라면 처음부터 이 책의 전체를 탐독하기보다는 1, [2부](./index.md#part2) 전체, [3부](./index.md#part3)에서는 [11](./ch11/index.md)–[15장](./ch15/index.md), [4부](./index.md#part4)에서는 [19](./ch19/index.md)–[21장](./ch21/index.md), [5부](./index.md#part5)에서는 [25](./ch25/index.md), [26](./ch26/index.md), [29장](./ch29/index.md), [6부](./index.md#part6)에서는 [33](./ch33/index.md), [34장](./ch34/index.md), [8부](./index.md#part8)에서는 [46](./ch46/index.md), [48장](./ch48/index.md)을 먼저 골라 읽는 것을 권합니다.
 
 이 책이 딥러닝을 공부하고 연구하고자 하는 독자들에게 작더라도 단단한 발판이 되기를 바랍니다.
 

@@ -79,6 +79,7 @@
     "xref_other_chapter": 123
   },
   "dropped_layout_commands": {
+    "centering": 14,
     "clearpage": 3,
     "pagelayout": 2,
     "phantom": 5,

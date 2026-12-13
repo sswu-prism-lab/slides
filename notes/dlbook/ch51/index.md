@@ -53,23 +53,23 @@ import { withBase } from 'vitepress'
 <thead>
 <tr><th style="text-align:left">
 
-계열
+<strong>계열</strong>
 
 </th><th style="text-align:left">
 
-조건
+<strong>조건</strong>
 
 </th><th style="text-align:left">
 
-다른 이름
+<strong>다른 이름</strong>
 
 </th><th style="text-align:left">
 
-이 장의 실측
+<strong>이 장의 실측</strong>
 
 </th><th style="text-align:left">
 
-무엇을 전제하나
+<strong>무엇을 전제하나</strong>
 
 </th></tr>
 </thead>
@@ -80,7 +80,7 @@ import { withBase } from 'vitepress'
 
 </td><td style="text-align:left">
 
-$\hat Y\perp A$
+$\hat Y\mathrel{\perp\mkern-10mu\perp} A$
 
 </td><td style="text-align:left">
 
@@ -101,7 +101,7 @@ $0.2772$
 
 </td><td style="text-align:left">
 
-$\hat Y\perp A\mid Y$
+$\hat Y\mathrel{\perp\mkern-10mu\perp} A\mid Y$
 
 </td><td style="text-align:left">
 
@@ -122,7 +122,7 @@ $0.0089$
 
 </td><td style="text-align:left">
 
-$Y\perp A\mid\hat Y$
+$Y\mathrel{\perp\mkern-10mu\perp} A\mid\hat Y$
 
 </td><td style="text-align:left">
 
@@ -161,15 +161,6 @@ $|f(x)-f(x')|\leq L\,d(x,x')$
 </tbody>
 </table>
 </div>
-
-<figure class="dl-fig dl-fig-wide" id="fig-51-1-5-fig">
-<img src="./img/fig_51_1_5.svg" alt="" loading="lazy">
-<figcaption>
-
-<span class="dl-cap-label">그림 51.2</span> (a) 같은 모델의 네 통계량이 집단마다 다르다. (b) 어떤 공통 문턱에서도 세 위반량이 함께 $0$이 되지 않는다. (c) 충분성은 평균으로는 거의 성립한다(구간별로는 최대 $0.2102$까지 벌어진다). (d) 무엇을 $0$으로 만들 것인가 — 그 선택이 나머지를 정한다.
-
-</figcaption>
-</figure>
 
 ## 이 장의 구성 {#contents}
 
@@ -285,7 +276,7 @@ $|f(x)-f(x')|\leq L\,d(x,x')$
 </li>
 <li>
 
-[51.3.5 각 원천을 주입해 하류 지표를 분리 측정](./51-3.md#subsec-51-3-5)
+[51.3.5 각 원천을 주입해 다운스트림 지표를 분리 측정](./51-3.md#subsec-51-3-5)
 
 </li>
 <li>

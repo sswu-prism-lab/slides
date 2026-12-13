@@ -172,7 +172,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[9.4.6 추론 시 기대값 보정의 필요](./9-4.md#subsec-9-4-6)
+[9.4.6 추론 시 기댓값 보정의 필요](./9-4.md#subsec-9-4-6)
 
 </li>
 <li>
