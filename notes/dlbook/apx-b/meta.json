@@ -48,7 +48,7 @@
     }
   ],
   "stats": {
-    "autolink": 8,
+    "autolink": 5,
     "display_math": 5,
     "display_math_numbered": 9,
     "env:align": 2,
@@ -66,12 +66,12 @@
     "env_numbered_multiline": 2,
     "gloss": 19,
     "index": 39,
-    "inline_math": 300,
+    "inline_math": 304,
     "section": 8,
     "table": 2,
-    "xref": 49,
+    "xref": 55,
     "xref_in_math": 0,
-    "xref_other_chapter": 41
+    "xref_other_chapter": 42
   },
   "dropped_layout_commands": {
     "footnotesize": 1
