@@ -21,8 +21,8 @@
     "subsection*": 4,
     "table": 1,
     "tikz": 1,
-    "xref": 99,
-    "xref_other_chapter": 103
+    "xref": 100,
+    "xref_other_chapter": 104
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,
