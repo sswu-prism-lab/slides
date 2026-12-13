@@ -23,7 +23,7 @@
     },
     {
       "num": "46.4",
-      "title": "SHAP 과 섀플리 값",
+      "title": "SHAP과 섀플리 값",
       "link": "/dlbook/ch46/46-4"
     },
     {
@@ -51,7 +51,7 @@
     "alg_comment": 4,
     "alg_line": 26,
     "algorithm": 4,
-    "autolink": 6,
+    "autolink": 5,
     "cite": 12,
     "display_math": 1,
     "display_math_numbered": 18,
@@ -79,15 +79,15 @@
     "gloss": 24,
     "graphic": 9,
     "index": 15,
-    "inline_math": 521,
+    "inline_math": 524,
     "section": 8,
     "subsection": 56,
     "table": 8,
     "tikz": 9,
     "url": 8,
-    "xref": 89,
+    "xref": 91,
     "xref_in_math": 0,
-    "xref_other_chapter": 13
+    "xref_other_chapter": 14
   },
   "dropped_layout_commands": {
     "centering": 8,

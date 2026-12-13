@@ -36,7 +36,7 @@ import { withBase } from 'vitepress'
 <img src="./img/fig_49_1_5.svg" alt="" loading="lazy">
 <figcaption>
 
-<span class="dl-cap-label">그림 49.1</span> (a) 공변량 변화는 모델이 오설정일 때에만 해롭다. (b) 레이블 변화는 목표 레이블 없이 BBSE 로 고쳐진다. (c) 개념 변화에서는 중요도 가중이 아무 일도 하지 못한다. (d) 저하 폭과 레이블 없이 회복되는 몫.
+<span class="dl-cap-label">그림 49.1</span> (a) 공변량 변화는 모델이 오설정일 때에만 해롭다. (b) 레이블 변화는 목표 레이블 없이 BBSE로 고쳐진다. (c) 개념 변화에서는 중요도 가중이 아무 일도 하지 못한다. (d) 저하 폭과 레이블 없이 회복되는 몫.
 
 </figcaption>
 </figure>
@@ -291,7 +291,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[49.6.7 감시는 진단이지 처방이 아니라는 점](./49-6.md#subsec-49-6-7)
+[49.6.7 감시는 진단을 대신하지 못한다는 점](./49-6.md#subsec-49-6-7)
 
 </li>
 </ul>

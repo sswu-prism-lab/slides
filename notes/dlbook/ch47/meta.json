@@ -23,7 +23,7 @@
     },
     {
       "num": "47.4",
-      "title": "인과 개입 — 활성 패치와 경로 절제",
+      "title": "인과 개입 — 활성 패치와 경로 패치",
       "link": "/dlbook/ch47/47-4"
     },
     {
@@ -61,7 +61,7 @@
     "gloss": 11,
     "graphic": 7,
     "index": 15,
-    "inline_math": 223,
+    "inline_math": 224,
     "section": 6,
     "subsection": 42,
     "table": 8,
