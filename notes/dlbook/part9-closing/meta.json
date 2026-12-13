@@ -7,7 +7,7 @@
   "title": "9부 마무리",
   "sections": [],
   "stats": {
-    "autolink": 27,
+    "autolink": 16,
     "env:enumerate": 5,
     "env:itemize": 1,
     "env:kaobox": 1,
@@ -18,8 +18,8 @@
     "section*": 6,
     "subsection*": 4,
     "table_nocaption": 3,
-    "xref": 88,
-    "xref_other_chapter": 99
+    "xref": 100,
+    "xref_other_chapter": 100
   },
   "dropped_layout_commands": {
     "addcontentsline": 6,

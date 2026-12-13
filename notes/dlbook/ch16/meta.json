@@ -33,7 +33,7 @@
     }
   ],
   "stats": {
-    "autolink": 15,
+    "autolink": 4,
     "cite": 10,
     "display_math": 7,
     "display_math_numbered": 4,
@@ -69,9 +69,9 @@
     "table": 2,
     "tikz": 6,
     "url": 5,
-    "xref": 127,
+    "xref": 140,
     "xref_in_math": 0,
-    "xref_other_chapter": 37
+    "xref_other_chapter": 39
   },
   "dropped_layout_commands": {
     "clearpage": 2,

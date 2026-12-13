@@ -49,7 +49,7 @@ import { withBase } from 'vitepress'
 <tbody>
 <tr><td colspan="3" style="text-align:left">
 
-<em>해석 — 46$\cdot$[47장](../ch47/index.md)</em>
+<em>해석 — [46](../ch46/index.md)$\cdot$[47장](../ch47/index.md)</em>
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -106,7 +106,7 @@ import { withBase } from 'vitepress'
 </td></tr>
 <tr><td colspan="3" style="text-align:left">
 
-<em>강건성 — 48$\cdot$[49장](../ch49/index.md)</em>
+<em>강건성 — [48](../ch48/index.md)$\cdot$[49장](../ch49/index.md)</em>
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -770,7 +770,7 @@ ECE의 구간 의존성. 같은 예측의 ECE가 구간 수에 따라 얼마나 
 
 </td><td style="text-align:left">
 
-[39.1.2항](../ch39/39-1.md#subsec-39-1-2)와 정면으로 부딪히는 자리
+[39.1.2항](../ch39/39-1.md#subsec-39-1-2)과 정면으로 부딪히는 자리
 
 </td></tr>
 </tbody>

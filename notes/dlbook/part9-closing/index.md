@@ -53,7 +53,7 @@ import { withBase } from 'vitepress'
 <tbody>
 <tr><td colspan="4" style="text-align:left">
 
-<em>자원 — 53$\cdot$[54장](../ch54/index.md)</em>
+<em>자원 — [53](../ch53/index.md)$\cdot$[54장](../ch54/index.md)</em>
 
 </td></tr>
 <tr><td style="text-align:left">

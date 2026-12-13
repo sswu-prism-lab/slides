@@ -7,7 +7,7 @@
   "title": "4부 마무리",
   "sections": [],
   "stats": {
-    "autolink": 22,
+    "autolink": 6,
     "env:enumerate": 4,
     "env:figure": 1,
     "env:table": 1,
@@ -19,7 +19,7 @@
     "subsection*": 4,
     "table": 1,
     "tikz": 1,
-    "xref": 57,
+    "xref": 73,
     "xref_other_chapter": 72
   },
   "dropped_layout_commands": {

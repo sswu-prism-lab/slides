@@ -63,7 +63,7 @@
     }
   ],
   "stats": {
-    "autolink": 47,
+    "autolink": 39,
     "env:enumerate": 3,
     "env:longtable": 1,
     "env:remark": 5,
@@ -74,7 +74,7 @@
     "secmark": 1,
     "section": 11,
     "table": 11,
-    "xref": 91,
+    "xref": 99,
     "xref_in_math": 0,
     "xref_other_chapter": 123
   },

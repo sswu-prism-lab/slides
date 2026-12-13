@@ -7,7 +7,7 @@
   "title": "7부 마무리",
   "sections": [],
   "stats": {
-    "autolink": 15,
+    "autolink": 9,
     "env:enumerate": 5,
     "env:figure*": 1,
     "env:quote": 1,
@@ -21,7 +21,7 @@
     "subsection*": 4,
     "table": 1,
     "tikz": 1,
-    "xref": 100,
+    "xref": 106,
     "xref_other_chapter": 104
   },
   "dropped_layout_commands": {

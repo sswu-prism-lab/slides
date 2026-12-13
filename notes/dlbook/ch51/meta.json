@@ -41,7 +41,6 @@
     "alg_comment": 7,
     "alg_line": 26,
     "algorithm": 4,
-    "autolink": 1,
     "cite": 23,
     "display_math": 3,
     "display_math_numbered": 8,
@@ -76,7 +75,7 @@
     "table": 22,
     "tikz": 8,
     "url": 6,
-    "xref": 79,
+    "xref": 80,
     "xref_in_math": 0,
     "xref_other_chapter": 10
   },

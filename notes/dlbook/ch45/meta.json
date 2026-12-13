@@ -35,7 +35,7 @@
   "stats": {
     "alg_line": 21,
     "algorithm": 1,
-    "autolink": 12,
+    "autolink": 9,
     "cite": 16,
     "display_math": 7,
     "display_math_numbered": 16,
@@ -65,7 +65,7 @@
     "table": 5,
     "tikz": 8,
     "url": 5,
-    "xref": 106,
+    "xref": 109,
     "xref_in_math": 0,
     "xref_other_chapter": 36
   },
