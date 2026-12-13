@@ -23,7 +23,7 @@
     },
     {
       "num": "28.4",
-      "title": "Wasserstein GAN과 립시츠 제약",
+      "title": "바서슈타인 GAN과 립시츠 제약",
       "link": "/dlbook/ch28/28-4"
     },
     {
@@ -43,7 +43,7 @@
     }
   ],
   "stats": {
-    "autolink": 8,
+    "autolink": 7,
     "cite": 16,
     "display_math": 12,
     "display_math_numbered": 14,
@@ -66,14 +66,14 @@
     "gloss": 1,
     "graphic": 8,
     "index": 6,
-    "inline_math": 418,
+    "inline_math": 424,
     "section": 7,
     "subsection": 50,
     "table": 2,
     "url": 7,
-    "xref": 145,
+    "xref": 146,
     "xref_in_math": 0,
-    "xref_other_chapter": 47
+    "xref_other_chapter": 46
   },
   "dropped_layout_commands": {
     "centering": 2,
