@@ -48,7 +48,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[54.1.4 양자화 인식 학습과 직통 추정기의 세 번째 등장](./54-1.md#subsec-54-1-4)
+[54.1.4 양자화 인식 학습과 직통 추정기의 네 번째 등장](./54-1.md#subsec-54-1-4)
 
 </li>
 <li>
@@ -357,7 +357,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[54.8 배치$\cdot$스루풋$\cdot$지연의 균형](./54-8.md)
+[54.8 배치$\cdot$처리량$\cdot$지연의 균형](./54-8.md)
 
 <ul>
 <li>

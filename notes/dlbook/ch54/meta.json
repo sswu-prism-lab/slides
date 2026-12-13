@@ -43,7 +43,7 @@
     },
     {
       "num": "54.8",
-      "title": "배치·스루풋·지연의 균형",
+      "title": "배치·처리량·지연의 균형",
       "link": "/dlbook/ch54/54-8"
     }
   ],
@@ -51,7 +51,7 @@
     "alg_comment": 23,
     "alg_line": 67,
     "algorithm": 7,
-    "autolink": 25,
+    "autolink": 18,
     "cite": 22,
     "display_math": 9,
     "display_math_numbered": 8,
@@ -74,16 +74,16 @@
     "gloss": 14,
     "graphic": 9,
     "index": 10,
-    "inline_math": 532,
+    "inline_math": 533,
     "listing": 4,
     "section": 8,
     "subsection": 63,
     "table": 2,
     "tikz": 5,
     "url": 8,
-    "xref": 174,
+    "xref": 184,
     "xref_in_math": 0,
-    "xref_other_chapter": 37
+    "xref_other_chapter": 38
   },
   "dropped_layout_commands": {
     "centering": 2,
