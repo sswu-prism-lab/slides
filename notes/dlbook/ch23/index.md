@@ -53,7 +53,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[23.1.5 조건을 빼고 인용하지 말 것](./23-1.md#subsec-23-1-5)
+[23.1.5 조건을 빼고 인용하지 말라](./23-1.md#subsec-23-1-5)
 
 </li>
 <li>
@@ -174,7 +174,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[23.4.5 절댓값을 보고하지 말 것](./23-4.md#subsec-23-4-5)
+[23.4.5 절댓값을 보고하지 말라](./23-4.md#subsec-23-4-5)
 
 </li>
 <li>

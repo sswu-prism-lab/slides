@@ -282,17 +282,17 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[공변량 이동](./24-1.md#idx-1)
+[공변량 변화](./24-1.md#idx-1)
 
 </li>
 <li>
 
-[과제 이동](./24-1.md#idx-2)
+[과제 변화](./24-1.md#idx-2)
 
 </li>
 <li>
 
-[레이블 이동](./24-1.md#idx-3)
+[레이블 변화](./24-1.md#idx-3)
 
 </li>
 <li>

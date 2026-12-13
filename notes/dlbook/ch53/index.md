@@ -112,7 +112,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[53.2.7 낮은 정밀도의 옵티마이저 상태에서 소실되는 작은 갱신](./53-2.md#subsec-53-2-7)
+[53.2.7 낮은 정밀도의 최적화기 상태에서 소실되는 작은 갱신](./53-2.md#subsec-53-2-7)
 
 </li>
 </ul>
@@ -213,7 +213,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[53.5 ZeRO와 옵티마이저 상태 분할](./53-5.md)
+[53.5 ZeRO와 최적화기 상태 분할](./53-5.md)
 
 <ul>
 <li>

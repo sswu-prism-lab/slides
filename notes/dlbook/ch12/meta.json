@@ -83,6 +83,7 @@
     "xref_other_chapter": 59
   },
   "dropped_layout_commands": {
+    "centering": 1,
     "clearpage": 6,
     "setchapterpreamble": 1,
     "setchapterstyle": 1,

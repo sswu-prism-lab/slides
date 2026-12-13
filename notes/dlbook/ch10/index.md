@@ -33,7 +33,7 @@ import { withBase } from 'vitepress'
 <ul>
 <li>
 
-[10.1.1 기대값 보존 조건과 역드롭아웃](./10-1.md#subsec-10-1-1)
+[10.1.1 기댓값 보존 조건과 역드롭아웃](./10-1.md#subsec-10-1-1)
 
 </li>
 <li>

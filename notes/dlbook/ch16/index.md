@@ -115,7 +115,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[16.3 푸리에 특징과 위치 인코딩의 통일](./16-3.md)
+[16.3 푸리에 특징과 위치 부호화의 통일](./16-3.md)
 
 <ul>
 <li>

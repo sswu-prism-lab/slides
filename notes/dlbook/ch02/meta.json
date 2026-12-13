@@ -28,7 +28,7 @@
     },
     {
       "num": "2.5",
-      "title": "KL발산·교차엔트로피·엔트로피의 삼각관계",
+      "title": "KL 발산·교차엔트로피·엔트로피의 삼각관계",
       "link": "/dlbook/ch02/2-5"
     },
     {
@@ -113,6 +113,7 @@
     "xref_other_chapter": 45
   },
   "dropped_layout_commands": {
+    "centering": 8,
     "clearpage": 7,
     "medskip": 8,
     "setchapterpreamble": 1,

@@ -108,7 +108,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[1.3.2 자기지도학습 다시보기](./1-3.md#subsec-1-3-2)
+[1.3.2 자기지도 학습 다시보기](./1-3.md#subsec-1-3-2)
 
 </li>
 <li>
@@ -118,7 +118,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[1.3.4 비지도학습의 설계 선택](./1-3.md#subsec-1-3-4)
+[1.3.4 비지도 학습의 설계 선택](./1-3.md#subsec-1-3-4)
 
 </li>
 </ul>

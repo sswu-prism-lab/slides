@@ -33,7 +33,7 @@
     },
     {
       "num": "5.6",
-      "title": "메모리–계산 트레이드오프와 기울기 체크포인팅",
+      "title": "메모리–계산 절충과 기울기 체크포인팅",
       "link": "/dlbook/ch05/5-6"
     },
     {
@@ -88,6 +88,7 @@
     "xref_other_chapter": 49
   },
   "dropped_layout_commands": {
+    "centering": 6,
     "clearpage": 5,
     "medskip": 4,
     "setchapterpreamble": 1,

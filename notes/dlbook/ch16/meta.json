@@ -18,7 +18,7 @@
     },
     {
       "num": "16.3",
-      "title": "푸리에 특징과 위치 인코딩의 통일",
+      "title": "푸리에 특징과 위치 부호화의 통일",
       "link": "/dlbook/ch16/16-3"
     },
     {
@@ -74,6 +74,7 @@
     "xref_other_chapter": 39
   },
   "dropped_layout_commands": {
+    "centering": 2,
     "clearpage": 2,
     "medskip": 4,
     "setchapterpreamble": 1,

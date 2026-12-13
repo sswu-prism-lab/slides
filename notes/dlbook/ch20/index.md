@@ -70,7 +70,7 @@ import { withBase } from 'vitepress'
 <ul>
 <li>
 
-[20.2.1 L2 정규화의 기하와 구면 위 균등 분포의 성질](./20-2.md#subsec-20-2-1)
+[20.2.1 L2 정규화의 기하와 구면 위 균등분포의 성질](./20-2.md#subsec-20-2-1)
 
 </li>
 <li>

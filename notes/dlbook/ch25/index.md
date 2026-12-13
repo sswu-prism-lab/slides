@@ -62,7 +62,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[25.2 표본화$\cdot$우도$\cdot$잠재 표현의 삼각 트레이드오프](./25-2.md)
+[25.2 표본화$\cdot$우도$\cdot$잠재 표현의 삼각 절충](./25-2.md)
 
 <ul>
 <li>
@@ -230,7 +230,7 @@ import { withBase } from 'vitepress'
 <ul>
 <li>
 
-[25.6.1 정의에 임계값이 들어간다](./25-6.md#subsec-25-6-1)
+[25.6.1 정의에 임곗값이 들어간다](./25-6.md#subsec-25-6-1)
 
 </li>
 <li>

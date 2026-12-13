@@ -172,12 +172,12 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[2.5 KL발산$\cdot$교차엔트로피$\cdot$엔트로피의 삼각관계](./2-5.md)
+[2.5 KL 발산$\cdot$교차엔트로피$\cdot$엔트로피의 삼각관계](./2-5.md)
 
 <ul>
 <li>
 
-[2.5.1 교차엔트로피와 KL발산](./2-5.md#subsec-2-5-1)
+[2.5.1 교차엔트로피와 KL 발산](./2-5.md#subsec-2-5-1)
 
 </li>
 <li>
@@ -197,12 +197,12 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[2.5.5 KL발산은 거리가 아니다](./2-5.md#subsec-2-5-5)
+[2.5.5 KL 발산은 거리가 아니다](./2-5.md#subsec-2-5-5)
 
 </li>
 <li>
 
-[2.5.6 지지집합과 KL발산](./2-5.md#subsec-2-5-6)
+[2.5.6 지지집합과 KL 발산](./2-5.md#subsec-2-5-6)
 
 </li>
 <li>
@@ -303,7 +303,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[2.8.4 재가중$\cdot$재표본화$\cdot$임계값 조정](./2-8.md#subsec-2-8-4)
+[2.8.4 재가중$\cdot$재표본화$\cdot$임곗값 조정](./2-8.md#subsec-2-8-4)
 
 </li>
 <li>
@@ -372,7 +372,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[2.10.2 InfoNCE와 상호정보량](./2-10.md#subsec-2-10-2)
+[2.10.2 InfoNCE와 상호정보](./2-10.md#subsec-2-10-2)
 
 </li>
 <li>
@@ -473,7 +473,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[KL발산](./2-5.md#idx-17)
+[KL 발산](./2-5.md#idx-17)
 
 </li>
 <li>

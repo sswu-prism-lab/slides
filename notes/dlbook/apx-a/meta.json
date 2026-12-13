@@ -38,7 +38,7 @@
     },
     {
       "num": "A.7",
-      "title": "사영, 최소제곱, 능형회귀",
+      "title": "사영, 최소제곱, 능형 회귀",
       "link": "/dlbook/apx-a/a-7"
     }
   ],
@@ -66,6 +66,7 @@
     "xref_other_chapter": 50
   },
   "dropped_layout_commands": {
+    "centering": 3,
     "setchapterstyle": 1,
     "small": 2
   },

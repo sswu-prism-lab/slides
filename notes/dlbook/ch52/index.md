@@ -44,19 +44,19 @@ import { withBase } from 'vitepress'
 <thead>
 <tr><th style="text-align:left">
 
-절
+<strong>절</strong>
 
 </th><th style="text-align:left">
 
-무엇을 묻는가
+<strong>무엇을 묻는가</strong>
 
 </th><th style="text-align:left">
 
-무엇으로 재는가
+<strong>무엇으로 재는가</strong>
 
 </th><th style="text-align:left">
 
-이 장의 실측
+<strong>이 장의 실측</strong>
 
 </th></tr>
 </thead>
@@ -149,15 +149,6 @@ $\nu{=}15$에서 드문 덩어리가 $2.2$배 더 다침
 </tbody>
 </table>
 </div>
-
-<figure class="dl-fig dl-fig-wide" id="fig-52-1-5-fig">
-<img src="./img/fig_52_1_5.svg" alt="" loading="lazy">
-<figcaption>
-
-<span class="dl-cap-label">그림 52.1</span> (a) 로그–로그 ROC — 왼쪽 아래가 실제 위험이다. (b) 평균 지표와 낮은 위양성률 지표가 다른 이야기를 한다. (c) 취약한 것은 특이 표본이다. (d) 같은 격차, 다른 취약성.
-
-</figcaption>
-</figure>
 
 ## 이 장의 구성 {#contents}
 

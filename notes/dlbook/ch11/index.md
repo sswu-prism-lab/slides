@@ -361,7 +361,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[11.9.2 깊이$\cdot$너비$\cdot$해상도의 복합 스케일링](./11-9.md#subsec-11-9-2)
+[11.9.2 깊이$\cdot$폭$\cdot$해상도의 복합 스케일링](./11-9.md#subsec-11-9-2)
 
 </li>
 <li>
