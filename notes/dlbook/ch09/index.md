@@ -177,7 +177,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[9.4.7 효율이라는 말을 축과 함께 써야 하는 이유](./9-4.md#subsec-9-4-7)
+[9.4.7 ‘효율’이라는 말을 축과 함께 써야 하는 이유](./9-4.md#subsec-9-4-7)
 
 </li>
 <li>

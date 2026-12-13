@@ -66,12 +66,12 @@
     "env_numbered_multiline": 2,
     "gloss": 19,
     "index": 39,
-    "inline_math": 304,
+    "inline_math": 305,
     "section": 8,
     "table": 2,
-    "xref": 57,
+    "xref": 58,
     "xref_in_math": 0,
-    "xref_other_chapter": 42
+    "xref_other_chapter": 43
   },
   "dropped_layout_commands": {
     "footnotesize": 1

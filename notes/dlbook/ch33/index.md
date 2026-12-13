@@ -166,7 +166,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[33.4.2 무작위 특징 회귀에서 이중 하강의 폐형식 유도](./33-4.md#subsec-33-4-2)
+[33.4.2 최소 노름 해에서 잡음이 증폭되는 이유](./33-4.md#subsec-33-4-2)
 
 </li>
 <li>

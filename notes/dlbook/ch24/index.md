@@ -87,7 +87,7 @@ import { withBase } from 'vitepress'
 </li>
 <li>
 
-[24.2.4 선형 모델에서 왜곡을 폐형식으로](./24-2.md#subsec-24-2-4)
+[24.2.4 선형 모델에서 왜곡을 손으로 따라가기](./24-2.md#subsec-24-2-4)
 
 </li>
 <li>

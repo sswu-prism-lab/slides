@@ -38,8 +38,8 @@
     }
   ],
   "stats": {
-    "alg_comment": 6,
-    "alg_line": 17,
+    "alg_comment": 7,
+    "alg_line": 18,
     "algorithm": 2,
     "cite": 17,
     "display_math": 1,
@@ -66,7 +66,7 @@
     "gloss": 9,
     "graphic": 7,
     "index": 3,
-    "inline_math": 321,
+    "inline_math": 324,
     "listing": 2,
     "marginnote": 1,
     "section": 6,
@@ -74,7 +74,7 @@
     "table": 1,
     "tikz": 3,
     "url": 6,
-    "xref": 74,
+    "xref": 75,
     "xref_in_math": 0,
     "xref_other_chapter": 25
   },

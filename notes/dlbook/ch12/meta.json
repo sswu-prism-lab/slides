@@ -44,7 +44,7 @@
   ],
   "stats": {
     "autolink": 7,
-    "cite": 23,
+    "cite": 24,
     "display_math": 10,
     "display_math_numbered": 4,
     "env:align*": 2,
@@ -70,7 +70,7 @@
     "gloss": 28,
     "graphic": 8,
     "index": 17,
-    "inline_math": 389,
+    "inline_math": 390,
     "listing": 4,
     "marginnote": 8,
     "section": 7,
