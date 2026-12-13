@@ -75,7 +75,7 @@ TPR@low-FPR
 
 </td><td style="text-align:left">
 
-균형 정확도 $0.6450$ 인데 TPR@$0.1\%$ 가 우연의 $12$배
+균형 정확도 $0.6450$ 인데 TPR@$0.1\%$가 우연의 $12$배
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -109,7 +109,7 @@ $(\varepsilon,\delta)$
 
 </td><td style="text-align:left">
 
-$\varepsilon{=}8$ 이면 사후 상한 $0.9997$
+$\varepsilon{=}8$이면 사후 상한 $0.9997$
 
 </td></tr>
 <tr><td style="text-align:left">
@@ -126,7 +126,7 @@ $\varepsilon{=}8$ 이면 사후 상한 $0.9997$
 
 </td><td style="text-align:left">
 
-$\nu{=}15$ 에서 드문 덩어리가 $2.2$배 더 다침
+$\nu{=}15$에서 드문 덩어리가 $2.2$배 더 다침
 
 </td></tr>
 <tr><td style="text-align:left">
