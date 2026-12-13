@@ -4,7 +4,7 @@
 
 | 무엇 | 주소 | 원본 위치 | 도구 |
 |---|---|---|---|
-| 강의 슬라이드 (7개 과목) | <https://sswu-prism-lab.github.io/slides/> | `courses/` | [Slidev](https://sli.dev/) |
+| 강의 슬라이드 (8개 과목) | <https://sswu-prism-lab.github.io/slides/> | `courses/` | [Slidev](https://sli.dev/) |
 | 강의노트 (7개 과목) | <https://sswu-prism-lab.github.io/slides/notes/> | `notes/` | [VitePress](https://vitepress.dev/) |
 | 『딥러닝의 이론적 배경』 웹판 | <https://sswu-prism-lab.github.io/slides/notes/dlbook/> | `notes/dlbook/` (자동 생성) | VitePress + 변환기 |
 | CV | <https://sswu-prism-lab.github.io/slides/cv/> | `cv/` | RenderCV |
@@ -35,6 +35,7 @@ cv/                         CV 원본(YAML)과 웹 화면 생성기
 | `data-structures-and-applications-2027` | Data Structures and Applications |
 | `introduction-to-ai-convergence-2027` | Introduction to AI Convergence |
 | `mathematics-for-artificial-intelligence-2027` | Mathematics for Artificial Intelligence |
+| `theoretical-background-of-deep-learning-2027` | 딥러닝의 이론적 배경 특강 (슬라이드만 있음. 교재는 `notes/dlbook/`) |
 
 ## 처음 준비
 
