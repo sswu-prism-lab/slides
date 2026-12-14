@@ -84,13 +84,14 @@
     "url": 8,
     "xref": 162,
     "xref_in_math": 0,
-    "xref_korean_edition": 7,
-    "xref_other_chapter": 42
+    "xref_korean_edition": 6,
+    "xref_other_chapter": 43
   },
   "dropped_layout_commands": {
     "centering": 4,
     "clearpage": 5,
     "medskip": 4,
+    "newpage": 1,
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "small": 3,

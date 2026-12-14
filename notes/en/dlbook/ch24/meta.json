@@ -1,0 +1,95 @@
+{
+  "chapter": 24,
+  "kind": "ch",
+  "label": "Chapter 24",
+  "part": null,
+  "slug": "ch24",
+  "title": "Transfer, Continual, and Meta-Learning",
+  "sections": [
+    {
+      "num": "24.1",
+      "title": "What Is Transferred",
+      "link": "/en/dlbook/ch24/24-1"
+    },
+    {
+      "num": "24.2",
+      "title": "What Fine-Tuning Turns the Representation Into",
+      "link": "/en/dlbook/ch24/24-2"
+    },
+    {
+      "num": "24.3",
+      "title": "Catastrophic Forgetting and Its Quantification",
+      "link": "/en/dlbook/ch24/24-3"
+    },
+    {
+      "num": "24.4",
+      "title": "The Three Families of Continual Learning: Regularization, Replay, and Architecture",
+      "link": "/en/dlbook/ch24/24-4"
+    },
+    {
+      "num": "24.5",
+      "title": "Meta-Learning: MAML and Prototypical Networks",
+      "link": "/en/dlbook/ch24/24-5"
+    },
+    {
+      "num": "24.6",
+      "title": "Reading In-Context Learning as Meta-Learning",
+      "link": "/en/dlbook/ch24/24-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 26,
+    "alg_line": 92,
+    "algorithm": 8,
+    "autolink": 11,
+    "cite": 27,
+    "display_math": 10,
+    "display_math_numbered": 17,
+    "env:algorithm": 8,
+    "env:align": 1,
+    "env:center": 3,
+    "env:definition": 7,
+    "env:enumerate": 7,
+    "env:equation": 14,
+    "env:equation*": 10,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:remark": 6,
+    "env:table": 2,
+    "env:table*": 1,
+    "env:tabular": 3,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 13,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 14,
+    "inline_math": 694,
+    "listing": 4,
+    "section": 6,
+    "subsection": 40,
+    "table": 3,
+    "tikz": 6,
+    "url": 6,
+    "xref": 158,
+    "xref_in_math": 0,
+    "xref_korean_edition": 5,
+    "xref_other_chapter": 38
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 3,
+    "medskip": 4,
+    "noindent": 1,
+    "relax": 1,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -53,13 +53,13 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 4 · Representation <span class="dl-vol">Vol. 3</span> {#part4}
 
-- <span class="dl-todo">Chapter 19 · What Is Representation Learning?</span>
-- <span class="dl-todo">Chapter 20 · Embeddings and Distances</span>
-- <span class="dl-todo">Chapter 21 · Self-Supervised Learning</span>
-- <span class="dl-todo">Chapter 22 · Multimodality</span>
-- <span class="dl-todo">Chapter 23 · The Geometry of Representations</span>
-- <span class="dl-todo">Chapter 24 · Transfer, Continual, and Meta-Learning</span>
-- <span class="dl-todo">Part 4 Closing</span>
+- **[Chapter 19 · What Is Representation Learning?](./ch19/index.md)**
+- **[Chapter 20 · Embeddings and Distances](./ch20/index.md)**
+- **[Chapter 21 · Self-Supervised Learning](./ch21/index.md)**
+- **[Chapter 22 · Multimodality](./ch22/index.md)**
+- **[Chapter 23 · The Geometry of Representations](./ch23/index.md)**
+- **[Chapter 24 · Transfer, Continual, and Meta-Learning](./ch24/index.md)**
+- **[Part 4 Closing](./part4-closing/index.md)**
 
 ### Part 5 · Generative Models <span class="dl-vol">Vol. 3</span> {#part5}
 

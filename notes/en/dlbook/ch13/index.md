@@ -24,7 +24,7 @@ pdf: false
 </div>
 <div class="dl-fn" id="fn-2">
 
-<a class="dl-fn-num" href="#fnref-2">†</a> In this chapter ‘token’ is used as the customary word for an element of a sequence. For text a subword, for images a patch ([Section 11.8.6](../ch11/11-8.md#subsec-11-8-6)) is a token. Tokenization itself is the subject of [Chapter 19](../../../dlbook/ch19/index.md "Korean edition (not yet translated)").
+<a class="dl-fn-num" href="#fnref-2">†</a> In this chapter ‘token’ is used as the customary word for an element of a sequence. For text a subword, for images a patch ([Section 11.8.6](../ch11/11-8.md#subsec-11-8-6)) is a token. Tokenization itself is the subject of [Chapter 19](../ch19/index.md).
 
 </div>
 </div>

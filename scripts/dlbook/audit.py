@@ -170,7 +170,7 @@ checks = [
     ('상자(kaobox 등)', n(r'\\begin\{(kaobox|dlcaution|dlconvention|dlnote)\}'), sum(st.get('env:' + e, 0) for e in ('kaobox', 'dlcaution', 'dlconvention', 'dlnote'))),
     ('각주', n(r'\\footnote\{'), st.get('footnote', 0)),
     ('여백 주석', n(r'\\marginnote'), st.get('marginnote', 0)),
-    ('인용(키 단위)', sum(len(k.split(',')) for k in re.findall(r'\\(?:sidecite|cite|footcite|parencite|textcite)\{([^}]*)\}', tex)), st.get('cite', 0)),
+    ('인용(키 단위)', sum(len(k.split(',')) for k in re.findall(r'\\(?:sidecite|cite|footcite|parencite|textcite)(?:\[[^\]]*\])*\{([^}]*)\}', tex)), st.get('cite', 0)),
     ('색인어', n(r'\\index\{'), st.get('index', 0)),
     ('영문 병기(\\mycmt)', n(r'\\mycmt\{', notikz), st.get('gloss', 0)),
     ('URL', n(r'\\url\{'), st.get('url', 0)),

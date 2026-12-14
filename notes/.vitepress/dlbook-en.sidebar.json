@@ -776,5 +776,239 @@
         "link": "/en/dlbook/part3-closing/"
       }
     ]
+  },
+  {
+    "text": "Part 4 · Representation",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 19 · What Is Representation Learning?",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch19/"
+          },
+          {
+            "text": "19.1 From Feature Engineering to Representation Learning",
+            "link": "/en/dlbook/ch19/19-1"
+          },
+          {
+            "text": "19.2 What Changes along the Layers",
+            "link": "/en/dlbook/ch19/19-2"
+          },
+          {
+            "text": "19.3 The Pitfalls of Probes: When the Probe Does the Computation Instead",
+            "link": "/en/dlbook/ch19/19-3"
+          },
+          {
+            "text": "19.4 Measuring Representation Similarity — CKA, SVCCA, and Their Pitfalls",
+            "link": "/en/dlbook/ch19/19-4"
+          },
+          {
+            "text": "19.5 Entanglement, Disentanglement, and the Ambiguity of the Definition",
+            "link": "/en/dlbook/ch19/19-5"
+          },
+          {
+            "text": "19.6 Conditions for Transferable Representations",
+            "link": "/en/dlbook/ch19/19-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 20 · Embeddings and Distances",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch20/"
+          },
+          {
+            "text": "20.1 The Relationship among the Inner Product, Cosine, and Euclidean Distance",
+            "link": "/en/dlbook/ch20/20-1"
+          },
+          {
+            "text": "20.2 The Geometry That Normalization Changes",
+            "link": "/en/dlbook/ch20/20-2"
+          },
+          {
+            "text": "20.3 The Curse of Dimensionality and Effective Dimension",
+            "link": "/en/dlbook/ch20/20-3"
+          },
+          {
+            "text": "20.4 Anisotropy and Embedding Collapse",
+            "link": "/en/dlbook/ch20/20-4"
+          },
+          {
+            "text": "20.5 Approximate Nearest Neighbor Search and Vector Search",
+            "link": "/en/dlbook/ch20/20-5"
+          },
+          {
+            "text": "20.6 Embedding Arithmetic and Its Reproducibility Problem",
+            "link": "/en/dlbook/ch20/20-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 21 · Self-Supervised Learning",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch21/"
+          },
+          {
+            "text": "21.1 Contrastive Learning and InfoNCE",
+            "link": "/en/dlbook/ch21/21-1"
+          },
+          {
+            "text": "21.2 What Temperature and the Number of Candidates Do",
+            "link": "/en/dlbook/ch21/21-2"
+          },
+          {
+            "text": "21.3 The Two Forces of Alignment and Uniformity",
+            "link": "/en/dlbook/ch21/21-3"
+          },
+          {
+            "text": "21.4 Methods without Negatives: BYOL, SimSiam, and Collapse Prevention",
+            "link": "/en/dlbook/ch21/21-4"
+          },
+          {
+            "text": "21.5 Redundancy Reduction: Barlow Twins and VICReg",
+            "link": "/en/dlbook/ch21/21-5"
+          },
+          {
+            "text": "21.6 Clustering-Based Self-Supervised Learning — DeepCluster and SwAV",
+            "link": "/en/dlbook/ch21/21-6"
+          },
+          {
+            "text": "21.7 Masked Reconstruction: MAE and the BERT Family",
+            "link": "/en/dlbook/ch21/21-7"
+          },
+          {
+            "text": "21.8 Augmentation Design Is the Injection of Prior Knowledge",
+            "link": "/en/dlbook/ch21/21-8"
+          },
+          {
+            "text": "21.9 When Does Self-Supervised Learning Work? — Conditions for Theoretical Guarantees",
+            "link": "/en/dlbook/ch21/21-9"
+          },
+          {
+            "text": "21.10 What Should Self-Supervised Representations Be Evaluated By?",
+            "link": "/en/dlbook/ch21/21-10"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 22 · Multimodality",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch22/"
+          },
+          {
+            "text": "22.1 The Objective of Shared-Space Alignment",
+            "link": "/en/dlbook/ch22/22-1"
+          },
+          {
+            "text": "22.2 CLIP's Contrastive Objective and Batch Composition",
+            "link": "/en/dlbook/ch22/22-2"
+          },
+          {
+            "text": "22.3 The Modality Gap",
+            "link": "/en/dlbook/ch22/22-3"
+          },
+          {
+            "text": "22.4 Audio, Video, and Tabular Modalities, and Tokenization",
+            "link": "/en/dlbook/ch22/22-4"
+          },
+          {
+            "text": "22.5 Zero-Shot Classification, Retrieval, and Captioning",
+            "link": "/en/dlbook/ch22/22-5"
+          },
+          {
+            "text": "22.6 When to Fuse: Early, Intermediate, and Late",
+            "link": "/en/dlbook/ch22/22-6"
+          },
+          {
+            "text": "22.7 When One Modality Dominates",
+            "link": "/en/dlbook/ch22/22-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 23 · The Geometry of Representations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch23/"
+          },
+          {
+            "text": "23.1 Neural Collapse NC1–NC4",
+            "link": "/en/dlbook/ch23/23-1"
+          },
+          {
+            "text": "23.2 The Simplex Equiangular Tight Frame",
+            "link": "/en/dlbook/ch23/23-2"
+          },
+          {
+            "text": "23.3 Is Collapse Good or Bad?",
+            "link": "/en/dlbook/ch23/23-3"
+          },
+          {
+            "text": "23.4 Estimating Intrinsic Dimension",
+            "link": "/en/dlbook/ch23/23-4"
+          },
+          {
+            "text": "23.5 Seeing Representations through Topology",
+            "link": "/en/dlbook/ch23/23-5"
+          },
+          {
+            "text": "23.6 How Should the Manifold Hypothesis Be Verified?",
+            "link": "/en/dlbook/ch23/23-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 24 · Transfer, Continual, and Meta-Learning",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch24/"
+          },
+          {
+            "text": "24.1 What Is Transferred",
+            "link": "/en/dlbook/ch24/24-1"
+          },
+          {
+            "text": "24.2 What Fine-Tuning Turns the Representation Into",
+            "link": "/en/dlbook/ch24/24-2"
+          },
+          {
+            "text": "24.3 Catastrophic Forgetting and Its Quantification",
+            "link": "/en/dlbook/ch24/24-3"
+          },
+          {
+            "text": "24.4 The Three Families of Continual Learning: Regularization, Replay, and Architecture",
+            "link": "/en/dlbook/ch24/24-4"
+          },
+          {
+            "text": "24.5 Meta-Learning: MAML and Prototypical Networks",
+            "link": "/en/dlbook/ch24/24-5"
+          },
+          {
+            "text": "24.6 Reading In-Context Learning as Meta-Learning",
+            "link": "/en/dlbook/ch24/24-6"
+          }
+        ]
+      },
+      {
+        "text": "Part 4 Closing",
+        "link": "/en/dlbook/part4-closing/"
+      }
+    ]
   }
 ]

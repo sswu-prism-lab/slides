@@ -78,6 +78,7 @@
   "dropped_layout_commands": {
     "clearpage": 5,
     "medskip": 2,
+    "newpage": 1,
     "setchapterpreamble": 1,
     "setchapterstyle": 1,
     "vfill": 1
