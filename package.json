@@ -145,6 +145,8 @@
     "dev:dsa-lec13": "slidev courses/data-structures-and-applications-2027/lecture-13/slides.md --open",
     "dev:dsa-lec13-ko": "slidev courses/data-structures-and-applications-2027/lecture-13-ko/slides.md --open",
     "dev:tbdl-lec1": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-1/slides.md --open",
+    "dev:tbdl-lec2": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-2/slides.md --open",
+    "dev:tbdl-lec3": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-3/slides.md --open",
     "dev:tbdl-a1": "slidev courses/theoretical-background-of-deep-learning-2027/module-a-1/slides.md --open",
     "dev:tbdl-a2": "slidev courses/theoretical-background-of-deep-learning-2027/module-a-2/slides.md --open",
     "dev:tbdl-a3": "slidev courses/theoretical-background-of-deep-learning-2027/module-a-3/slides.md --open",
