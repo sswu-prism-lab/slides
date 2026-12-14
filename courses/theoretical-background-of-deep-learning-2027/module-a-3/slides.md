@@ -182,7 +182,7 @@ heading: 평균장 근사의 유도 (2/3)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-01.svg" class="img-center" style="width: 38rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-01.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 38rem;" />
 
 - 평균장은 사영입니다. 곱 형태로 제한한다는 것은 두 자리의 연결 상관 $C_{ij}=\langle s_is_j\rangle-m_im_j$를 $0$으로 두는 것과 같습니다(그림 43.1).
 
@@ -221,7 +221,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-02.svg" class="img-center" style="width: 11.5rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-02.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 11.5rem;" />
 
 </div>
 </div>
@@ -347,7 +347,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-03.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-03.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>
@@ -558,7 +558,7 @@ heading: 신호 전파를 물리 언어로 (2/2)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-04.svg" class="img-center" style="width: 40rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-04.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 40rem;" />
 
 - 대각선과의 교점이 고정점이고 $c=1$에서의 기울기 $\chi$가 그 안정성을 정합니다. 가장자리에서 두 곡선이 접하며 상관 길이가 발산합니다(그림 43.6).
 
@@ -665,7 +665,7 @@ heading: 상관 길이와 깊이 예산 (1/2)
 .slidev-layout ul > li { margin-top: 0.9em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-05.svg" class="img-center" style="width: 30rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-05.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 30rem;" />
 
 - 두 입력의 상관 차이 $\epsilon^l$이 $e^{-l/\xi}$로 줄어듭니다. 식 (43.10): $L_{\max}\approx c\,\xi(\sigma_w,\sigma_b)$, $c=O(1)$. <span style="color:#009E73; font-weight:bold;">&#91;유도&#93;</span>
 

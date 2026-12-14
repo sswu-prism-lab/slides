@@ -147,7 +147,7 @@ heading: 캐비티 방법과 신념 전파 (1/3)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-06.svg" class="img-center" style="width: 40rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-06.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 40rem;" />
 
 - 왼쪽에서 오른쪽으로 갈수록 가정을 하나씩 되돌려 상관을 되찾습니다. 정확해지는 조건은 배위수에서 그래프 모양으로, 다시 행렬 분포로 옮겨 갑니다(그림 43.10).
 
@@ -178,7 +178,7 @@ $i$를 빼도 이웃이 달라지지 않는다고 가정하는 것입니다. 캐
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-07.svg" class="img-center" style="width: 11rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-07.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 11rem;" />
 
 </div>
 </div>
@@ -366,7 +366,7 @@ heading: 동역학적 평균장 이론 (2/3)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-08.svg" class="img-center" style="width: 13rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-08.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 13rem;" />
 
 </div>
 </div>
@@ -450,7 +450,7 @@ $d>4$에서는 $t\to0$일 때 언제나 만족되고, $d<4$에서는 반드시 �
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-09.svg" class="img-center" style="width: 16rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch43-tikz-09.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 16rem;" />
 
 </div>
 </div>
@@ -604,7 +604,7 @@ $\lambda>1$이면 $0$에서의 점질량 $1-1/\lambda$가 더해집니다.
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-01.svg" class="img-center" style="width: 17rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-01.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 17rem;" />
 
 </div>
 </div>
@@ -723,7 +723,7 @@ heading: 귀무 모델로 쓰기 (1/2)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-02.svg" class="img-center" style="width: 12rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-02.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 12rem;" />
 
 </div>
 </div>
@@ -836,7 +836,7 @@ heading: 반원 법칙과 자유 독립 (2/3)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-03.svg" class="img-center" style="width: 38rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-03.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 38rem;" />
 
 - (정의 44.2.1) [자유 독립]{.hl}: $\tau(A)=\tau(B)=0$이면 $\tau(ABAB)=0$입니다. 고전 독립이라면 $\mathbb{E}[a^2]\mathbb{E}[b^2]\neq0$입니다. 자유 합에서는 R-변환이 더해집니다: $R_{A+B}=R_A+R_B$.
 
@@ -881,7 +881,7 @@ heading: 반원 법칙과 자유 독립 (3/3)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-04.svg" class="img-center" style="width: 17rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-04.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 17rem;" />
 
 </div>
 </div>
@@ -909,7 +909,7 @@ heading: 가중치 스펙트럼 진단 (1/2)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-05.svg" class="img-center" style="width: 40rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-05.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 40rem;" />
 
 - 무작위 단계에서는 MP가 그대로 맞고 <span style="color:#0072B2; font-weight:bold;">&#91;동일&#93;</span>, 이상치가 생기면 스파이크 모델이 위치까지 설명하며 <span style="color:#009E73; font-weight:bold;">&#91;유도&#93;</span>, 무거운 꼬리가 나타나면 그것을 설명하는 이론이 없습니다 <span style="color:#D55E00; font-weight:bold;">&#91;유비&#93;</span>.
 

@@ -178,7 +178,7 @@ heading: 헤시안의 벌크와 이상치 (2/3)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-06.svg" class="img-center" style="width: 36rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-06.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 36rem;" />
 
 - (정리 44.4.1) 표본마다 선형 관계가 정확히 하나 있으므로 식 (44.14): $\operatorname{rank}G\leq\min(P,\ n(C-1))$. <span style="color:#009E73; font-weight:bold;">&#91;유도&#93;</span>
 
@@ -358,7 +358,7 @@ heading: 곱 행렬과 등거리성 (1/2)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-07.svg" class="img-center" style="width: 34rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-07.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 34rem;" />
 
 - 입력–출력 야코비안은 층별 행렬의 곱입니다. 식 (44.15): $J=\prod_{l=L}^{1}D_lW_l$, $D_l=\operatorname{diag}(\phi'(h_l))$.
 
@@ -391,7 +391,7 @@ heading: 곱 행렬과 등거리성 (2/2)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-08.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-08.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>
@@ -448,7 +448,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-09.svg" class="img-center" style="width: 17rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch44-tikz-09.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 17rem;" />
 
 </div>
 </div>
@@ -573,7 +573,7 @@ heading: 멱법칙 주장을 검사하는 절차 (2/3)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch45-tikz-06.svg" class="img-center" style="width: 33rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch45-tikz-06.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 33rem;" />
 
 - 로그정규의 로그밀도는 $\log x$의 이차식입니다. 식 (45.15): $\log p(x)=-\log x-\dfrac{(\log x-\mu)^2}{2\sigma^2}+\text{상수}$.
 
@@ -720,7 +720,7 @@ heading: 재규격화군과 그 유비 (1/4)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch45-tikz-07.svg" class="img-center" style="width: 38rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch45-tikz-07.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 38rem;" />
 
 - (정의 45.5.1) [재규격화군 변환]{.hl}은 조대화(짧은 거리의 자유도를 합쳐 없앤다)와 재척도화(길이 단위를 되돌린다)의 합성 $R$입니다. 결과가 같은 형태의 결합 상수 $K'=R(K)$를 주어야 합니다.
 
@@ -926,7 +926,7 @@ heading: 7부 마무리 (1/3)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch45-tikz-08.svg" class="img-center" style="width: 11.5rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch45-tikz-08.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 11.5rem;" />
 
 </div>
 </div>
