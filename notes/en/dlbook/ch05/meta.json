@@ -1,0 +1,99 @@
+{
+  "chapter": 5,
+  "kind": "ch",
+  "label": "Chapter 5",
+  "part": null,
+  "slug": "ch05",
+  "title": "Forward and Backward Propagation",
+  "sections": [
+    {
+      "num": "5.1",
+      "title": "Computational Graphs and the Chain Rule",
+      "link": "/en/dlbook/ch05/5-1"
+    },
+    {
+      "num": "5.2",
+      "title": "Why Reverse-Mode Automatic Differentiation Is Cheaper than Forward Mode",
+      "link": "/en/dlbook/ch05/5-2"
+    },
+    {
+      "num": "5.3",
+      "title": "Rewriting in Terms of Vector-Jacobian Products",
+      "link": "/en/dlbook/ch05/5-3"
+    },
+    {
+      "num": "5.4",
+      "title": "Hessian-Vector Products and Double Backpropagation",
+      "link": "/en/dlbook/ch05/5-4"
+    },
+    {
+      "num": "5.5",
+      "title": "Nondifferentiable Points and Subgradients",
+      "link": "/en/dlbook/ch05/5-5"
+    },
+    {
+      "num": "5.6",
+      "title": "The Memory–Computation Trade-off and Gradient Checkpointing",
+      "link": "/en/dlbook/ch05/5-6"
+    },
+    {
+      "num": "5.7",
+      "title": "Checking with Numerical Differentiation",
+      "link": "/en/dlbook/ch05/5-7"
+    },
+    {
+      "num": "5.8",
+      "title": "Where Stop-Gradients Appear",
+      "link": "/en/dlbook/ch05/5-8"
+    }
+  ],
+  "stats": {
+    "autolink": 3,
+    "cite": 10,
+    "display_math": 21,
+    "display_math_numbered": 9,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 5,
+    "env:enumerate": 12,
+    "env:equation": 9,
+    "env:equation*": 19,
+    "env:example": 6,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 8,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 5,
+    "env:proposition": 4,
+    "env:table*": 6,
+    "env:tabular": 6,
+    "env:theorem": 2,
+    "figure": 14,
+    "footnote": 8,
+    "graphic": 9,
+    "index": 5,
+    "inline_math": 613,
+    "listing": 5,
+    "marginnote": 1,
+    "section": 8,
+    "subsection": 57,
+    "table": 6,
+    "tikz": 5,
+    "url": 8,
+    "xref": 188,
+    "xref_in_math": 0,
+    "xref_korean_edition": 31,
+    "xref_other_chapter": 18
+  },
+  "dropped_layout_commands": {
+    "centering": 6,
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

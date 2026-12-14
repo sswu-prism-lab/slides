@@ -1426,9 +1426,9 @@ class Converter:
     def tabular(self, body):
         spec, j = read_arg(body, 0)
         flat = re.sub(r'\{[^}]*\}', '', spec)
-        cols = re.findall(r'[lcrpX]', flat)
-        vbar = {len(re.findall(r'[lcrpX]', flat[:m.start()])) - 1 for m in re.finditer(r'\|', flat)}   # 세로줄이 뒤따르는 열
-        align = {'l': 'left', 'c': 'center', 'r': 'right'}
+        cols = re.findall(r'[lcrpXLC]', flat)            # L{폭}·C{폭}: 영문판 원고의 줄바꿈 열 (en/main.tex)
+        vbar = {len(re.findall(r'[lcrpXLC]', flat[:m.start()])) - 1 for m in re.finditer(r'\|', flat)}   # 세로줄이 뒤따르는 열
+        align = {'l': 'left', 'c': 'center', 'r': 'right', 'L': 'left', 'C': 'center'}
         rows, in_head = [], '\\midrule' in body      # rows: (머리줄 여부, [칸…]); 칸 = dict(col, span, align, html, cls)
         body = body[j:]
         for raw in split_top(body, '\\\\'):
