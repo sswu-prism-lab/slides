@@ -1318,6 +1318,7 @@ class Converter:
 \XeTeXinterchartoks 4095 \krclass={\begingroup\krfont}
 \XeTeXinterchartoks \krclass 0={\endgroup}
 \XeTeXinterchartoks \krclass 4095={\endgroup}
+\providecommand{\korean}[1]{#1}
 %s
 \tikzset{%s}
 %s

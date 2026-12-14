@@ -1,0 +1,105 @@
+{
+  "chapter": 11,
+  "kind": "ch",
+  "label": "Chapter 11",
+  "part": null,
+  "slug": "ch11",
+  "title": "Convolution",
+  "sections": [
+    {
+      "num": "11.1",
+      "title": "Locality, Weight Sharing, and Translation Equivariance",
+      "link": "/en/dlbook/ch11/11-1"
+    },
+    {
+      "num": "11.2",
+      "title": "The Growth of the Receptive Field and Dilated Convolution",
+      "link": "/en/dlbook/ch11/11-2"
+    },
+    {
+      "num": "11.3",
+      "title": "What Stride, Pooling, and Downsampling Discard",
+      "link": "/en/dlbook/ch11/11-3"
+    },
+    {
+      "num": "11.4",
+      "title": "1×1 Convolution and Channel Mixing",
+      "link": "/en/dlbook/ch11/11-4"
+    },
+    {
+      "num": "11.5",
+      "title": "Separable Convolution and Computational Efficiency",
+      "link": "/en/dlbook/ch11/11-5"
+    },
+    {
+      "num": "11.6",
+      "title": "Transposed Convolution and Upsampling",
+      "link": "/en/dlbook/ch11/11-6"
+    },
+    {
+      "num": "11.7",
+      "title": "How Far Does Translation Equivariance Hold?",
+      "link": "/en/dlbook/ch11/11-7"
+    },
+    {
+      "num": "11.8",
+      "title": "Seeing Convolution as a Special Case of Attention",
+      "link": "/en/dlbook/ch11/11-8"
+    },
+    {
+      "num": "11.9",
+      "title": "The Lineage of CNN Design and the Principles within It",
+      "link": "/en/dlbook/ch11/11-9"
+    }
+  ],
+  "stats": {
+    "autolink": 4,
+    "cite": 36,
+    "display_math": 19,
+    "display_math_numbered": 4,
+    "env:align*": 3,
+    "env:center": 6,
+    "env:definition": 6,
+    "env:enumerate": 12,
+    "env:equation": 4,
+    "env:equation*": 16,
+    "env:example": 8,
+    "env:exercise": 7,
+    "env:figure": 5,
+    "env:figure*": 8,
+    "env:itemize": 2,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:marginlisting": 2,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:table*": 2,
+    "env:tabular": 4,
+    "env:theorem": 6,
+    "figure": 14,
+    "footnote": 12,
+    "graphic": 11,
+    "index": 18,
+    "inline_math": 554,
+    "listing": 3,
+    "marginnote": 14,
+    "section": 9,
+    "subsection": 57,
+    "table": 2,
+    "tikz": 4,
+    "url": 9,
+    "xref": 128,
+    "xref_in_math": 0,
+    "xref_korean_edition": 10,
+    "xref_other_chapter": 36
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 5,
+    "medskip": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -41,15 +41,15 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 3 · Inductive Biases from Architecture <span class="dl-vol">Vol. 2</span> {#part3}
 
-- <span class="dl-todo">Chapter 11 · Convolution</span>
-- <span class="dl-todo">Chapter 12 · Recurrence and State</span>
-- <span class="dl-todo">Chapter 13 · Attention and Transformers</span>
-- <span class="dl-todo">Chapter 14 · State Space Models</span>
-- <span class="dl-todo">Chapter 15 · Graphs</span>
-- <span class="dl-todo">Chapter 16 · Coordinate-Based Representations and Spectral Bias</span>
-- <span class="dl-todo">Chapter 17 · Conditional Computation</span>
-- <span class="dl-todo">Chapter 18 · Symmetry and Equivariant Networks</span>
-- <span class="dl-todo">Part 3 Closing</span>
+- **[Chapter 11 · Convolution](./ch11/index.md)**
+- **[Chapter 12 · Recurrence and State](./ch12/index.md)**
+- **[Chapter 13 · Attention and Transformers](./ch13/index.md)**
+- **[Chapter 14 · State Space Models](./ch14/index.md)**
+- **[Chapter 15 · Graphs](./ch15/index.md)**
+- **[Chapter 16 · Coordinate-Based Representations and Spectral Bias](./ch16/index.md)**
+- **[Chapter 17 · Conditional Computation](./ch17/index.md)**
+- **[Chapter 18 · Symmetry and Equivariant Neural Networks](./ch18/index.md)**
+- **[Part 3 Closing](./part3-closing/index.md)**
 
 ### Part 4 · Representation <span class="dl-vol">Vol. 3</span> {#part4}
 

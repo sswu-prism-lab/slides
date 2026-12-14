@@ -438,5 +438,343 @@
         "link": "/en/dlbook/part2-closing/"
       }
     ]
+  },
+  {
+    "text": "Part 3 · Inductive Biases from Architecture",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 11 · Convolution",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch11/"
+          },
+          {
+            "text": "11.1 Locality, Weight Sharing, and Translation Equivariance",
+            "link": "/en/dlbook/ch11/11-1"
+          },
+          {
+            "text": "11.2 The Growth of the Receptive Field and Dilated Convolution",
+            "link": "/en/dlbook/ch11/11-2"
+          },
+          {
+            "text": "11.3 What Stride, Pooling, and Downsampling Discard",
+            "link": "/en/dlbook/ch11/11-3"
+          },
+          {
+            "text": "11.4 1×1 Convolution and Channel Mixing",
+            "link": "/en/dlbook/ch11/11-4"
+          },
+          {
+            "text": "11.5 Separable Convolution and Computational Efficiency",
+            "link": "/en/dlbook/ch11/11-5"
+          },
+          {
+            "text": "11.6 Transposed Convolution and Upsampling",
+            "link": "/en/dlbook/ch11/11-6"
+          },
+          {
+            "text": "11.7 How Far Does Translation Equivariance Hold?",
+            "link": "/en/dlbook/ch11/11-7"
+          },
+          {
+            "text": "11.8 Seeing Convolution as a Special Case of Attention",
+            "link": "/en/dlbook/ch11/11-8"
+          },
+          {
+            "text": "11.9 The Lineage of CNN Design and the Principles within It",
+            "link": "/en/dlbook/ch11/11-9"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 12 · Recurrence and State",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch12/"
+          },
+          {
+            "text": "12.1 The State Update and Unrolling in Time",
+            "link": "/en/dlbook/ch12/12-1"
+          },
+          {
+            "text": "12.2 Backpropagation through Time and Truncation",
+            "link": "/en/dlbook/ch12/12-2"
+          },
+          {
+            "text": "12.3 The Linear Algebra of Vanishing Gradients",
+            "link": "/en/dlbook/ch12/12-3"
+          },
+          {
+            "text": "12.4 Gating Mechanisms",
+            "link": "/en/dlbook/ch12/12-4"
+          },
+          {
+            "text": "12.5 What Gradient Clipping Actually Does",
+            "link": "/en/dlbook/ch12/12-5"
+          },
+          {
+            "text": "12.6 Encoder–Decoder and the Origin of Attention",
+            "link": "/en/dlbook/ch12/12-6"
+          },
+          {
+            "text": "12.7 The Fundamental Limit of Recurrence: No Parallelization along the Sequence",
+            "link": "/en/dlbook/ch12/12-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 13 · Attention and Transformers",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch13/"
+          },
+          {
+            "text": "13.1 Query, Key, Value: Differentiable Soft Retrieval",
+            "link": "/en/dlbook/ch13/13-1"
+          },
+          {
+            "text": "13.2 The Identity of the Scale Factor d: Logit Variance and Softmax Saturation",
+            "link": "/en/dlbook/ch13/13-2"
+          },
+          {
+            "text": "13.3 What Do Multiple Heads Divide?",
+            "link": "/en/dlbook/ch13/13-3"
+          },
+          {
+            "text": "13.4 Position Information: Absolute, Relative, RoPE, and ALiBi",
+            "link": "/en/dlbook/ch13/13-4"
+          },
+          {
+            "text": "13.5 Causal Masking and Autoregressive Generation",
+            "link": "/en/dlbook/ch13/13-5"
+          },
+          {
+            "text": "13.6 Cross-Attention and Conditional Injection",
+            "link": "/en/dlbook/ch13/13-6"
+          },
+          {
+            "text": "13.7 The Wall of Quadratic Complexity",
+            "link": "/en/dlbook/ch13/13-7"
+          },
+          {
+            "text": "13.8 Anatomy of the Transformer Block",
+            "link": "/en/dlbook/ch13/13-8"
+          },
+          {
+            "text": "13.9 Attention Sinks and the Pathology of Softmax",
+            "link": "/en/dlbook/ch13/13-9"
+          },
+          {
+            "text": "13.10 Reading the MLP Layer as Key–Value Memory",
+            "link": "/en/dlbook/ch13/13-10"
+          },
+          {
+            "text": "13.11 Attention Weights Are Not Explanations",
+            "link": "/en/dlbook/ch13/13-11"
+          },
+          {
+            "text": "13.12 Computing Parameters, Computation, and the Key–Value Cache",
+            "link": "/en/dlbook/ch13/13-12"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 14 · State Space Models",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch14/"
+          },
+          {
+            "text": "14.1 Continuous-Time SSMs and Discretization",
+            "link": "/en/dlbook/ch14/14-1"
+          },
+          {
+            "text": "14.2 HiPPO: Compressing the Past into Polynomials",
+            "link": "/en/dlbook/ch14/14-2"
+          },
+          {
+            "text": "14.3 Diagonal and Low-Rank Structure and Computable Kernels",
+            "link": "/en/dlbook/ch14/14-3"
+          },
+          {
+            "text": "14.4 The Selective Scan",
+            "link": "/en/dlbook/ch14/14-4"
+          },
+          {
+            "text": "14.5 The Parallel Prefix Scan",
+            "link": "/en/dlbook/ch14/14-5"
+          },
+          {
+            "text": "14.6 The Equivalence of Linear Attention and SSMs",
+            "link": "/en/dlbook/ch14/14-6"
+          },
+          {
+            "text": "14.7 Attention versus SSMs",
+            "link": "/en/dlbook/ch14/14-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 15 · Graphs",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch15/"
+          },
+          {
+            "text": "15.1 The General Form of Message Passing",
+            "link": "/en/dlbook/ch15/15-1"
+          },
+          {
+            "text": "15.2 Three Answers for the Aggregation Weights",
+            "link": "/en/dlbook/ch15/15-2"
+          },
+          {
+            "text": "15.3 The Upper Bound on Expressivity",
+            "link": "/en/dlbook/ch15/15-3"
+          },
+          {
+            "text": "15.4 Oversmoothing and Over-Squashing",
+            "link": "/en/dlbook/ch15/15-4"
+          },
+          {
+            "text": "15.5 Spectral GNNs and the Graph Fourier Transform",
+            "link": "/en/dlbook/ch15/15-5"
+          },
+          {
+            "text": "15.6 Graph Transformers and Positional and Structural Encodings",
+            "link": "/en/dlbook/ch15/15-6"
+          },
+          {
+            "text": "15.7 Knowledge Graphs and Relation Embeddings",
+            "link": "/en/dlbook/ch15/15-7"
+          },
+          {
+            "text": "15.8 Graph Pooling and Hierarchical Representations",
+            "link": "/en/dlbook/ch15/15-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 16 · Coordinate-Based Representations and Spectral Bias",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch16/"
+          },
+          {
+            "text": "16.1 Networks That Take Coordinates as Input: Implicit Neural Representations",
+            "link": "/en/dlbook/ch16/16-1"
+          },
+          {
+            "text": "16.2 Spectral Bias and the Frequency Principle",
+            "link": "/en/dlbook/ch16/16-2"
+          },
+          {
+            "text": "16.3 Fourier Features and the Unification of Positional Encodings",
+            "link": "/en/dlbook/ch16/16-3"
+          },
+          {
+            "text": "16.4 Periodic Activations and SIREN",
+            "link": "/en/dlbook/ch16/16-4"
+          },
+          {
+            "text": "16.5 Application: Neural Radiance Fields and Coordinate-Based Generation",
+            "link": "/en/dlbook/ch16/16-5"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 17 · Conditional Computation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch17/"
+          },
+          {
+            "text": "17.1 Mixture of Experts and Routing",
+            "link": "/en/dlbook/ch17/17-1"
+          },
+          {
+            "text": "17.2 Routing Collapse and the Load-Balancing Loss",
+            "link": "/en/dlbook/ch17/17-2"
+          },
+          {
+            "text": "17.3 Circumventing the Nondifferentiability of Top-k Routing",
+            "link": "/en/dlbook/ch17/17-3"
+          },
+          {
+            "text": "17.4 Capacity Factors and Dropped Tokens",
+            "link": "/en/dlbook/ch17/17-4"
+          },
+          {
+            "text": "17.5 Early Exiting and Adaptive Computation Time",
+            "link": "/en/dlbook/ch17/17-5"
+          },
+          {
+            "text": "17.6 The Gap between Sparse Activation and Actual Throughput",
+            "link": "/en/dlbook/ch17/17-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 18 · Symmetry and Equivariant Neural Networks",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch18/"
+          },
+          {
+            "text": "18.1 Groups, Actions, Orbits, and Stabilizers",
+            "link": "/en/dlbook/ch18/18-1"
+          },
+          {
+            "text": "18.2 Not Confusing Invariance with Equivariance",
+            "link": "/en/dlbook/ch18/18-2"
+          },
+          {
+            "text": "18.3 Neural Networks on Sets and Permutation-Invariant Universal Representation",
+            "link": "/en/dlbook/ch18/18-3"
+          },
+          {
+            "text": "18.4 Group Averaging and Pooling",
+            "link": "/en/dlbook/ch18/18-4"
+          },
+          {
+            "text": "18.5 The Minimal Knowledge of Group Representation Theory",
+            "link": "/en/dlbook/ch18/18-5"
+          },
+          {
+            "text": "18.6 Steerable CNNs and Spherical CNNs",
+            "link": "/en/dlbook/ch18/18-6"
+          },
+          {
+            "text": "18.7 Approximation for Continuous Groups",
+            "link": "/en/dlbook/ch18/18-7"
+          },
+          {
+            "text": "18.8 The Unified View of Geometric Deep Learning",
+            "link": "/en/dlbook/ch18/18-8"
+          }
+        ]
+      },
+      {
+        "text": "Part 3 Closing",
+        "link": "/en/dlbook/part3-closing/"
+      }
+    ]
   }
 ]

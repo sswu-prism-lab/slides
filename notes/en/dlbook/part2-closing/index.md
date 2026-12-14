@@ -203,7 +203,7 @@ In the Part&nbsp;1 closing we counted parameters, FLOPs, and optimizer states. W
 
 <blockquote class="dl-quote">
 
-A Pre-LN transformer with $n_l=24$ layers, width $d=1024$, $d_{\mathrm{ff}}=4d$, $h=16$ heads, context $L=4096$, and batch $B=8$ is trained in FP16. Count how many activations per layer per token must be stored for backpropagation, and estimate the total activation memory in GiB. Compute separately for an implementation that materializes the attention score matrix and one that does not.  ([Section 5.6.5](../ch05/5-6.md#subsec-5-6-5), [Section 13.12](../../../dlbook/ch13/13-12.md "Korean edition (not yet translated)"))
+A Pre-LN transformer with $n_l=24$ layers, width $d=1024$, $d_{\mathrm{ff}}=4d$, $h=16$ heads, context $L=4096$, and batch $B=8$ is trained in FP16. Count how many activations per layer per token must be stored for backpropagation, and estimate the total activation memory in GiB. Compute separately for an implementation that materializes the attention score matrix and one that does not.  ([Section 5.6.5](../ch05/5-6.md#subsec-5-6-5), [Section 13.12](../ch13/13-12.md))
 
 </blockquote>
 
@@ -271,7 +271,7 @@ This is the end of Part&nbsp;2. We learned how to make signals flow, obtained th
 </div>
 <div class="dl-fn" id="fn-3">
 
-<a class="dl-fn-num" href="#fnref-3">‡</a> See [Section 6.3.6](../ch06/6-3.md#subsec-6-3-6). The large-scale version of the same pitfall is in [Section 17.6.6](../../../dlbook/ch17/17-6.md#subsec-17-6-6 "Korean edition (not yet translated)").
+<a class="dl-fn-num" href="#fnref-3">‡</a> See [Section 6.3.6](../ch06/6-3.md#subsec-6-3-6). The large-scale version of the same pitfall is in [Section 17.6.6](../ch17/17-6.md#subsec-17-6-6).
 
 </div>
 <div class="dl-fn" id="fn-4">

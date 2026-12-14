@@ -1,0 +1,94 @@
+{
+  "chapter": 12,
+  "kind": "ch",
+  "label": "Chapter 12",
+  "part": null,
+  "slug": "ch12",
+  "title": "Recurrence and State",
+  "sections": [
+    {
+      "num": "12.1",
+      "title": "The State Update and Unrolling in Time",
+      "link": "/en/dlbook/ch12/12-1"
+    },
+    {
+      "num": "12.2",
+      "title": "Backpropagation through Time and Truncation",
+      "link": "/en/dlbook/ch12/12-2"
+    },
+    {
+      "num": "12.3",
+      "title": "The Linear Algebra of Vanishing Gradients",
+      "link": "/en/dlbook/ch12/12-3"
+    },
+    {
+      "num": "12.4",
+      "title": "Gating Mechanisms",
+      "link": "/en/dlbook/ch12/12-4"
+    },
+    {
+      "num": "12.5",
+      "title": "What Gradient Clipping Actually Does",
+      "link": "/en/dlbook/ch12/12-5"
+    },
+    {
+      "num": "12.6",
+      "title": "Encoder–Decoder and the Origin of Attention",
+      "link": "/en/dlbook/ch12/12-6"
+    },
+    {
+      "num": "12.7",
+      "title": "The Fundamental Limit of Recurrence: No Parallelization along the Sequence",
+      "link": "/en/dlbook/ch12/12-7"
+    }
+  ],
+  "stats": {
+    "autolink": 3,
+    "cite": 24,
+    "display_math": 10,
+    "display_math_numbered": 4,
+    "env:align*": 2,
+    "env:center": 1,
+    "env:definition": 2,
+    "env:enumerate": 8,
+    "env:equation": 4,
+    "env:equation*": 7,
+    "env:example": 6,
+    "env:exercise": 3,
+    "env:figure*": 10,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:marginlisting": 3,
+    "env:proof": 2,
+    "env:proposition": 2,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 2,
+    "figure": 11,
+    "footnote": 8,
+    "graphic": 8,
+    "index": 17,
+    "inline_math": 379,
+    "korean_kept": 3,
+    "listing": 4,
+    "marginnote": 8,
+    "section": 7,
+    "subsection": 49,
+    "table": 1,
+    "tikz": 3,
+    "url": 7,
+    "xref": 125,
+    "xref_in_math": 0,
+    "xref_korean_edition": 5,
+    "xref_other_chapter": 54
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

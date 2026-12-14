@@ -1,0 +1,84 @@
+{
+  "chapter": 16,
+  "kind": "ch",
+  "label": "Chapter 16",
+  "part": null,
+  "slug": "ch16",
+  "title": "Coordinate-Based Representations and Spectral Bias",
+  "sections": [
+    {
+      "num": "16.1",
+      "title": "Networks That Take Coordinates as Input: Implicit Neural Representations",
+      "link": "/en/dlbook/ch16/16-1"
+    },
+    {
+      "num": "16.2",
+      "title": "Spectral Bias and the Frequency Principle",
+      "link": "/en/dlbook/ch16/16-2"
+    },
+    {
+      "num": "16.3",
+      "title": "Fourier Features and the Unification of Positional Encodings",
+      "link": "/en/dlbook/ch16/16-3"
+    },
+    {
+      "num": "16.4",
+      "title": "Periodic Activations and SIREN",
+      "link": "/en/dlbook/ch16/16-4"
+    },
+    {
+      "num": "16.5",
+      "title": "Application: Neural Radiance Fields and Coordinate-Based Generation",
+      "link": "/en/dlbook/ch16/16-5"
+    }
+  ],
+  "stats": {
+    "cite": 10,
+    "display_math": 7,
+    "display_math_numbered": 4,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 1,
+    "env:enumerate": 9,
+    "env:equation": 3,
+    "env:equation*": 6,
+    "env:example": 5,
+    "env:exercise": 4,
+    "env:figure": 4,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 12,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 3,
+    "inline_math": 465,
+    "marginnote": 5,
+    "section": 5,
+    "subsection": 39,
+    "table": 2,
+    "tikz": 6,
+    "url": 5,
+    "xref": 140,
+    "xref_in_math": 0,
+    "xref_korean_edition": 4,
+    "xref_other_chapter": 35
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 2,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
