@@ -25,7 +25,7 @@ const bx = lin(0, E, 60, 420), sy = lin(0, 1, 250, 24)
       <path :d="`M50 ${sy(0.25)} H430`" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 4" />
       <g v-for="i in E" :key="i">
         <rect :x="bx(i - 1) + 12" :y="sy(st.rho[i - 1])" width="30" :height="250 - sy(st.rho[i - 1])" fill="#5c60a8" />
-        <rect :x="bx(i - 1) + 46" :y="sy(st.P[i - 1])" width="30" :height="250 - sy(st.P[i - 1])" fill="#4ba08f" fill-opacity="0.75" />
+        <rect :x="bx(i - 1) + 46" :y="sy(st.P[i - 1])" width="30" :height="250 - sy(st.P[i - 1])" style="fill: #4ba08f; opacity: 0.75" />
         <text class="pg-tick" :x="bx(i - 1) + 44" y="264" text-anchor="middle">전문가 {{ i }}</text>
         <text class="pg-tick" :x="bx(i - 1) + 44" y="280" text-anchor="middle" :fill="st.push[i - 1] > 0 ? '#c2410c' : '#4ba08f'">{{ st.push[i - 1] > 0 ? '확률을 낮춤' : '확률을 높임' }}</text>
       </g>

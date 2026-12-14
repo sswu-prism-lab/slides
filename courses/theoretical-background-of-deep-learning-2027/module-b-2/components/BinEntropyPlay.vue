@@ -21,7 +21,7 @@ const sx = lin(0, 1, 34, 430), sy = computed(() => lin(0, Math.max(...counts.val
   <div class="pg">
     <svg viewBox="0 0 440 300">
       <path class="pg-axis" d="M34 14 V276 H430" />
-      <rect v-for="(c, i) in counts" :key="i" :x="sx(i / b) + 0.5" :y="sy(c)" :width="Math.max(sx((i + 1) / b) - sx(i / b) - 1, 1)" :height="276 - sy(c)" :fill="c ? '#5c60a8' : 'none'" fill-opacity="0.75" />
+      <rect v-for="(c, i) in counts" :key="i" :x="sx(i / b) + 0.5" :y="sy(c)" :width="Math.max(sx((i + 1) / b) - sx(i / b) - 1, 1)" :height="276 - sy(c)" :style="{ fill: c ? '#5c60a8' : 'none', opacity: 0.75 }" />
       <text class="pg-tick" x="428" y="292" text-anchor="end">활성 T의 등폭 칸 ({{ act === 'tanh' ? '−1에서 1' : '0에서 최댓값' }})</text>
       <text class="pg-tick" x="40" y="24">칸마다 들어간 입력의 수 (n = 512)</text>
     </svg>
