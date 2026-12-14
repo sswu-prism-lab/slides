@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
 // 『딥러닝의 이론적 배경』 웹판 사이드바: scripts/dlbook/tex2vitepress.py 가 생성한다.
 import dlbookSidebar from './dlbook.sidebar.json'
+// 영문판 (Theoretical Foundations of Deep Learning, notes/en/dlbook/): 같은 변환기의 --lang en 이 생성한다.
+import dlbookEnSidebar from './dlbook-en.sidebar.json'
 
 // PRISM Lab lecture *notes* site (note-style weeks: W07, W08, W14, W15).
 // Slide weeks stay in Slidev under courses/; this VitePress site is deployed
@@ -57,6 +59,22 @@ export default defineConfig({
   // 쪽 목록(해시 맵)과 사이트 설정을 쪽마다 HTML 에 넣지 않고 파일 하나로 뺀다.
   // 넣어 두면 쪽 하나에 100–260 kB 가 붙어, 쪽 수의 제곱으로 사이트가 커진다.
   metaChunk: true,
+  // 영문판 (notes/en/…, 지금은 『딥러닝의 이론적 배경』 영문판 en/dlbook 만): <html lang="en"> 으로 내고
+  // 화면 문구(목차·이전·다음)만 영어로 바꾼다. 나머지 themeConfig(nav·sidebar)는 위의 것을 그대로 쓴다.
+  // label 을 비워 두어 VitePress 내장 언어 메뉴는 나타나지 않는다 — 영문판이 없는 강의노트에서
+  // 없는 /en/… 쪽을 가리키게 되므로. 한↔영 전환 링크는 theme/DlbookLangSwitch.vue 가 단다.
+  locales: {
+    root: { label: '', lang: 'ko-KR' },
+    en: {
+      label: '',
+      lang: 'en',
+      link: '/en/dlbook/',
+      themeConfig: {
+        outline: { level: [2, 3], label: 'On this page' },
+        docFooter: { prev: 'Previous', next: 'Next' },
+      },
+    },
+  },
   markdown: {
     math: true,
     // 모든 쪽의 수식 마크업을 가볍게 만든다 (위 packDlbookMath). 처음에는 『딥러닝의 이론적 배경』 쪽에만
@@ -85,6 +103,7 @@ export default defineConfig({
     ],
     sidebar: {
       '/dlbook/': dlbookSidebar,
+      '/en/dlbook/': dlbookEnSidebar,
       '/advanced-machine-learning-2027/': [
         {
           text: '고급기계학습',

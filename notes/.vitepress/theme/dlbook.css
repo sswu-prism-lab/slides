@@ -205,3 +205,23 @@
 /* 책 소개의 CC 라이선스 표지 */
 .dlbook .dl-cc-badge { display: inline-block; line-height: 0; }
 .dlbook .dl-cc-badge img { width: 88px; height: 31px; }
+
+/* 한↔영 전환 링크 (DlbookLangSwitch.vue) */
+.dl-langswitch {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 6px;
+}
+.dl-langswitch a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+.dl-langswitch a:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
