@@ -1,0 +1,90 @@
+{
+  "chapter": 23,
+  "kind": "ch",
+  "label": "Chapter 23",
+  "part": null,
+  "slug": "ch23",
+  "title": "The Geometry of Representations",
+  "sections": [
+    {
+      "num": "23.1",
+      "title": "Neural Collapse NC1–NC4",
+      "link": "/en/dlbook/ch23/23-1"
+    },
+    {
+      "num": "23.2",
+      "title": "The Simplex Equiangular Tight Frame",
+      "link": "/en/dlbook/ch23/23-2"
+    },
+    {
+      "num": "23.3",
+      "title": "Is Collapse Good or Bad?",
+      "link": "/en/dlbook/ch23/23-3"
+    },
+    {
+      "num": "23.4",
+      "title": "Estimating Intrinsic Dimension",
+      "link": "/en/dlbook/ch23/23-4"
+    },
+    {
+      "num": "23.5",
+      "title": "Seeing Representations through Topology",
+      "link": "/en/dlbook/ch23/23-5"
+    },
+    {
+      "num": "23.6",
+      "title": "How Should the Manifold Hypothesis Be Verified?",
+      "link": "/en/dlbook/ch23/23-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 2,
+    "alg_line": 11,
+    "algorithm": 1,
+    "autolink": 3,
+    "cite": 9,
+    "display_math": 1,
+    "env:algorithm": 1,
+    "env:center": 3,
+    "env:definition": 3,
+    "env:enumerate": 6,
+    "env:equation*": 1,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 2,
+    "env:proposition": 1,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 2,
+    "figure": 9,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 4,
+    "inline_math": 209,
+    "listing": 2,
+    "marginnote": 2,
+    "section": 6,
+    "subsection": 39,
+    "table": 1,
+    "tikz": 2,
+    "url": 6,
+    "xref": 59,
+    "xref_in_math": 0,
+    "xref_korean_edition": 4,
+    "xref_other_chapter": 14
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 2,
+    "medskip": 6,
+    "newpage": 1,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,114 @@
+{
+  "chapter": 21,
+  "kind": "ch",
+  "label": "Chapter 21",
+  "part": null,
+  "slug": "ch21",
+  "title": "Self-Supervised Learning",
+  "sections": [
+    {
+      "num": "21.1",
+      "title": "Contrastive Learning and InfoNCE",
+      "link": "/en/dlbook/ch21/21-1"
+    },
+    {
+      "num": "21.2",
+      "title": "What Temperature and the Number of Candidates Do",
+      "link": "/en/dlbook/ch21/21-2"
+    },
+    {
+      "num": "21.3",
+      "title": "The Two Forces of Alignment and Uniformity",
+      "link": "/en/dlbook/ch21/21-3"
+    },
+    {
+      "num": "21.4",
+      "title": "Methods without Negatives: BYOL, SimSiam, and Collapse Prevention",
+      "link": "/en/dlbook/ch21/21-4"
+    },
+    {
+      "num": "21.5",
+      "title": "Redundancy Reduction: Barlow Twins and VICReg",
+      "link": "/en/dlbook/ch21/21-5"
+    },
+    {
+      "num": "21.6",
+      "title": "Clustering-Based Self-Supervised Learning — DeepCluster and SwAV",
+      "link": "/en/dlbook/ch21/21-6"
+    },
+    {
+      "num": "21.7",
+      "title": "Masked Reconstruction: MAE and the BERT Family",
+      "link": "/en/dlbook/ch21/21-7"
+    },
+    {
+      "num": "21.8",
+      "title": "Augmentation Design Is the Injection of Prior Knowledge",
+      "link": "/en/dlbook/ch21/21-8"
+    },
+    {
+      "num": "21.9",
+      "title": "When Does Self-Supervised Learning Work? — Conditions for Theoretical Guarantees",
+      "link": "/en/dlbook/ch21/21-9"
+    },
+    {
+      "num": "21.10",
+      "title": "What Should Self-Supervised Representations Be Evaluated By?",
+      "link": "/en/dlbook/ch21/21-10"
+    }
+  ],
+  "stats": {
+    "alg_comment": 27,
+    "alg_line": 55,
+    "algorithm": 7,
+    "autolink": 4,
+    "cite": 29,
+    "display_math": 5,
+    "display_math_numbered": 11,
+    "env:algorithm": 7,
+    "env:align": 2,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 2,
+    "env:enumerate": 10,
+    "env:equation": 8,
+    "env:equation*": 4,
+    "env:exercise": 9,
+    "env:figure": 1,
+    "env:figure*": 10,
+    "env:marginfigure": 3,
+    "env:proof": 3,
+    "env:proposition": 3,
+    "env:remark": 1,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 2,
+    "figure": 14,
+    "footnote": 10,
+    "graphic": 10,
+    "index": 5,
+    "inline_math": 448,
+    "listing": 5,
+    "marginnote": 2,
+    "section": 10,
+    "subsection": 69,
+    "table": 2,
+    "tikz": 4,
+    "url": 10,
+    "xref": 130,
+    "xref_in_math": 0,
+    "xref_korean_edition": 3,
+    "xref_other_chapter": 33
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 8,
+    "medskip": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1
+  },
+  "inferred_numbers": {}
+}

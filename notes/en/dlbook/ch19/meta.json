@@ -1,0 +1,92 @@
+{
+  "chapter": 19,
+  "kind": "ch",
+  "label": "Chapter 19",
+  "part": null,
+  "slug": "ch19",
+  "title": "What Is Representation Learning?",
+  "sections": [
+    {
+      "num": "19.1",
+      "title": "From Feature Engineering to Representation Learning",
+      "link": "/en/dlbook/ch19/19-1"
+    },
+    {
+      "num": "19.2",
+      "title": "What Changes along the Layers",
+      "link": "/en/dlbook/ch19/19-2"
+    },
+    {
+      "num": "19.3",
+      "title": "The Pitfalls of Probes: When the Probe Does the Computation Instead",
+      "link": "/en/dlbook/ch19/19-3"
+    },
+    {
+      "num": "19.4",
+      "title": "Measuring Representation Similarity — CKA, SVCCA, and Their Pitfalls",
+      "link": "/en/dlbook/ch19/19-4"
+    },
+    {
+      "num": "19.5",
+      "title": "Entanglement, Disentanglement, and the Ambiguity of the Definition",
+      "link": "/en/dlbook/ch19/19-5"
+    },
+    {
+      "num": "19.6",
+      "title": "Conditions for Transferable Representations",
+      "link": "/en/dlbook/ch19/19-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 28,
+    "algorithm": 3,
+    "autolink": 1,
+    "cite": 27,
+    "display_math": 3,
+    "display_math_numbered": 7,
+    "env:algorithm": 3,
+    "env:center": 1,
+    "env:definition": 5,
+    "env:enumerate": 6,
+    "env:equation": 7,
+    "env:equation*": 3,
+    "env:example": 2,
+    "env:exercise": 6,
+    "env:figure": 1,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 2,
+    "env:proposition": 5,
+    "env:remark": 1,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 1,
+    "figure": 12,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 10,
+    "inline_math": 337,
+    "listing": 2,
+    "section": 6,
+    "subsection": 43,
+    "table": 1,
+    "tikz": 5,
+    "url": 6,
+    "xref": 93,
+    "xref_in_math": 0,
+    "xref_korean_edition": 6,
+    "xref_other_chapter": 29
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 4,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

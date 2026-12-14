@@ -1,0 +1,91 @@
+{
+  "chapter": 20,
+  "kind": "ch",
+  "label": "Chapter 20",
+  "part": null,
+  "slug": "ch20",
+  "title": "Embeddings and Distances",
+  "sections": [
+    {
+      "num": "20.1",
+      "title": "The Relationship among the Inner Product, Cosine, and Euclidean Distance",
+      "link": "/en/dlbook/ch20/20-1"
+    },
+    {
+      "num": "20.2",
+      "title": "The Geometry That Normalization Changes",
+      "link": "/en/dlbook/ch20/20-2"
+    },
+    {
+      "num": "20.3",
+      "title": "The Curse of Dimensionality and Effective Dimension",
+      "link": "/en/dlbook/ch20/20-3"
+    },
+    {
+      "num": "20.4",
+      "title": "Anisotropy and Embedding Collapse",
+      "link": "/en/dlbook/ch20/20-4"
+    },
+    {
+      "num": "20.5",
+      "title": "Approximate Nearest Neighbor Search and Vector Search",
+      "link": "/en/dlbook/ch20/20-5"
+    },
+    {
+      "num": "20.6",
+      "title": "Embedding Arithmetic and Its Reproducibility Problem",
+      "link": "/en/dlbook/ch20/20-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 7,
+    "alg_line": 18,
+    "algorithm": 2,
+    "cite": 17,
+    "display_math": 1,
+    "display_math_numbered": 7,
+    "env:algorithm": 2,
+    "env:center": 1,
+    "env:definition": 3,
+    "env:enumerate": 6,
+    "env:equation": 7,
+    "env:equation*": 1,
+    "env:example": 1,
+    "env:exercise": 6,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 4,
+    "env:proposition": 3,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 1,
+    "figure": 10,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 3,
+    "inline_math": 300,
+    "listing": 2,
+    "marginnote": 1,
+    "section": 6,
+    "subsection": 40,
+    "table": 1,
+    "tikz": 3,
+    "url": 6,
+    "xref": 75,
+    "xref_in_math": 0,
+    "xref_korean_edition": 5,
+    "xref_other_chapter": 20
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 4,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
