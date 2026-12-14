@@ -1,0 +1,87 @@
+{
+  "chapter": 6,
+  "kind": "ch",
+  "label": "Chapter 6",
+  "part": null,
+  "slug": "ch06",
+  "title": "Activation Functions and Nonlinearity",
+  "sections": [
+    {
+      "num": "6.1",
+      "title": "Why Nonlinearity Is Needed",
+      "link": "/en/dlbook/ch06/6-1"
+    },
+    {
+      "num": "6.2",
+      "title": "Saturating Activations: The Sigmoid and tanh",
+      "link": "/en/dlbook/ch06/6-2"
+    },
+    {
+      "num": "6.3",
+      "title": "ReLU and Its Family—The Dead Neuron Problem",
+      "link": "/en/dlbook/ch06/6-3"
+    },
+    {
+      "num": "6.4",
+      "title": "Smooth Gating Activations: GELU, SiLU, and Swish",
+      "link": "/en/dlbook/ch06/6-4"
+    },
+    {
+      "num": "6.5",
+      "title": "Gating Units: GLU, SwiGLU, and GeGLU",
+      "link": "/en/dlbook/ch06/6-5"
+    },
+    {
+      "num": "6.6",
+      "title": "Coupling the Activation Function with Initialization and Normalization",
+      "link": "/en/dlbook/ch06/6-6"
+    },
+    {
+      "num": "6.7",
+      "title": "Pairing Output-Layer Activations with Losses",
+      "link": "/en/dlbook/ch06/6-7"
+    }
+  ],
+  "stats": {
+    "cite": 15,
+    "display_math": 10,
+    "display_math_numbered": 5,
+    "env:center": 1,
+    "env:enumerate": 11,
+    "env:equation": 5,
+    "env:equation*": 9,
+    "env:example": 5,
+    "env:exercise": 4,
+    "env:figure*": 7,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 3,
+    "env:proposition": 3,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "figure": 12,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 12,
+    "inline_math": 463,
+    "listing": 2,
+    "marginnote": 1,
+    "section": 7,
+    "subsection": 48,
+    "table": 1,
+    "tikz": 4,
+    "url": 7,
+    "xref": 211,
+    "xref_in_math": 0,
+    "xref_korean_edition": 98
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
