@@ -4,6 +4,8 @@ import { h } from 'vue'
 import PyRunner from './PyRunner.vue'
 import CppRunner from './CppRunner.vue'
 import PdfButton from './PdfButton.vue'
+// 『딥러닝의 이론적 배경』 한↔영 전환 링크 (영문판 쪽이 있을 때만 보인다).
+import DlbookLangSwitch from './DlbookLangSwitch.vue'
 import './custom.css'
 // 『딥러닝의 이론적 배경』 웹판 (notes/dlbook/) 전용 스타일.
 import './dlbook.css'
@@ -42,6 +44,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'layout-bottom': () => h(PdfButton),
+      'doc-before': () => h(DlbookLangSwitch),
     })
   },
   enhanceApp({ app }) {

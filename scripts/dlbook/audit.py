@@ -3,6 +3,7 @@
 audit.py — 변환 누락 검사. 원고(TeX)와 생성된 페이지(md)를 서로 독립적으로 읽어 대조한다.
 
     python3 scripts/dlbook/audit.py --src /path/to/Neumann --chapter CH06
+    python3 scripts/dlbook/audit.py --src /path/to/Neumann --lang en --chapter CH06     # 영문판 (en/chapters ↔ notes/en/dlbook)
 
 검사 항목 (하나라도 어긋나면 종료 코드 1)
   1. 한글·영문·숫자 낱말: 원고의 모든 낱말이 웹 페이지에 같은 횟수 이상 있는가
@@ -21,10 +22,13 @@ import tex2vitepress as T
 ap = argparse.ArgumentParser()
 ap.add_argument('--src', required=True, type=Path)
 ap.add_argument('--chapter', required=True)
+ap.add_argument('--lang', choices=['ko', 'en'], default='ko')
+ap.add_argument('--tr', type=Path, help='영문판 원고 디렉터리 (기본: <src>/en)')
 a = ap.parse_args()
+T.set_lang(a.lang, a.src, a.tr)
 
 conv = T.Converter(a.src, a.chapter)
-raw = (a.src / 'chapters' / f'{a.chapter}.tex').read_text(encoding='utf-8')
+raw = (T.CHAP_DIR / f'{a.chapter}.tex').read_text(encoding='utf-8')
 tex = conv.preprocess(raw)                       # 주석 제거, 리스팅 분리
 tex = T.unnest_text_math(tex)                    # \text{$L$번} 의 겹친 $ 는 변환기와 같은 꼴로 풀어 놓고 센다
 out = T.OUT_ROOT / conv.slug

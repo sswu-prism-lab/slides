@@ -24,7 +24,43 @@ BOOK_TITLE = '딥러닝의 이론적 배경'
 BOOK_PDF = '/dlbook/pdf/DLBook.pdf'
 # 책 첫 쪽의 PDF 링크 옆 괄호 끝에 붙는 안내 (예: ', 현재 PDF 버전 조정 중'). 없으면 ''.
 BOOK_PDF_STATUS = ''
+EN_BOOK_PDF = False      # 영문판(--lang en) 쪽에 영문 책 전체 PDF(DLBook-en.pdf) 내려받기 링크를 달지
 BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>')
+
+# ── 언어: 한국어판(기본) / 영문판(--lang en) ──
+# 영문판은 원고의 en/chapters/*.tex 를 읽어 notes/en/dlbook/ 에 쓴다. 번호(aux·bcf)는 한국어 통합본 빌드의 것을
+# 그대로 쓴다 (두 판의 라벨이 같다). 아직 번역되지 않은 장을 가리키는 참조는 한국어판 쪽으로 잇는다.
+LANG = 'ko'
+BASE = '/dlbook/'                      # 사이트 안 경로의 앞머리
+KO_OUT = OUT_ROOT                      # 한국어판 출력 (영문판이 번역 안 된 장을 가리킬 때 쓴다)
+CHAP_DIR = None                        # 장 원고 디렉터리: <src>/chapters 또는 <tr>/chapters
+MAIN_TEX = None                        # 부 제목을 읽는 main.tex: <src>/main.tex 또는 <tr>/main.tex
+TR_DIR = None                          # 영문판 원고 디렉터리 (<src>/en)
+SIDEBAR_JSON = REPO / 'notes' / '.vitepress' / 'dlbook.sidebar.json'
+ABOUT_MD = Path(__file__).with_name('about.md')
+T = {
+    'unit_ch': '{n}장', 'unit_apx': '부록 {n}', 'unit_closing': '{n}부 마무리',
+    'proof': '증명', 'table': '표', 'figure': '그림', 'algorithm': '알고리즘', 'listing': '리스팅',
+    'boxes': {'dlcaution': '주의', 'dlconvention': '집필 규약'},
+    'xref_ext': '다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.',
+    'xref_ko': '',
+    'footnotes': '각주', 'references': '참고문헌', 'index_terms': '이 장의 색인어', 'contents': '이 장의 구성',
+    'sb_intro': '머리말', 'sb_about': '책 소개', 'sb_part': '{n}부 · {title}', 'appendices': '부록',
+    'toc_part': '{n}부 · {title}', 'toc_vol': '{v}권', 'toc_ch': '{n}장 · {title}',
+    'pdf_note': '({pages:,}쪽, 약 {mb} MB{status})',
+}
+T_EN = {
+    'unit_ch': 'Chapter {n}', 'unit_apx': 'Appendix {n}', 'unit_closing': 'Part {n} Closing',
+    'proof': 'Proof', 'table': 'Table', 'figure': 'Figure', 'algorithm': 'Algorithm', 'listing': 'Listing',
+    'boxes': {'dlcaution': 'Caution', 'dlconvention': 'Convention'},
+    'xref_ext': 'This refers to a chapter that is not on the web yet.',
+    'xref_ko': 'Korean edition (not yet translated)',
+    'footnotes': 'Notes', 'references': 'References', 'index_terms': 'Index terms in this chapter',
+    'contents': 'Contents of this chapter',
+    'sb_intro': 'Introduction', 'sb_about': 'About the book', 'sb_part': 'Part {n} · {title}', 'appendices': 'Appendices',
+    'toc_part': 'Part {n} · {title}', 'toc_vol': 'Vol. {v}', 'toc_ch': 'Chapter {n} · {title}',
+    'pdf_note': '({pages:,} pages, about {mb} MB{status})',
+}
 
 # ───────────────────────── 낮은 수준 읽기 도구 ─────────────────────────
 
@@ -185,14 +221,14 @@ def unit_info(name):
     """원고 파일 이름 → 웹판 단위 정보. CH06 → 6장, APX_A → 부록 A, P1_closing → 1부 마무리."""
     if name.startswith('CH'):
         n = int(name[2:])
-        return {'kind': 'ch', 'num': str(n), 'slug': f'ch{n:02d}', 'label': f'{n}장', 'order': n}
+        return {'kind': 'ch', 'num': str(n), 'slug': f'ch{n:02d}', 'label': T['unit_ch'].format(n=n), 'order': n}
     if name.startswith('APX_'):
         L = name[4:]
-        return {'kind': 'apx', 'num': L, 'slug': f'apx-{L.lower()}', 'label': f'부록 {L}', 'order': 100 + ord(L) - 64}
+        return {'kind': 'apx', 'num': L, 'slug': f'apx-{L.lower()}', 'label': T['unit_apx'].format(n=L), 'order': 100 + ord(L) - 64}
     m = re.fullmatch(r'P(\d)_closing', name)
     if m:
         n = int(m.group(1))
-        return {'kind': 'closing', 'num': '', 'slug': f'part{n}-closing', 'label': f'{n}부 마무리', 'order': n, 'part': n}
+        return {'kind': 'closing', 'num': '', 'slug': f'part{n}-closing', 'label': T['unit_closing'].format(n=n), 'order': n, 'part': n}
     raise ValueError(f'모르는 원고 파일 이름: {name}')
 
 
@@ -355,6 +391,21 @@ REFS = {  # \refX → (접두어, 서식)
     'reflemma': ('lemma', '보조정리&nbsp;{n}'), 'refremark': ('remark', '비고&nbsp;{n}'),
     'refexercise': ('exercise', '연습&nbsp;{n}'), 'refexample': ('example', '예제 {n}'),
     'refalg': ('alg', '알고리즘&nbsp;{n}'), 'refcor': ('cor', '따름정리&nbsp;{n}'), 'refassum': ('assum', '가정 {n}'),
+    'Refeq': ('eq', '식&nbsp;({n})'),
+}
+THM_EN = {
+    'theorem': ('Theorem', 'thm'), 'proposition': ('Proposition', 'prop'), 'lemma': ('Lemma', 'lemma'),
+    'corollary': ('Corollary', 'cor'), 'definition': ('Definition', 'def'), 'assumption': ('Assumption', 'assum'),
+    'remark': ('Remark', 'remark'), 'example': ('Example', 'example'), 'exercise': ('Exercise', 'exercise'),
+}
+REFS_EN = {
+    'refch': ('ch', 'Chapter {n}'), 'refapx': ('ch', 'Appendix {n}'), 'refsec': ('sec', 'Section {n}'),
+    'refsubsec': ('subsec', 'Section {n}'), 'reffig': ('fig', 'Figure {n}'), 'reftab': ('tab', 'Table {n}'),
+    'refeq': ('eq', 'Eq.&nbsp;({n})'), 'Refeq': ('eq', 'Equation&nbsp;({n})'),
+    'refdef': ('def', 'Definition&nbsp;{n}'), 'refthm': ('thm', 'Theorem&nbsp;{n}'), 'refprop': ('prop', 'Proposition&nbsp;{n}'),
+    'reflemma': ('lemma', 'Lemma&nbsp;{n}'), 'refremark': ('remark', 'Remark&nbsp;{n}'),
+    'refexercise': ('exercise', 'Exercise&nbsp;{n}'), 'refexample': ('example', 'Example {n}'),
+    'refalg': ('alg', 'Algorithm&nbsp;{n}'), 'refcor': ('cor', 'Corollary&nbsp;{n}'), 'refassum': ('assum', 'Assumption {n}'),
 }
 LABS = {'labch': 'ch', 'labsec': 'sec', 'labsubsec': 'subsec', 'labfig': 'fig', 'labtab': 'tab', 'labeq': 'eq',
         'labdef': 'def', 'labthm': 'thm', 'labprop': 'prop', 'lablemma': 'lemma', 'labremark': 'remark',
@@ -417,6 +468,11 @@ class Converter:
             if lp.parent.name != self.slug:
                 for k, (pg, aid) in json.loads(lp.read_text(encoding='utf-8')).items():
                     self.other[k] = (lp.parent.name, pg, aid)
+        self.other_ko = {}                 # 영문판: 한국어판에만 있는 장의 라벨 위치
+        if LANG != 'ko':
+            for lp in KO_OUT.glob('*/labels.json'):
+                for k, (pg, aid) in json.loads(lp.read_text(encoding='utf-8')).items():
+                    self.other_ko.setdefault(k, (lp.parent.name, pg, aid))
 
     # ── 사용자 수학 매크로 (main.tex 의 인자 없는 \newcommand / \providecommand) ──
     def load_macros(self):
@@ -769,6 +825,9 @@ class Converter:
             return f'<span class="gloss">{self.conv(a)}</span>', i
         if name == 'texorpdfstring':
             a, i = read_arg(s, i); _, i = read_arg(s, i); return self.conv(a), i
+        if name == 'korean':                      # 영문판에서 일부러 남긴 한국어
+            a, i = read_arg(s, i); self.count('korean_kept')
+            return f'<span lang="ko">{self.conv(a)}</span>', i
         if name == 'lettrine':
             _, i = read_opt(s, i); a, i = read_arg(s, i); b, i = read_arg(s, i)
             a = re.sub(r'\\color\{[^}]*\}', '', a)
@@ -923,7 +982,7 @@ class Converter:
             return self.theorem(env, body)
         if env == 'proof':
             opt, j = read_opt(body, 0)
-            head = self.conv(opt) if opt else '증명'
+            head = self.conv(opt) if opt else T['proof']
             qed = '' if '\\qedhere' in body else ' <span class="dl-qed">□</span>'
             inner = after_head(f'<span class="dl-proof-head">{head}</span>', self.conv(body[j:]))
             if qed and re.search(r'</(div|ol|ul|figure|table)>\s*$', inner):   # 증명이 블록으로 끝나면 □ 를 제 줄에 둔다
@@ -953,7 +1012,7 @@ class Converter:
                 aid = self.register(key)
                 rest = rest[:m.start()] + rest[m.end():]
             self.count('table')
-            return (f'\n\n<div class="dl-table" id="{aid}">\n<div class="dl-table-cap">\n\n<span class="dl-cap-label">표 {num}</span> '
+            return (f'\n\n<div class="dl-table" id="{aid}">\n<div class="dl-table-cap">\n\n<span class="dl-cap-label">{T["table"]} {num}</span> '
                     f'{self.conv(cap).strip()}\n\n</div>\n{self.tabular("{" + spec + "}" + rest).strip()}\n</div>\n\n')
         if env == 'tikzpicture':
             return f'\n\n<div class="dl-fig">{self.tikz(body)}</div>\n\n'
@@ -978,7 +1037,7 @@ class Converter:
             return f'\n\n<blockquote class="dl-quote">\n\n{self.conv(body).strip()}\n\n</blockquote>\n\n'
         if env in ('kaobox', 'dlcaution', 'dlconvention', 'dlnote'):
             opt, j = read_opt(body, 0)
-            title = {'dlcaution': '주의', 'dlconvention': '집필 규약'}.get(env, '')
+            title = T['boxes'].get(env, '')
             if opt:
                 m = re.search(r'title\s*=\s*', opt)
                 if m:
@@ -1186,7 +1245,7 @@ class Converter:
             body = body[:m.start()] + body[m.end():]
         self.count('algorithm')
         self.alg_blocks, self.alg_progs, self.alg_funcs = {}, {}, {}      # 사용자 정의 키워드는 알고리즘마다 새로
-        return (f'\n\n<div class="dl-alg" id="{aid}">\n<div class="dl-alg-cap">\n\n<span class="dl-cap-label">알고리즘 {num}</span> '
+        return (f'\n\n<div class="dl-alg" id="{aid}">\n<div class="dl-alg-cap">\n\n<span class="dl-cap-label">{T["algorithm"]} {num}</span> '
                 f'{self.conv(cap).strip()}\n\n</div>\n<div class="dl-alg-body">\n{self.alg_body(body)}</div>\n</div>\n\n')
 
     # ── 그림 ──
@@ -1335,7 +1394,7 @@ class Converter:
             raise ValueError(f'그림 환경에 처리하지 못한 내용: {rest[:120]!r}')
         cls = {'figure*': 'dl-fig dl-fig-wide', 'figure': 'dl-fig', 'marginfigure': 'dl-fig dl-fig-margin'}[env]
         html = (f'\n\n<figure class="{cls}" id="{aid}">\n' + '\n'.join(pics) +
-                f'\n<figcaption>\n\n<span class="dl-cap-label">그림 {num}</span> {self.conv(cap).strip()}\n\n</figcaption>\n</figure>\n\n')
+                f'\n<figcaption>\n\n<span class="dl-cap-label">{T["figure"]} {num}</span> {self.conv(cap).strip()}\n\n</figcaption>\n</figure>\n\n')
         self.count('figure')
         return html
 
@@ -1361,7 +1420,7 @@ class Converter:
         cap, k2 = read_arg(body, k1)
         body = body[:cm.start()] + body[k2:]
         self.count('table')
-        return (f'\n\n<div class="dl-table" id="{aid}">\n<div class="dl-table-cap">\n\n<span class="dl-cap-label">표 {num}</span> '
+        return (f'\n\n<div class="dl-table" id="{aid}">\n<div class="dl-table-cap">\n\n<span class="dl-cap-label">{T["table"]} {num}</span> '
                 f'{self.conv(cap).strip()}\n\n</div>\n{self.conv(body).strip()}\n</div>\n\n')
 
     def tabular(self, body):
@@ -1423,7 +1482,7 @@ class Converter:
         lang = (re.search(r'language\s*=\s*(\w+)', opt or '') or [None, 'python'])[1].lower()
         self.code.append(f'```{lang}\n{code.rstrip()}\n```')
         self.count('listing')
-        caph = (f'<div class="dl-lst-cap">\n\n<span class="dl-cap-label">리스팅 {num}</span> {self.conv(cap).strip()}\n\n</div>\n'
+        caph = (f'<div class="dl-lst-cap">\n\n<span class="dl-cap-label">{T["listing"]} {num}</span> {self.conv(cap).strip()}\n\n</div>\n'
                 if cap else '')
         aid = f' id="lst-{anchor(num)}"' if num else ''
         lm = re.search(r'label\s*=\s*\{?\s*(lst:[^,}\s]+)', opt or '')
@@ -1489,8 +1548,13 @@ class Converter:
                 frag = '' if key.startswith(('sec:', 'ch:')) else f'#{aid}'
                 self.count('xref_other_chapter')
                 return f'[{text}]({self.up}{slug}/{page}.md{frag})'
+            if key in self.other_ko:                     # 영문판: 아직 번역되지 않은 장 → 한국어판 쪽으로
+                slug, page, aid = self.other_ko[key]
+                frag = '' if key.startswith(('sec:', 'ch:')) else f'#{aid}'
+                self.count('xref_korean_edition')
+                return f'[{text}]({self.up}../../dlbook/{slug}/{page}.md{frag} "{T["xref_ko"]}")'
             self.count('xref_external')
-            return f'<span class="dl-xref-ext" title="다른 장을 가리키는 참조입니다. 웹판에 그 장이 올라오면 연결됩니다.">{text}</span>'
+            return f'<span class="dl-xref-ext" title="{T["xref_ext"]}">{text}</span>'
         body = re.sub(r'@@R\{([^|}]*)\|([^}]*)\}@@', ref, body)
         body = self.autolink(body, ref)
         lines, blank = [], True
@@ -1570,12 +1634,12 @@ class Converter:
     def page_tail(self):
         t = ''
         if self.page_fns:
-            t += '\n\n<div class="dl-footnotes">\n<div class="dl-tail-title">각주</div>\n'
+            t += f'\n\n<div class="dl-footnotes">\n<div class="dl-tail-title">{T["footnotes"]}</div>\n'
             for k, txt in self.page_fns:
                 t += f'<div class="dl-fn" id="fn-{k}">\n\n<a class="dl-fn-num" href="#fnref-{k}">{esc(fnmark(k))}</a> {txt}\n\n</div>\n'
             t += '</div>\n'
         if self.page_cites:
-            t += '\n\n<div class="dl-refs">\n<div class="dl-tail-title">참고문헌</div>\n<ul>\n'
+            t += f'\n\n<div class="dl-refs">\n<div class="dl-tail-title">{T["references"]}</div>\n<ul>\n'
             for k in sorted(self.page_cites, key=lambda x: self.bibnum[x]):
                 t += self.bib_entry_html(k) + '\n'
             t += '</ul>\n</div>\n'
@@ -1615,7 +1679,7 @@ class Converter:
 
     # ── 장 전체 ──
     def run(self):
-        tex = self.preprocess((self.src / 'chapters' / f'{self.chap}.tex').read_text(encoding='utf-8'))
+        tex = self.preprocess((CHAP_DIR / f'{self.chap}.tex').read_text(encoding='utf-8'))
         cm = re.search(r'\\chapter\*?\{', tex)
         ctitle, k = read_group(tex, cm.end() - 1)
         rest = tex[k:]
@@ -1691,21 +1755,25 @@ class Converter:
             '</ul>\n</li>' for num, t, subs in self.toc)
         idx_md = ''
         if self.index_terms:
-            items = ''.join(f'<li>\n\n[{self.conv(t.replace("!", " › "))}](./{p}.md#{aid})\n\n</li>\n'
-                            for t, p, aid in sorted(self.index_terms, key=lambda x: x[0]))
-            idx_md = f'\n\n## 이 장의 색인어 {{#index-terms}}\n\n<ul class="dl-index-list">\n{items}</ul>\n'
+            def shown(t):                            # \index{정렬키@표시} 는 표시 쪽만
+                return '!'.join(x.split('@', 1)[-1] for x in t.split('!'))
+            def sortkey(t):
+                return '!'.join(x.split('@', 1)[0] for x in t.split('!')).lower()
+            items = ''.join(f'<li>\n\n[{self.conv(shown(t).replace("!", " › "))}](./{p}.md#{aid})\n\n</li>\n'
+                            for t, p, aid in sorted(self.index_terms, key=lambda x: sortkey(x[0])))
+            idx_md = f'\n\n## {T["index_terms"]} {{#index-terms}}\n\n<ul class="dl-index-list">\n{items}</ul>\n'
         fm = '---\ntitle: "' + (ctitle_plain if closing else f'{self.unit["label"]} {ctitle_plain}') + '"\npdf: false\n---\n\n'
         bar = f'<div class="dl-pagebar">\n\n[{BOOK_TITLE}](../index.md){pdfbar}\n\n</div>\n\n'
         head = (f'# {self.conv(ctitle)} {{#top}}\n\n' if closing else
                 f'# <span class="dl-chnum">{self.unit["label"]}</span> {self.conv(ctitle)} {{#top}}\n\n')
-        toc_block = f'\n\n## 이 장의 구성 {{#contents}}\n\n<ul class="dl-chtoc">\n{toc_md}\n</ul>\n' if self.toc else ''
+        toc_block = f'\n\n## {T["contents"]} {{#contents}}\n\n<ul class="dl-chtoc">\n{toc_md}\n</ul>\n' if self.toc else ''
         if self.pending_margin:
             intro_md += ''.join(self.pending_margin); self.pending_margin = []
         body = intro_md + intro_tail + toc_block + idx_md
         (self.out / 'index.md').write_text(fm + script + '<div class="dlbook">\n\n' + self.finish(bar + head + body) + '\n</div>\n', encoding='utf-8')
         meta = {'chapter': self.unit['order'], 'kind': self.unit['kind'], 'label': self.unit['label'], 'part': self.unit.get('part'),
                 'slug': self.slug, 'title': ctitle_plain,
-                'sections': [{'num': num, 'title': plain(t), 'link': f'/dlbook/{self.slug}/{num.replace(".", "-").lower()}'} for num, t, _ in self.toc],
+                'sections': [{'num': num, 'title': plain(t), 'link': f'{BASE}{self.slug}/{num.replace(".", "-").lower()}'} for num, t, _ in self.toc],
                 'stats': dict(sorted(self.stats.items())), 'dropped_layout_commands': dict(sorted(self.dropped.items()))}
         if self.unresolved_secmarks:
             print(f'  [§ 미해결] {self.unit["label"]}: {sorted(set(self.unresolved_secmarks))}', file=sys.stderr)
@@ -1740,7 +1808,7 @@ def plain(t):
 
 def book_parts(src):
     """main.tex 에서 부(部)와 그에 속한 장 번호를 읽는다: [(부 번호, 제목, [장 번호…])]."""
-    main = (src / 'main.tex').read_text(encoding='utf-8')
+    main = (MAIN_TEX or src / 'main.tex').read_text(encoding='utf-8')
     parts = []
     for m in re.finditer(r'^\s*\\(dlpart|dlch)\{([^}]*)\}(?:\{([^}]*)\})?', main, re.M):
         kind, a, b = m.groups()
@@ -1753,7 +1821,7 @@ def book_parts(src):
 
 def build_plain(src, stem, page):
     """번호 없는 한 쪽짜리 글: 머리말 CH00.tex(들어가며) → preface.md, 맺음말 CH99.tex(맺으며) → afterword.md"""
-    p = src / 'chapters' / f'{stem}.tex'
+    p = CHAP_DIR / f'{stem}.tex'
     if not p.exists():
         return None
     c = Converter(src, 'CH00', False)
@@ -1780,33 +1848,41 @@ def build_sidebar(src, preface=None, afterword=None):
     apx = sorted((m for m in metas if m.get('kind') == 'apx'), key=lambda m: m['chapter'])
     def unit(m):
         return {'text': f"{m['label']} · {m['title']}", 'collapsed': True,
-                'items': [{'text': '머리말', 'link': f"/dlbook/{m['slug']}/"}] +
+                'items': [{'text': T['sb_intro'], 'link': f"{BASE}{m['slug']}/"}] +
                          [{'text': f"{s['num']} {s['title']}", 'link': s['link']} for s in m['sections']]}
-    items = [{'text': '책 소개', 'link': '/dlbook/'}]
+    items = [{'text': T['sb_about'], 'link': BASE}]
     if preface:
-        items.append({'text': preface, 'link': '/dlbook/preface'})
+        items.append({'text': preface, 'link': f'{BASE}preface'})
     for n, title, chapters in book_parts(src):
         group = [unit(done[ch]) for ch in chapters if ch in done]
         if n in closing:
-            group.append({'text': closing[n]['title'], 'link': f"/dlbook/{closing[n]['slug']}/"})
+            group.append({'text': closing[n]['title'], 'link': f"{BASE}{closing[n]['slug']}/"})
         if group:
-            items.append({'text': f'{n}부 · {title}', 'collapsed': False, 'items': group})
+            items.append({'text': T['sb_part'].format(n=n, title=title), 'collapsed': False, 'items': group})
     if apx:
-        items.append({'text': '부록', 'collapsed': False, 'items': [unit(m) for m in apx]})
+        items.append({'text': T['appendices'], 'collapsed': False, 'items': [unit(m) for m in apx]})
     if afterword:
-        items.append({'text': afterword, 'link': '/dlbook/afterword'})
-    p = REPO / 'notes' / '.vitepress' / 'dlbook.sidebar.json'
-    p.write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        items.append({'text': afterword, 'link': f'{BASE}afterword'})
+    SIDEBAR_JSON.write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def build_landing(src, preface=None, afterword=None):
     """책 첫 쪽(notes/dlbook/index.md): 전체 목차를 main.tex 에서 읽어 싣고, 올라온 장만 링크한다."""
-    main = (src / 'main.tex').read_text(encoding='utf-8')
+    main = (MAIN_TEX or src / 'main.tex').read_text(encoding='utf-8')
     metas = [json.loads(p.read_text(encoding='utf-8')) for p in OUT_ROOT.glob('*/meta.json')]
     done = {m['chapter']: m for m in metas if m.get('kind', 'ch') == 'ch'}
     extra = {m['slug']: m for m in metas if m.get('kind') in ('apx', 'closing')}
+    titles_tsv = {}
+    if LANG != 'ko' and TR_DIR and (TR_DIR / 'chapter_titles.tsv').exists():     # 아직 번역되지 않은 장의 영문 제목
+        for ln in (TR_DIR / 'chapter_titles.tsv').read_text(encoding='utf-8').splitlines()[1:]:
+            if '\t' in ln:
+                k, v = ln.split('\t', 1)
+                titles_tsv[k] = v
     def ch_title(fname):
-        t = (src / 'chapters' / f'{fname}.tex').read_text(encoding='utf-8')
+        p = CHAP_DIR / f'{fname}.tex'
+        if not p.exists():
+            return titles_tsv.get(fname) or fname
+        t = p.read_text(encoding='utf-8')
         m = re.search(r'\\chapter\*?\{', t)
         title, _ = read_group(t, m.end() - 1)
         return plain(title)
@@ -1824,18 +1900,18 @@ def build_landing(src, preface=None, afterword=None):
             continue
         if kind == 'dlpart':
             n = int(a)
-            head = f'{n}부 · {b}' if n <= 9 else b
-            sub = f' <span class="dl-vol">{vol[n]}권</span>' if n in vol else ''
+            head = T['toc_part'].format(n=n, title=b) if n <= 9 else b
+            sub = f' <span class="dl-vol">{T["toc_vol"].format(v=vol[n])}</span>' if n in vol else ''
             rows.append(f'\n### {head}{sub} {{#part{n}}}\n' if n <= 9 else f'\n### {head}{sub}\n')   # #partN: 본문의 "N부" 가 가리키는 곳
         elif kind == 'dlch':
             n = int(a); title = esc(ch_title(f'CH{a}'))
             if n in done:
-                rows.append(f'- **[{n}장 · {title}](./{done[n]["slug"]}/index.md)**')
+                rows.append(f'- **[{T["toc_ch"].format(n=n, title=title)}](./{done[n]["slug"]}/index.md)**')
             else:
-                rows.append(f'- <span class="dl-todo">{n}장 · {title}</span>')
+                rows.append(f'- <span class="dl-todo">{T["toc_ch"].format(n=n, title=title)}</span>')
         else:
-            if not seen_apx and not any(r.strip().startswith('### 부록') for r in rows):   # main.tex 에 부록 표지(\dlpart)가 없을 때만 제목을 넣는다
-                rows.append('\n### 부록\n')
+            if not seen_apx and not any(r.strip().startswith('### ' + T['appendices']) for r in rows):   # main.tex 에 부록 표지(\dlpart)가 없을 때만 제목을 넣는다
+                rows.append(f'\n### {T["appendices"]}\n')
             seen_apx = True
             u = unit_info(b)
             if u['slug'] in extra:
@@ -1843,14 +1919,17 @@ def build_landing(src, preface=None, afterword=None):
             else:
                 rows.append(f'- <span class="dl-todo">{u["label"]} · {esc(ch_title(b))}</span>')
     n_done = len(done)
-    about = Path(__file__).with_name('about.md').read_text(encoding='utf-8').strip()   # 일러두기·저작권·제작 방식·버전 (손으로 고치는 글)
+    about = ABOUT_MD.read_text(encoding='utf-8').strip()   # 일러두기·저작권·제작 방식·버전 (손으로 고치는 글)
     n_extra = len(extra)
     pdf_note = ''                                # 통합본이 원고 폴더에 있으면 쪽수와 크기를 적는다
-    if (src / 'main.pdf').exists():
+    if LANG == 'ko' and (src / 'main.pdf').exists():
         info = subprocess.run(['pdfinfo', str(src / 'main.pdf')], capture_output=True, text=True).stdout
         pm = re.search(r'Pages:\s+(\d+)', info)
         mb = round((src / 'main.pdf').stat().st_size / 1e6)
-        pdf_note = f' <span class="dl-bookpdf-note">({int(pm.group(1)):,}쪽, 약 {mb} MB{BOOK_PDF_STATUS})</span>' if pm else ''
+        pdf_note = f' <span class="dl-bookpdf-note">{T["pdf_note"].format(pages=int(pm.group(1)), mb=mb, status=BOOK_PDF_STATUS)}</span>' if pm else ''
+    if LANG != 'ko':
+        (OUT_ROOT / 'index.md').write_text(landing_en(rows, preface, afterword, about, pdf_note), encoding='utf-8')
+        return
     md = f"""---
 title: "{BOOK_TITLE}"
 pdf: false
@@ -1884,17 +1963,98 @@ import {{ withBase }} from 'vitepress'
     (OUT_ROOT / 'index.md').write_text(md, encoding='utf-8')
 
 
+def landing_en(rows, preface, afterword, about, pdf_note):
+    """영문판 첫 쪽 (notes/en/dlbook/index.md)."""
+    pdf = f'<p class="dl-bookpdf">{BOOK_PDF_LINK}{pdf_note}</p>\n\n' if BOOK_PDF_LINK else ''
+    pre = ('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''
+    aft = (chr(10) + '<!-- keep apart from the list above -->' + chr(10) + chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''
+    return f"""---
+title: "{BOOK_TITLE}"
+pdf: false
+---
+
+<script setup>
+import {{ withBase }} from 'vitepress'
+</script>
+
+<div class="dlbook">
+
+# {BOOK_TITLE}
+
+<p class="dl-subtitle">How It Is Built · Why It Works · Whether It Can Be Trusted</p>
+
+> By Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
+
+{pdf}This English edition is being translated chapter by chapter from the [Korean edition](../../dlbook/index.md).
+Chapters that are not translated yet are listed without links; references to them lead to the Korean pages.
+Chapter, section, equation, figure, and theorem numbers are the same in both editions.
+
+## Contents
+{pre}{chr(10).join(rows)}
+{aft}
+## Lab notebooks
+
+The code for the experiments in each chapter is available in the [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) repository.
+
+{about}
+
+</div>
+"""
+
+
+def write_page_manifest():
+    """영문판에 있는 쪽 목록 (테마의 언어 전환 링크가 읽는다): ["ch06/6-1", "ch06/index", "index", ...]"""
+    pages = sorted(str(p.relative_to(OUT_ROOT).with_suffix('')) for p in OUT_ROOT.rglob('*.md'))
+    (REPO / 'notes' / '.vitepress' / 'dlbook-en.pages.json').write_text(json.dumps(pages, indent=0) + '\n', encoding='utf-8')
+
+
+def set_lang(lang, src, tr):
+    """--lang 에 따라 출력 위치·문구·원고 위치를 정한다."""
+    global LANG, OUT_ROOT, BASE, CHAP_DIR, MAIN_TEX, TR_DIR, SIDEBAR_JSON, ABOUT_MD, BOOK_TITLE, BOOK_PDF, BOOK_PDF_LINK
+    LANG = lang
+    if lang == 'ko':
+        CHAP_DIR, MAIN_TEX = src / 'chapters', src / 'main.tex'
+        return
+    TR_DIR = tr or src / 'en'
+    CHAP_DIR, MAIN_TEX = TR_DIR / 'chapters', TR_DIR / 'main.tex'
+    OUT_ROOT = REPO / 'notes' / 'en' / 'dlbook'
+    BASE = '/en/dlbook/'
+    SIDEBAR_JSON = REPO / 'notes' / '.vitepress' / 'dlbook-en.sidebar.json'
+    ABOUT_MD = Path(__file__).with_name('about-en.md')
+    BOOK_TITLE = 'Theoretical Foundations of Deep Learning'
+    # 영문 책 전체 PDF 는 배포 워크플로가 아직 싣지 않는다. 실게 되면 EN_BOOK_PDF 를 True 로 바꾼다.
+    BOOK_PDF = '/en/dlbook/pdf/DLBook-en.pdf'
+    BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>')
+    T.clear(); T.update(T_EN)
+    THM.clear(); THM.update(THM_EN)
+    REFS.clear(); REFS.update(REFS_EN)
+    Converter.ALG_IO = {'KwIn': 'Input', 'KwOut': 'Output', 'KwData': 'Input', 'KwResult': 'Output', 'KwHyper': 'Hyperparameters'}
+    Converter.AUTO_REF = re.compile(
+        r'(?P<apx>Appendix (?P<al>[A-I])(?P<as>(?:\.\d+){0,2})(?![A-Za-z\d]))'
+        r'|(?P<closing>(?<![\d.])Part (?P<cn>[1-9]) Closing)'
+        r'|(?P<sub>(?:Section |§)(?P<sn>(?:\d{1,2}|[A-I])\.\d{1,2}\.\d{1,2})(?![\d]))'
+        r'|(?P<sec>(?:Section |§)(?P<en>(?:\d{1,2}|[A-I])\.\d{1,2})(?![\d.]))'
+        r'|(?P<ch>Chapter (?P<hn>\d{1,2})(?![\d.]))'
+        r'|(?P<part>Part (?P<pn>[1-9])(?![\d]))')
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True, type=Path, help='원고 디렉터리 (main.tex 가 있는 곳)')
     ap.add_argument('--chapter', required=True, nargs='+', help='예: CH05 CH06 CH07')
     ap.add_argument('--no-pdf', action='store_true', help='책 전체 PDF 내려받기 링크를 달지 않는다')
+    ap.add_argument('--lang', choices=['ko', 'en'], default='ko', help='en: 영문판 (원고의 en/chapters → notes/en/dlbook)')
+    ap.add_argument('--tr', type=Path, help='영문판 원고 디렉터리 (기본: <src>/en)')
     a = ap.parse_args()
+    set_lang(a.lang, a.src, a.tr)
+    with_pdf = not a.no_pdf and (a.lang == 'ko' or EN_BOOK_PDF)   # 영문 PDF 가 없는 동안에는 --no-pdf 와 같다
+    if not with_pdf and a.lang != 'ko':
+        BOOK_PDF_LINK = ''
     # 두 번 돈다: 첫 번째에서 각 장의 라벨 위치(labels.json)를 만들고, 두 번째에서 장 사이 참조를 링크로 잇는다.
     for rnd in (1, 2):
         for ch in a.chapter:
             slug = unit_info(ch)['slug']
-            pdf = not a.no_pdf
+            pdf = with_pdf
             if (OUT_ROOT / slug / 'img').exists():
                 shutil.rmtree(OUT_ROOT / slug / 'img')
             for old in (OUT_ROOT / slug).glob('*.md'):
@@ -1906,3 +2066,5 @@ if __name__ == '__main__':
     afterword = build_plain(a.src, 'CH99', 'afterword')
     build_sidebar(a.src, preface, afterword)
     build_landing(a.src, preface, afterword)
+    if a.lang != 'ko':
+        write_page_manifest()

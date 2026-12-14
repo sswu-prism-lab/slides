@@ -22,6 +22,24 @@ npm run notes:dev
 필요한 도구: Python 3, `pdftocairo`(poppler), `xelatex` + TikZ, 글꼴 TeX Gyre Pagella · Noto Serif CJK KR,
 Node(`svgo` 4: 환경변수 `DLBOOK_SVGO` 나 저장소 `node_modules` 에 없으면 `npx` 로 받아 쓴다).
 
+## 영문판 (Theoretical Foundations of Deep Learning)
+
+영문 원고는 원고 저장소의 `manuscript/en/` 에 있다. `en/chapters/*.tex` 는 한국어 장을 같은 라벨·구조로 문단마다 옮긴
+것이고, 번호는 다시 세지 않고 **한국어 통합본의** `.aux`·`main.bcf` 에서 읽는다. 같은 변환기에 `--lang en` 을 준다.
+
+```bash
+# --src: 한국어 원고 디렉터리(통합본 빌드 뒤), --tr: 영문 원고 디렉터리(기본 <src>/en)
+python3 scripts/dlbook/tex2vitepress.py --src /path/to/Neumann --lang en --chapter CH06
+python3 scripts/dlbook/audit.py --src /path/to/Neumann --lang en --chapter CH06
+```
+
+- 생성물: `notes/en/dlbook/…`, `notes/.vitepress/dlbook-en.sidebar.json`, `notes/.vitepress/dlbook-en.pages.json`(영문 쪽 목록). 손으로 고치지 않는다.
+- 옮긴 장끼리의 참조는 영문 쪽으로, 아직 옮기지 않은 장을 가리키는 참조는 한국어판의 같은 자리로 링크한다(링크 제목 "Korean edition (not yet translated)").
+- 첫 쪽의 일러두기·저작권·제작 방식·버전은 `scripts/dlbook/about-en.md`(손으로 고치는 글). 아직 옮기지 않은 장의 제목은 원고의 `en/chapter_titles.tsv` 에서 읽는다.
+- 한↔영 전환 링크는 `notes/.vitepress/theme/DlbookLangSwitch.vue` 가 `dlbook-en.pages.json` 을 보고 단다. 영문 쪽에는 늘 한국어 쪽 링크를, 한국어 쪽에는 영문 쪽이 있을 때만 영문 링크를 단다. 한국어 쪽은 다시 변환하지 않아도 된다.
+- 영문 쪽의 `<html lang="en">` 과 화면 문구(On this page · Previous · Next)는 `config.mts` 의 `locales.en` 이 정한다. `label` 을 비워 두어 VitePress 내장 언어 메뉴는 나오지 않는다.
+- 영문 책 전체 PDF 는 아직 배포하지 않으므로 영문 쪽에는 내려받기 링크를 달지 않는다(`tex2vitepress.py` 의 `EN_BOOK_PDF`).
+
 ## 책 전체 PDF
 
 PDF 는 책 전체 한 파일(`DLBook.pdf`, 통합본 `main.pdf` 그대로)만 둔다. 장별로 자르면 파일마다 책 전체 기준의
