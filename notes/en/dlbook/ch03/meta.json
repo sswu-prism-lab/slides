@@ -1,0 +1,98 @@
+{
+  "chapter": 3,
+  "kind": "ch",
+  "label": "Chapter 3",
+  "part": null,
+  "slug": "ch03",
+  "title": "Gradient-Based Optimization",
+  "sections": [
+    {
+      "num": "3.1",
+      "title": "Gradient Descent and Stochastic Approximation",
+      "link": "/en/dlbook/ch03/3-1"
+    },
+    {
+      "num": "3.2",
+      "title": "Foundations of Convergence Guarantees",
+      "link": "/en/dlbook/ch03/3-2"
+    },
+    {
+      "num": "3.3",
+      "title": "Momentum and Nesterov",
+      "link": "/en/dlbook/ch03/3-3"
+    },
+    {
+      "num": "3.4",
+      "title": "Adaptive Methods",
+      "link": "/en/dlbook/ch03/3-4"
+    },
+    {
+      "num": "3.5",
+      "title": "Learning-Rate Schedules",
+      "link": "/en/dlbook/ch03/3-5"
+    },
+    {
+      "num": "3.6",
+      "title": "Early Curvature and Adam's Variance Estimate",
+      "link": "/en/dlbook/ch03/3-6"
+    },
+    {
+      "num": "3.7",
+      "title": "The Linear Scaling Rule for Batch Size and Learning Rate",
+      "link": "/en/dlbook/ch03/3-7"
+    },
+    {
+      "num": "3.8",
+      "title": "The Gradient Noise Scale and the Critical Batch Size",
+      "link": "/en/dlbook/ch03/3-8"
+    }
+  ],
+  "stats": {
+    "cite": 38,
+    "display_math": 19,
+    "display_math_numbered": 23,
+    "env:align*": 2,
+    "env:center": 3,
+    "env:definition": 3,
+    "env:enumerate": 13,
+    "env:equation": 22,
+    "env:equation*": 16,
+    "env:exercise": 4,
+    "env:figure*": 7,
+    "env:gather": 1,
+    "env:gather*": 1,
+    "env:itemize": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 11,
+    "env:proposition": 7,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 5,
+    "env_numbered_multiline": 1,
+    "figure": 8,
+    "footnote": 8,
+    "graphic": 8,
+    "index": 14,
+    "inline_math": 584,
+    "listing": 5,
+    "marginnote": 22,
+    "section": 8,
+    "subsection": 50,
+    "table": 1,
+    "url": 7,
+    "xref": 186,
+    "xref_in_math": 0,
+    "xref_korean_edition": 21,
+    "xref_other_chapter": 19
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 5,
+    "medskip": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

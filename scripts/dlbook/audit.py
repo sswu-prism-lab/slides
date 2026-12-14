@@ -180,7 +180,7 @@ for env, (name, _) in T.THM.items():
     if c or st.get('env:' + env):
         checks.append((name, c, st.get('env:' + env, 0)))
 caps = ' '.join(opt or '' for opt, _ in conv.listings)
-xr = n(r'\\(ref[a-z]+|ref\*?|eqref)\{', notikz) + n(r'\\hyperref\[', notikz) + n(r'\\(ref[a-z]+|ref\*?|eqref)\{', caps)
+xr = n(r'\\([Rr]ef[a-z]+|ref\*?|eqref)\{', notikz) + n(r'\\hyperref\[', notikz) + n(r'\\([Rr]ef[a-z]+|ref\*?|eqref)\{', caps)   # \Refeq: 문장 첫머리 (영문판)
 checks.append(('상호참조', xr, st.get('xref', 0)))
 # 제목 속 수식은 장 목차에도 한 번 더 실리므로 웹 쪽이 더 많을 수 있다 (누락 여부는 위 2번이 본다).
 AT_LEAST = {'인라인 수식 (TikZ 밖)'}
