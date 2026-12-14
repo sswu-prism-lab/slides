@@ -153,6 +153,8 @@
     "dev:tbdl-lec7": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-7/slides.md --open",
     "dev:tbdl-lec8": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-8/slides.md --open",
     "dev:tbdl-lec9": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-9/slides.md --open",
+    "dev:tbdl-lec10": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-10/slides.md --open",
+    "dev:tbdl-lec11": "slidev courses/theoretical-background-of-deep-learning-2027/lecture-11/slides.md --open",
     "dev:tbdl-a1": "slidev courses/theoretical-background-of-deep-learning-2027/module-a-1/slides.md --open",
     "dev:tbdl-a2": "slidev courses/theoretical-background-of-deep-learning-2027/module-a-2/slides.md --open",
     "dev:tbdl-a3": "slidev courses/theoretical-background-of-deep-learning-2027/module-a-3/slides.md --open",
