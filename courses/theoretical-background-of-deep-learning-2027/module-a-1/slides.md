@@ -196,7 +196,7 @@ $q_0$는 기준 측도이고, $\lambda$는 제약이 성립하도록 정해집�
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch41-tikz-01.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch41-tikz-01.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>
@@ -404,7 +404,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch41-tikz-04.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch41-tikz-04.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>
@@ -509,7 +509,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch41-tikz-05.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch41-tikz-05.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>
@@ -670,7 +670,7 @@ heading: 이징 모델과 전달 행렬 (2/4)
 .slidev-layout ul > li { margin-top: 1.2em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-02.svg" class="img-center" style="width: 40rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-02.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 40rem;" />
 
 - 볼츠만 기계와 마르코프 확률장은 <span style="color:#0072B2; font-weight:bold;">&#91;동일&#93;</span>, 홉필드 망과 조합 최적화는 <span style="color:#009E73; font-weight:bold;">&#91;유도&#93;</span>, 손실 지형과의 대응은 <span style="color:#D55E00; font-weight:bold;">&#91;유비&#93;</span>입니다(그림 42.2).
 
@@ -705,7 +705,7 @@ $f$가 모든 $\beta\in(0,\infty)$에서 해석적이므로 $T>0$에서 상전�
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-01.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-01.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>
@@ -791,7 +791,7 @@ heading: 차원이 상전이를 결정한다 (2/2)
 .slidev-layout ul > li { margin-top: 0.9em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-03.svg" class="img-center" style="width: 31rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-03.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 31rem;" />
 
 - [도메인 벽 논증]{.hl}: 계를 반으로 가르는 벽의 비용은 식 (42.7) $\Delta E=2J\,L^{d-1}$입니다. 1차원에서는 벽을 놓을 자리가 $L$개이므로 $\Delta F=2J-T\log L$이고, 큰 $L$에서는 어떤 $T>0$에서도 음수입니다.
 
@@ -849,7 +849,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-04.svg" class="img-center" style="width: 15rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-04.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 15rem;" />
 
 </div>
 </div>

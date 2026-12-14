@@ -402,7 +402,7 @@ heading: 베이즈 최적 예측기 (2/3)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch01-tikz-02.svg" class="img-center" style="width: 13rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch01-tikz-02.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 13rem;" />
 
 </div>
 </div>
@@ -513,7 +513,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch01-tikz-06.svg" class="img-center" style="width: 19rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch01-tikz-06.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 19rem;" />
 
 </div>
 </div>
@@ -935,7 +935,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch01-tikz-09.svg" class="img-center" style="width: 22rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch01-tikz-09.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 22rem;" />
 
 </div>
 </div>

@@ -402,7 +402,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-05.svg" class="img-center" style="width: 17rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-05.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 17rem;" />
 
 </div>
 </div>
@@ -467,7 +467,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-06.svg" class="img-center" style="width: 20rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-06.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 20rem;" />
 
 </div>
 </div>
@@ -513,7 +513,7 @@ heading: 손실 지형과의 대응 (1/2)
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-07.svg" class="img-center" style="width: 22rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-07.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 22rem;" />
 
 </div>
 </div>
@@ -637,7 +637,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-08.svg" class="img-center" style="width: 11rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-08.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 11rem;" />
 
 </div>
 </div>
@@ -784,7 +784,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-09.svg" class="img-center" style="width: 16rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-09.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 16rem;" />
 
 </div>
 </div>
@@ -879,7 +879,7 @@ heading: 현대 홉필드와 어텐션 (2/2)
 .slidev-layout ul > li { margin-top: 0.8em; }
 </style>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-10.svg" class="img-center" style="width: 35rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-10.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 35rem;" />
 
 - 식의 일치는 <span style="color:#0072B2; font-weight:bold;">&#91;동일&#93;</span>이지만, 트랜스포머가 연상 기억이라는 해석은 <span style="color:#D55E00; font-weight:bold;">&#91;유비&#93;</span>입니다. 사영 $W_Q,W_K,W_V$가 있고, $\Xi$가 고정된 기억이 아니며, 한 걸음만 쓰고, $\beta$의 규약이 다릅니다.
 
@@ -992,7 +992,7 @@ $$
 </div>
 <div>
 
-<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-11.svg" class="img-center" style="width: 17rem;" />
+<img src="https://raw.githubusercontent.com/sswu-prism-lab/slides/main/images/tbdl/ch42-tikz-11.svg" class="img-center dark:bg-white dark:rounded-md" style="width: 17rem;" />
 
 </div>
 </div>
