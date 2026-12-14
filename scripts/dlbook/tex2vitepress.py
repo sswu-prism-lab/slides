@@ -1539,7 +1539,7 @@ class Converter:
                 if key.startswith('sec:') and page != self.page:
                     target = f'./{page}.md'
                 return f'[{text}]({target})'
-            if ':#' in key and key not in self.other:   # § 번호가 가리키는 장·절·항이 책에 없다: 글자 그대로 둔다
+            if ':#' in key and key not in self.other and key not in self.other_ko:   # § 번호가 가리키는 장·절·항이 책에 없다: 글자 그대로 둔다
                 self.count('secmark_unresolved')
                 self.unresolved_secmarks.append(text)
                 return text
@@ -1620,7 +1620,7 @@ class Converter:
             else:
                 self.count('autolink')
                 return f'[{text}]({self.up}index.md#part{m.group("pn")})'
-            if key not in self.labelpage and key not in self.other:
+            if key not in self.labelpage and key not in self.other and key not in self.other_ko:
                 self.count('autolink_unresolved')
                 return text
             self.count('autolink')

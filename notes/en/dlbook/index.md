@@ -23,11 +23,11 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 1 · The Problem of Learning <span class="dl-vol">Vol. 1</span> {#part1}
 
-- <span class="dl-todo">Chapter 1 · Formalizing Learning and Function Approximation</span>
-- <span class="dl-todo">Chapter 2 · Where Loss Functions Come From</span>
-- <span class="dl-todo">Chapter 3 · Gradient-Based Optimization</span>
-- <span class="dl-todo">Chapter 4 · The Optimization Landscape and Diagnostics</span>
-- <span class="dl-todo">Part 1 Closing</span>
+- **[Chapter 1 · Formalizing Learning and Function Approximation](./ch01/index.md)**
+- **[Chapter 2 · Where Loss Functions Come From](./ch02/index.md)**
+- **[Chapter 3 · Gradient-Based Optimization](./ch03/index.md)**
+- **[Chapter 4 · The Optimization Landscape and Diagnostics](./ch04/index.md)**
+- **[Part 1 Closing](./part1-closing/index.md)**
 
 ### Part 2 · How Signals Flow <span class="dl-vol">Vol. 1</span> {#part2}
 

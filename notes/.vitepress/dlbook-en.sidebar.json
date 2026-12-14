@@ -4,6 +4,192 @@
     "link": "/en/dlbook/"
   },
   {
+    "text": "Part 1 · The Problem of Learning",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 1 · Formalizing Learning and Function Approximation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch01/"
+          },
+          {
+            "text": "1.1 The Data-Generating Distribution and Risk",
+            "link": "/en/dlbook/ch01/1-1"
+          },
+          {
+            "text": "1.2 The Bayes-Optimal Predictor and the Unreachable Lower Bound",
+            "link": "/en/dlbook/ch01/1-2"
+          },
+          {
+            "text": "1.3 When the Boundaries between Supervised, Unsupervised, and Self-Supervised Learning Blur",
+            "link": "/en/dlbook/ch01/1-3"
+          },
+          {
+            "text": "1.4 Hypothesis Spaces and Inductive Bias",
+            "link": "/en/dlbook/ch01/1-4"
+          },
+          {
+            "text": "1.5 The No Free Lunch Theorem",
+            "link": "/en/dlbook/ch01/1-5"
+          },
+          {
+            "text": "1.6 The Three-Way Split into Approximation, Estimation, and Optimization Errors",
+            "link": "/en/dlbook/ch01/1-6"
+          },
+          {
+            "text": "1.7 The Universal Approximation Theorem",
+            "link": "/en/dlbook/ch01/1-7"
+          },
+          {
+            "text": "1.8 The Representational Efficiency of Depth",
+            "link": "/en/dlbook/ch01/1-8"
+          },
+          {
+            "text": "1.9 Problems on Which Deep Learning Often Fails",
+            "link": "/en/dlbook/ch01/1-9"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 2 · Where Loss Functions Come From",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch02/"
+          },
+          {
+            "text": "2.1 Maximum Likelihood Estimation and the Negative Log-Likelihood",
+            "link": "/en/dlbook/ch02/2-1"
+          },
+          {
+            "text": "2.2 Squared Error",
+            "link": "/en/dlbook/ch02/2-2"
+          },
+          {
+            "text": "2.3 Cross-Entropy",
+            "link": "/en/dlbook/ch02/2-3"
+          },
+          {
+            "text": "2.4 Softmax and Temperature",
+            "link": "/en/dlbook/ch02/2-4"
+          },
+          {
+            "text": "2.5 The Triangle of KL Divergence, Cross-Entropy, and Entropy",
+            "link": "/en/dlbook/ch02/2-5"
+          },
+          {
+            "text": "2.6 Exponential Families and Canonical Link Functions",
+            "link": "/en/dlbook/ch02/2-6"
+          },
+          {
+            "text": "2.7 Proper Scoring Rules",
+            "link": "/en/dlbook/ch02/2-7"
+          },
+          {
+            "text": "2.8 Label Smoothing, Focal Loss, and Class Imbalance",
+            "link": "/en/dlbook/ch02/2-8"
+          },
+          {
+            "text": "2.9 Robust Losses and Noisy Labels",
+            "link": "/en/dlbook/ch02/2-9"
+          },
+          {
+            "text": "2.10 Ranking, Contrastive, and Distance-Based Losses",
+            "link": "/en/dlbook/ch02/2-10"
+          },
+          {
+            "text": "2.11 MAP Estimation and the Correspondence with Regularization Terms",
+            "link": "/en/dlbook/ch02/2-11"
+          },
+          {
+            "text": "2.12 A Map for Choosing Losses",
+            "link": "/en/dlbook/ch02/2-12"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 3 · Gradient-Based Optimization",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch03/"
+          },
+          {
+            "text": "3.1 Gradient Descent and Stochastic Approximation",
+            "link": "/en/dlbook/ch03/3-1"
+          },
+          {
+            "text": "3.2 Foundations of Convergence Guarantees",
+            "link": "/en/dlbook/ch03/3-2"
+          },
+          {
+            "text": "3.3 Momentum and Nesterov",
+            "link": "/en/dlbook/ch03/3-3"
+          },
+          {
+            "text": "3.4 Adaptive Methods",
+            "link": "/en/dlbook/ch03/3-4"
+          },
+          {
+            "text": "3.5 Learning-Rate Schedules",
+            "link": "/en/dlbook/ch03/3-5"
+          },
+          {
+            "text": "3.6 Early Curvature and Adam's Variance Estimate",
+            "link": "/en/dlbook/ch03/3-6"
+          },
+          {
+            "text": "3.7 The Linear Scaling Rule for Batch Size and Learning Rate",
+            "link": "/en/dlbook/ch03/3-7"
+          },
+          {
+            "text": "3.8 The Gradient Noise Scale and the Critical Batch Size",
+            "link": "/en/dlbook/ch03/3-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 4 · The Optimization Landscape and Diagnostics",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch04/"
+          },
+          {
+            "text": "4.1 Methods That Use Curvature",
+            "link": "/en/dlbook/ch04/4-1"
+          },
+          {
+            "text": "4.2 Proximal Gradient Methods and Constrained Optimization",
+            "link": "/en/dlbook/ch04/4-2"
+          },
+          {
+            "text": "4.3 What Remains Where Convexity Has Vanished",
+            "link": "/en/dlbook/ch04/4-3"
+          },
+          {
+            "text": "4.4 The Actual Frequency of Saddle Points, Plateaus, and Narrow Valleys",
+            "link": "/en/dlbook/ch04/4-4"
+          },
+          {
+            "text": "4.5 Hyperparameter Search and the Diagnosis of Training Failures",
+            "link": "/en/dlbook/ch04/4-5"
+          }
+        ]
+      },
+      {
+        "text": "Part 1 Closing",
+        "link": "/en/dlbook/part1-closing/"
+      }
+    ]
+  },
+  {
     "text": "Part 2 · How Signals Flow",
     "collapsed": false,
     "items": [
