@@ -1,0 +1,100 @@
+{
+  "chapter": 15,
+  "kind": "ch",
+  "label": "Chapter 15",
+  "part": null,
+  "slug": "ch15",
+  "title": "Graphs",
+  "sections": [
+    {
+      "num": "15.1",
+      "title": "The General Form of Message Passing",
+      "link": "/en/dlbook/ch15/15-1"
+    },
+    {
+      "num": "15.2",
+      "title": "Three Answers for the Aggregation Weights",
+      "link": "/en/dlbook/ch15/15-2"
+    },
+    {
+      "num": "15.3",
+      "title": "The Upper Bound on Expressivity",
+      "link": "/en/dlbook/ch15/15-3"
+    },
+    {
+      "num": "15.4",
+      "title": "Oversmoothing and Over-Squashing",
+      "link": "/en/dlbook/ch15/15-4"
+    },
+    {
+      "num": "15.5",
+      "title": "Spectral GNNs and the Graph Fourier Transform",
+      "link": "/en/dlbook/ch15/15-5"
+    },
+    {
+      "num": "15.6",
+      "title": "Graph Transformers and Positional and Structural Encodings",
+      "link": "/en/dlbook/ch15/15-6"
+    },
+    {
+      "num": "15.7",
+      "title": "Knowledge Graphs and Relation Embeddings",
+      "link": "/en/dlbook/ch15/15-7"
+    },
+    {
+      "num": "15.8",
+      "title": "Graph Pooling and Hierarchical Representations",
+      "link": "/en/dlbook/ch15/15-8"
+    }
+  ],
+  "stats": {
+    "autolink": 5,
+    "cite": 27,
+    "display_math": 5,
+    "display_math_numbered": 3,
+    "env:align*": 1,
+    "env:center": 3,
+    "env:definition": 4,
+    "env:enumerate": 12,
+    "env:equation": 3,
+    "env:equation*": 3,
+    "env:example": 8,
+    "env:exercise": 4,
+    "env:figure": 2,
+    "env:figure*": 11,
+    "env:gather*": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 4,
+    "env:table": 2,
+    "env:table*": 2,
+    "env:tabular": 4,
+    "env:theorem": 4,
+    "figure": 14,
+    "footnote": 9,
+    "graphic": 9,
+    "index": 14,
+    "inline_math": 504,
+    "marginnote": 1,
+    "section": 8,
+    "subsection": 60,
+    "table": 4,
+    "tikz": 5,
+    "url": 8,
+    "xref": 162,
+    "xref_in_math": 0,
+    "xref_korean_edition": 7,
+    "xref_other_chapter": 42
+  },
+  "dropped_layout_commands": {
+    "centering": 4,
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 3,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

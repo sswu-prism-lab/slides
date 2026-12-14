@@ -1,0 +1,28 @@
+{
+  "chapter": 3,
+  "kind": "closing",
+  "label": "Part 3 Closing",
+  "part": 3,
+  "slug": "part3-closing",
+  "title": "Part 3 Closing",
+  "sections": [],
+  "stats": {
+    "env:center": 1,
+    "env:enumerate": 4,
+    "env:quote": 3,
+    "footnote": 10,
+    "inline_math": 90,
+    "section*": 5,
+    "subsection*": 7,
+    "xref": 83,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 82
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 5,
+    "hfill": 27,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

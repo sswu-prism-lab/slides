@@ -1252,11 +1252,11 @@ class Converter:
     def graphic(self, name):
         self.img.mkdir(parents=True, exist_ok=True)
         stem = Path(name).stem if Path(name).suffix else name
-        for ext in ([Path(name).suffix] if Path(name).suffix else ['.pdf', '.png', '.jpg', '.jpeg']):
-            p = self.src / 'images' / (stem + ext)
-            if p.exists():
-                break
-        else:
+        # 영문판은 영문 그림(<tr>/images)을 먼저 찾고, 없으면 한국어 그림을 쓴다 (영문 PDF 조판과 같은 규칙)
+        dirs = ([TR_DIR / 'images'] if LANG != 'ko' and TR_DIR else []) + [self.src / 'images']
+        exts = [Path(name).suffix] if Path(name).suffix else ['.pdf', '.png', '.jpg', '.jpeg']
+        p = next((d / (stem + e) for d in dirs for e in exts if (d / (stem + e)).exists()), None)
+        if p is None:
             raise FileNotFoundError(f'그림 없음: {name}')
         if p.suffix == '.pdf':
             dst = self.img / (stem + '.svg')
@@ -1318,6 +1318,7 @@ class Converter:
 \XeTeXinterchartoks 4095 \krclass={\begingroup\krfont}
 \XeTeXinterchartoks \krclass 0={\endgroup}
 \XeTeXinterchartoks \krclass 4095={\endgroup}
+\providecommand{\korean}[1]{#1}
 %s
 \tikzset{%s}
 %s
@@ -1426,9 +1427,9 @@ class Converter:
     def tabular(self, body):
         spec, j = read_arg(body, 0)
         flat = re.sub(r'\{[^}]*\}', '', spec)
-        cols = re.findall(r'[lcrpX]', flat)
-        vbar = {len(re.findall(r'[lcrpX]', flat[:m.start()])) - 1 for m in re.finditer(r'\|', flat)}   # 세로줄이 뒤따르는 열
-        align = {'l': 'left', 'c': 'center', 'r': 'right'}
+        cols = re.findall(r'[lcrpXLC]', flat)            # L{폭}·C{폭}: 영문판 원고의 줄바꿈 열 (en/main.tex)
+        vbar = {len(re.findall(r'[lcrpXLC]', flat[:m.start()])) - 1 for m in re.finditer(r'\|', flat)}   # 세로줄이 뒤따르는 열
+        align = {'l': 'left', 'c': 'center', 'r': 'right', 'L': 'left', 'C': 'center'}
         rows, in_head = [], '\\midrule' in body      # rows: (머리줄 여부, [칸…]); 칸 = dict(col, span, align, html, cls)
         body = body[j:]
         for raw in split_top(body, '\\\\'):
@@ -1539,7 +1540,7 @@ class Converter:
                 if key.startswith('sec:') and page != self.page:
                     target = f'./{page}.md'
                 return f'[{text}]({target})'
-            if ':#' in key and key not in self.other:   # § 번호가 가리키는 장·절·항이 책에 없다: 글자 그대로 둔다
+            if ':#' in key and key not in self.other and key not in self.other_ko:   # § 번호가 가리키는 장·절·항이 책에 없다: 글자 그대로 둔다
                 self.count('secmark_unresolved')
                 self.unresolved_secmarks.append(text)
                 return text
@@ -1620,7 +1621,7 @@ class Converter:
             else:
                 self.count('autolink')
                 return f'[{text}]({self.up}index.md#part{m.group("pn")})'
-            if key not in self.labelpage and key not in self.other:
+            if key not in self.labelpage and key not in self.other and key not in self.other_ko:
                 self.count('autolink_unresolved')
                 return text
             self.count('autolink')

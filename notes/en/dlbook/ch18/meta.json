@@ -1,0 +1,95 @@
+{
+  "chapter": 18,
+  "kind": "ch",
+  "label": "Chapter 18",
+  "part": null,
+  "slug": "ch18",
+  "title": "Symmetry and Equivariant Neural Networks",
+  "sections": [
+    {
+      "num": "18.1",
+      "title": "Groups, Actions, Orbits, and Stabilizers",
+      "link": "/en/dlbook/ch18/18-1"
+    },
+    {
+      "num": "18.2",
+      "title": "Not Confusing Invariance with Equivariance",
+      "link": "/en/dlbook/ch18/18-2"
+    },
+    {
+      "num": "18.3",
+      "title": "Neural Networks on Sets and Permutation-Invariant Universal Representation",
+      "link": "/en/dlbook/ch18/18-3"
+    },
+    {
+      "num": "18.4",
+      "title": "Group Averaging and Pooling",
+      "link": "/en/dlbook/ch18/18-4"
+    },
+    {
+      "num": "18.5",
+      "title": "The Minimal Knowledge of Group Representation Theory",
+      "link": "/en/dlbook/ch18/18-5"
+    },
+    {
+      "num": "18.6",
+      "title": "Steerable CNNs and Spherical CNNs",
+      "link": "/en/dlbook/ch18/18-6"
+    },
+    {
+      "num": "18.7",
+      "title": "Approximation for Continuous Groups",
+      "link": "/en/dlbook/ch18/18-7"
+    },
+    {
+      "num": "18.8",
+      "title": "The Unified View of Geometric Deep Learning",
+      "link": "/en/dlbook/ch18/18-8"
+    }
+  ],
+  "stats": {
+    "cite": 10,
+    "display_math": 8,
+    "display_math_numbered": 2,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:definition": 2,
+    "env:enumerate": 12,
+    "env:equation": 2,
+    "env:equation*": 7,
+    "env:example": 8,
+    "env:exercise": 4,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:table*": 2,
+    "env:tabular": 2,
+    "env:theorem": 3,
+    "figure": 14,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 5,
+    "inline_math": 575,
+    "listing": 1,
+    "section": 8,
+    "subsection": 60,
+    "table": 2,
+    "tikz": 6,
+    "url": 7,
+    "xref": 213,
+    "xref_in_math": 0,
+    "xref_other_chapter": 71
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 6,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

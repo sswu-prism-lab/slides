@@ -1,0 +1,79 @@
+{
+  "chapter": 17,
+  "kind": "ch",
+  "label": "Chapter 17",
+  "part": null,
+  "slug": "ch17",
+  "title": "Conditional Computation",
+  "sections": [
+    {
+      "num": "17.1",
+      "title": "Mixture of Experts and Routing",
+      "link": "/en/dlbook/ch17/17-1"
+    },
+    {
+      "num": "17.2",
+      "title": "Routing Collapse and the Load-Balancing Loss",
+      "link": "/en/dlbook/ch17/17-2"
+    },
+    {
+      "num": "17.3",
+      "title": "Circumventing the Nondifferentiability of Top-k Routing",
+      "link": "/en/dlbook/ch17/17-3"
+    },
+    {
+      "num": "17.4",
+      "title": "Capacity Factors and Dropped Tokens",
+      "link": "/en/dlbook/ch17/17-4"
+    },
+    {
+      "num": "17.5",
+      "title": "Early Exiting and Adaptive Computation Time",
+      "link": "/en/dlbook/ch17/17-5"
+    },
+    {
+      "num": "17.6",
+      "title": "The Gap between Sparse Activation and Actual Throughput",
+      "link": "/en/dlbook/ch17/17-6"
+    }
+  ],
+  "stats": {
+    "cite": 9,
+    "display_math": 7,
+    "display_math_numbered": 4,
+    "env:definition": 1,
+    "env:enumerate": 10,
+    "env:equation": 4,
+    "env:equation*": 7,
+    "env:example": 6,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 2,
+    "env:proposition": 1,
+    "env:remark": 1,
+    "env:theorem": 1,
+    "figure": 12,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 3,
+    "inline_math": 366,
+    "section": 6,
+    "subsection": 46,
+    "tikz": 5,
+    "url": 6,
+    "xref": 112,
+    "xref_in_math": 0,
+    "xref_korean_edition": 7,
+    "xref_other_chapter": 13
+  },
+  "dropped_layout_commands": {
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

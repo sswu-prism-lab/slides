@@ -1,0 +1,110 @@
+{
+  "chapter": 1,
+  "kind": "ch",
+  "label": "Chapter 1",
+  "part": null,
+  "slug": "ch01",
+  "title": "Formalizing Learning and Function Approximation",
+  "sections": [
+    {
+      "num": "1.1",
+      "title": "The Data-Generating Distribution and Risk",
+      "link": "/en/dlbook/ch01/1-1"
+    },
+    {
+      "num": "1.2",
+      "title": "The Bayes-Optimal Predictor and the Unreachable Lower Bound",
+      "link": "/en/dlbook/ch01/1-2"
+    },
+    {
+      "num": "1.3",
+      "title": "When the Boundaries between Supervised, Unsupervised, and Self-Supervised Learning Blur",
+      "link": "/en/dlbook/ch01/1-3"
+    },
+    {
+      "num": "1.4",
+      "title": "Hypothesis Spaces and Inductive Bias",
+      "link": "/en/dlbook/ch01/1-4"
+    },
+    {
+      "num": "1.5",
+      "title": "The No Free Lunch Theorem",
+      "link": "/en/dlbook/ch01/1-5"
+    },
+    {
+      "num": "1.6",
+      "title": "The Three-Way Split into Approximation, Estimation, and Optimization Errors",
+      "link": "/en/dlbook/ch01/1-6"
+    },
+    {
+      "num": "1.7",
+      "title": "The Universal Approximation Theorem",
+      "link": "/en/dlbook/ch01/1-7"
+    },
+    {
+      "num": "1.8",
+      "title": "The Representational Efficiency of Depth",
+      "link": "/en/dlbook/ch01/1-8"
+    },
+    {
+      "num": "1.9",
+      "title": "Problems on Which Deep Learning Often Fails",
+      "link": "/en/dlbook/ch01/1-9"
+    }
+  ],
+  "stats": {
+    "autolink": 4,
+    "cite": 11,
+    "display_math": 126,
+    "display_math_numbered": 7,
+    "env:align": 1,
+    "env:align*": 6,
+    "env:assumption": 1,
+    "env:center": 9,
+    "env:definition": 14,
+    "env:enumerate": 9,
+    "env:equation": 6,
+    "env:equation*": 117,
+    "env:example": 3,
+    "env:exercise": 22,
+    "env:figure": 2,
+    "env:figure*": 11,
+    "env:gather*": 3,
+    "env:itemize": 5,
+    "env:kaobox": 1,
+    "env:lemma": 2,
+    "env:marginfigure": 3,
+    "env:proof": 17,
+    "env:proposition": 4,
+    "env:quote": 5,
+    "env:table": 9,
+    "env:table*": 3,
+    "env:tabular": 20,
+    "env:theorem": 15,
+    "env_numbered_multiline": 1,
+    "figure": 16,
+    "footnote": 31,
+    "graphic": 7,
+    "index": 27,
+    "inline_math": 1269,
+    "marginnote": 83,
+    "section": 9,
+    "subsection": 44,
+    "table": 12,
+    "tikz": 10,
+    "url": 6,
+    "xref": 112,
+    "xref_in_math": 0,
+    "xref_korean_edition": 8,
+    "xref_other_chapter": 4
+  },
+  "dropped_layout_commands": {
+    "centering": 12,
+    "clearpage": 8,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setcounter": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

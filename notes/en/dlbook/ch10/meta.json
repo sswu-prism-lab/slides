@@ -1,0 +1,101 @@
+{
+  "chapter": 10,
+  "kind": "ch",
+  "label": "Chapter 10",
+  "part": null,
+  "slug": "ch10",
+  "title": "Regularization",
+  "sections": [
+    {
+      "num": "10.1",
+      "title": "Dropout and Scale Correction at Inference",
+      "link": "/en/dlbook/ch10/10-1"
+    },
+    {
+      "num": "10.2",
+      "title": "Reading Dropout as a Bayesian Approximation",
+      "link": "/en/dlbook/ch10/10-2"
+    },
+    {
+      "num": "10.3",
+      "title": "Weight Decay, L2, and the Decoupling of AdamW",
+      "link": "/en/dlbook/ch10/10-3"
+    },
+    {
+      "num": "10.4",
+      "title": "Why Data Augmentation Is Regularization",
+      "link": "/en/dlbook/ch10/10-4"
+    },
+    {
+      "num": "10.5",
+      "title": "Mixup and CutMix, and Their Theoretical Interpretation",
+      "link": "/en/dlbook/ch10/10-5"
+    },
+    {
+      "num": "10.6",
+      "title": "Noise Injection: Input, Weights, Gradients, and Labels",
+      "link": "/en/dlbook/ch10/10-6"
+    },
+    {
+      "num": "10.7",
+      "title": "The Implicit Regularization of Early Stopping",
+      "link": "/en/dlbook/ch10/10-7"
+    },
+    {
+      "num": "10.8",
+      "title": "Regularization Made Not by Regularization Terms but by Optimization Trajectories",
+      "link": "/en/dlbook/ch10/10-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 16,
+    "alg_line": 59,
+    "algorithm": 6,
+    "cite": 16,
+    "display_math": 8,
+    "display_math_numbered": 10,
+    "env:algorithm": 6,
+    "env:center": 2,
+    "env:enumerate": 12,
+    "env:equation": 10,
+    "env:equation*": 8,
+    "env:example": 4,
+    "env:exercise": 4,
+    "env:figure*": 9,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:quote": 3,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 1,
+    "figure": 14,
+    "footnote": 8,
+    "graphic": 9,
+    "index": 4,
+    "inline_math": 543,
+    "listing": 3,
+    "marginnote": 4,
+    "section": 8,
+    "subsection": 54,
+    "table": 2,
+    "tikz": 5,
+    "url": 8,
+    "xref": 177,
+    "xref_in_math": 0,
+    "xref_korean_edition": 10,
+    "xref_other_chapter": 29
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 6,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

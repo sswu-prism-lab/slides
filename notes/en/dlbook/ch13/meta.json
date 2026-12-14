@@ -1,0 +1,118 @@
+{
+  "chapter": 13,
+  "kind": "ch",
+  "label": "Chapter 13",
+  "part": null,
+  "slug": "ch13",
+  "title": "Attention and Transformers",
+  "sections": [
+    {
+      "num": "13.1",
+      "title": "Query, Key, Value: Differentiable Soft Retrieval",
+      "link": "/en/dlbook/ch13/13-1"
+    },
+    {
+      "num": "13.2",
+      "title": "The Identity of the Scale Factor d: Logit Variance and Softmax Saturation",
+      "link": "/en/dlbook/ch13/13-2"
+    },
+    {
+      "num": "13.3",
+      "title": "What Do Multiple Heads Divide?",
+      "link": "/en/dlbook/ch13/13-3"
+    },
+    {
+      "num": "13.4",
+      "title": "Position Information: Absolute, Relative, RoPE, and ALiBi",
+      "link": "/en/dlbook/ch13/13-4"
+    },
+    {
+      "num": "13.5",
+      "title": "Causal Masking and Autoregressive Generation",
+      "link": "/en/dlbook/ch13/13-5"
+    },
+    {
+      "num": "13.6",
+      "title": "Cross-Attention and Conditional Injection",
+      "link": "/en/dlbook/ch13/13-6"
+    },
+    {
+      "num": "13.7",
+      "title": "The Wall of Quadratic Complexity",
+      "link": "/en/dlbook/ch13/13-7"
+    },
+    {
+      "num": "13.8",
+      "title": "Anatomy of the Transformer Block",
+      "link": "/en/dlbook/ch13/13-8"
+    },
+    {
+      "num": "13.9",
+      "title": "Attention Sinks and the Pathology of Softmax",
+      "link": "/en/dlbook/ch13/13-9"
+    },
+    {
+      "num": "13.10",
+      "title": "Reading the MLP Layer as Key–Value Memory",
+      "link": "/en/dlbook/ch13/13-10"
+    },
+    {
+      "num": "13.11",
+      "title": "Attention Weights Are Not Explanations",
+      "link": "/en/dlbook/ch13/13-11"
+    },
+    {
+      "num": "13.12",
+      "title": "Computing Parameters, Computation, and the Key–Value Cache",
+      "link": "/en/dlbook/ch13/13-12"
+    }
+  ],
+  "stats": {
+    "autolink": 2,
+    "cite": 48,
+    "display_math": 25,
+    "display_math_numbered": 15,
+    "env:center": 12,
+    "env:definition": 4,
+    "env:enumerate": 16,
+    "env:equation": 15,
+    "env:equation*": 23,
+    "env:example": 9,
+    "env:exercise": 4,
+    "env:figure": 4,
+    "env:figure*": 12,
+    "env:gather*": 2,
+    "env:marginlisting": 2,
+    "env:proof": 5,
+    "env:proposition": 1,
+    "env:remark": 1,
+    "env:table*": 5,
+    "env:tabular": 13,
+    "env:theorem": 4,
+    "figure": 16,
+    "footnote": 15,
+    "graphic": 12,
+    "index": 6,
+    "inline_math": 797,
+    "listing": 3,
+    "marginnote": 4,
+    "multicolumn": 1,
+    "section": 12,
+    "subsection": 85,
+    "table": 5,
+    "tikz": 4,
+    "url": 12,
+    "xref": 267,
+    "xref_in_math": 0,
+    "xref_korean_edition": 29,
+    "xref_other_chapter": 58
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 7,
+    "medskip": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

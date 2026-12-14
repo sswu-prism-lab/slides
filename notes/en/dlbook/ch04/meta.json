@@ -1,0 +1,80 @@
+{
+  "chapter": 4,
+  "kind": "ch",
+  "label": "Chapter 4",
+  "part": null,
+  "slug": "ch04",
+  "title": "The Optimization Landscape and Diagnostics",
+  "sections": [
+    {
+      "num": "4.1",
+      "title": "Methods That Use Curvature",
+      "link": "/en/dlbook/ch04/4-1"
+    },
+    {
+      "num": "4.2",
+      "title": "Proximal Gradient Methods and Constrained Optimization",
+      "link": "/en/dlbook/ch04/4-2"
+    },
+    {
+      "num": "4.3",
+      "title": "What Remains Where Convexity Has Vanished",
+      "link": "/en/dlbook/ch04/4-3"
+    },
+    {
+      "num": "4.4",
+      "title": "The Actual Frequency of Saddle Points, Plateaus, and Narrow Valleys",
+      "link": "/en/dlbook/ch04/4-4"
+    },
+    {
+      "num": "4.5",
+      "title": "Hyperparameter Search and the Diagnosis of Training Failures",
+      "link": "/en/dlbook/ch04/4-5"
+    }
+  ],
+  "stats": {
+    "cite": 16,
+    "display_math": 9,
+    "display_math_numbered": 9,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:definition": 4,
+    "env:enumerate": 9,
+    "env:equation": 9,
+    "env:equation*": 8,
+    "env:exercise": 4,
+    "env:figure*": 5,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 6,
+    "env:proposition": 2,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 4,
+    "figure": 7,
+    "footnote": 6,
+    "graphic": 6,
+    "index": 8,
+    "inline_math": 328,
+    "marginnote": 11,
+    "section": 5,
+    "subsection": 32,
+    "table": 1,
+    "tikz": 1,
+    "url": 5,
+    "xref": 155,
+    "xref_in_math": 0,
+    "xref_korean_edition": 13,
+    "xref_other_chapter": 63
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 3,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

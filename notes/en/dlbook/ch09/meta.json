@@ -1,0 +1,95 @@
+{
+  "chapter": 9,
+  "kind": "ch",
+  "label": "Chapter 9",
+  "part": null,
+  "slug": "ch09",
+  "title": "Residuals and Depth",
+  "sections": [
+    {
+      "num": "9.1",
+      "title": "The Definition of Residual Connections and the Identity Path",
+      "link": "/en/dlbook/ch09/9-1"
+    },
+    {
+      "num": "9.2",
+      "title": "What the Identity Path Does to Gradient Flow",
+      "link": "/en/dlbook/ch09/9-2"
+    },
+    {
+      "num": "9.3",
+      "title": "Reading Residual Networks as Ensembles of Shallow Networks",
+      "link": "/en/dlbook/ch09/9-3"
+    },
+    {
+      "num": "9.4",
+      "title": "Stochastic Depth, Highway Networks, and DenseNet",
+      "link": "/en/dlbook/ch09/9-4"
+    },
+    {
+      "num": "9.5",
+      "title": "The Continuous Limit of Depth",
+      "link": "/en/dlbook/ch09/9-5"
+    },
+    {
+      "num": "9.6",
+      "title": "The Adjoint Method and Constant-Memory Backpropagation",
+      "link": "/en/dlbook/ch09/9-6"
+    },
+    {
+      "num": "9.7",
+      "title": "Architecture Design from the Viewpoint of Stability",
+      "link": "/en/dlbook/ch09/9-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 16,
+    "algorithm": 2,
+    "cite": 13,
+    "display_math": 10,
+    "display_math_numbered": 7,
+    "env:algorithm": 2,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:enumerate": 11,
+    "env:equation": 7,
+    "env:equation*": 9,
+    "env:example": 4,
+    "env:exercise": 4,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 3,
+    "env:proposition": 3,
+    "env:quote": 2,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "figure": 12,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 5,
+    "inline_math": 576,
+    "marginnote": 3,
+    "section": 7,
+    "subsection": 47,
+    "table": 1,
+    "tikz": 4,
+    "url": 7,
+    "xref": 153,
+    "xref_in_math": 0,
+    "xref_korean_edition": 7,
+    "xref_other_chapter": 30
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

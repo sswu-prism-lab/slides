@@ -1,0 +1,97 @@
+{
+  "chapter": 14,
+  "kind": "ch",
+  "label": "Chapter 14",
+  "part": null,
+  "slug": "ch14",
+  "title": "State Space Models",
+  "sections": [
+    {
+      "num": "14.1",
+      "title": "Continuous-Time SSMs and Discretization",
+      "link": "/en/dlbook/ch14/14-1"
+    },
+    {
+      "num": "14.2",
+      "title": "HiPPO: Compressing the Past into Polynomials",
+      "link": "/en/dlbook/ch14/14-2"
+    },
+    {
+      "num": "14.3",
+      "title": "Diagonal and Low-Rank Structure and Computable Kernels",
+      "link": "/en/dlbook/ch14/14-3"
+    },
+    {
+      "num": "14.4",
+      "title": "The Selective Scan",
+      "link": "/en/dlbook/ch14/14-4"
+    },
+    {
+      "num": "14.5",
+      "title": "The Parallel Prefix Scan",
+      "link": "/en/dlbook/ch14/14-5"
+    },
+    {
+      "num": "14.6",
+      "title": "The Equivalence of Linear Attention and SSMs",
+      "link": "/en/dlbook/ch14/14-6"
+    },
+    {
+      "num": "14.7",
+      "title": "Attention versus SSMs",
+      "link": "/en/dlbook/ch14/14-7"
+    }
+  ],
+  "stats": {
+    "autolink": 2,
+    "cite": 20,
+    "display_math": 20,
+    "display_math_numbered": 8,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:center": 1,
+    "env:definition": 3,
+    "env:enumerate": 11,
+    "env:equation": 6,
+    "env:equation*": 19,
+    "env:example": 7,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 9,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 5,
+    "env:table": 3,
+    "env:table*": 2,
+    "env:tabular": 5,
+    "env:theorem": 3,
+    "env_numbered_multiline": 1,
+    "figure": 13,
+    "footnote": 8,
+    "graphic": 8,
+    "index": 8,
+    "inline_math": 612,
+    "listing": 2,
+    "marginnote": 6,
+    "section": 7,
+    "subsection": 53,
+    "table": 5,
+    "tikz": 5,
+    "url": 7,
+    "xref": 173,
+    "xref_in_math": 0,
+    "xref_korean_edition": 6,
+    "xref_other_chapter": 53
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 6,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 4,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,86 @@
+{
+  "chapter": 7,
+  "kind": "ch",
+  "label": "Chapter 7",
+  "part": null,
+  "slug": "ch07",
+  "title": "Initialization and Signal Propagation",
+  "sections": [
+    {
+      "num": "7.1",
+      "title": "How Does the Variance Change from Layer to Layer?",
+      "link": "/en/dlbook/ch07/7-1"
+    },
+    {
+      "num": "7.2",
+      "title": "Xavier and He Initialization",
+      "link": "/en/dlbook/ch07/7-2"
+    },
+    {
+      "num": "7.3",
+      "title": "The Jacobian Spectrum and Dynamical Isometry",
+      "link": "/en/dlbook/ch07/7-3"
+    },
+    {
+      "num": "7.4",
+      "title": "The Edge of Chaos and the Maximum Trainable Depth",
+      "link": "/en/dlbook/ch07/7-4"
+    },
+    {
+      "num": "7.5",
+      "title": "Orthogonal Initialization and Spectral Normalization",
+      "link": "/en/dlbook/ch07/7-5"
+    },
+    {
+      "num": "7.6",
+      "title": "Vanishing and Exploding Gradients",
+      "link": "/en/dlbook/ch07/7-6"
+    },
+    {
+      "num": "7.7",
+      "title": "Scaling of Residual Branches and Deep Transformers",
+      "link": "/en/dlbook/ch07/7-7"
+    }
+  ],
+  "stats": {
+    "cite": 11,
+    "display_math": 7,
+    "display_math_numbered": 15,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:enumerate": 11,
+    "env:equation": 13,
+    "env:equation*": 6,
+    "env:example": 4,
+    "env:exercise": 4,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 5,
+    "env:proof": 2,
+    "env:proposition": 2,
+    "env_numbered_multiline": 1,
+    "figure": 12,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 1,
+    "inline_math": 558,
+    "listing": 2,
+    "section": 7,
+    "subsection": 47,
+    "tikz": 4,
+    "url": 7,
+    "xref": 173,
+    "xref_in_math": 0,
+    "xref_korean_edition": 4,
+    "xref_other_chapter": 48
+  },
+  "dropped_layout_commands": {
+    "clearpage": 5,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

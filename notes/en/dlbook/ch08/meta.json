@@ -1,0 +1,100 @@
+{
+  "chapter": 8,
+  "kind": "ch",
+  "label": "Chapter 8",
+  "part": null,
+  "slug": "ch08",
+  "title": "Normalization Layers",
+  "sections": [
+    {
+      "num": "8.1",
+      "title": "The Definition of Batch Normalization and the Asymmetry between Training and Inference",
+      "link": "/en/dlbook/ch08/8-1"
+    },
+    {
+      "num": "8.2",
+      "title": "Why Batch Normalization Works — The Refutation of the Internal Covariate Shift Explanation",
+      "link": "/en/dlbook/ch08/8-2"
+    },
+    {
+      "num": "8.3",
+      "title": "Layer Normalization, Group Normalization, and Instance Normalization",
+      "link": "/en/dlbook/ch08/8-3"
+    },
+    {
+      "num": "8.4",
+      "title": "RMSNorm, and Pre-LN versus Post-LN",
+      "link": "/en/dlbook/ch08/8-4"
+    },
+    {
+      "num": "8.5",
+      "title": "The Effective Learning Rate Created by Normalization and Weight Decay",
+      "link": "/en/dlbook/ch08/8-5"
+    },
+    {
+      "num": "8.6",
+      "title": "Weight Normalization and Norm Growth",
+      "link": "/en/dlbook/ch08/8-6"
+    },
+    {
+      "num": "8.7",
+      "title": "The Price of Relying on Batch Statistics",
+      "link": "/en/dlbook/ch08/8-7"
+    },
+    {
+      "num": "8.8",
+      "title": "Training without Normalization",
+      "link": "/en/dlbook/ch08/8-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 18,
+    "alg_line": 69,
+    "algorithm": 7,
+    "autolink": 1,
+    "cite": 20,
+    "display_math": 13,
+    "display_math_numbered": 13,
+    "env:algorithm": 7,
+    "env:align*": 1,
+    "env:center": 2,
+    "env:enumerate": 13,
+    "env:equation": 13,
+    "env:equation*": 12,
+    "env:example": 3,
+    "env:exercise": 4,
+    "env:figure": 2,
+    "env:figure*": 8,
+    "env:itemize": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 5,
+    "env:proposition": 5,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "figure": 14,
+    "footnote": 8,
+    "graphic": 9,
+    "index": 8,
+    "inline_math": 788,
+    "listing": 6,
+    "marginnote": 14,
+    "section": 8,
+    "subsection": 54,
+    "table": 1,
+    "tikz": 5,
+    "url": 8,
+    "xref": 192,
+    "xref_in_math": 0,
+    "xref_other_chapter": 23
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 6,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
