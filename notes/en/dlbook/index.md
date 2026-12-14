@@ -31,13 +31,13 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 2 · How Signals Flow <span class="dl-vol">Vol. 1</span> {#part2}
 
-- <span class="dl-todo">Chapter 5 · Forward and Backward Propagation</span>
+- **[Chapter 5 · Forward and Backward Propagation](./ch05/index.md)**
 - **[Chapter 6 · Activation Functions and Nonlinearity](./ch06/index.md)**
-- <span class="dl-todo">Chapter 7 · Initialization and Signal Propagation</span>
-- <span class="dl-todo">Chapter 8 · Normalization Layers</span>
-- <span class="dl-todo">Chapter 9 · Residuals and Depth</span>
-- <span class="dl-todo">Chapter 10 · Regularization</span>
-- <span class="dl-todo">Part 2 Closing</span>
+- **[Chapter 7 · Initialization and Signal Propagation](./ch07/index.md)**
+- **[Chapter 8 · Normalization Layers](./ch08/index.md)**
+- **[Chapter 9 · Residuals and Depth](./ch09/index.md)**
+- **[Chapter 10 · Regularization](./ch10/index.md)**
+- **[Part 2 Closing](./part2-closing/index.md)**
 
 ### Part 3 · Inductive Biases from Architecture <span class="dl-vol">Vol. 2</span> {#part3}
 
