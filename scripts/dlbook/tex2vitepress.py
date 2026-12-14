@@ -1252,11 +1252,11 @@ class Converter:
     def graphic(self, name):
         self.img.mkdir(parents=True, exist_ok=True)
         stem = Path(name).stem if Path(name).suffix else name
-        for ext in ([Path(name).suffix] if Path(name).suffix else ['.pdf', '.png', '.jpg', '.jpeg']):
-            p = self.src / 'images' / (stem + ext)
-            if p.exists():
-                break
-        else:
+        # 영문판은 영문 그림(<tr>/images)을 먼저 찾고, 없으면 한국어 그림을 쓴다 (영문 PDF 조판과 같은 규칙)
+        dirs = ([TR_DIR / 'images'] if LANG != 'ko' and TR_DIR else []) + [self.src / 'images']
+        exts = [Path(name).suffix] if Path(name).suffix else ['.pdf', '.png', '.jpg', '.jpeg']
+        p = next((d / (stem + e) for d in dirs for e in exts if (d / (stem + e)).exists()), None)
+        if p is None:
             raise FileNotFoundError(f'그림 없음: {name}')
         if p.suffix == '.pdf':
             dst = self.img / (stem + '.svg')

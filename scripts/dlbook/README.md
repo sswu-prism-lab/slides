@@ -36,6 +36,7 @@ python3 scripts/dlbook/audit.py --src /path/to/Neumann --lang en --chapter CH06
 - 생성물: `notes/en/dlbook/…`, `notes/.vitepress/dlbook-en.sidebar.json`, `notes/.vitepress/dlbook-en.pages.json`(영문 쪽 목록). 손으로 고치지 않는다.
 - 옮긴 장끼리의 참조는 영문 쪽으로, 아직 옮기지 않은 장을 가리키는 참조는 한국어판의 같은 자리로 링크한다(링크 제목 "Korean edition (not yet translated)").
 - 첫 쪽의 일러두기·저작권·제작 방식·버전은 `scripts/dlbook/about-en.md`(손으로 고치는 글). 아직 옮기지 않은 장의 제목은 원고의 `en/chapter_titles.tsv` 에서 읽는다.
+- 그림은 영문 원고의 `en/images/` 를 먼저 찾고, 없으면 한국어 그림(`images/`)을 쓴다(영문 PDF 조판과 같은 규칙).
 - 한↔영 전환 링크는 `notes/.vitepress/theme/DlbookLangSwitch.vue` 가 `dlbook-en.pages.json` 을 보고 단다. 영문 쪽에는 늘 한국어 쪽 링크를, 한국어 쪽에는 영문 쪽이 있을 때만 영문 링크를 단다. 한국어 쪽은 다시 변환하지 않아도 된다.
 - 영문 쪽의 `<html lang="en">` 과 화면 문구(On this page · Previous · Next)는 `config.mts` 의 `locales.en` 이 정한다. `label` 을 비워 두어 VitePress 내장 언어 메뉴는 나오지 않는다.
 - 영문 책 전체 PDF 는 아직 배포하지 않으므로 영문 쪽에는 내려받기 링크를 달지 않는다(`tex2vitepress.py` 의 `EN_BOOK_PDF`).

@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "text": "About the book",
+    "link": "/en/dlbook/"
+  },
+  {
+    "text": "Part 2 · How Signals Flow",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 6 · Activation Functions and Nonlinearity",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch06/"
+          },
+          {
+            "text": "6.1 Why Nonlinearity Is Needed",
+            "link": "/en/dlbook/ch06/6-1"
+          },
+          {
+            "text": "6.2 Saturating Activations: The Sigmoid and tanh",
+            "link": "/en/dlbook/ch06/6-2"
+          },
+          {
+            "text": "6.3 ReLU and Its Family—The Dead Neuron Problem",
+            "link": "/en/dlbook/ch06/6-3"
+          },
+          {
+            "text": "6.4 Smooth Gating Activations: GELU, SiLU, and Swish",
+            "link": "/en/dlbook/ch06/6-4"
+          },
+          {
+            "text": "6.5 Gating Units: GLU, SwiGLU, and GeGLU",
+            "link": "/en/dlbook/ch06/6-5"
+          },
+          {
+            "text": "6.6 Coupling the Activation Function with Initialization and Normalization",
+            "link": "/en/dlbook/ch06/6-6"
+          },
+          {
+            "text": "6.7 Pairing Output-Layer Activations with Losses",
+            "link": "/en/dlbook/ch06/6-7"
+          }
+        ]
+      }
+    ]
+  }
+]
