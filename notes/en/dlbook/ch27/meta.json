@@ -1,0 +1,78 @@
+{
+  "chapter": 27,
+  "kind": "ch",
+  "label": "Chapter 27",
+  "part": null,
+  "slug": "ch27",
+  "title": "Normalizing Flows",
+  "sections": [
+    {
+      "num": "27.1",
+      "title": "The Change-of-Variables Formula and the Jacobian Determinant",
+      "link": "/en/dlbook/ch27/27-1"
+    },
+    {
+      "num": "27.2",
+      "title": "Coupling Flows: RealNVP and Glow",
+      "link": "/en/dlbook/ch27/27-2"
+    },
+    {
+      "num": "27.3",
+      "title": "Autoregressive Flows—The Asymmetry Between Sampling and Density Evaluation",
+      "link": "/en/dlbook/ch27/27-3"
+    },
+    {
+      "num": "27.4",
+      "title": "Continuous Normalizing Flows and FFJORD",
+      "link": "/en/dlbook/ch27/27-4"
+    },
+    {
+      "num": "27.5",
+      "title": "Why Flows Did Not Win",
+      "link": "/en/dlbook/ch27/27-5"
+    }
+  ],
+  "stats": {
+    "autolink": 2,
+    "cite": 17,
+    "display_math": 6,
+    "display_math_numbered": 12,
+    "env:center": 3,
+    "env:definition": 3,
+    "env:enumerate": 5,
+    "env:equation": 12,
+    "env:equation*": 6,
+    "env:exercise": 3,
+    "env:figure*": 5,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 5,
+    "env:table": 2,
+    "env:table*": 1,
+    "env:tabular": 3,
+    "env:theorem": 5,
+    "figure": 7,
+    "footnote": 6,
+    "graphic": 6,
+    "index": 8,
+    "inline_math": 353,
+    "section": 5,
+    "subsection": 33,
+    "table": 3,
+    "tikz": 1,
+    "url": 5,
+    "xref": 101,
+    "xref_in_math": 0,
+    "xref_korean_edition": 2,
+    "xref_other_chapter": 31
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 2,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

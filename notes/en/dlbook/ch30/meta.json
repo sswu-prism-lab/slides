@@ -1,0 +1,88 @@
+{
+  "chapter": 30,
+  "kind": "ch",
+  "label": "Chapter 30",
+  "part": null,
+  "slug": "ch30",
+  "title": "Diffusion Sampling and Conditional Generation",
+  "sections": [
+    {
+      "num": "30.1",
+      "title": "The Probability Flow ODE and Deterministic Sampling",
+      "link": "/en/dlbook/ch30/30-1"
+    },
+    {
+      "num": "30.2",
+      "title": "Accelerating Sampling: DDIM, Distillation, and Consistency Models",
+      "link": "/en/dlbook/ch30/30-2"
+    },
+    {
+      "num": "30.3",
+      "title": "Guidance: Classifier-Based and Classifier-Free",
+      "link": "/en/dlbook/ch30/30-3"
+    },
+    {
+      "num": "30.4",
+      "title": "Latent Diffusion and Conditional Generation",
+      "link": "/en/dlbook/ch30/30-4"
+    },
+    {
+      "num": "30.5",
+      "title": "Discrete Diffusion and Masked Diffusion",
+      "link": "/en/dlbook/ch30/30-5"
+    },
+    {
+      "num": "30.6",
+      "title": "Conditional Generation as an Inverse Problem",
+      "link": "/en/dlbook/ch30/30-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 12,
+    "alg_line": 54,
+    "algorithm": 5,
+    "autolink": 4,
+    "cite": 17,
+    "display_math": 1,
+    "display_math_numbered": 25,
+    "env:algorithm": 5,
+    "env:definition": 2,
+    "env:dlcaution": 11,
+    "env:dlconvention": 2,
+    "env:dlnote": 1,
+    "env:enumerate": 12,
+    "env:equation": 25,
+    "env:equation*": 1,
+    "env:exercise": 6,
+    "env:figure": 2,
+    "env:figure*": 8,
+    "env:proof": 3,
+    "env:proposition": 1,
+    "env:remark": 3,
+    "env:table*": 1,
+    "env:tabular": 1,
+    "env:theorem": 3,
+    "figure": 10,
+    "footnote": 6,
+    "graphic": 6,
+    "index": 5,
+    "inline_math": 340,
+    "listing": 2,
+    "section": 6,
+    "subsection": 41,
+    "table": 1,
+    "tikz": 4,
+    "url": 6,
+    "xref": 128,
+    "xref_in_math": 0,
+    "xref_korean_edition": 3,
+    "xref_other_chapter": 48
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "clearpage": 5,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

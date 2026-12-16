@@ -1,0 +1,92 @@
+{
+  "chapter": 25,
+  "kind": "ch",
+  "label": "Chapter 25",
+  "part": null,
+  "slug": "ch25",
+  "title": "A Map of Generative Models",
+  "sections": [
+    {
+      "num": "25.1",
+      "title": "Explicit and Implicit Densities",
+      "link": "/en/dlbook/ch25/25-1"
+    },
+    {
+      "num": "25.2",
+      "title": "The Three-Way Trade-Off among Sampling, Likelihood, and Latent Representation",
+      "link": "/en/dlbook/ch25/25-2"
+    },
+    {
+      "num": "25.3",
+      "title": "The Pitfalls of Evaluation Metrics",
+      "link": "/en/dlbook/ch25/25-3"
+    },
+    {
+      "num": "25.4",
+      "title": "Decomposing Generative Quality into Precision and Recall",
+      "link": "/en/dlbook/ch25/25-4"
+    },
+    {
+      "num": "25.5",
+      "title": "Mass Covering and Mode Seeking",
+      "link": "/en/dlbook/ch25/25-5"
+    },
+    {
+      "num": "25.6",
+      "title": "Memorization and Training Data Extraction",
+      "link": "/en/dlbook/ch25/25-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 14,
+    "alg_line": 46,
+    "algorithm": 4,
+    "autolink": 9,
+    "cite": 18,
+    "display_math": 5,
+    "display_math_numbered": 10,
+    "env:algorithm": 4,
+    "env:center": 2,
+    "env:definition": 7,
+    "env:enumerate": 7,
+    "env:equation": 10,
+    "env:equation*": 5,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 3,
+    "env:proposition": 2,
+    "env:table": 2,
+    "env:table*": 1,
+    "env:tabular": 3,
+    "env:theorem": 1,
+    "figure": 9,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 11,
+    "inline_math": 406,
+    "listing": 4,
+    "marginnote": 1,
+    "section": 6,
+    "subsection": 39,
+    "table": 3,
+    "tikz": 3,
+    "url": 5,
+    "xref": 121,
+    "xref_in_math": 0,
+    "xref_korean_edition": 2,
+    "xref_other_chapter": 39
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 4,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

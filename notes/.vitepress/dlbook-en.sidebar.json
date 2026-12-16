@@ -1010,5 +1010,291 @@
         "link": "/en/dlbook/part4-closing/"
       }
     ]
+  },
+  {
+    "text": "Part 5 · Generative Models",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 25 · A Map of Generative Models",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch25/"
+          },
+          {
+            "text": "25.1 Explicit and Implicit Densities",
+            "link": "/en/dlbook/ch25/25-1"
+          },
+          {
+            "text": "25.2 The Three-Way Trade-Off among Sampling, Likelihood, and Latent Representation",
+            "link": "/en/dlbook/ch25/25-2"
+          },
+          {
+            "text": "25.3 The Pitfalls of Evaluation Metrics",
+            "link": "/en/dlbook/ch25/25-3"
+          },
+          {
+            "text": "25.4 Decomposing Generative Quality into Precision and Recall",
+            "link": "/en/dlbook/ch25/25-4"
+          },
+          {
+            "text": "25.5 Mass Covering and Mode Seeking",
+            "link": "/en/dlbook/ch25/25-5"
+          },
+          {
+            "text": "25.6 Memorization and Training Data Extraction",
+            "link": "/en/dlbook/ch25/25-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 26 · Latent Variables and Variational Inference",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch26/"
+          },
+          {
+            "text": "26.1 From Autoencoders to VAEs",
+            "link": "/en/dlbook/ch26/26-1"
+          },
+          {
+            "text": "26.2 Deriving the ELBO and the Tug-of-War between Its Two Terms",
+            "link": "/en/dlbook/ch26/26-2"
+          },
+          {
+            "text": "26.3 The Reparameterization Trick and Low-Variance Gradients",
+            "link": "/en/dlbook/ch26/26-3"
+          },
+          {
+            "text": "26.4 Posterior Collapse and KL Vanishing",
+            "link": "/en/dlbook/ch26/26-4"
+          },
+          {
+            "text": "26.5 The -VAE and the Price of Disentanglement",
+            "link": "/en/dlbook/ch26/26-5"
+          },
+          {
+            "text": "26.6 Discrete Latents: VQ-VAE and Codebook Collapse",
+            "link": "/en/dlbook/ch26/26-6"
+          },
+          {
+            "text": "26.7 Hierarchical Latents and Deep VAEs",
+            "link": "/en/dlbook/ch26/26-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 27 · Normalizing Flows",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch27/"
+          },
+          {
+            "text": "27.1 The Change-of-Variables Formula and the Jacobian Determinant",
+            "link": "/en/dlbook/ch27/27-1"
+          },
+          {
+            "text": "27.2 Coupling Flows: RealNVP and Glow",
+            "link": "/en/dlbook/ch27/27-2"
+          },
+          {
+            "text": "27.3 Autoregressive Flows—The Asymmetry Between Sampling and Density Evaluation",
+            "link": "/en/dlbook/ch27/27-3"
+          },
+          {
+            "text": "27.4 Continuous Normalizing Flows and FFJORD",
+            "link": "/en/dlbook/ch27/27-4"
+          },
+          {
+            "text": "27.5 Why Flows Did Not Win",
+            "link": "/en/dlbook/ch27/27-5"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 28 · Adversarial Learning",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch28/"
+          },
+          {
+            "text": "28.1 The Minimax Game and Its Equilibrium",
+            "link": "/en/dlbook/ch28/28-1"
+          },
+          {
+            "text": "28.2 What Does the Discriminator Estimate?",
+            "link": "/en/dlbook/ch28/28-2"
+          },
+          {
+            "text": "28.3 Diagnosing and Mitigating Mode Collapse",
+            "link": "/en/dlbook/ch28/28-3"
+          },
+          {
+            "text": "28.4 Wasserstein GANs and the Lipschitz Constraint",
+            "link": "/en/dlbook/ch28/28-4"
+          },
+          {
+            "text": "28.5 Optimal Transport and Duality",
+            "link": "/en/dlbook/ch28/28-5"
+          },
+          {
+            "text": "28.6 Spectral Normalization, Two-Timescale Updates, and Other Stabilization Techniques",
+            "link": "/en/dlbook/ch28/28-6"
+          },
+          {
+            "text": "28.7 Why Is Evaluating GANs Hard?",
+            "link": "/en/dlbook/ch28/28-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 29 · Score-Based Models and the Principles of Diffusion",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch29/"
+          },
+          {
+            "text": "29.1 The Forward Diffusion Process and the Noise Schedule",
+            "link": "/en/dlbook/ch29/29-1"
+          },
+          {
+            "text": "29.2 Jumping to an Arbitrary Time in One Step",
+            "link": "/en/dlbook/ch29/29-2"
+          },
+          {
+            "text": "29.3 Denoising Is Score Estimation",
+            "link": "/en/dlbook/ch29/29-3"
+          },
+          {
+            "text": "29.4 Energy-Based Models and Score Matching",
+            "link": "/en/dlbook/ch29/29-4"
+          },
+          {
+            "text": "29.5 Three Ways Around the Partition Function",
+            "link": "/en/dlbook/ch29/29-5"
+          },
+          {
+            "text": "29.6 Langevin Dynamics and Sampling",
+            "link": "/en/dlbook/ch29/29-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 30 · Diffusion Sampling and Conditional Generation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch30/"
+          },
+          {
+            "text": "30.1 The Probability Flow ODE and Deterministic Sampling",
+            "link": "/en/dlbook/ch30/30-1"
+          },
+          {
+            "text": "30.2 Accelerating Sampling: DDIM, Distillation, and Consistency Models",
+            "link": "/en/dlbook/ch30/30-2"
+          },
+          {
+            "text": "30.3 Guidance: Classifier-Based and Classifier-Free",
+            "link": "/en/dlbook/ch30/30-3"
+          },
+          {
+            "text": "30.4 Latent Diffusion and Conditional Generation",
+            "link": "/en/dlbook/ch30/30-4"
+          },
+          {
+            "text": "30.5 Discrete Diffusion and Masked Diffusion",
+            "link": "/en/dlbook/ch30/30-5"
+          },
+          {
+            "text": "30.6 Conditional Generation as an Inverse Problem",
+            "link": "/en/dlbook/ch30/30-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 31 · Flow Matching and Rectified Flow",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch31/"
+          },
+          {
+            "text": "31.1 Probability Paths and Vector Fields",
+            "link": "/en/dlbook/ch31/31-1"
+          },
+          {
+            "text": "31.2 Conditional Flow Matching",
+            "link": "/en/dlbook/ch31/31-2"
+          },
+          {
+            "text": "31.3 Rectified Flow and Trajectory Straightening",
+            "link": "/en/dlbook/ch31/31-3"
+          },
+          {
+            "text": "31.4 Optimal Transport and Minibatch OT-CFM",
+            "link": "/en/dlbook/ch31/31-4"
+          },
+          {
+            "text": "31.5 A Unified View of Flow Matching, Diffusion, and Normalizing Flows",
+            "link": "/en/dlbook/ch31/31-5"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 32 · Autoregressive Generation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch32/"
+          },
+          {
+            "text": "32.1 Chain-Rule Factorization and Order Dependence",
+            "link": "/en/dlbook/ch32/32-1"
+          },
+          {
+            "text": "32.2 What the Tokenizer Decides in Advance",
+            "link": "/en/dlbook/ch32/32-2"
+          },
+          {
+            "text": "32.3 Decoding Strategies",
+            "link": "/en/dlbook/ch32/32-3"
+          },
+          {
+            "text": "32.4 Exposure Bias and Teacher Forcing",
+            "link": "/en/dlbook/ch32/32-4"
+          },
+          {
+            "text": "32.5 Speculative Decoding and Parallel Verification",
+            "link": "/en/dlbook/ch32/32-5"
+          },
+          {
+            "text": "32.6 Constrained Decoding and Grammar Enforcement",
+            "link": "/en/dlbook/ch32/32-6"
+          },
+          {
+            "text": "32.7 Autoregression and Diffusion in One Framework",
+            "link": "/en/dlbook/ch32/32-7"
+          }
+        ]
+      },
+      {
+        "text": "Part 5 Closing",
+        "link": "/en/dlbook/part5-closing/"
+      }
+    ]
   }
 ]
