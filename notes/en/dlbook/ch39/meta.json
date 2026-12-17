@@ -1,0 +1,82 @@
+{
+  "chapter": 39,
+  "kind": "ch",
+  "label": "Chapter 39",
+  "part": null,
+  "slug": "ch39",
+  "title": "Memorization and Data Attribution",
+  "sections": [
+    {
+      "num": "39.1",
+      "title": "Quantifying Memorization",
+      "link": "/en/dlbook/ch39/39-1"
+    },
+    {
+      "num": "39.2",
+      "title": "Influence Functions and Their Approximation Error",
+      "link": "/en/dlbook/ch39/39-2"
+    },
+    {
+      "num": "39.3",
+      "title": "Data Attribution: TracIn, Datamodels, and Shapley",
+      "link": "/en/dlbook/ch39/39-3"
+    },
+    {
+      "num": "39.4",
+      "title": "Data Deletion and Machine Unlearning",
+      "link": "/en/dlbook/ch39/39-4"
+    },
+    {
+      "num": "39.5",
+      "title": "The Three-Way Tension among Memorization, Generalization, and Privacy",
+      "link": "/en/dlbook/ch39/39-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 26,
+    "algorithm": 3,
+    "cite": 27,
+    "display_math_numbered": 34,
+    "env:algorithm": 3,
+    "env:align": 2,
+    "env:definition": 5,
+    "env:dlcaution": 3,
+    "env:dlconvention": 1,
+    "env:enumerate": 5,
+    "env:equation": 32,
+    "env:exercise": 5,
+    "env:figure*": 5,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 4,
+    "env:proposition": 1,
+    "env:table": 3,
+    "env:tabular": 3,
+    "env:theorem": 3,
+    "env_numbered_multiline": 2,
+    "figure": 8,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 12,
+    "inline_math": 649,
+    "listing": 1,
+    "section": 5,
+    "subsection": 35,
+    "table": 3,
+    "tikz": 2,
+    "url": 5,
+    "xref": 169,
+    "xref_in_math": 0,
+    "xref_korean_edition": 16,
+    "xref_other_chapter": 17
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 5,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

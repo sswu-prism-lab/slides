@@ -75,14 +75,14 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 6 · Generalization and Learning Dynamics <span class="dl-vol">Vol. 4</span> {#part6}
 
-- <span class="dl-todo">Chapter 33 · What Classical Theory Cannot Explain</span>
-- <span class="dl-todo">Chapter 34 · Implicit Regularization</span>
-- <span class="dl-todo">Chapter 35 · Lazy Training and Feature Learning</span>
-- <span class="dl-todo">Chapter 36 · Phase Transitions in Learning</span>
-- <span class="dl-todo">Chapter 37 · The Information Perspective</span>
-- <span class="dl-todo">Chapter 38 · Scaling</span>
-- <span class="dl-todo">Chapter 39 · Memorization and Data Attribution</span>
-- <span class="dl-todo">Part 6 Closing</span>
+- **[Chapter 33 · What Classical Theory Cannot Explain](./ch33/index.md)**
+- **[Chapter 34 · Implicit Regularization](./ch34/index.md)**
+- **[Chapter 35 · Lazy Training and Feature Learning](./ch35/index.md)**
+- **[Chapter 36 · Phase Transitions in Learning](./ch36/index.md)**
+- **[Chapter 37 · The Information Perspective](./ch37/index.md)**
+- **[Chapter 38 · Scaling](./ch38/index.md)**
+- **[Chapter 39 · Memorization and Data Attribution](./ch39/index.md)**
+- **[Part 6 Closing](./part6-closing/index.md)**
 
 ### Part 7 · The Lens of Statistical Physics <span class="dl-vol">Vol. 4</span> {#part7}
 

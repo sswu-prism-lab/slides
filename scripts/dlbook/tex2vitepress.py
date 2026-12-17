@@ -793,6 +793,12 @@ class Converter:
             for _ in range(LAYOUT_ARG[name]):
                 _, i = read_arg(s, i)
             return '', i
+        if name == 'emergencystretch':                 # 영문판 문단 하나의 조판 여유 {\emergencystretch=4em …\par}
+            m = re.match(r'\s*=?\s*[\d.]+\s*(?:em|ex|pt|cm|mm|in)\s?', s[i:])
+            if not m:
+                raise KeyError(f'\\emergencystretch 뒤에 길이가 없다: …{s[i:i+30]!r}')
+            self.dropped[name] = self.dropped.get(name, 0) + 1
+            return '', i + m.end()
         if name == 'setcounter':
             a, i = read_arg(s, i); b, i = read_arg(s, i)
             if a not in ('margintocdepth', 'tocdepth', 'secnumdepth'):      # 번호를 바꾸는 \setcounter 는 조용히 넘기면 안 된다

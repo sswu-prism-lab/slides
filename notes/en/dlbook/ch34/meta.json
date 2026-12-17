@@ -1,0 +1,102 @@
+{
+  "chapter": 34,
+  "kind": "ch",
+  "label": "Chapter 34",
+  "part": null,
+  "slug": "ch34",
+  "title": "Implicit Regularization",
+  "sections": [
+    {
+      "num": "34.1",
+      "title": "Which of Many Solutions Does SGD Choose?",
+      "link": "/en/dlbook/ch34/34-1"
+    },
+    {
+      "num": "34.2",
+      "title": "The Continuous Limit of SGD and Implicit Gradient Regularization",
+      "link": "/en/dlbook/ch34/34-2"
+    },
+    {
+      "num": "34.3",
+      "title": "Flat Minima and Free Energy",
+      "link": "/en/dlbook/ch34/34-3"
+    },
+    {
+      "num": "34.4",
+      "title": "The Reparameterization Problem in Measuring Flatness",
+      "link": "/en/dlbook/ch34/34-4"
+    },
+    {
+      "num": "34.5",
+      "title": "Sharpness-Aware Minimization",
+      "link": "/en/dlbook/ch34/34-5"
+    },
+    {
+      "num": "34.6",
+      "title": "Minimum-Norm Bias and Margin Maximization",
+      "link": "/en/dlbook/ch34/34-6"
+    },
+    {
+      "num": "34.7",
+      "title": "What Does the Solution Space Look Like?—Mode Connectivity and Permutation Symmetry",
+      "link": "/en/dlbook/ch34/34-7"
+    },
+    {
+      "num": "34.8",
+      "title": "The Temperature Interpretation of the Learning Rate and Batch Size",
+      "link": "/en/dlbook/ch34/34-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 13,
+    "algorithm": 2,
+    "autolink": 1,
+    "cite": 23,
+    "display_math_numbered": 40,
+    "env:algorithm": 2,
+    "env:align": 2,
+    "env:center": 2,
+    "env:definition": 5,
+    "env:dlcaution": 15,
+    "env:dlconvention": 5,
+    "env:enumerate": 16,
+    "env:equation": 35,
+    "env:exercise": 8,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 7,
+    "env:proposition": 4,
+    "env:remark": 2,
+    "env:table*": 2,
+    "env:tabular": 2,
+    "env:theorem": 5,
+    "env_numbered_multiline": 2,
+    "figure": 10,
+    "footnote": 9,
+    "graphic": 9,
+    "index": 17,
+    "inline_math": 622,
+    "listing": 1,
+    "marginnote": 1,
+    "section": 8,
+    "subsection": 56,
+    "table": 2,
+    "tikz": 1,
+    "url": 8,
+    "xref": 168,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 10
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 4,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

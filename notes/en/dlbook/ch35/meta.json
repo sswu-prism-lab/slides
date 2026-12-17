@@ -1,0 +1,95 @@
+{
+  "chapter": 35,
+  "kind": "ch",
+  "label": "Chapter 35",
+  "part": null,
+  "slug": "ch35",
+  "title": "Lazy Training and Feature Learning",
+  "sections": [
+    {
+      "num": "35.1",
+      "title": "Definition of the Neural Tangent Kernel",
+      "link": "/en/dlbook/ch35/35-1"
+    },
+    {
+      "num": "35.2",
+      "title": "Linearization in the Infinite-Width Limit",
+      "link": "/en/dlbook/ch35/35-2"
+    },
+    {
+      "num": "35.3",
+      "title": "The Order of Learning Set by the NTK Spectrum",
+      "link": "/en/dlbook/ch35/35-3"
+    },
+    {
+      "num": "35.4",
+      "title": "Criteria for Identifying the Lazy Regime—Parameter Shift and Its Limits",
+      "link": "/en/dlbook/ch35/35-4"
+    },
+    {
+      "num": "35.5",
+      "title": "P and Hyperparameter Transfer across Widths",
+      "link": "/en/dlbook/ch35/35-5"
+    },
+    {
+      "num": "35.6",
+      "title": "The Conditions for Crossing into the Feature-Learning Regime",
+      "link": "/en/dlbook/ch35/35-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 14,
+    "algorithm": 2,
+    "cite": 21,
+    "display_math_numbered": 12,
+    "env:algorithm": 2,
+    "env:align": 1,
+    "env:center": 2,
+    "env:definition": 5,
+    "env:dlcaution": 13,
+    "env:dlconvention": 4,
+    "env:enumerate": 14,
+    "env:equation": 10,
+    "env:exercise": 6,
+    "env:figure*": 6,
+    "env:gather": 1,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 2,
+    "env:proposition": 4,
+    "env:remark": 2,
+    "env:table*": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 2,
+    "figure": 8,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 16,
+    "inline_math": 487,
+    "listing": 1,
+    "marginnote": 1,
+    "multicolumn": 2,
+    "section": 6,
+    "subsection": 41,
+    "table": 2,
+    "tikz": 1,
+    "url": 6,
+    "xref": 103,
+    "xref_in_math": 0,
+    "xref_other_chapter": 11
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 2,
+    "emergencystretch": 1,
+    "footnotesize": 1,
+    "medskip": 2,
+    "par": 1,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
