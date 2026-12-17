@@ -817,6 +817,9 @@ class Converter:
             a, i = read_arg(s, i); return f'<code v-pre>{self.conv(a)}</code>', i
         if name in ('textrm', 'textnormal', 'textup', 'mbox'):
             a, i = read_arg(s, i); return self.conv(a), i
+        if name == 'shortstack':                  # 영문판 표 머리의 두 줄 \shortstack[r]{A\\B}: 웹 표는 스스로 줄을 바꾸므로 한 줄로 잇는다
+            _, i = read_opt(s, i); a, i = read_arg(s, i)
+            return self.conv(re.sub(r'\\\\(?:\[[^\]]*\])?\s*', ' ', a)), i
         if name == 'textsc':
             a, i = read_arg(s, i); return f'<span class="dl-sc">{self.conv(a)}</span>', i
         if name == 'textsuperscript':

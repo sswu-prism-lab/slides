@@ -18,8 +18,8 @@
     "section*": 4,
     "subsection*": 3,
     "xref": 42,
-    "xref_korean_edition": 5,
-    "xref_other_chapter": 38
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 42
   },
   "dropped_layout_commands": {
     "addcontentsline": 4,

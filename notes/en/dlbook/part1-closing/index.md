@@ -13,7 +13,7 @@ pdf: false
 
 # Part 1 Closing {#top}
 
-Part&nbsp;1 defined learning as a risk minimization problem ([Chapter 1](../ch01/index.md)), unified losses as negative log-likelihoods of probabilistic models ([Chapter 2](../ch02/index.md)), established the principles and limits of the first-order methods that lower those losses ([Chapter 3](../ch03/index.md)), and dealt with what remains on nonconvex landscapes and how to diagnose failures ([Chapter 4](../ch04/index.md)). This closing is the reckoning done before we close the four chapters. It has four parts. First, we picked the five misconceptions that arise most often in this part and wrote down why they are wrong and where to look again. Second, we provide twelve self-check questions to confirm that the content of the four chapters has really been digested. Third, we leave three questions that this part could not honestly answer, unresolved as they stand. Fourth, we set an estimation exercise that measures the number of parameters, the amount of computation, and the memory by hand. The last is not a hobby but a warm-up for [Chapter 53](../../../dlbook/ch53/index.md "Korean edition (not yet translated)") (systems).
+Part&nbsp;1 defined learning as a risk minimization problem ([Chapter 1](../ch01/index.md)), unified losses as negative log-likelihoods of probabilistic models ([Chapter 2](../ch02/index.md)), established the principles and limits of the first-order methods that lower those losses ([Chapter 3](../ch03/index.md)), and dealt with what remains on nonconvex landscapes and how to diagnose failures ([Chapter 4](../ch04/index.md)). This closing is the reckoning done before we close the four chapters. It has four parts. First, we picked the five misconceptions that arise most often in this part and wrote down why they are wrong and where to look again. Second, we provide twelve self-check questions to confirm that the content of the four chapters has really been digested. Third, we leave three questions that this part could not honestly answer, unresolved as they stand. Fourth, we set an estimation exercise that measures the number of parameters, the amount of computation, and the memory by hand. The last is not a hobby but a warm-up for [Chapter 53](../ch53/index.md) (systems).
 
 ## Five Misconceptions {#s-1}
 
@@ -120,7 +120,7 @@ A textbook organizes what is known, but hiding what is not known would be dishon
 
 ## Estimation Exercise: Costs Measured by Hand {#s-7}
 
-For the following model, compute three quantities by hand. Two significant figures without a calculator are enough. Once such estimates become a habit, GPU memory budgets and throughput will not feel foreign when [Chapter 53](../../../dlbook/ch53/index.md "Korean edition (not yet translated)") (systems) deals with them.
+For the following model, compute three quantities by hand. Two significant figures without a calculator are enough. Once such estimates become a habit, GPU memory budgets and throughput will not feel foreign when [Chapter 53](../ch53/index.md) (systems) deals with them.
 
 <blockquote class="dl-quote">
 
@@ -166,7 +166,7 @@ $$
 
 </div>
 
-Memory: taking the parameters, $4N\approx7.5$MB, as the base, the gradients take the same $7.5$MB, the state of momentum SGD (the velocity buffer) $7.5$MB, and the state of Adam ($m$ and $v$) $14.9$MB. In total that is about $22$MB for momentum SGD and about $30$MB for Adam, and the hand calculation shows right away that <em>Adam is an optimizer that constantly carries around three times the parameters</em>. Activation memory comes on top of this, in proportion to the batch and the width, and that calculation is done in [Chapter 53](../../../dlbook/ch53/index.md "Korean edition (not yet translated)")<sup class="dl-fnref"><a href="#fn-6" id="fnref-6">‖</a></sup>.
+Memory: taking the parameters, $4N\approx7.5$MB, as the base, the gradients take the same $7.5$MB, the state of momentum SGD (the velocity buffer) $7.5$MB, and the state of Adam ($m$ and $v$) $14.9$MB. In total that is about $22$MB for momentum SGD and about $30$MB for Adam, and the hand calculation shows right away that <em>Adam is an optimizer that constantly carries around three times the parameters</em>. Activation memory comes on top of this, in proportion to the batch and the width, and that calculation is done in [Chapter 53](../ch53/index.md)<sup class="dl-fnref"><a href="#fn-6" id="fnref-6">‖</a></sup>.
 
 <div class="dl-center">
 
@@ -205,7 +205,7 @@ This is the end of Part&nbsp;1. We have defined the loss, learned how to lower i
 </div>
 <div class="dl-fn" id="fn-6">
 
-<a class="dl-fn-num" href="#fnref-6">‖</a> Scale up to a billion-parameter model. Using Adam in 32-bit floating point (FP32), the state alone is 8GB, and 16GB including parameters and gradients. Why the mixed precision and distributed optimizer states of [Chapter 53](../../../dlbook/ch53/index.md "Korean edition (not yet translated)") came about is in these two lines.
+<a class="dl-fn-num" href="#fnref-6">‖</a> Scale up to a billion-parameter model. Using Adam in 32-bit floating point (FP32), the state alone is 8GB, and 16GB including parameters and gradients. Why the mixed precision and distributed optimizer states of [Chapter 53](../ch53/index.md) came about is in these two lines.
 
 </div>
 </div>

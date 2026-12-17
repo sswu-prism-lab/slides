@@ -217,7 +217,7 @@ We leave six questions that the tools of Part&nbsp;3 can describe but cannot ans
 
 ## Estimation Exercises: Measuring Costs by Hand {#s-9}
 
-We extend the habit begun in the Part&nbsp;1 closing to the structures of Part&nbsp;3. Two significant figures without a calculator are enough, and all three return as real budget problems in [Chapter 53](../../../dlbook/ch53/index.md "Korean edition (not yet translated)").
+We extend the habit begun in the Part&nbsp;1 closing to the structures of Part&nbsp;3. Two significant figures without a calculator are enough, and all three return as real budget problems in [Chapter 53](../ch53/index.md).
 
 ### Exercise 1: Quadrupling the Context Length {#s-10}
 

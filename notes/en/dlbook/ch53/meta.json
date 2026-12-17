@@ -1,0 +1,101 @@
+{
+  "chapter": 53,
+  "kind": "ch",
+  "label": "Chapter 53",
+  "part": null,
+  "slug": "ch53",
+  "title": "The Engineering of Large-Scale Training",
+  "sections": [
+    {
+      "num": "53.1",
+      "title": "Floating Point and Numerical Stability",
+      "link": "/en/dlbook/ch53/53-1"
+    },
+    {
+      "num": "53.2",
+      "title": "Mixed Precision, Loss Scaling, and bf16",
+      "link": "/en/dlbook/ch53/53-2"
+    },
+    {
+      "num": "53.3",
+      "title": "Arithmetic Intensity and the Roofline Model",
+      "link": "/en/dlbook/ch53/53-3"
+    },
+    {
+      "num": "53.4",
+      "title": "Data, Tensor, and Pipeline Parallelism",
+      "link": "/en/dlbook/ch53/53-4"
+    },
+    {
+      "num": "53.5",
+      "title": "ZeRO and Partitioning the Optimizer State",
+      "link": "/en/dlbook/ch53/53-5"
+    },
+    {
+      "num": "53.6",
+      "title": "Overlapping Communication and Computation",
+      "link": "/en/dlbook/ch53/53-6"
+    },
+    {
+      "num": "53.7",
+      "title": "Activation Recomputation and Designing the Memory Budget",
+      "link": "/en/dlbook/ch53/53-7"
+    },
+    {
+      "num": "53.8",
+      "title": "Reproducibility and Nondeterministic Kernels",
+      "link": "/en/dlbook/ch53/53-8"
+    },
+    {
+      "num": "53.9",
+      "title": "Training Failure and Recovery",
+      "link": "/en/dlbook/ch53/53-9"
+    }
+  ],
+  "stats": {
+    "alg_comment": 23,
+    "alg_line": 56,
+    "algorithm": 6,
+    "cite": 20,
+    "display_math": 9,
+    "display_math_numbered": 13,
+    "env:algorithm": 6,
+    "env:enumerate": 13,
+    "env:equation": 13,
+    "env:equation*": 9,
+    "env:example": 9,
+    "env:exercise": 4,
+    "env:figure*": 9,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:quote": 4,
+    "env:table": 6,
+    "env:tabular": 6,
+    "figure": 13,
+    "footnote": 9,
+    "graphic": 10,
+    "index": 8,
+    "inline_math": 685,
+    "listing": 5,
+    "section": 9,
+    "subsection": 69,
+    "table": 6,
+    "tikz": 3,
+    "url": 9,
+    "xref": 184,
+    "xref_in_math": 0,
+    "xref_other_chapter": 19
+  },
+  "dropped_layout_commands": {
+    "centering": 6,
+    "clearpage": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "small": 6,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
