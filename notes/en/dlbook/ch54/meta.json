@@ -1,0 +1,96 @@
+{
+  "chapter": 54,
+  "kind": "ch",
+  "label": "Chapter 54",
+  "part": null,
+  "slug": "ch54",
+  "title": "Efficiency",
+  "sections": [
+    {
+      "num": "54.1",
+      "title": "Quantization: Post-Training Quantization and Quantization-Aware Training",
+      "link": "/en/dlbook/ch54/54-1"
+    },
+    {
+      "num": "54.2",
+      "title": "Pruning and the Lottery Ticket Hypothesis",
+      "link": "/en/dlbook/ch54/54-2"
+    },
+    {
+      "num": "54.3",
+      "title": "Structured Sparsity and Hardware Support",
+      "link": "/en/dlbook/ch54/54-3"
+    },
+    {
+      "num": "54.4",
+      "title": "Knowledge Distillation — What Is Transferred",
+      "link": "/en/dlbook/ch54/54-4"
+    },
+    {
+      "num": "54.5",
+      "title": "Low-Rank Adaptation and the PEFT Family",
+      "link": "/en/dlbook/ch54/54-5"
+    },
+    {
+      "num": "54.6",
+      "title": "The KV Cache and Inference Optimization",
+      "link": "/en/dlbook/ch54/54-6"
+    },
+    {
+      "num": "54.7",
+      "title": "Speculative Decoding and Serving Systems",
+      "link": "/en/dlbook/ch54/54-7"
+    },
+    {
+      "num": "54.8",
+      "title": "Balancing Batch, Throughput, and Latency",
+      "link": "/en/dlbook/ch54/54-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 23,
+    "alg_line": 67,
+    "algorithm": 7,
+    "cite": 22,
+    "display_math": 9,
+    "display_math_numbered": 8,
+    "env:algorithm": 7,
+    "env:enumerate": 12,
+    "env:equation": 8,
+    "env:equation*": 9,
+    "env:example": 8,
+    "env:exercise": 4,
+    "env:figure*": 8,
+    "env:kaobox": 1,
+    "env:marginfigure": 6,
+    "env:proof": 1,
+    "env:proposition": 1,
+    "env:quote": 6,
+    "env:table": 2,
+    "env:tabular": 2,
+    "figure": 14,
+    "footnote": 8,
+    "graphic": 9,
+    "index": 10,
+    "inline_math": 523,
+    "listing": 4,
+    "section": 8,
+    "subsection": 63,
+    "table": 2,
+    "tikz": 5,
+    "url": 8,
+    "xref": 191,
+    "xref_in_math": 0,
+    "xref_korean_edition": 2,
+    "xref_other_chapter": 36
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 7,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

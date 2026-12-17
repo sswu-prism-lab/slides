@@ -46,6 +46,7 @@ while True:
     tex = tex[:m.start()] + tex[e:]
     tex = re.sub(r'\\' + m.group(1) + r'(?![A-Za-z])', lambda _: '{' + body + '}', tex)
 notikz = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', ' ', tex, flags=re.S)
+notikz = re.sub(r'\\\\(?=\$)', r'\\\\ ', notikz)    # 줄바꿈 \\ 바로 뒤의 $ 를 이스케이프된 \$ 로 읽지 않게 (\shortstack[r]{Attempts\\$M$})
 # \caption[짧은 제목]{…} 의 짧은 제목은 목차용 중복이다 (그 안의 수식도 세지 않는다)
 notikz = re.sub(r'\\caption\[[^\]]*\]', r'\\caption', notikz)
 notikz = re.sub(r'\\((?:sub)?section)\[[^\]]*\]', r'\\\1', notikz)

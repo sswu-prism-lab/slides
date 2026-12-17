@@ -15,8 +15,7 @@
     "section*": 5,
     "subsection*": 7,
     "xref": 83,
-    "xref_korean_edition": 1,
-    "xref_other_chapter": 82
+    "xref_other_chapter": 83
   },
   "dropped_layout_commands": {
     "addcontentsline": 5,

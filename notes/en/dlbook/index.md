@@ -107,12 +107,12 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 9 · Scale, Systems, and Alignment <span class="dl-vol">Vol. 5</span> {#part9}
 
-- <span class="dl-todo">Chapter 53 · The Engineering of Large-Scale Training</span>
-- <span class="dl-todo">Chapter 54 · Efficiency</span>
-- <span class="dl-todo">Chapter 55 · Adaptation and Alignment</span>
-- <span class="dl-todo">Chapter 56 · Evaluation</span>
-- <span class="dl-todo">Chapter 57 · Deployment, Risk, and Documentation</span>
-- <span class="dl-todo">Part 9 Closing</span>
+- **[Chapter 53 · The Engineering of Large-Scale Training](./ch53/index.md)**
+- **[Chapter 54 · Efficiency](./ch54/index.md)**
+- **[Chapter 55 · Adaptation and Alignment](./ch55/index.md)**
+- **[Chapter 56 · Evaluation](./ch56/index.md)**
+- **[Chapter 57 · Deployment, Risk, and Documentation](./ch57/index.md)**
+- **[Part 9 Closing](./part9-closing/index.md)**
 
 ### Appendices
 

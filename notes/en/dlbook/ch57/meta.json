@@ -1,0 +1,74 @@
+{
+  "chapter": 57,
+  "kind": "ch",
+  "label": "Chapter 57",
+  "part": null,
+  "slug": "ch57",
+  "title": "Deployment, Risk, and Documentation",
+  "sections": [
+    {
+      "num": "57.1",
+      "title": "Risk Assessment and Red Teaming — What Can and Cannot Be Measured",
+      "link": "/en/dlbook/ch57/57-1"
+    },
+    {
+      "num": "57.2",
+      "title": "Documentation: Model Cards, Datasheets, and System Cards",
+      "link": "/en/dlbook/ch57/57-2"
+    },
+    {
+      "num": "57.3",
+      "title": "Post-Deployment Monitoring and Incident Response",
+      "link": "/en/dlbook/ch57/57-3"
+    }
+  ],
+  "stats": {
+    "alg_comment": 7,
+    "alg_line": 27,
+    "algorithm": 3,
+    "autolink": 1,
+    "cite": 11,
+    "display_math": 4,
+    "display_math_numbered": 3,
+    "env:algorithm": 3,
+    "env:definition": 2,
+    "env:enumerate": 7,
+    "env:equation": 3,
+    "env:equation*": 4,
+    "env:exercise": 4,
+    "env:figure": 3,
+    "env:figure*": 1,
+    "env:itemize": 2,
+    "env:kaobox": 9,
+    "env:marginfigure": 1,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:table": 14,
+    "env:tabular": 14,
+    "env:theorem": 2,
+    "figure": 5,
+    "footnote": 3,
+    "graphic": 2,
+    "index": 12,
+    "inline_math": 526,
+    "multicolumn": 1,
+    "section": 3,
+    "subsection": 23,
+    "table": 14,
+    "tikz": 3,
+    "url": 2,
+    "xref": 125,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 43
+  },
+  "dropped_layout_commands": {
+    "centering": 14,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 10,
+    "small": 14,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -2026,5 +2026,217 @@
         "link": "/en/dlbook/part8-closing/"
       }
     ]
+  },
+  {
+    "text": "Part 9 · Scale, Systems, and Alignment",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 53 · The Engineering of Large-Scale Training",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch53/"
+          },
+          {
+            "text": "53.1 Floating Point and Numerical Stability",
+            "link": "/en/dlbook/ch53/53-1"
+          },
+          {
+            "text": "53.2 Mixed Precision, Loss Scaling, and bf16",
+            "link": "/en/dlbook/ch53/53-2"
+          },
+          {
+            "text": "53.3 Arithmetic Intensity and the Roofline Model",
+            "link": "/en/dlbook/ch53/53-3"
+          },
+          {
+            "text": "53.4 Data, Tensor, and Pipeline Parallelism",
+            "link": "/en/dlbook/ch53/53-4"
+          },
+          {
+            "text": "53.5 ZeRO and Partitioning the Optimizer State",
+            "link": "/en/dlbook/ch53/53-5"
+          },
+          {
+            "text": "53.6 Overlapping Communication and Computation",
+            "link": "/en/dlbook/ch53/53-6"
+          },
+          {
+            "text": "53.7 Activation Recomputation and Designing the Memory Budget",
+            "link": "/en/dlbook/ch53/53-7"
+          },
+          {
+            "text": "53.8 Reproducibility and Nondeterministic Kernels",
+            "link": "/en/dlbook/ch53/53-8"
+          },
+          {
+            "text": "53.9 Training Failure and Recovery",
+            "link": "/en/dlbook/ch53/53-9"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 54 · Efficiency",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch54/"
+          },
+          {
+            "text": "54.1 Quantization: Post-Training Quantization and Quantization-Aware Training",
+            "link": "/en/dlbook/ch54/54-1"
+          },
+          {
+            "text": "54.2 Pruning and the Lottery Ticket Hypothesis",
+            "link": "/en/dlbook/ch54/54-2"
+          },
+          {
+            "text": "54.3 Structured Sparsity and Hardware Support",
+            "link": "/en/dlbook/ch54/54-3"
+          },
+          {
+            "text": "54.4 Knowledge Distillation — What Is Transferred",
+            "link": "/en/dlbook/ch54/54-4"
+          },
+          {
+            "text": "54.5 Low-Rank Adaptation and the PEFT Family",
+            "link": "/en/dlbook/ch54/54-5"
+          },
+          {
+            "text": "54.6 The KV Cache and Inference Optimization",
+            "link": "/en/dlbook/ch54/54-6"
+          },
+          {
+            "text": "54.7 Speculative Decoding and Serving Systems",
+            "link": "/en/dlbook/ch54/54-7"
+          },
+          {
+            "text": "54.8 Balancing Batch, Throughput, and Latency",
+            "link": "/en/dlbook/ch54/54-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 55 · Adaptation and Alignment",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch55/"
+          },
+          {
+            "text": "55.1 The Pretraining–Fine-Tuning Paradigm",
+            "link": "/en/dlbook/ch55/55-1"
+          },
+          {
+            "text": "55.2 Instruction Tuning and Data Quality",
+            "link": "/en/dlbook/ch55/55-2"
+          },
+          {
+            "text": "55.3 Preference Learning and RLHF",
+            "link": "/en/dlbook/ch55/55-3"
+          },
+          {
+            "text": "55.4 The Bradley–Terry Model and Reward Model Training",
+            "link": "/en/dlbook/ch55/55-4"
+          },
+          {
+            "text": "55.5 The Algorithms of RLHF: PPO and Its Variants",
+            "link": "/en/dlbook/ch55/55-5"
+          },
+          {
+            "text": "55.6 What the KL Constraint Actually Does",
+            "link": "/en/dlbook/ch55/55-6"
+          },
+          {
+            "text": "55.7 AI Feedback and Constitutional Methods",
+            "link": "/en/dlbook/ch55/55-7"
+          },
+          {
+            "text": "55.8 The Goodhart Problem of Reward Models and Reward Hacking",
+            "link": "/en/dlbook/ch55/55-8"
+          },
+          {
+            "text": "55.9 DPO and Direct Preference Optimization",
+            "link": "/en/dlbook/ch55/55-9"
+          },
+          {
+            "text": "55.10 Inference-Time Alignment — Best-of-n, Reranking, and Verifiers",
+            "link": "/en/dlbook/ch55/55-10"
+          },
+          {
+            "text": "55.11 The Alignment Tax and Capability Regression",
+            "link": "/en/dlbook/ch55/55-11"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 56 · Evaluation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch56/"
+          },
+          {
+            "text": "56.1 Benchmark Contamination and Overfitting",
+            "link": "/en/dlbook/ch56/56-1"
+          },
+          {
+            "text": "56.2 Biases and Reliability of Human Evaluation",
+            "link": "/en/dlbook/ch56/56-2"
+          },
+          {
+            "text": "56.3 Distinguishing Capability from Propensity",
+            "link": "/en/dlbook/ch56/56-3"
+          },
+          {
+            "text": "56.4 Biases and Validation of LLM Judges",
+            "link": "/en/dlbook/ch56/56-4"
+          },
+          {
+            "text": "56.5 Statistically Honest Comparison",
+            "link": "/en/dlbook/ch56/56-5"
+          },
+          {
+            "text": "56.6 Reading Benchmarks with Item Response Theory",
+            "link": "/en/dlbook/ch56/56-6"
+          },
+          {
+            "text": "56.7 A Reproducibility Checklist",
+            "link": "/en/dlbook/ch56/56-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 57 · Deployment, Risk, and Documentation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch57/"
+          },
+          {
+            "text": "57.1 Risk Assessment and Red Teaming — What Can and Cannot Be Measured",
+            "link": "/en/dlbook/ch57/57-1"
+          },
+          {
+            "text": "57.2 Documentation: Model Cards, Datasheets, and System Cards",
+            "link": "/en/dlbook/ch57/57-2"
+          },
+          {
+            "text": "57.3 Post-Deployment Monitoring and Incident Response",
+            "link": "/en/dlbook/ch57/57-3"
+          }
+        ]
+      },
+      {
+        "text": "Part 9 Closing",
+        "link": "/en/dlbook/part9-closing/"
+      }
+    ]
   }
 ]

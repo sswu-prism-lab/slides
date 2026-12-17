@@ -1,0 +1,90 @@
+{
+  "chapter": 56,
+  "kind": "ch",
+  "label": "Chapter 56",
+  "part": null,
+  "slug": "ch56",
+  "title": "Evaluation",
+  "sections": [
+    {
+      "num": "56.1",
+      "title": "Benchmark Contamination and Overfitting",
+      "link": "/en/dlbook/ch56/56-1"
+    },
+    {
+      "num": "56.2",
+      "title": "Biases and Reliability of Human Evaluation",
+      "link": "/en/dlbook/ch56/56-2"
+    },
+    {
+      "num": "56.3",
+      "title": "Distinguishing Capability from Propensity",
+      "link": "/en/dlbook/ch56/56-3"
+    },
+    {
+      "num": "56.4",
+      "title": "Biases and Validation of LLM Judges",
+      "link": "/en/dlbook/ch56/56-4"
+    },
+    {
+      "num": "56.5",
+      "title": "Statistically Honest Comparison",
+      "link": "/en/dlbook/ch56/56-5"
+    },
+    {
+      "num": "56.6",
+      "title": "Reading Benchmarks with Item Response Theory",
+      "link": "/en/dlbook/ch56/56-6"
+    },
+    {
+      "num": "56.7",
+      "title": "A Reproducibility Checklist",
+      "link": "/en/dlbook/ch56/56-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 16,
+    "alg_line": 52,
+    "algorithm": 5,
+    "cite": 43,
+    "display_math_numbered": 11,
+    "env:algorithm": 5,
+    "env:definition": 4,
+    "env:enumerate": 12,
+    "env:equation": 11,
+    "env:exercise": 4,
+    "env:figure": 4,
+    "env:figure*": 7,
+    "env:itemize": 2,
+    "env:kaobox": 9,
+    "env:marginfigure": 1,
+    "env:proof": 8,
+    "env:proposition": 6,
+    "env:table": 21,
+    "env:tabular": 21,
+    "env:theorem": 2,
+    "figure": 12,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 15,
+    "inline_math": 861,
+    "section": 7,
+    "subsection": 55,
+    "table": 21,
+    "tikz": 4,
+    "url": 7,
+    "xref": 199,
+    "xref_in_math": 0,
+    "xref_korean_edition": 13,
+    "xref_other_chapter": 20
+  },
+  "dropped_layout_commands": {
+    "centering": 21,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 8,
+    "small": 21,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
