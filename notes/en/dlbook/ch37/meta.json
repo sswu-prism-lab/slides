@@ -1,0 +1,85 @@
+{
+  "chapter": 37,
+  "kind": "ch",
+  "label": "Chapter 37",
+  "part": null,
+  "slug": "ch37",
+  "title": "The Information Perspective",
+  "sections": [
+    {
+      "num": "37.1",
+      "title": "The Problem That Mutual Information Is Infinite in Deterministic Networks",
+      "link": "/en/dlbook/ch37/37-1"
+    },
+    {
+      "num": "37.2",
+      "title": "The Fundamental Difficulty of Estimating Mutual Information",
+      "link": "/en/dlbook/ch37/37-2"
+    },
+    {
+      "num": "37.3",
+      "title": "The Information Bottleneck Objective",
+      "link": "/en/dlbook/ch37/37-3"
+    },
+    {
+      "num": "37.4",
+      "title": "The Compression Phase Debate—Is It Reproducible?",
+      "link": "/en/dlbook/ch37/37-4"
+    },
+    {
+      "num": "37.5",
+      "title": "Minimum Description Length and Generalization",
+      "link": "/en/dlbook/ch37/37-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 24,
+    "algorithm": 2,
+    "cite": 24,
+    "display_math_numbered": 22,
+    "env:algorithm": 2,
+    "env:align": 2,
+    "env:center": 1,
+    "env:definition": 4,
+    "env:dlcaution": 10,
+    "env:dlconvention": 2,
+    "env:enumerate": 10,
+    "env:equation": 20,
+    "env:exercise": 5,
+    "env:figure*": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 2,
+    "env:remark": 1,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 2,
+    "figure": 6,
+    "footnote": 4,
+    "graphic": 5,
+    "index": 11,
+    "inline_math": 491,
+    "listing": 1,
+    "marginnote": 1,
+    "section": 5,
+    "subsection": 34,
+    "table": 2,
+    "tikz": 1,
+    "url": 4,
+    "xref": 113,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 24
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 2,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

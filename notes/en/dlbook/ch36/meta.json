@@ -1,0 +1,79 @@
+{
+  "chapter": 36,
+  "kind": "ch",
+  "label": "Chapter 36",
+  "part": null,
+  "slug": "ch36",
+  "title": "Phase Transitions in Learning",
+  "sections": [
+    {
+      "num": "36.1",
+      "title": "Grokking—Generalization That Comes after Memorization",
+      "link": "/en/dlbook/ch36/36-1"
+    },
+    {
+      "num": "36.2",
+      "title": "The Mechanism of Grokking: Weight Decay, Representation Reorganization, and Circuit Formation",
+      "link": "/en/dlbook/ch36/36-2"
+    },
+    {
+      "num": "36.3",
+      "title": "Are Emergent Abilities Real?—An Illusion Created by the Metric",
+      "link": "/en/dlbook/ch36/36-3"
+    },
+    {
+      "num": "36.4",
+      "title": "The Stage Structure of Learning Curves and Its Predictability",
+      "link": "/en/dlbook/ch36/36-4"
+    },
+    {
+      "num": "36.5",
+      "title": "Setting Phase Transitions beside Critical Phenomena in Physics",
+      "link": "/en/dlbook/ch36/36-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 3,
+    "alg_line": 16,
+    "algorithm": 2,
+    "cite": 13,
+    "display_math_numbered": 8,
+    "env:algorithm": 2,
+    "env:center": 2,
+    "env:corollary": 1,
+    "env:definition": 3,
+    "env:dlcaution": 11,
+    "env:dlconvention": 3,
+    "env:enumerate": 9,
+    "env:equation": 8,
+    "env:exercise": 4,
+    "env:figure*": 5,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 1,
+    "env:proposition": 1,
+    "env:remark": 1,
+    "env:theorem": 1,
+    "figure": 7,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 12,
+    "inline_math": 253,
+    "section": 5,
+    "subsection": 34,
+    "tikz": 1,
+    "url": 5,
+    "xref": 78,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 14
+  },
+  "dropped_layout_commands": {
+    "clearpage": 3,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

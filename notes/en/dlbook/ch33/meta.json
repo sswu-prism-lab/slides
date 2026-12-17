@@ -1,0 +1,103 @@
+{
+  "chapter": 33,
+  "kind": "ch",
+  "label": "Chapter 33",
+  "part": null,
+  "slug": "ch33",
+  "title": "What Classical Theory Cannot Explain",
+  "sections": [
+    {
+      "num": "33.1",
+      "title": "The Bias–Variance Decomposition and Its Premises",
+      "link": "/en/dlbook/ch33/33-1"
+    },
+    {
+      "num": "33.2",
+      "title": "The Vacuous Bounds of VC Dimension and Rademacher Complexity",
+      "link": "/en/dlbook/ch33/33-2"
+    },
+    {
+      "num": "33.3",
+      "title": "What the Random-Label Memorization Experiment Brought Down",
+      "link": "/en/dlbook/ch33/33-3"
+    },
+    {
+      "num": "33.4",
+      "title": "Double Descent—Three Axes of Model Size, Epochs, and Data Size",
+      "link": "/en/dlbook/ch33/33-4"
+    },
+    {
+      "num": "33.5",
+      "title": "Why Generalization Happens Even in the Interpolation Regime",
+      "link": "/en/dlbook/ch33/33-5"
+    },
+    {
+      "num": "33.6",
+      "title": "PAC-Bayes Bounds and Nonvacuous Bounds",
+      "link": "/en/dlbook/ch33/33-6"
+    },
+    {
+      "num": "33.7",
+      "title": "Bounds Based on Algorithmic Stability",
+      "link": "/en/dlbook/ch33/33-7"
+    },
+    {
+      "num": "33.8",
+      "title": "How to Compare Generalization Bounds with Measurements",
+      "link": "/en/dlbook/ch33/33-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 2,
+    "alg_line": 13,
+    "algorithm": 2,
+    "autolink": 2,
+    "cite": 17,
+    "display_math": 2,
+    "display_math_numbered": 23,
+    "env:algorithm": 2,
+    "env:center": 3,
+    "env:definition": 5,
+    "env:dlcaution": 15,
+    "env:dlconvention": 1,
+    "env:dlnote": 1,
+    "env:enumerate": 16,
+    "env:equation": 23,
+    "env:equation*": 2,
+    "env:exercise": 8,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:itemize": 1,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:remark": 2,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 7,
+    "figure": 8,
+    "footnote": 7,
+    "graphic": 7,
+    "index": 9,
+    "inline_math": 443,
+    "listing": 1,
+    "marginnote": 3,
+    "section": 8,
+    "subsection": 55,
+    "table": 2,
+    "tikz": 1,
+    "url": 7,
+    "xref": 114,
+    "xref_in_math": 0,
+    "xref_korean_edition": 3,
+    "xref_other_chapter": 22
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 5,
+    "medskip": 4,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,91 @@
+{
+  "chapter": 38,
+  "kind": "ch",
+  "label": "Chapter 38",
+  "part": null,
+  "slug": "ch38",
+  "title": "Scaling",
+  "sections": [
+    {
+      "num": "38.1",
+      "title": "The Functional Form of Scaling Laws and Their Fitting",
+      "link": "/en/dlbook/ch38/38-1"
+    },
+    {
+      "num": "38.2",
+      "title": "Chinchilla and Compute-Optimal Allocation",
+      "link": "/en/dlbook/ch38/38-2"
+    },
+    {
+      "num": "38.3",
+      "title": "The Data-Constrained Regime and Repeated Training",
+      "link": "/en/dlbook/ch38/38-3"
+    },
+    {
+      "num": "38.4",
+      "title": "The Scaling Effects of Data Quality and Deduplication",
+      "link": "/en/dlbook/ch38/38-4"
+    },
+    {
+      "num": "38.5",
+      "title": "Where Scaling Laws Break",
+      "link": "/en/dlbook/ch38/38-5"
+    },
+    {
+      "num": "38.6",
+      "title": "Scaling Inference-Time Compute",
+      "link": "/en/dlbook/ch38/38-6"
+    },
+    {
+      "num": "38.7",
+      "title": "What Predictability Gives and What It Does Not",
+      "link": "/en/dlbook/ch38/38-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 6,
+    "alg_line": 25,
+    "algorithm": 2,
+    "autolink": 1,
+    "cite": 21,
+    "display_math_numbered": 11,
+    "env:algorithm": 2,
+    "env:definition": 2,
+    "env:dlcaution": 15,
+    "env:dlconvention": 5,
+    "env:enumerate": 14,
+    "env:equation": 11,
+    "env:exercise": 7,
+    "env:figure*": 6,
+    "env:kaobox": 1,
+    "env:marginfigure": 3,
+    "env:proof": 2,
+    "env:table": 1,
+    "env:table*": 2,
+    "env:tabular": 3,
+    "env:theorem": 2,
+    "figure": 9,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 11,
+    "inline_math": 512,
+    "listing": 1,
+    "section": 7,
+    "subsection": 48,
+    "table": 3,
+    "tikz": 2,
+    "url": 6,
+    "xref": 140,
+    "xref_in_math": 0,
+    "xref_korean_edition": 7,
+    "xref_other_chapter": 36
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "clearpage": 3,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

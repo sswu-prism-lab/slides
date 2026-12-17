@@ -1,0 +1,27 @@
+{
+  "chapter": 6,
+  "kind": "closing",
+  "label": "Part 6 Closing",
+  "part": 6,
+  "slug": "part6-closing",
+  "title": "Part 6 Closing",
+  "sections": [],
+  "stats": {
+    "env:enumerate": 4,
+    "env:figure*": 1,
+    "figure": 1,
+    "footnote": 7,
+    "inline_math": 57,
+    "section*": 6,
+    "subsection*": 4,
+    "tikz": 1,
+    "xref": 109,
+    "xref_other_chapter": 109
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 6,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}

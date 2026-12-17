@@ -26,7 +26,7 @@ Before we start, let us settle one term. In this book the word <em>kernel</em> i
 </div>
 <div class="dl-fn" id="fn-2">
 
-<a class="dl-fn-num" href="#fnref-2">†</a> The $\ker(A)$ of linear algebra is not called a kernel in this book; it is fixed as the null space ([Appendix I](../../../dlbook/apx-i/index.md "Korean edition (not yet translated)")). This chapter is the only place where the kernel function $\kappa$ and the convolution kernel appear together, so the distinction is made here once and for all. The kernel of [Chapter 35](../../../dlbook/ch35/index.md "Korean edition (not yet translated)") (NTK) belongs to the lineage of the kernel function $\kappa$ and has nothing to do with the convolution kernel.
+<a class="dl-fn-num" href="#fnref-2">†</a> The $\ker(A)$ of linear algebra is not called a kernel in this book; it is fixed as the null space ([Appendix I](../../../dlbook/apx-i/index.md "Korean edition (not yet translated)")). This chapter is the only place where the kernel function $\kappa$ and the convolution kernel appear together, so the distinction is made here once and for all. The kernel of [Chapter 35](../ch35/index.md) (NTK) belongs to the lineage of the kernel function $\kappa$ and has nothing to do with the convolution kernel.
 
 </div>
 </div>

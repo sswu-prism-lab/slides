@@ -1296,5 +1296,261 @@
         "link": "/en/dlbook/part5-closing/"
       }
     ]
+  },
+  {
+    "text": "Part 6 · Generalization and Learning Dynamics",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 33 · What Classical Theory Cannot Explain",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch33/"
+          },
+          {
+            "text": "33.1 The Bias–Variance Decomposition and Its Premises",
+            "link": "/en/dlbook/ch33/33-1"
+          },
+          {
+            "text": "33.2 The Vacuous Bounds of VC Dimension and Rademacher Complexity",
+            "link": "/en/dlbook/ch33/33-2"
+          },
+          {
+            "text": "33.3 What the Random-Label Memorization Experiment Brought Down",
+            "link": "/en/dlbook/ch33/33-3"
+          },
+          {
+            "text": "33.4 Double Descent—Three Axes of Model Size, Epochs, and Data Size",
+            "link": "/en/dlbook/ch33/33-4"
+          },
+          {
+            "text": "33.5 Why Generalization Happens Even in the Interpolation Regime",
+            "link": "/en/dlbook/ch33/33-5"
+          },
+          {
+            "text": "33.6 PAC-Bayes Bounds and Nonvacuous Bounds",
+            "link": "/en/dlbook/ch33/33-6"
+          },
+          {
+            "text": "33.7 Bounds Based on Algorithmic Stability",
+            "link": "/en/dlbook/ch33/33-7"
+          },
+          {
+            "text": "33.8 How to Compare Generalization Bounds with Measurements",
+            "link": "/en/dlbook/ch33/33-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 34 · Implicit Regularization",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch34/"
+          },
+          {
+            "text": "34.1 Which of Many Solutions Does SGD Choose?",
+            "link": "/en/dlbook/ch34/34-1"
+          },
+          {
+            "text": "34.2 The Continuous Limit of SGD and Implicit Gradient Regularization",
+            "link": "/en/dlbook/ch34/34-2"
+          },
+          {
+            "text": "34.3 Flat Minima and Free Energy",
+            "link": "/en/dlbook/ch34/34-3"
+          },
+          {
+            "text": "34.4 The Reparameterization Problem in Measuring Flatness",
+            "link": "/en/dlbook/ch34/34-4"
+          },
+          {
+            "text": "34.5 Sharpness-Aware Minimization",
+            "link": "/en/dlbook/ch34/34-5"
+          },
+          {
+            "text": "34.6 Minimum-Norm Bias and Margin Maximization",
+            "link": "/en/dlbook/ch34/34-6"
+          },
+          {
+            "text": "34.7 What Does the Solution Space Look Like?—Mode Connectivity and Permutation Symmetry",
+            "link": "/en/dlbook/ch34/34-7"
+          },
+          {
+            "text": "34.8 The Temperature Interpretation of the Learning Rate and Batch Size",
+            "link": "/en/dlbook/ch34/34-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 35 · Lazy Training and Feature Learning",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch35/"
+          },
+          {
+            "text": "35.1 Definition of the Neural Tangent Kernel",
+            "link": "/en/dlbook/ch35/35-1"
+          },
+          {
+            "text": "35.2 Linearization in the Infinite-Width Limit",
+            "link": "/en/dlbook/ch35/35-2"
+          },
+          {
+            "text": "35.3 The Order of Learning Set by the NTK Spectrum",
+            "link": "/en/dlbook/ch35/35-3"
+          },
+          {
+            "text": "35.4 Criteria for Identifying the Lazy Regime—Parameter Shift and Its Limits",
+            "link": "/en/dlbook/ch35/35-4"
+          },
+          {
+            "text": "35.5 P and Hyperparameter Transfer across Widths",
+            "link": "/en/dlbook/ch35/35-5"
+          },
+          {
+            "text": "35.6 The Conditions for Crossing into the Feature-Learning Regime",
+            "link": "/en/dlbook/ch35/35-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 36 · Phase Transitions in Learning",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch36/"
+          },
+          {
+            "text": "36.1 Grokking—Generalization That Comes after Memorization",
+            "link": "/en/dlbook/ch36/36-1"
+          },
+          {
+            "text": "36.2 The Mechanism of Grokking: Weight Decay, Representation Reorganization, and Circuit Formation",
+            "link": "/en/dlbook/ch36/36-2"
+          },
+          {
+            "text": "36.3 Are Emergent Abilities Real?—An Illusion Created by the Metric",
+            "link": "/en/dlbook/ch36/36-3"
+          },
+          {
+            "text": "36.4 The Stage Structure of Learning Curves and Its Predictability",
+            "link": "/en/dlbook/ch36/36-4"
+          },
+          {
+            "text": "36.5 Setting Phase Transitions beside Critical Phenomena in Physics",
+            "link": "/en/dlbook/ch36/36-5"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 37 · The Information Perspective",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch37/"
+          },
+          {
+            "text": "37.1 The Problem That Mutual Information Is Infinite in Deterministic Networks",
+            "link": "/en/dlbook/ch37/37-1"
+          },
+          {
+            "text": "37.2 The Fundamental Difficulty of Estimating Mutual Information",
+            "link": "/en/dlbook/ch37/37-2"
+          },
+          {
+            "text": "37.3 The Information Bottleneck Objective",
+            "link": "/en/dlbook/ch37/37-3"
+          },
+          {
+            "text": "37.4 The Compression Phase Debate—Is It Reproducible?",
+            "link": "/en/dlbook/ch37/37-4"
+          },
+          {
+            "text": "37.5 Minimum Description Length and Generalization",
+            "link": "/en/dlbook/ch37/37-5"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 38 · Scaling",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch38/"
+          },
+          {
+            "text": "38.1 The Functional Form of Scaling Laws and Their Fitting",
+            "link": "/en/dlbook/ch38/38-1"
+          },
+          {
+            "text": "38.2 Chinchilla and Compute-Optimal Allocation",
+            "link": "/en/dlbook/ch38/38-2"
+          },
+          {
+            "text": "38.3 The Data-Constrained Regime and Repeated Training",
+            "link": "/en/dlbook/ch38/38-3"
+          },
+          {
+            "text": "38.4 The Scaling Effects of Data Quality and Deduplication",
+            "link": "/en/dlbook/ch38/38-4"
+          },
+          {
+            "text": "38.5 Where Scaling Laws Break",
+            "link": "/en/dlbook/ch38/38-5"
+          },
+          {
+            "text": "38.6 Scaling Inference-Time Compute",
+            "link": "/en/dlbook/ch38/38-6"
+          },
+          {
+            "text": "38.7 What Predictability Gives and What It Does Not",
+            "link": "/en/dlbook/ch38/38-7"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 39 · Memorization and Data Attribution",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch39/"
+          },
+          {
+            "text": "39.1 Quantifying Memorization",
+            "link": "/en/dlbook/ch39/39-1"
+          },
+          {
+            "text": "39.2 Influence Functions and Their Approximation Error",
+            "link": "/en/dlbook/ch39/39-2"
+          },
+          {
+            "text": "39.3 Data Attribution: TracIn, Datamodels, and Shapley",
+            "link": "/en/dlbook/ch39/39-3"
+          },
+          {
+            "text": "39.4 Data Deletion and Machine Unlearning",
+            "link": "/en/dlbook/ch39/39-4"
+          },
+          {
+            "text": "39.5 The Three-Way Tension among Memorization, Generalization, and Privacy",
+            "link": "/en/dlbook/ch39/39-5"
+          }
+        ]
+      },
+      {
+        "text": "Part 6 Closing",
+        "link": "/en/dlbook/part6-closing/"
+      }
+    ]
   }
 ]
