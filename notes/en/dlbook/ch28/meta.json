@@ -1,0 +1,85 @@
+{
+  "chapter": 28,
+  "kind": "ch",
+  "label": "Chapter 28",
+  "part": null,
+  "slug": "ch28",
+  "title": "Adversarial Learning",
+  "sections": [
+    {
+      "num": "28.1",
+      "title": "The Minimax Game and Its Equilibrium",
+      "link": "/en/dlbook/ch28/28-1"
+    },
+    {
+      "num": "28.2",
+      "title": "What Does the Discriminator Estimate?",
+      "link": "/en/dlbook/ch28/28-2"
+    },
+    {
+      "num": "28.3",
+      "title": "Diagnosing and Mitigating Mode Collapse",
+      "link": "/en/dlbook/ch28/28-3"
+    },
+    {
+      "num": "28.4",
+      "title": "Wasserstein GANs and the Lipschitz Constraint",
+      "link": "/en/dlbook/ch28/28-4"
+    },
+    {
+      "num": "28.5",
+      "title": "Optimal Transport and Duality",
+      "link": "/en/dlbook/ch28/28-5"
+    },
+    {
+      "num": "28.6",
+      "title": "Spectral Normalization, Two-Timescale Updates, and Other Stabilization Techniques",
+      "link": "/en/dlbook/ch28/28-6"
+    },
+    {
+      "num": "28.7",
+      "title": "Why Is Evaluating GANs Hard?",
+      "link": "/en/dlbook/ch28/28-7"
+    }
+  ],
+  "stats": {
+    "cite": 16,
+    "display_math": 12,
+    "display_math_numbered": 14,
+    "env:align*": 1,
+    "env:definition": 4,
+    "env:enumerate": 7,
+    "env:equation": 14,
+    "env:equation*": 11,
+    "env:exercise": 7,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 1,
+    "env:proof": 5,
+    "env:proposition": 2,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "figure": 8,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 6,
+    "inline_math": 424,
+    "section": 7,
+    "subsection": 50,
+    "table": 2,
+    "url": 7,
+    "xref": 153,
+    "xref_in_math": 0,
+    "xref_korean_edition": 2,
+    "xref_other_chapter": 45
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 7,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

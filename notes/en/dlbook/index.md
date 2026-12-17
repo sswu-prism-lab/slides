@@ -63,15 +63,15 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 5 · Generative Models <span class="dl-vol">Vol. 3</span> {#part5}
 
-- <span class="dl-todo">Chapter 25 · A Map of Generative Models</span>
-- <span class="dl-todo">Chapter 26 · Latent Variables and Variational Inference</span>
-- <span class="dl-todo">Chapter 27 · Normalizing Flows</span>
-- <span class="dl-todo">Chapter 28 · Adversarial Learning</span>
-- <span class="dl-todo">Chapter 29 · Score-Based Models and the Principles of Diffusion</span>
-- <span class="dl-todo">Chapter 30 · Diffusion Sampling and Conditional Generation</span>
-- <span class="dl-todo">Chapter 31 · Flow Matching and Rectified Flow</span>
-- <span class="dl-todo">Chapter 32 · Autoregressive Generation</span>
-- <span class="dl-todo">Part 5 Closing</span>
+- **[Chapter 25 · A Map of Generative Models](./ch25/index.md)**
+- **[Chapter 26 · Latent Variables and Variational Inference](./ch26/index.md)**
+- **[Chapter 27 · Normalizing Flows](./ch27/index.md)**
+- **[Chapter 28 · Adversarial Learning](./ch28/index.md)**
+- **[Chapter 29 · Score-Based Models and the Principles of Diffusion](./ch29/index.md)**
+- **[Chapter 30 · Diffusion Sampling and Conditional Generation](./ch30/index.md)**
+- **[Chapter 31 · Flow Matching and Rectified Flow](./ch31/index.md)**
+- **[Chapter 32 · Autoregressive Generation](./ch32/index.md)**
+- **[Part 5 Closing](./part5-closing/index.md)**
 
 ### Part 6 · Generalization and Learning Dynamics <span class="dl-vol">Vol. 4</span> {#part6}
 

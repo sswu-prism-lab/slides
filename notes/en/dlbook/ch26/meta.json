@@ -1,0 +1,98 @@
+{
+  "chapter": 26,
+  "kind": "ch",
+  "label": "Chapter 26",
+  "part": null,
+  "slug": "ch26",
+  "title": "Latent Variables and Variational Inference",
+  "sections": [
+    {
+      "num": "26.1",
+      "title": "From Autoencoders to VAEs",
+      "link": "/en/dlbook/ch26/26-1"
+    },
+    {
+      "num": "26.2",
+      "title": "Deriving the ELBO and the Tug-of-War between Its Two Terms",
+      "link": "/en/dlbook/ch26/26-2"
+    },
+    {
+      "num": "26.3",
+      "title": "The Reparameterization Trick and Low-Variance Gradients",
+      "link": "/en/dlbook/ch26/26-3"
+    },
+    {
+      "num": "26.4",
+      "title": "Posterior Collapse and KL Vanishing",
+      "link": "/en/dlbook/ch26/26-4"
+    },
+    {
+      "num": "26.5",
+      "title": "The -VAE and the Price of Disentanglement",
+      "link": "/en/dlbook/ch26/26-5"
+    },
+    {
+      "num": "26.6",
+      "title": "Discrete Latents: VQ-VAE and Codebook Collapse",
+      "link": "/en/dlbook/ch26/26-6"
+    },
+    {
+      "num": "26.7",
+      "title": "Hierarchical Latents and Deep VAEs",
+      "link": "/en/dlbook/ch26/26-7"
+    }
+  ],
+  "stats": {
+    "alg_comment": 14,
+    "alg_line": 57,
+    "algorithm": 4,
+    "autolink": 3,
+    "cite": 23,
+    "display_math": 11,
+    "display_math_numbered": 14,
+    "env:algorithm": 4,
+    "env:align": 1,
+    "env:align*": 2,
+    "env:center": 1,
+    "env:definition": 5,
+    "env:enumerate": 7,
+    "env:equation": 13,
+    "env:equation*": 9,
+    "env:exercise": 7,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 4,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:table": 3,
+    "env:table*": 1,
+    "env:tabular": 4,
+    "env:theorem": 3,
+    "env_numbered_multiline": 1,
+    "figure": 11,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 11,
+    "inline_math": 737,
+    "listing": 3,
+    "marginnote": 1,
+    "section": 7,
+    "subsection": 49,
+    "table": 4,
+    "tikz": 3,
+    "url": 7,
+    "xref": 139,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 28
+  },
+  "dropped_layout_commands": {
+    "centering": 4,
+    "clearpage": 7,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,95 @@
+{
+  "chapter": 29,
+  "kind": "ch",
+  "label": "Chapter 29",
+  "part": null,
+  "slug": "ch29",
+  "title": "Score-Based Models and the Principles of Diffusion",
+  "sections": [
+    {
+      "num": "29.1",
+      "title": "The Forward Diffusion Process and the Noise Schedule",
+      "link": "/en/dlbook/ch29/29-1"
+    },
+    {
+      "num": "29.2",
+      "title": "Jumping to an Arbitrary Time in One Step",
+      "link": "/en/dlbook/ch29/29-2"
+    },
+    {
+      "num": "29.3",
+      "title": "Denoising Is Score Estimation",
+      "link": "/en/dlbook/ch29/29-3"
+    },
+    {
+      "num": "29.4",
+      "title": "Energy-Based Models and Score Matching",
+      "link": "/en/dlbook/ch29/29-4"
+    },
+    {
+      "num": "29.5",
+      "title": "Three Ways Around the Partition Function",
+      "link": "/en/dlbook/ch29/29-5"
+    },
+    {
+      "num": "29.6",
+      "title": "Langevin Dynamics and Sampling",
+      "link": "/en/dlbook/ch29/29-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 8,
+    "alg_line": 39,
+    "algorithm": 5,
+    "autolink": 2,
+    "cite": 23,
+    "display_math": 3,
+    "display_math_numbered": 40,
+    "env:algorithm": 5,
+    "env:align": 1,
+    "env:center": 2,
+    "env:definition": 6,
+    "env:dlcaution": 12,
+    "env:dlconvention": 1,
+    "env:enumerate": 12,
+    "env:equation": 39,
+    "env:equation*": 3,
+    "env:exercise": 6,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 8,
+    "env:proposition": 6,
+    "env:remark": 5,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 1,
+    "figure": 11,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 12,
+    "inline_math": 609,
+    "listing": 2,
+    "section": 6,
+    "subsection": 41,
+    "table": 2,
+    "tikz": 4,
+    "url": 6,
+    "xref": 175,
+    "xref_in_math": 0,
+    "xref_korean_edition": 3,
+    "xref_other_chapter": 32
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 5,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

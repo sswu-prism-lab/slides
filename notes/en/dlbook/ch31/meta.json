@@ -1,0 +1,88 @@
+{
+  "chapter": 31,
+  "kind": "ch",
+  "label": "Chapter 31",
+  "part": null,
+  "slug": "ch31",
+  "title": "Flow Matching and Rectified Flow",
+  "sections": [
+    {
+      "num": "31.1",
+      "title": "Probability Paths and Vector Fields",
+      "link": "/en/dlbook/ch31/31-1"
+    },
+    {
+      "num": "31.2",
+      "title": "Conditional Flow Matching",
+      "link": "/en/dlbook/ch31/31-2"
+    },
+    {
+      "num": "31.3",
+      "title": "Rectified Flow and Trajectory Straightening",
+      "link": "/en/dlbook/ch31/31-3"
+    },
+    {
+      "num": "31.4",
+      "title": "Optimal Transport and Minibatch OT-CFM",
+      "link": "/en/dlbook/ch31/31-4"
+    },
+    {
+      "num": "31.5",
+      "title": "A Unified View of Flow Matching, Diffusion, and Normalizing Flows",
+      "link": "/en/dlbook/ch31/31-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 22,
+    "algorithm": 3,
+    "autolink": 5,
+    "cite": 16,
+    "display_math": 2,
+    "display_math_numbered": 23,
+    "env:algorithm": 3,
+    "env:center": 2,
+    "env:definition": 1,
+    "env:dlcaution": 8,
+    "env:dlconvention": 1,
+    "env:enumerate": 10,
+    "env:equation": 23,
+    "env:equation*": 2,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 4,
+    "env:kaobox": 1,
+    "env:marginfigure": 2,
+    "env:proof": 5,
+    "env:proposition": 3,
+    "env:remark": 2,
+    "env:table": 1,
+    "env:table*": 1,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "figure": 7,
+    "footnote": 4,
+    "graphic": 5,
+    "index": 4,
+    "inline_math": 291,
+    "listing": 1,
+    "section": 5,
+    "subsection": 32,
+    "table": 2,
+    "tikz": 2,
+    "url": 4,
+    "xref": 135,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 51
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "clearpage": 3,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

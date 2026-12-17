@@ -1,0 +1,28 @@
+{
+  "chapter": 5,
+  "kind": "closing",
+  "label": "Part 5 Closing",
+  "part": 5,
+  "slug": "part5-closing",
+  "title": "Part 5 Closing",
+  "sections": [],
+  "stats": {
+    "autolink": 3,
+    "env:enumerate": 4,
+    "env:figure*": 1,
+    "figure": 1,
+    "footnote": 7,
+    "inline_math": 30,
+    "section*": 5,
+    "subsection*": 4,
+    "tikz": 1,
+    "xref": 96,
+    "xref_other_chapter": 96
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 5,
+    "markboth": 1,
+    "setchapterstyle": 1
+  },
+  "inferred_numbers": {}
+}
