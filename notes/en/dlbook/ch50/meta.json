@@ -1,0 +1,106 @@
+{
+  "chapter": 50,
+  "kind": "ch",
+  "label": "Chapter 50",
+  "part": null,
+  "slug": "ch50",
+  "title": "Uncertainty",
+  "sections": [
+    {
+      "num": "50.1",
+      "title": "Epistemic and Aleatoric Uncertainty",
+      "link": "/en/dlbook/ch50/50-1"
+    },
+    {
+      "num": "50.2",
+      "title": "Bayesian Neural Networks and Variational Approximation",
+      "link": "/en/dlbook/ch50/50-2"
+    },
+    {
+      "num": "50.3",
+      "title": "The Laplace Approximation and SWAG",
+      "link": "/en/dlbook/ch50/50-3"
+    },
+    {
+      "num": "50.4",
+      "title": "Why Deep Ensembles Are Strong",
+      "link": "/en/dlbook/ch50/50-4"
+    },
+    {
+      "num": "50.5",
+      "title": "What MC Dropout Really Is",
+      "link": "/en/dlbook/ch50/50-5"
+    },
+    {
+      "num": "50.6",
+      "title": "Calibration and Temperature Scaling",
+      "link": "/en/dlbook/ch50/50-6"
+    },
+    {
+      "num": "50.7",
+      "title": "Conformal Prediction",
+      "link": "/en/dlbook/ch50/50-7"
+    },
+    {
+      "num": "50.8",
+      "title": "Selective Prediction and Risk–Coverage Curves",
+      "link": "/en/dlbook/ch50/50-8"
+    },
+    {
+      "num": "50.9",
+      "title": "Connecting Uncertainty to Decisions",
+      "link": "/en/dlbook/ch50/50-9"
+    }
+  ],
+  "stats": {
+    "alg_comment": 16,
+    "alg_line": 65,
+    "algorithm": 9,
+    "cite": 47,
+    "display_math": 4,
+    "display_math_numbered": 25,
+    "env:algorithm": 9,
+    "env:definition": 3,
+    "env:enumerate": 10,
+    "env:equation": 25,
+    "env:equation*": 4,
+    "env:exercise": 9,
+    "env:figure": 14,
+    "env:figure*": 10,
+    "env:kaobox": 25,
+    "env:marginfigure": 1,
+    "env:proof": 11,
+    "env:proposition": 7,
+    "env:table": 32,
+    "env:tabular": 32,
+    "env:theorem": 6,
+    "figure": 25,
+    "footnote": 9,
+    "graphic": 10,
+    "index": 15,
+    "inline_math": 1281,
+    "multicolumn": 4,
+    "section": 9,
+    "section*": 2,
+    "subsection": 63,
+    "table": 32,
+    "tikz": 15,
+    "url": 9,
+    "xref": 156,
+    "xref_in_math": 0,
+    "xref_other_chapter": 19
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 2,
+    "centering": 32,
+    "clearpage": 9,
+    "footnotesize": 2,
+    "marginpar": 32,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 27,
+    "small": 26,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

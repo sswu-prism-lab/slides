@@ -1,0 +1,95 @@
+{
+  "chapter": 51,
+  "kind": "ch",
+  "label": "Chapter 51",
+  "part": null,
+  "slug": "ch51",
+  "title": "Fairness and Bias",
+  "sections": [
+    {
+      "num": "51.1",
+      "title": "What Should We Call Fair?",
+      "link": "/en/dlbook/ch51/51-1"
+    },
+    {
+      "num": "51.2",
+      "title": "The Incompatibility Theorem",
+      "link": "/en/dlbook/ch51/51-2"
+    },
+    {
+      "num": "51.3",
+      "title": "Tracing the Sources of Bias",
+      "link": "/en/dlbook/ch51/51-3"
+    },
+    {
+      "num": "51.4",
+      "title": "Three Stages of Mitigation",
+      "link": "/en/dlbook/ch51/51-4"
+    },
+    {
+      "num": "51.5",
+      "title": "Subgroup Performance and Worst-Group Optimization",
+      "link": "/en/dlbook/ch51/51-5"
+    },
+    {
+      "num": "51.6",
+      "title": "When Fairness Collides with Other Goals",
+      "link": "/en/dlbook/ch51/51-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 7,
+    "alg_line": 26,
+    "algorithm": 4,
+    "cite": 24,
+    "display_math": 3,
+    "display_math_numbered": 8,
+    "env:algorithm": 4,
+    "env:align": 1,
+    "env:definition": 2,
+    "env:enumerate": 6,
+    "env:equation": 5,
+    "env:equation*": 3,
+    "env:exercise": 6,
+    "env:figure": 6,
+    "env:figure*": 8,
+    "env:kaobox": 15,
+    "env:lemma": 1,
+    "env:marginfigure": 1,
+    "env:proof": 3,
+    "env:proposition": 1,
+    "env:table": 22,
+    "env:tabular": 22,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 15,
+    "footnote": 7,
+    "graphic": 7,
+    "index": 14,
+    "inline_math": 894,
+    "multicolumn": 7,
+    "section": 6,
+    "section*": 2,
+    "subsection": 42,
+    "table": 22,
+    "tikz": 8,
+    "url": 6,
+    "xref": 84,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 10
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 2,
+    "centering": 22,
+    "clearpage": 6,
+    "footnotesize": 1,
+    "marginpar": 20,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 21,
+    "small": 21,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

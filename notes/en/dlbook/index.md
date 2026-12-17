@@ -96,14 +96,14 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 8 · Can We Trust It? <span class="dl-vol">Vol. 5</span> {#part8}
 
-- <span class="dl-todo">Chapter 46 · Attribution and Explanation</span>
-- <span class="dl-todo">Chapter 47 · Mechanistic Interpretability</span>
-- <span class="dl-todo">Chapter 48 · Adversarial Robustness</span>
-- <span class="dl-todo">Chapter 49 · Distribution Shift and Generalization Failure</span>
-- <span class="dl-todo">Chapter 50 · Uncertainty</span>
-- <span class="dl-todo">Chapter 51 · Fairness and Bias</span>
-- <span class="dl-todo">Chapter 52 · Privacy and Memorization</span>
-- <span class="dl-todo">Part 8 Closing</span>
+- **[Chapter 46 · Attribution and Explanation](./ch46/index.md)**
+- **[Chapter 47 · Mechanistic Interpretability](./ch47/index.md)**
+- **[Chapter 48 · Adversarial Robustness](./ch48/index.md)**
+- **[Chapter 49 · Distribution Shift and Generalization Failure](./ch49/index.md)**
+- **[Chapter 50 · Uncertainty](./ch50/index.md)**
+- **[Chapter 51 · Fairness and Bias](./ch51/index.md)**
+- **[Chapter 52 · Privacy and Memorization](./ch52/index.md)**
+- **[Part 8 Closing](./part8-closing/index.md)**
 
 ### Part 9 · Scale, Systems, and Alignment <span class="dl-vol">Vol. 5</span> {#part9}
 

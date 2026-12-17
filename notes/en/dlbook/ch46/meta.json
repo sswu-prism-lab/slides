@@ -1,0 +1,103 @@
+{
+  "chapter": 46,
+  "kind": "ch",
+  "label": "Chapter 46",
+  "part": null,
+  "slug": "ch46",
+  "title": "Attribution and Explanation",
+  "sections": [
+    {
+      "num": "46.1",
+      "title": "Gradients and Gradient×Input",
+      "link": "/en/dlbook/ch46/46-1"
+    },
+    {
+      "num": "46.2",
+      "title": "Integrated Gradients and the Axioms It Satisfies",
+      "link": "/en/dlbook/ch46/46-2"
+    },
+    {
+      "num": "46.3",
+      "title": "The Choice of Baseline Changes the Result",
+      "link": "/en/dlbook/ch46/46-3"
+    },
+    {
+      "num": "46.4",
+      "title": "SHAP and Shapley Values",
+      "link": "/en/dlbook/ch46/46-4"
+    },
+    {
+      "num": "46.5",
+      "title": "LRP, Grad-CAM, and Attention Rollout",
+      "link": "/en/dlbook/ch46/46-5"
+    },
+    {
+      "num": "46.6",
+      "title": "Counterfactual Explanations",
+      "link": "/en/dlbook/ch46/46-6"
+    },
+    {
+      "num": "46.7",
+      "title": "Faithfulness Tests: Deletion and Insertion Curves",
+      "link": "/en/dlbook/ch46/46-7"
+    },
+    {
+      "num": "46.8",
+      "title": "Sanity Checks and Catching Fabricated Explanations",
+      "link": "/en/dlbook/ch46/46-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 26,
+    "algorithm": 4,
+    "cite": 12,
+    "display_math": 1,
+    "display_math_numbered": 18,
+    "env:algorithm": 4,
+    "env:align": 1,
+    "env:definition": 8,
+    "env:enumerate": 17,
+    "env:equation": 16,
+    "env:equation*": 1,
+    "env:exercise": 8,
+    "env:figure": 1,
+    "env:figure*": 12,
+    "env:itemize": 2,
+    "env:kaobox": 15,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 2,
+    "env:remark": 2,
+    "env:table": 8,
+    "env:tabular": 8,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 18,
+    "footnote": 8,
+    "graphic": 9,
+    "index": 15,
+    "inline_math": 476,
+    "section": 8,
+    "subsection": 56,
+    "table": 8,
+    "tikz": 9,
+    "url": 8,
+    "xref": 92,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 13
+  },
+  "dropped_layout_commands": {
+    "centering": 8,
+    "clearpage": 7,
+    "footnotesize": 8,
+    "marginpar": 14,
+    "medskip": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 8,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
