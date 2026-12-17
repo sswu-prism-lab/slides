@@ -86,13 +86,13 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Part 7 · The Lens of Statistical Physics <span class="dl-vol">Vol. 4</span> {#part7}
 
-- <span class="dl-todo">Chapter 40 · Ensembles and Free Energy</span>
-- <span class="dl-todo">Chapter 41 · Maximum Entropy</span>
-- <span class="dl-todo">Chapter 42 · The Ising Model and Spin Glasses</span>
-- <span class="dl-todo">Chapter 43 · Mean Field and Criticality</span>
-- <span class="dl-todo">Chapter 44 · Random Matrices</span>
-- <span class="dl-todo">Chapter 45 · Stochastic Processes</span>
-- <span class="dl-todo">Part 7 Closing</span>
+- **[Chapter 40 · Ensembles and Free Energy](./ch40/index.md)**
+- **[Chapter 41 · Maximum Entropy](./ch41/index.md)**
+- **[Chapter 42 · The Ising Model and Spin Glasses](./ch42/index.md)**
+- **[Chapter 43 · Mean Field and Criticality](./ch43/index.md)**
+- **[Chapter 44 · Random Matrices](./ch44/index.md)**
+- **[Chapter 45 · Stochastic Processes](./ch45/index.md)**
+- **[Part 7 Closing](./part7-closing/index.md)**
 
 ### Part 8 · Can We Trust It? <span class="dl-vol">Vol. 5</span> {#part8}
 

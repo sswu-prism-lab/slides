@@ -1,0 +1,84 @@
+{
+  "chapter": 40,
+  "kind": "ch",
+  "label": "Chapter 40",
+  "part": null,
+  "slug": "ch40",
+  "title": "Ensembles and Free Energy",
+  "sections": [
+    {
+      "num": "40.1",
+      "title": "The Boltzmann Distribution and the Partition Function",
+      "link": "/en/dlbook/ch40/40-1"
+    },
+    {
+      "num": "40.2",
+      "title": "How Temperature Changes the Distribution",
+      "link": "/en/dlbook/ch40/40-2"
+    },
+    {
+      "num": "40.3",
+      "title": "Free Energy = Energy - Temperature·Entropy",
+      "link": "/en/dlbook/ch40/40-3"
+    },
+    {
+      "num": "40.4",
+      "title": "The Correspondence between the Free Energy and the Bayesian Evidence",
+      "link": "/en/dlbook/ch40/40-4"
+    },
+    {
+      "num": "40.5",
+      "title": "Reading the Loss Landscape as an Energy Landscape",
+      "link": "/en/dlbook/ch40/40-5"
+    }
+  ],
+  "stats": {
+    "alg_comment": 2,
+    "alg_line": 19,
+    "algorithm": 2,
+    "autolink": 10,
+    "cite": 10,
+    "display_math_numbered": 32,
+    "env:algorithm": 2,
+    "env:align": 3,
+    "env:definition": 3,
+    "env:dlcaution": 2,
+    "env:dlconvention": 2,
+    "env:enumerate": 5,
+    "env:equation": 29,
+    "env:exercise": 5,
+    "env:figure": 1,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 6,
+    "env:proof": 6,
+    "env:proposition": 2,
+    "env:table": 4,
+    "env:tabular": 4,
+    "env:theorem": 4,
+    "env_numbered_multiline": 3,
+    "figure": 14,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 11,
+    "inline_math": 434,
+    "listing": 1,
+    "section": 5,
+    "subsection": 35,
+    "table": 4,
+    "tikz": 8,
+    "url": 5,
+    "xref": 140,
+    "xref_in_math": 0,
+    "xref_korean_edition": 4,
+    "xref_other_chapter": 47
+  },
+  "dropped_layout_commands": {
+    "centering": 4,
+    "clearpage": 5,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
