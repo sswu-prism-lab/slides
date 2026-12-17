@@ -1,0 +1,100 @@
+{
+  "chapter": 48,
+  "kind": "ch",
+  "label": "Chapter 48",
+  "part": null,
+  "slug": "ch48",
+  "title": "Adversarial Robustness",
+  "sections": [
+    {
+      "num": "48.1",
+      "title": "The Existence of Adversarial Examples",
+      "link": "/en/dlbook/ch48/48-1"
+    },
+    {
+      "num": "48.2",
+      "title": "The High-Dimensional Linearity Hypothesis",
+      "link": "/en/dlbook/ch48/48-2"
+    },
+    {
+      "num": "48.3",
+      "title": "FGSM, PGD, and the Definition of Threat Models",
+      "link": "/en/dlbook/ch48/48-3"
+    },
+    {
+      "num": "48.4",
+      "title": "Adversarial Training and the Robustness–Accuracy Trade-off",
+      "link": "/en/dlbook/ch48/48-4"
+    },
+    {
+      "num": "48.5",
+      "title": "Certified Defenses and Randomized Smoothing",
+      "link": "/en/dlbook/ch48/48-5"
+    },
+    {
+      "num": "48.6",
+      "title": "The Illusion of Gradient Masking — Pitfalls in Evaluating Defenses",
+      "link": "/en/dlbook/ch48/48-6"
+    },
+    {
+      "num": "48.7",
+      "title": "The Sample Complexity of Robustness and Theoretical Limits",
+      "link": "/en/dlbook/ch48/48-7"
+    },
+    {
+      "num": "48.8",
+      "title": "Robustness under Natural Distributions",
+      "link": "/en/dlbook/ch48/48-8"
+    }
+  ],
+  "stats": {
+    "alg_comment": 5,
+    "alg_line": 45,
+    "algorithm": 6,
+    "cite": 40,
+    "display_math_numbered": 9,
+    "env:algorithm": 6,
+    "env:align": 1,
+    "env:definition": 10,
+    "env:enumerate": 9,
+    "env:equation": 8,
+    "env:exercise": 8,
+    "env:figure": 8,
+    "env:figure*": 9,
+    "env:kaobox": 20,
+    "env:marginfigure": 1,
+    "env:proof": 5,
+    "env:proposition": 4,
+    "env:table": 14,
+    "env:tabular": 14,
+    "env:theorem": 2,
+    "env_numbered_multiline": 1,
+    "figure": 18,
+    "footnote": 8,
+    "graphic": 9,
+    "index": 15,
+    "inline_math": 858,
+    "section": 8,
+    "section*": 1,
+    "subsection": 56,
+    "table": 14,
+    "tikz": 9,
+    "url": 8,
+    "xref": 101,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 13
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 1,
+    "centering": 14,
+    "clearpage": 8,
+    "footnotesize": 1,
+    "marginpar": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,89 @@
+{
+  "chapter": 49,
+  "kind": "ch",
+  "label": "Chapter 49",
+  "part": null,
+  "slug": "ch49",
+  "title": "Distribution Shift and Generalization Failure",
+  "sections": [
+    {
+      "num": "49.1",
+      "title": "Distinguishing Covariate, Label, and Concept Shift",
+      "link": "/en/dlbook/ch49/49-1"
+    },
+    {
+      "num": "49.2",
+      "title": "Importance Weighting and Its Variance Explosion",
+      "link": "/en/dlbook/ch49/49-2"
+    },
+    {
+      "num": "49.3",
+      "title": "Shortcut Learning and Spurious Correlations",
+      "link": "/en/dlbook/ch49/49-3"
+    },
+    {
+      "num": "49.4",
+      "title": "Methods and Evaluation of Out-of-Distribution Detection",
+      "link": "/en/dlbook/ch49/49-4"
+    },
+    {
+      "num": "49.5",
+      "title": "Domain Adaptation, Domain Generalization, and Invariant Risk Minimization",
+      "link": "/en/dlbook/ch49/49-5"
+    },
+    {
+      "num": "49.6",
+      "title": "Detecting Performance Degradation without Labels",
+      "link": "/en/dlbook/ch49/49-6"
+    }
+  ],
+  "stats": {
+    "alg_comment": 4,
+    "alg_line": 38,
+    "algorithm": 5,
+    "cite": 24,
+    "display_math_numbered": 6,
+    "env:algorithm": 5,
+    "env:center": 3,
+    "env:definition": 4,
+    "env:enumerate": 6,
+    "env:equation": 6,
+    "env:exercise": 6,
+    "env:figure": 6,
+    "env:figure*": 6,
+    "env:kaobox": 15,
+    "env:marginfigure": 1,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:table": 16,
+    "env:tabular": 19,
+    "env:theorem": 1,
+    "figure": 13,
+    "footnote": 6,
+    "graphic": 7,
+    "index": 13,
+    "inline_math": 684,
+    "section": 6,
+    "section*": 1,
+    "subsection": 42,
+    "table": 19,
+    "tikz": 6,
+    "url": 6,
+    "xref": 64,
+    "xref_in_math": 0,
+    "xref_korean_edition": 1,
+    "xref_other_chapter": 11
+  },
+  "dropped_layout_commands": {
+    "addcontentsline": 1,
+    "centering": 16,
+    "clearpage": 6,
+    "marginpar": 8,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 7,
+    "small": 7,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

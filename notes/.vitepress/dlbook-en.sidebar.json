@@ -1754,5 +1754,277 @@
         "link": "/en/dlbook/part7-closing/"
       }
     ]
+  },
+  {
+    "text": "Part 8 · Can We Trust It?",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Chapter 46 · Attribution and Explanation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch46/"
+          },
+          {
+            "text": "46.1 Gradients and Gradient×Input",
+            "link": "/en/dlbook/ch46/46-1"
+          },
+          {
+            "text": "46.2 Integrated Gradients and the Axioms It Satisfies",
+            "link": "/en/dlbook/ch46/46-2"
+          },
+          {
+            "text": "46.3 The Choice of Baseline Changes the Result",
+            "link": "/en/dlbook/ch46/46-3"
+          },
+          {
+            "text": "46.4 SHAP and Shapley Values",
+            "link": "/en/dlbook/ch46/46-4"
+          },
+          {
+            "text": "46.5 LRP, Grad-CAM, and Attention Rollout",
+            "link": "/en/dlbook/ch46/46-5"
+          },
+          {
+            "text": "46.6 Counterfactual Explanations",
+            "link": "/en/dlbook/ch46/46-6"
+          },
+          {
+            "text": "46.7 Faithfulness Tests: Deletion and Insertion Curves",
+            "link": "/en/dlbook/ch46/46-7"
+          },
+          {
+            "text": "46.8 Sanity Checks and Catching Fabricated Explanations",
+            "link": "/en/dlbook/ch46/46-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 47 · Mechanistic Interpretability",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch47/"
+          },
+          {
+            "text": "47.1 The Circuit View — Reading Weights as Algorithms",
+            "link": "/en/dlbook/ch47/47-1"
+          },
+          {
+            "text": "47.2 Superposition and Polysemantic Neurons",
+            "link": "/en/dlbook/ch47/47-2"
+          },
+          {
+            "text": "47.3 Sparse Autoencoders and Feature Dictionaries",
+            "link": "/en/dlbook/ch47/47-3"
+          },
+          {
+            "text": "47.4 Causal Intervention — Activation Patching and Path Patching",
+            "link": "/en/dlbook/ch47/47-4"
+          },
+          {
+            "text": "47.5 Induction Heads and the Mechanism of In-Context Learning",
+            "link": "/en/dlbook/ch47/47-5"
+          },
+          {
+            "text": "47.6 How to Make Interpretive Results Falsifiable",
+            "link": "/en/dlbook/ch47/47-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 48 · Adversarial Robustness",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch48/"
+          },
+          {
+            "text": "48.1 The Existence of Adversarial Examples",
+            "link": "/en/dlbook/ch48/48-1"
+          },
+          {
+            "text": "48.2 The High-Dimensional Linearity Hypothesis",
+            "link": "/en/dlbook/ch48/48-2"
+          },
+          {
+            "text": "48.3 FGSM, PGD, and the Definition of Threat Models",
+            "link": "/en/dlbook/ch48/48-3"
+          },
+          {
+            "text": "48.4 Adversarial Training and the Robustness–Accuracy Trade-off",
+            "link": "/en/dlbook/ch48/48-4"
+          },
+          {
+            "text": "48.5 Certified Defenses and Randomized Smoothing",
+            "link": "/en/dlbook/ch48/48-5"
+          },
+          {
+            "text": "48.6 The Illusion of Gradient Masking — Pitfalls in Evaluating Defenses",
+            "link": "/en/dlbook/ch48/48-6"
+          },
+          {
+            "text": "48.7 The Sample Complexity of Robustness and Theoretical Limits",
+            "link": "/en/dlbook/ch48/48-7"
+          },
+          {
+            "text": "48.8 Robustness under Natural Distributions",
+            "link": "/en/dlbook/ch48/48-8"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 49 · Distribution Shift and Generalization Failure",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch49/"
+          },
+          {
+            "text": "49.1 Distinguishing Covariate, Label, and Concept Shift",
+            "link": "/en/dlbook/ch49/49-1"
+          },
+          {
+            "text": "49.2 Importance Weighting and Its Variance Explosion",
+            "link": "/en/dlbook/ch49/49-2"
+          },
+          {
+            "text": "49.3 Shortcut Learning and Spurious Correlations",
+            "link": "/en/dlbook/ch49/49-3"
+          },
+          {
+            "text": "49.4 Methods and Evaluation of Out-of-Distribution Detection",
+            "link": "/en/dlbook/ch49/49-4"
+          },
+          {
+            "text": "49.5 Domain Adaptation, Domain Generalization, and Invariant Risk Minimization",
+            "link": "/en/dlbook/ch49/49-5"
+          },
+          {
+            "text": "49.6 Detecting Performance Degradation without Labels",
+            "link": "/en/dlbook/ch49/49-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 50 · Uncertainty",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch50/"
+          },
+          {
+            "text": "50.1 Epistemic and Aleatoric Uncertainty",
+            "link": "/en/dlbook/ch50/50-1"
+          },
+          {
+            "text": "50.2 Bayesian Neural Networks and Variational Approximation",
+            "link": "/en/dlbook/ch50/50-2"
+          },
+          {
+            "text": "50.3 The Laplace Approximation and SWAG",
+            "link": "/en/dlbook/ch50/50-3"
+          },
+          {
+            "text": "50.4 Why Deep Ensembles Are Strong",
+            "link": "/en/dlbook/ch50/50-4"
+          },
+          {
+            "text": "50.5 What MC Dropout Really Is",
+            "link": "/en/dlbook/ch50/50-5"
+          },
+          {
+            "text": "50.6 Calibration and Temperature Scaling",
+            "link": "/en/dlbook/ch50/50-6"
+          },
+          {
+            "text": "50.7 Conformal Prediction",
+            "link": "/en/dlbook/ch50/50-7"
+          },
+          {
+            "text": "50.8 Selective Prediction and Risk–Coverage Curves",
+            "link": "/en/dlbook/ch50/50-8"
+          },
+          {
+            "text": "50.9 Connecting Uncertainty to Decisions",
+            "link": "/en/dlbook/ch50/50-9"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 51 · Fairness and Bias",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch51/"
+          },
+          {
+            "text": "51.1 What Should We Call Fair?",
+            "link": "/en/dlbook/ch51/51-1"
+          },
+          {
+            "text": "51.2 The Incompatibility Theorem",
+            "link": "/en/dlbook/ch51/51-2"
+          },
+          {
+            "text": "51.3 Tracing the Sources of Bias",
+            "link": "/en/dlbook/ch51/51-3"
+          },
+          {
+            "text": "51.4 Three Stages of Mitigation",
+            "link": "/en/dlbook/ch51/51-4"
+          },
+          {
+            "text": "51.5 Subgroup Performance and Worst-Group Optimization",
+            "link": "/en/dlbook/ch51/51-5"
+          },
+          {
+            "text": "51.6 When Fairness Collides with Other Goals",
+            "link": "/en/dlbook/ch51/51-6"
+          }
+        ]
+      },
+      {
+        "text": "Chapter 52 · Privacy and Memorization",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/ch52/"
+          },
+          {
+            "text": "52.1 Membership Inference Attacks",
+            "link": "/en/dlbook/ch52/52-1"
+          },
+          {
+            "text": "52.2 Extracting Training Data",
+            "link": "/en/dlbook/ch52/52-2"
+          },
+          {
+            "text": "52.3 Differential Privacy: Definition and Interpretation",
+            "link": "/en/dlbook/ch52/52-3"
+          },
+          {
+            "text": "52.4 DP-SGD and Its Price",
+            "link": "/en/dlbook/ch52/52-4"
+          },
+          {
+            "text": "52.5 Privacy, Utility, and Fairness in Practical Design",
+            "link": "/en/dlbook/ch52/52-5"
+          }
+        ]
+      },
+      {
+        "text": "Part 8 Closing",
+        "link": "/en/dlbook/part8-closing/"
+      }
+    ]
   }
 ]
