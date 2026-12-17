@@ -1,0 +1,85 @@
+{
+  "chapter": 44,
+  "kind": "ch",
+  "label": "Chapter 44",
+  "part": null,
+  "slug": "ch44",
+  "title": "Random Matrices",
+  "sections": [
+    {
+      "num": "44.1",
+      "title": "The Marchenko–Pastur Law",
+      "link": "/en/dlbook/ch44/44-1"
+    },
+    {
+      "num": "44.2",
+      "title": "The Semicircle Law and Spectral Density",
+      "link": "/en/dlbook/ch44/44-2"
+    },
+    {
+      "num": "44.3",
+      "title": "Diagnosing the State of Training from the Spectra of Weight Matrices",
+      "link": "/en/dlbook/ch44/44-3"
+    },
+    {
+      "num": "44.4",
+      "title": "The Hessian Spectrum",
+      "link": "/en/dlbook/ch44/44-4"
+    },
+    {
+      "num": "44.5",
+      "title": "Initialization and Isometry Seen through Random Matrices",
+      "link": "/en/dlbook/ch44/44-5"
+    }
+  ],
+  "stats": {
+    "alg_line": 13,
+    "algorithm": 1,
+    "cite": 22,
+    "display_math": 5,
+    "display_math_numbered": 16,
+    "env:algorithm": 1,
+    "env:center": 1,
+    "env:definition": 4,
+    "env:enumerate": 12,
+    "env:equation": 16,
+    "env:equation*": 5,
+    "env:exercise": 5,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 1,
+    "env:marginfigure": 6,
+    "env:proof": 4,
+    "env:proposition": 5,
+    "env:remark": 5,
+    "env:table": 3,
+    "env:table*": 2,
+    "env:tabular": 5,
+    "env:theorem": 4,
+    "figure": 15,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 5,
+    "inline_math": 415,
+    "marginnote": 5,
+    "section": 5,
+    "subsection": 35,
+    "table": 5,
+    "tikz": 9,
+    "url": 5,
+    "xref": 95,
+    "xref_in_math": 0,
+    "xref_korean_edition": 2,
+    "xref_other_chapter": 20
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 4,
+    "footnotesize": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

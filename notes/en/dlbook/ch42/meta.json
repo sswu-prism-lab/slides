@@ -1,0 +1,95 @@
+{
+  "chapter": 42,
+  "kind": "ch",
+  "label": "Chapter 42",
+  "part": null,
+  "slug": "ch42",
+  "title": "The Ising Model and Spin Glasses",
+  "sections": [
+    {
+      "num": "42.1",
+      "title": "The Ising Model and Phase Transitions",
+      "link": "/en/dlbook/ch42/42-1"
+    },
+    {
+      "num": "42.2",
+      "title": "Critical Temperature and Critical Exponents",
+      "link": "/en/dlbook/ch42/42-2"
+    },
+    {
+      "num": "42.3",
+      "title": "The Inverse Ising Problem and Boltzmann Learning",
+      "link": "/en/dlbook/ch42/42-3"
+    },
+    {
+      "num": "42.4",
+      "title": "Spin Glasses and Multi-Valley Landscapes",
+      "link": "/en/dlbook/ch42/42-4"
+    },
+    {
+      "num": "42.5",
+      "title": "Gardner Capacity and the Replica Method",
+      "link": "/en/dlbook/ch42/42-5"
+    },
+    {
+      "num": "42.6",
+      "title": "The Hopfield Network and Associative Memory — The Modern Hopfield Network Is Attention",
+      "link": "/en/dlbook/ch42/42-6"
+    },
+    {
+      "num": "42.7",
+      "title": "Capacity and Spurious Memories",
+      "link": "/en/dlbook/ch42/42-7"
+    }
+  ],
+  "stats": {
+    "alg_line": 28,
+    "algorithm": 2,
+    "cite": 34,
+    "display_math": 13,
+    "display_math_numbered": 33,
+    "env:algorithm": 2,
+    "env:align": 1,
+    "env:align*": 2,
+    "env:definition": 9,
+    "env:enumerate": 14,
+    "env:equation": 32,
+    "env:equation*": 11,
+    "env:exercise": 7,
+    "env:figure": 2,
+    "env:figure*": 10,
+    "env:itemize": 2,
+    "env:kaobox": 14,
+    "env:marginfigure": 7,
+    "env:proof": 6,
+    "env:proposition": 2,
+    "env:table": 5,
+    "env:tabular": 5,
+    "env:theorem": 5,
+    "env_numbered_multiline": 1,
+    "figure": 19,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 15,
+    "inline_math": 752,
+    "multicolumn": 3,
+    "section": 7,
+    "subsection": 50,
+    "table": 5,
+    "tikz": 11,
+    "url": 7,
+    "xref": 175,
+    "xref_in_math": 0,
+    "xref_other_chapter": 33
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 8,
+    "marginpar": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "small": 2,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

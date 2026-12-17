@@ -87,6 +87,8 @@ def words(t):
     return Counter(re.findall(r'[가-힣]+|[A-Za-z]{2,}|\d+', t))
 src_txt = re.sub(r'(?<!\\)\$(?:\\.|[^$\\])+\$', ' ', notikz)
 src_txt = re.sub(r'\\S(?![a-zA-Z])', '§', src_txt)          # §번호는 웹판에서 링크가 된다 (§ 를 남겨 아래 split_ref 가 건드리지 않게)
+src_txt = re.sub(r'\\index\{[^{}@|!]*@', r'\\index{', src_txt)  # \index{정렬키@표시}: 정렬키는 조판되지 않는다 (변환기도 표시 쪽만 쓴다)
+src_txt = src_txt.replace('\\-', '')                          # 낱말 속 하이픈 자리(pseudo\-likelihood): 변환기도 지우고 한 낱말로 낸다
 src_txt = re.sub(r'\\begin\{(equation\*?|align\*?|gather\*?)\}.*?\\end\{\1\}', ' ', src_txt, flags=re.S)
 while True:
     m = re.search(r'\\begin\{(?:tabular|longtable)\}\s*\{', src_txt)

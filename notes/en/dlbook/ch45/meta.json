@@ -1,0 +1,81 @@
+{
+  "chapter": 45,
+  "kind": "ch",
+  "label": "Chapter 45",
+  "part": null,
+  "slug": "ch45",
+  "title": "Stochastic Processes",
+  "sections": [
+    {
+      "num": "45.1",
+      "title": "Brownian Motion and the Langevin Equation",
+      "link": "/en/dlbook/ch45/45-1"
+    },
+    {
+      "num": "45.2",
+      "title": "Reading SGD as a Stochastic Differential Equation",
+      "link": "/en/dlbook/ch45/45-2"
+    },
+    {
+      "num": "45.3",
+      "title": "The Stationary Distribution and the Temperature Correspondence for Learning Rate and Batch Size",
+      "link": "/en/dlbook/ch45/45-3"
+    },
+    {
+      "num": "45.4",
+      "title": "Criticality and Power Laws — How Much Is Real?",
+      "link": "/en/dlbook/ch45/45-4"
+    },
+    {
+      "num": "45.5",
+      "title": "The Renormalization Group and Deep Learning — How Much Is Metaphor?",
+      "link": "/en/dlbook/ch45/45-5"
+    }
+  ],
+  "stats": {
+    "alg_line": 21,
+    "algorithm": 1,
+    "cite": 19,
+    "display_math": 7,
+    "display_math_numbered": 16,
+    "env:algorithm": 1,
+    "env:definition": 3,
+    "env:enumerate": 11,
+    "env:equation": 16,
+    "env:equation*": 7,
+    "env:exercise": 5,
+    "env:figure": 2,
+    "env:figure*": 7,
+    "env:kaobox": 8,
+    "env:marginfigure": 5,
+    "env:proof": 4,
+    "env:proposition": 3,
+    "env:table": 5,
+    "env:tabular": 5,
+    "env:theorem": 4,
+    "figure": 14,
+    "footnote": 5,
+    "graphic": 6,
+    "index": 14,
+    "inline_math": 418,
+    "section": 5,
+    "subsection": 37,
+    "table": 5,
+    "tikz": 8,
+    "url": 5,
+    "xref": 110,
+    "xref_in_math": 0,
+    "xref_korean_edition": 2,
+    "xref_other_chapter": 33
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 4,
+    "footnotesize": 5,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 5,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}

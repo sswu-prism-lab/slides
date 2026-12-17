@@ -1,0 +1,93 @@
+{
+  "chapter": 43,
+  "kind": "ch",
+  "label": "Chapter 43",
+  "part": null,
+  "slug": "ch43",
+  "title": "Mean Field and Criticality",
+  "sections": [
+    {
+      "num": "43.1",
+      "title": "Deriving the Mean-Field Approximation",
+      "link": "/en/dlbook/ch43/43-1"
+    },
+    {
+      "num": "43.2",
+      "title": "The Self-Consistency Equation and the Branching of Its Solutions",
+      "link": "/en/dlbook/ch43/43-2"
+    },
+    {
+      "num": "43.3",
+      "title": "The Edge of Chaos",
+      "link": "/en/dlbook/ch43/43-3"
+    },
+    {
+      "num": "43.4",
+      "title": "Correlation Length along Depth and Trainability",
+      "link": "/en/dlbook/ch43/43-4"
+    },
+    {
+      "num": "43.5",
+      "title": "The Cavity Method and Approximate Message Passing",
+      "link": "/en/dlbook/ch43/43-5"
+    },
+    {
+      "num": "43.6",
+      "title": "Dynamical Mean-Field Theory — Reducing Learning Trajectories",
+      "link": "/en/dlbook/ch43/43-6"
+    },
+    {
+      "num": "43.7",
+      "title": "When Mean Field Is Wrong",
+      "link": "/en/dlbook/ch43/43-7"
+    }
+  ],
+  "stats": {
+    "alg_line": 8,
+    "algorithm": 1,
+    "cite": 20,
+    "display_math": 3,
+    "display_math_numbered": 16,
+    "env:algorithm": 1,
+    "env:definition": 4,
+    "env:enumerate": 15,
+    "env:equation": 16,
+    "env:equation*": 3,
+    "env:exercise": 7,
+    "env:figure": 3,
+    "env:figure*": 8,
+    "env:itemize": 1,
+    "env:kaobox": 11,
+    "env:marginfigure": 6,
+    "env:proof": 5,
+    "env:proposition": 6,
+    "env:table": 5,
+    "env:tabular": 5,
+    "env:theorem": 2,
+    "figure": 17,
+    "footnote": 7,
+    "graphic": 8,
+    "index": 15,
+    "inline_math": 533,
+    "section": 7,
+    "subsection": 51,
+    "table": 5,
+    "tikz": 9,
+    "url": 7,
+    "xref": 164,
+    "xref_in_math": 0,
+    "xref_other_chapter": 40
+  },
+  "dropped_layout_commands": {
+    "centering": 5,
+    "clearpage": 6,
+    "footnotesize": 1,
+    "marginpar": 2,
+    "setchapterpreamble": 1,
+    "setchapterstyle": 1,
+    "setlength": 1,
+    "small": 4,
+    "vfill": 1
+  },
+  "inferred_numbers": {}
+}
