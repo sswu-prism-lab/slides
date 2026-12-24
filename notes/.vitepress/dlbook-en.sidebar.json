@@ -4,6 +4,10 @@
     "link": "/en/dlbook/"
   },
   {
+    "text": "Preface",
+    "link": "/en/dlbook/preface"
+  },
+  {
     "text": "Part 1 · The Problem of Learning",
     "collapsed": false,
     "items": [
@@ -2236,6 +2240,382 @@
       {
         "text": "Part 9 Closing",
         "link": "/en/dlbook/part9-closing/"
+      }
+    ]
+  },
+  {
+    "text": "Appendices",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Appendix A · Linear Algebra",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-a/"
+          },
+          {
+            "text": "A.1 Vector Spaces, Subspaces, and Rank",
+            "link": "/en/dlbook/apx-a/a-1"
+          },
+          {
+            "text": "A.2 Eigenvalue Decomposition",
+            "link": "/en/dlbook/apx-a/a-2"
+          },
+          {
+            "text": "A.3 Singular Value Decomposition",
+            "link": "/en/dlbook/apx-a/a-3"
+          },
+          {
+            "text": "A.4 Norms",
+            "link": "/en/dlbook/apx-a/a-4"
+          },
+          {
+            "text": "A.5 Condition Number",
+            "link": "/en/dlbook/apx-a/a-5"
+          },
+          {
+            "text": "A.6 Frequently Used Matrix Identities",
+            "link": "/en/dlbook/apx-a/a-6"
+          },
+          {
+            "text": "A.7 Projection, Least Squares, and Ridge Regression",
+            "link": "/en/dlbook/apx-a/a-7"
+          }
+        ]
+      },
+      {
+        "text": "Appendix B · Probability and Information Theory",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-b/"
+          },
+          {
+            "text": "B.1 Measure",
+            "link": "/en/dlbook/apx-b/b-1"
+          },
+          {
+            "text": "B.2 Expectation",
+            "link": "/en/dlbook/apx-b/b-2"
+          },
+          {
+            "text": "B.3 Common Distributions and the Exponential Family",
+            "link": "/en/dlbook/apx-b/b-3"
+          },
+          {
+            "text": "B.4 The Multivariate Gaussian",
+            "link": "/en/dlbook/apx-b/b-4"
+          },
+          {
+            "text": "B.5 Entropy and Mutual Information",
+            "link": "/en/dlbook/apx-b/b-5"
+          },
+          {
+            "text": "B.6 Divergences",
+            "link": "/en/dlbook/apx-b/b-6"
+          },
+          {
+            "text": "B.7 Modes of Convergence and Limit Theorems",
+            "link": "/en/dlbook/apx-b/b-7"
+          },
+          {
+            "text": "B.8 Monte Carlo Estimation",
+            "link": "/en/dlbook/apx-b/b-8"
+          }
+        ]
+      },
+      {
+        "text": "Appendix C · Optimization",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-c/"
+          },
+          {
+            "text": "C.1 Convexity",
+            "link": "/en/dlbook/apx-c/c-1"
+          },
+          {
+            "text": "C.2 Lagrange Duality",
+            "link": "/en/dlbook/apx-c/c-2"
+          },
+          {
+            "text": "C.3 KKT",
+            "link": "/en/dlbook/apx-c/c-3"
+          },
+          {
+            "text": "C.4 Summary of Convergence Rates",
+            "link": "/en/dlbook/apx-c/c-4"
+          },
+          {
+            "text": "C.5 Proximal Operators and Separable Penalties",
+            "link": "/en/dlbook/apx-c/c-5"
+          },
+          {
+            "text": "C.6 Laplace Approximation",
+            "link": "/en/dlbook/apx-c/c-6"
+          }
+        ]
+      },
+      {
+        "text": "Appendix D · Differentiation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-d/"
+          },
+          {
+            "text": "D.1 Layout Convention",
+            "link": "/en/dlbook/apx-d/d-1"
+          },
+          {
+            "text": "D.2 The Jacobian",
+            "link": "/en/dlbook/apx-d/d-2"
+          },
+          {
+            "text": "D.3 The Hessian",
+            "link": "/en/dlbook/apx-d/d-3"
+          },
+          {
+            "text": "D.4 Rules of Matrix Calculus",
+            "link": "/en/dlbook/apx-d/d-4"
+          },
+          {
+            "text": "D.5 Points of Nondifferentiability",
+            "link": "/en/dlbook/apx-d/d-5"
+          },
+          {
+            "text": "D.6 Two Gradient Estimators",
+            "link": "/en/dlbook/apx-d/d-6"
+          }
+        ]
+      },
+      {
+        "text": "Appendix E · Probability Inequalities",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-e/"
+          },
+          {
+            "text": "E.1 Jensen's Inequality",
+            "link": "/en/dlbook/apx-e/e-1"
+          },
+          {
+            "text": "E.2 Markov's Inequality",
+            "link": "/en/dlbook/apx-e/e-2"
+          },
+          {
+            "text": "E.3 Chebyshev's Inequality",
+            "link": "/en/dlbook/apx-e/e-3"
+          },
+          {
+            "text": "E.4 The Chernoff Method",
+            "link": "/en/dlbook/apx-e/e-4"
+          },
+          {
+            "text": "E.5 Hoeffding's Inequality",
+            "link": "/en/dlbook/apx-e/e-5"
+          },
+          {
+            "text": "E.6 Bernstein's Inequality",
+            "link": "/en/dlbook/apx-e/e-6"
+          },
+          {
+            "text": "E.7 McDiarmid's Inequality",
+            "link": "/en/dlbook/apx-e/e-7"
+          },
+          {
+            "text": "E.8 Sub-Gaussian and Sub-Exponential Variables",
+            "link": "/en/dlbook/apx-e/e-8"
+          },
+          {
+            "text": "E.9 Matrix Concentration",
+            "link": "/en/dlbook/apx-e/e-9"
+          },
+          {
+            "text": "E.10 Summary and Usage Guide",
+            "link": "/en/dlbook/apx-e/e-10"
+          }
+        ]
+      },
+      {
+        "text": "Appendix F · Frequently Used Closed Forms",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-f/"
+          },
+          {
+            "text": "F.1 Gaussian Integrals",
+            "link": "/en/dlbook/apx-f/f-1"
+          },
+          {
+            "text": "F.2 KL Between Gaussians",
+            "link": "/en/dlbook/apx-f/f-2"
+          },
+          {
+            "text": "F.3 The Softmax Jacobian",
+            "link": "/en/dlbook/apx-f/f-3"
+          },
+          {
+            "text": "F.4 Sigmoid Identities",
+            "link": "/en/dlbook/apx-f/f-4"
+          },
+          {
+            "text": "F.5 Jacobians of Normalization Layers",
+            "link": "/en/dlbook/apx-f/f-5"
+          },
+          {
+            "text": "F.6 Closed Forms Used in Diffusion Models",
+            "link": "/en/dlbook/apx-f/f-6"
+          },
+          {
+            "text": "F.7 Common Constants and Approximations",
+            "link": "/en/dlbook/apx-f/f-7"
+          }
+        ]
+      },
+      {
+        "text": "Appendix G · Reproducibility Casebook",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-g/"
+          },
+          {
+            "text": "G.1 The List of Thirteen",
+            "link": "/en/dlbook/apx-g/g-1"
+          },
+          {
+            "text": "G.2 The Eight-Item Reproducibility Checklist",
+            "link": "/en/dlbook/apx-g/g-2"
+          },
+          {
+            "text": "G.3 Records of the Thirteen Cases",
+            "link": "/en/dlbook/apx-g/g-3"
+          },
+          {
+            "text": "G.4 Correspondence Between Cases and Checklist Items",
+            "link": "/en/dlbook/apx-g/g-4"
+          },
+          {
+            "text": "G.5 What the Distribution of Types Says",
+            "link": "/en/dlbook/apx-g/g-5"
+          },
+          {
+            "text": "G.6 The Structure Shared by the Thirteen",
+            "link": "/en/dlbook/apx-g/g-6"
+          },
+          {
+            "text": "G.7 Distinguishing “It Was Wrong” from “Its Scope Was Narrow”",
+            "link": "/en/dlbook/apx-g/g-7"
+          },
+          {
+            "text": "G.8 This List Is a Lower Bound",
+            "link": "/en/dlbook/apx-g/g-8"
+          },
+          {
+            "text": "G.9 How to Use This Appendix",
+            "link": "/en/dlbook/apx-g/g-9"
+          }
+        ]
+      },
+      {
+        "text": "Appendix H · Power-Law Fitting and Validation Procedures",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-h/"
+          },
+          {
+            "text": "H.1 Why a Log–Log Straight Line Is Not Evidence",
+            "link": "/en/dlbook/apx-h/h-1"
+          },
+          {
+            "text": "H.2 Definition and Basic Properties",
+            "link": "/en/dlbook/apx-h/h-2"
+          },
+          {
+            "text": "H.3 The Procedure (Problem 1: Fitting a Distribution)",
+            "link": "/en/dlbook/apx-h/h-3"
+          },
+          {
+            "text": "H.4 Reporting Protocol",
+            "link": "/en/dlbook/apx-h/h-4"
+          },
+          {
+            "text": "H.5 Problem 2: Regression Fitting of Scaling Laws",
+            "link": "/en/dlbook/apx-h/h-5"
+          },
+          {
+            "text": "H.6 Checklist of Applications",
+            "link": "/en/dlbook/apx-h/h-6"
+          }
+        ]
+      },
+      {
+        "text": "Appendix I · Notation",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Introduction",
+            "link": "/en/dlbook/apx-i/"
+          },
+          {
+            "text": "I.1 The Two Things This Appendix Does",
+            "link": "/en/dlbook/apx-i/i-1"
+          },
+          {
+            "text": "I.2 Seven Declarations",
+            "link": "/en/dlbook/apx-i/i-2"
+          },
+          {
+            "text": "I.3 General Symbols",
+            "link": "/en/dlbook/apx-i/i-3"
+          },
+          {
+            "text": "I.4 Typeface Conventions—What Is a Scalar and What Is a Matrix",
+            "link": "/en/dlbook/apx-i/i-4"
+          },
+          {
+            "text": "I.5 Random Variables and Realized Values",
+            "link": "/en/dlbook/apx-i/i-5"
+          },
+          {
+            "text": "I.6 Notation for Sets, Spaces, and the Learning Problem",
+            "link": "/en/dlbook/apx-i/i-6"
+          },
+          {
+            "text": "I.7 Index Conventions",
+            "link": "/en/dlbook/apx-i/i-7"
+          },
+          {
+            "text": "I.8 Asymptotic Notation",
+            "link": "/en/dlbook/apx-i/i-8"
+          },
+          {
+            "text": "I.9 Operators and Functions",
+            "link": "/en/dlbook/apx-i/i-9"
+          },
+          {
+            "text": "I.10 Colliding Symbols",
+            "link": "/en/dlbook/apx-i/i-10"
+          },
+          {
+            "text": "I.11 Correspondence with the Literature",
+            "link": "/en/dlbook/apx-i/i-11"
+          }
+        ]
       }
     ]
   }

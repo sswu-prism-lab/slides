@@ -15,7 +15,7 @@ import { withBase } from 'vitepress'
 
 > 제작: 성신여자대학교 AI융합학과 고원준 (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-<p class="dl-bookpdf"><a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a> <span class="dl-bookpdf-note">(2,348쪽, 약 48 MB)</span></p>
+<p class="dl-bookpdf"><a :href="withBase('/dlbook/pdf/DLBook.pdf')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a> <span class="dl-bookpdf-note">(2,346쪽, 약 48 MB)</span></p>
 
 ## 목차
 - **[들어가며](./preface.md)**
@@ -124,10 +124,6 @@ import { withBase } from 'vitepress'
 - **[부록 G · 재현성 사례집](./apx-g/index.md)**
 - **[부록 H · 멱법칙 적합·검증 절차](./apx-h/index.md)**
 - **[부록 I · 표기 규약](./apx-i/index.md)**
-
-<!-- 앞 목록과 떼어 놓는다: 빈 줄만 두면 한 목록으로 이어져 부록 항목의 줄 간격이 넓어진다 -->
-
-- **[맺으며](./afterword.md)**
 
 ## 실습 노트북
 

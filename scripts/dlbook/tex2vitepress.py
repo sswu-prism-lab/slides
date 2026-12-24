@@ -24,7 +24,7 @@ BOOK_TITLE = '딥러닝의 이론적 배경'
 BOOK_PDF = '/dlbook/pdf/DLBook.pdf'
 # 책 첫 쪽의 PDF 링크 옆 괄호 끝에 붙는 안내 (예: ', 현재 PDF 버전 조정 중'). 없으면 ''.
 BOOK_PDF_STATUS = ''
-EN_BOOK_PDF = False      # 영문판(--lang en) 쪽에 영문 책 전체 PDF(DLBook-en.pdf) 내려받기 링크를 달지
+EN_BOOK_PDF = True       # 영문판(--lang en) 쪽에 영문 책 전체 PDF(DLBook-en.pdf) 내려받기 링크를 달지
 BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook.pdf">책 전체 PDF 내려받기</a>')
 
 # ── 언어: 한국어판(기본) / 영문판(--lang en) ──
@@ -451,7 +451,7 @@ class Converter:
         self.math, self.code = [], []
         self.labelpage = {}           # label key → (page, anchor id)
         self.unresolved_secmarks = []  # §번호 가운데 책에 그 장·절·항이 없는 것
-        self.up = '../'               # 다른 단위로 가는 상대 경로의 앞머리 (들어가며·맺으며는 './')
+        self.up = '../'               # 다른 단위로 가는 상대 경로의 앞머리 (들어가며는 './')
         self.page = 'index'
         self.eqn = self.fn = self.idxn = 0
         self.page_fns, self.page_cites = [], []
@@ -1830,7 +1830,7 @@ def book_parts(src):
 
 
 def build_plain(src, stem, page):
-    """번호 없는 한 쪽짜리 글: 머리말 CH00.tex(들어가며) → preface.md, 맺음말 CH99.tex(맺으며) → afterword.md"""
+    """번호 없는 한 쪽짜리 글: 머리말 CH00.tex(들어가며) → preface.md"""
     p = CHAP_DIR / f'{stem}.tex'
     if not p.exists():
         return None
@@ -1849,7 +1849,7 @@ def build_plain(src, stem, page):
     return plain(title)
 
 
-def build_sidebar(src, preface=None, afterword=None):
+def build_sidebar(src, preface=None):
     """notes/dlbook/ch*/meta.json 을 모아 사이드바 JSON 을 만든다 (config.mts 가 import).
     부 → 장 → 절의 3단. 장 묶음은 접어 두고, 지금 읽는 장만 VitePress 가 펼친다."""
     metas = [json.loads(mp.read_text(encoding='utf-8')) for mp in sorted(OUT_ROOT.glob('*/meta.json'))]
@@ -1871,12 +1871,10 @@ def build_sidebar(src, preface=None, afterword=None):
             items.append({'text': T['sb_part'].format(n=n, title=title), 'collapsed': False, 'items': group})
     if apx:
         items.append({'text': T['appendices'], 'collapsed': False, 'items': [unit(m) for m in apx]})
-    if afterword:
-        items.append({'text': afterword, 'link': f'{BASE}afterword'})
     SIDEBAR_JSON.write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_landing(src, preface=None, afterword=None):
+def build_landing(src, preface=None):
     """책 첫 쪽(notes/dlbook/index.md): 전체 목차를 main.tex 에서 읽어 싣고, 올라온 장만 링크한다."""
     main = (MAIN_TEX or src / 'main.tex').read_text(encoding='utf-8')
     metas = [json.loads(p.read_text(encoding='utf-8')) for p in OUT_ROOT.glob('*/meta.json')]
@@ -1932,13 +1930,14 @@ def build_landing(src, preface=None, afterword=None):
     about = ABOUT_MD.read_text(encoding='utf-8').strip()   # 일러두기·저작권·제작 방식·버전 (손으로 고치는 글)
     n_extra = len(extra)
     pdf_note = ''                                # 통합본이 원고 폴더에 있으면 쪽수와 크기를 적는다
-    if LANG == 'ko' and (src / 'main.pdf').exists():
-        info = subprocess.run(['pdfinfo', str(src / 'main.pdf')], capture_output=True, text=True).stdout
+    book = src / 'main.pdf' if LANG == 'ko' else TR_DIR / 'out' / 'main-en.pdf'
+    if book.exists():
+        info = subprocess.run(['pdfinfo', str(book)], capture_output=True, text=True).stdout
         pm = re.search(r'Pages:\s+(\d+)', info)
-        mb = round((src / 'main.pdf').stat().st_size / 1e6)
+        mb = round(book.stat().st_size / 1e6)
         pdf_note = f' <span class="dl-bookpdf-note">{T["pdf_note"].format(pages=int(pm.group(1)), mb=mb, status=BOOK_PDF_STATUS)}</span>' if pm else ''
     if LANG != 'ko':
-        (OUT_ROOT / 'index.md').write_text(landing_en(rows, preface, afterword, about, pdf_note), encoding='utf-8')
+        (OUT_ROOT / 'index.md').write_text(landing_en(rows, preface, about, pdf_note), encoding='utf-8')
         return
     md = f"""---
 title: "{BOOK_TITLE}"
@@ -1961,7 +1960,7 @@ import {{ withBase }} from 'vitepress'
 
 ## 목차
 {('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''}{chr(10).join(rows)}
-{(chr(10) + '<!-- 앞 목록과 떼어 놓는다: 빈 줄만 두면 한 목록으로 이어져 부록 항목의 줄 간격이 넓어진다 -->' + chr(10) + chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''}
+
 ## 실습 노트북
 
 각 장의 실험 코드는 [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) 저장소에 공개되어 있습니다.
@@ -1973,11 +1972,10 @@ import {{ withBase }} from 'vitepress'
     (OUT_ROOT / 'index.md').write_text(md, encoding='utf-8')
 
 
-def landing_en(rows, preface, afterword, about, pdf_note):
+def landing_en(rows, preface, about, pdf_note):
     """영문판 첫 쪽 (notes/en/dlbook/index.md)."""
     pdf = f'<p class="dl-bookpdf">{BOOK_PDF_LINK}{pdf_note}</p>\n\n' if BOOK_PDF_LINK else ''
     pre = ('- **[' + preface + '](./preface.md)**' + chr(10)) if preface else ''
-    aft = (chr(10) + '<!-- keep apart from the list above -->' + chr(10) + chr(10) + '- **[' + afterword + '](./afterword.md)**' + chr(10)) if afterword else ''
     return f"""---
 title: "{BOOK_TITLE}"
 pdf: false
@@ -1995,13 +1993,12 @@ import {{ withBase }} from 'vitepress'
 
 > By Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-{pdf}This English edition is being translated chapter by chapter from the [Korean edition](../../dlbook/index.md).
-Chapters that are not translated yet are listed without links; references to them lead to the Korean pages.
+{pdf}This English edition is a complete translation of the [Korean edition](../../dlbook/index.md).
 Chapter, section, equation, figure, and theorem numbers are the same in both editions.
 
 ## Contents
 {pre}{chr(10).join(rows)}
-{aft}
+
 ## Lab notebooks
 
 The code for the experiments in each chapter is available in the [sswu-prism-lab/TB-of-DL](https://github.com/sswu-prism-lab/TB-of-DL) repository.
@@ -2032,7 +2029,7 @@ def set_lang(lang, src, tr):
     SIDEBAR_JSON = REPO / 'notes' / '.vitepress' / 'dlbook-en.sidebar.json'
     ABOUT_MD = Path(__file__).with_name('about-en.md')
     BOOK_TITLE = 'Theoretical Foundations of Deep Learning'
-    # 영문 책 전체 PDF 는 배포 워크플로가 아직 싣지 않는다. 실게 되면 EN_BOOK_PDF 를 True 로 바꾼다.
+    # 영문 책 전체 PDF 는 dlbook-book-pdf 브랜치의 DLBook-en.pdf 를 배포 워크플로가 싣는다.
     BOOK_PDF = '/en/dlbook/pdf/DLBook-en.pdf'
     BOOK_PDF_LINK = (f'<a :href="withBase(\'{BOOK_PDF}\')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>')
     T.clear(); T.update(T_EN)
@@ -2073,8 +2070,7 @@ if __name__ == '__main__':
             if rnd == 2:
                 print(ch, json.dumps(meta['stats'], ensure_ascii=False))
     preface = build_plain(a.src, 'CH00', 'preface')
-    afterword = build_plain(a.src, 'CH99', 'afterword')
-    build_sidebar(a.src, preface, afterword)
-    build_landing(a.src, preface, afterword)
+    build_sidebar(a.src, preface)
+    build_landing(a.src, preface)
     if a.lang != 'ko':
         write_page_manifest()

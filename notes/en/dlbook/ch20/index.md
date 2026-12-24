@@ -3,11 +3,15 @@ title: "Chapter 20 Embeddings and Distances"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -17,7 +21,7 @@ pdf: false
 
 This chapter confirms one thing again and again: <strong>distance is not a neutral observation tool but a design decision.</strong> Whether one uses the inner product or the cosine changes the nearest-neighbor lists wholesale ([Section 20.1](./20-1.md)); whether one normalizes decides what is preserved and what is discarded ([Section 20.2](./20-2.md)); and there is a theorem that distance itself loses information as the dimension grows, but its premise does not hold well for real representations ([Section 20.3](./20-3.md)). [Section 20.4](./20-4.md) treats the phenomenon of real representations crowding into a narrow cone and the problem of mitigation techniques that fix only the metric, [Section 20.5](./20-5.md) the constraints of systems that must actually compute distances (approximate nearest neighbor search), and [Section 20.6](./20-6.md) how much a famous claim about the linear structure of embedding spaces depended on a single evaluation rule.
 
-The last section is the <strong>fourth reproducibility case</strong> of this book. Following the internal covariate shift of [Section 8.2](../ch08/8-2.md), the confusion of architecture with recipe in [Section 11.9.5](../ch11/11-9.md#subsec-11-9-5), and the inverse-relation leakage of [Section 15.7.7](../ch15/15-7.md#subsec-15-7-7), we meet once more a case in which a seemingly trivial protocol rule produced a famous conclusion. Set the four cases side by side, and a common structure appears. The full list is in [Appendix G](../../../dlbook/apx-g/index.md "Korean edition (not yet translated)").
+The last section is the <strong>fourth reproducibility case</strong> of this book. Following the internal covariate shift of [Section 8.2](../ch08/8-2.md), the confusion of architecture with recipe in [Section 11.9.5](../ch11/11-9.md#subsec-11-9-5), and the inverse-relation leakage of [Section 15.7.7](../ch15/15-7.md#subsec-15-7-7), we meet once more a case in which a seemingly trivial protocol rule produced a famous conclusion. Set the four cases side by side, and a common structure appears. The full list is in [Appendix G](../apx-g/index.md).
 
 ## Contents of this chapter {#contents}
 

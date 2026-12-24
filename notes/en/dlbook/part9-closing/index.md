@@ -3,11 +3,15 @@ title: "Part 9 Closing"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -816,6 +820,6 @@ The last row is also worth pointing out. In [Section 55.2.7](../ch55/55-2.md#sub
 
 </div>
 
-With this, the nine parts come to an end. Part&nbsp;1 set up learning as a single problem, Part&nbsp;2 looked at how signals flow, Part&nbsp;3 at the biases that architecture creates, Part&nbsp;4 at representation, Part&nbsp;5 at generation, Part&nbsp;6 at generalization, Part&nbsp;7 at the lens of statistical physics, Part&nbsp;8 at trustworthiness, and Part&nbsp;9 at scale and alignment. What remains is to step back and look at all of it, and that is the task of the epilogue.
+With this, the nine parts come to an end. Part&nbsp;1 set up learning as a single problem, Part&nbsp;2 looked at how signals flow, Part&nbsp;3 at the biases that architecture creates, Part&nbsp;4 at representation, Part&nbsp;5 at generation, Part&nbsp;6 at generalization, Part&nbsp;7 at the lens of statistical physics, Part&nbsp;8 at trustworthiness, and Part&nbsp;9 at scale and alignment.
 
 </div>

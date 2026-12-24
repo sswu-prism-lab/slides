@@ -3,11 +3,15 @@ title: "Chapter 2 Where Loss Functions Come From"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -464,11 +468,6 @@ pdf: false
 <ul class="dl-index-list">
 <li>
 
-[$f$-divergence](./2-5.md#idx-22)
-
-</li>
-<li>
-
 [canonical link function](./2-6.md#idx-26)
 
 </li>
@@ -495,6 +494,11 @@ pdf: false
 <li>
 
 [exponential family](./2-6.md#idx-23)
+
+</li>
+<li>
+
+[$f$-divergence](./2-5.md#idx-22)
 
 </li>
 <li>

@@ -3,11 +3,15 @@ title: "Chapter 11 Convolution"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -21,12 +25,12 @@ Before we start, let us settle one term. In this book the word <em>kernel</em> i
 <div class="dl-tail-title">Notes</div>
 <div class="dl-fn" id="fn-1">
 
-<a class="dl-fn-num" href="#fnref-1">&#42;</a> This chapter presupposes [Appendix A](../../../dlbook/apx-a/index.md "Korean edition (not yet translated)") (linear algebra) and [Appendix D](../../../dlbook/apx-d/index.md "Korean edition (not yet translated)") (differentiation), and frequently draws on the VJP of [Section 5.3.2](../ch05/5-3.md#subsec-5-3-2) and the discussion of inductive bias in [Section 1.4](../ch01/1-4.md).
+<a class="dl-fn-num" href="#fnref-1">&#42;</a> This chapter presupposes [Appendix A](../apx-a/index.md) (linear algebra) and [Appendix D](../apx-d/index.md) (differentiation), and frequently draws on the VJP of [Section 5.3.2](../ch05/5-3.md#subsec-5-3-2) and the discussion of inductive bias in [Section 1.4](../ch01/1-4.md).
 
 </div>
 <div class="dl-fn" id="fn-2">
 
-<a class="dl-fn-num" href="#fnref-2">†</a> The $\ker(A)$ of linear algebra is not called a kernel in this book; it is fixed as the null space ([Appendix I](../../../dlbook/apx-i/index.md "Korean edition (not yet translated)")). This chapter is the only place where the kernel function $\kappa$ and the convolution kernel appear together, so the distinction is made here once and for all. The kernel of [Chapter 35](../ch35/index.md) (NTK) belongs to the lineage of the kernel function $\kappa$ and has nothing to do with the convolution kernel.
+<a class="dl-fn-num" href="#fnref-2">†</a> The $\ker(A)$ of linear algebra is not called a kernel in this book; it is fixed as the null space ([Appendix I](../apx-i/index.md)). This chapter is the only place where the kernel function $\kappa$ and the convolution kernel appear together, so the distinction is made here once and for all. The kernel of [Chapter 35](../ch35/index.md) (NTK) belongs to the lineage of the kernel function $\kappa$ and has nothing to do with the convolution kernel.
 
 </div>
 </div>

@@ -23,3 +23,4 @@ The web edition is produced from that manuscript by a dedicated converter and [V
 ## Versions
 
 - December 14, 2026: translation of the English edition begun, from the Korean edition `TBofDLBook-Neumann`.
+- December 24, 2026: first complete English edition.

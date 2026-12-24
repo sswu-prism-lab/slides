@@ -15,11 +15,13 @@ import { withBase } from 'vitepress'
 
 > By Wonjun Ko, Department of AI Convergence, Sungshin Women's University (<a href="mailto:wjko@sungshin.ac.kr" class="rainbow-link">wjko@sungshin.ac.kr</a>)
 
-This English edition is being translated chapter by chapter from the [Korean edition](../../dlbook/index.md).
-Chapters that are not translated yet are listed without links; references to them lead to the Korean pages.
+<p class="dl-bookpdf"><a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a> <span class="dl-bookpdf-note">(2,767 pages, about 34 MB)</span></p>
+
+This English edition is a complete translation of the [Korean edition](../../dlbook/index.md).
 Chapter, section, equation, figure, and theorem numbers are the same in both editions.
 
 ## Contents
+- **[Preface](./preface.md)**
 
 ### Part 1 · The Problem of Learning <span class="dl-vol">Vol. 1</span> {#part1}
 
@@ -116,15 +118,15 @@ Chapter, section, equation, figure, and theorem numbers are the same in both edi
 
 ### Appendices
 
-- <span class="dl-todo">Appendix A · Linear Algebra</span>
-- <span class="dl-todo">Appendix B · Probability and Information Theory</span>
-- <span class="dl-todo">Appendix C · Optimization</span>
-- <span class="dl-todo">Appendix D · Differentiation</span>
-- <span class="dl-todo">Appendix E · Probability Inequalities</span>
-- <span class="dl-todo">Appendix F · Frequently Used Closed Forms</span>
-- <span class="dl-todo">Appendix G · Reproducibility Casebook</span>
-- <span class="dl-todo">Appendix H · Power-Law Fitting and Validation Procedures</span>
-- <span class="dl-todo">Appendix I · Notation</span>
+- **[Appendix A · Linear Algebra](./apx-a/index.md)**
+- **[Appendix B · Probability and Information Theory](./apx-b/index.md)**
+- **[Appendix C · Optimization](./apx-c/index.md)**
+- **[Appendix D · Differentiation](./apx-d/index.md)**
+- **[Appendix E · Probability Inequalities](./apx-e/index.md)**
+- **[Appendix F · Frequently Used Closed Forms](./apx-f/index.md)**
+- **[Appendix G · Reproducibility Casebook](./apx-g/index.md)**
+- **[Appendix H · Power-Law Fitting and Validation Procedures](./apx-h/index.md)**
+- **[Appendix I · Notation](./apx-i/index.md)**
 
 ## Lab notebooks
 
@@ -155,5 +157,6 @@ The web edition is produced from that manuscript by a dedicated converter and [V
 ## Versions
 
 - December 14, 2026: translation of the English edition begun, from the Korean edition `TBofDLBook-Neumann`.
+- December 24, 2026: first complete English edition.
 
 </div>

@@ -1,0 +1,73 @@
+{
+  "chapter": 103,
+  "kind": "apx",
+  "label": "Appendix C",
+  "part": null,
+  "slug": "apx-c",
+  "title": "Optimization",
+  "sections": [
+    {
+      "num": "C.1",
+      "title": "Convexity",
+      "link": "/en/dlbook/apx-c/c-1"
+    },
+    {
+      "num": "C.2",
+      "title": "Lagrange Duality",
+      "link": "/en/dlbook/apx-c/c-2"
+    },
+    {
+      "num": "C.3",
+      "title": "KKT",
+      "link": "/en/dlbook/apx-c/c-3"
+    },
+    {
+      "num": "C.4",
+      "title": "Summary of Convergence Rates",
+      "link": "/en/dlbook/apx-c/c-4"
+    },
+    {
+      "num": "C.5",
+      "title": "Proximal Operators and Separable Penalties",
+      "link": "/en/dlbook/apx-c/c-5"
+    },
+    {
+      "num": "C.6",
+      "title": "Laplace Approximation",
+      "link": "/en/dlbook/apx-c/c-6"
+    }
+  ],
+  "stats": {
+    "autolink": 2,
+    "display_math": 8,
+    "display_math_numbered": 13,
+    "env:align": 1,
+    "env:align*": 1,
+    "env:assumption": 1,
+    "env:definition": 6,
+    "env:equation": 9,
+    "env:equation*": 7,
+    "env:lemma": 1,
+    "env:proof": 9,
+    "env:proposition": 4,
+    "env:remark": 12,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 4,
+    "env_numbered_multiline": 1,
+    "index": 17,
+    "inline_math": 193,
+    "section": 6,
+    "table": 2,
+    "xref": 41,
+    "xref_in_math": 0,
+    "xref_other_chapter": 27
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "footnotesize": 1,
+    "relax": 1,
+    "small": 1
+  },
+  "inferred_numbers": {}
+}

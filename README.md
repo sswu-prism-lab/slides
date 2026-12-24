@@ -77,7 +77,7 @@ npm run notes:build    # 빌드 (결과: notes/.vitepress/dist)
 
 - 변환·검사 방법, 지원하는 LaTeX 구성: [`scripts/dlbook/README.md`](scripts/dlbook/README.md)
 - 책 첫 쪽의 일러두기·저작권·버전 목록: `scripts/dlbook/about.md`
-- 책 전체 PDF(`DLBook.pdf`)는 크기 때문에 `main` 이 아니라 `dlbook-book-pdf` 브랜치에 있고, 배포할 때 사이트로 복사됩니다. 원고를 다시 조판하면 그 브랜치의 파일을 바꿉니다.
+- 책 전체 PDF(`DLBook.pdf`, 영문판 `DLBook-en.pdf`)는 크기 때문에 `main` 이 아니라 `dlbook-book-pdf` 브랜치에 있고, 배포할 때 사이트로 복사됩니다. 원고를 다시 조판하면 그 브랜치의 파일을 바꿉니다.
 
 ## 배포
 

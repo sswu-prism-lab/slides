@@ -1,0 +1,88 @@
+{
+  "chapter": 105,
+  "kind": "apx",
+  "label": "Appendix E",
+  "part": null,
+  "slug": "apx-e",
+  "title": "Probability Inequalities",
+  "sections": [
+    {
+      "num": "E.1",
+      "title": "Jensen's Inequality",
+      "link": "/en/dlbook/apx-e/e-1"
+    },
+    {
+      "num": "E.2",
+      "title": "Markov's Inequality",
+      "link": "/en/dlbook/apx-e/e-2"
+    },
+    {
+      "num": "E.3",
+      "title": "Chebyshev's Inequality",
+      "link": "/en/dlbook/apx-e/e-3"
+    },
+    {
+      "num": "E.4",
+      "title": "The Chernoff Method",
+      "link": "/en/dlbook/apx-e/e-4"
+    },
+    {
+      "num": "E.5",
+      "title": "Hoeffding's Inequality",
+      "link": "/en/dlbook/apx-e/e-5"
+    },
+    {
+      "num": "E.6",
+      "title": "Bernstein's Inequality",
+      "link": "/en/dlbook/apx-e/e-6"
+    },
+    {
+      "num": "E.7",
+      "title": "McDiarmid's Inequality",
+      "link": "/en/dlbook/apx-e/e-7"
+    },
+    {
+      "num": "E.8",
+      "title": "Sub-Gaussian and Sub-Exponential Variables",
+      "link": "/en/dlbook/apx-e/e-8"
+    },
+    {
+      "num": "E.9",
+      "title": "Matrix Concentration",
+      "link": "/en/dlbook/apx-e/e-9"
+    },
+    {
+      "num": "E.10",
+      "title": "Summary and Usage Guide",
+      "link": "/en/dlbook/apx-e/e-10"
+    }
+  ],
+  "stats": {
+    "display_math": 3,
+    "display_math_numbered": 14,
+    "env:corollary": 2,
+    "env:definition": 3,
+    "env:enumerate": 1,
+    "env:equation": 14,
+    "env:equation*": 3,
+    "env:lemma": 3,
+    "env:proof": 15,
+    "env:proposition": 1,
+    "env:remark": 12,
+    "env:table": 3,
+    "env:tabular": 3,
+    "env:theorem": 9,
+    "index": 13,
+    "inline_math": 226,
+    "section": 10,
+    "table": 3,
+    "xref": 62,
+    "xref_in_math": 0,
+    "xref_other_chapter": 25
+  },
+  "dropped_layout_commands": {
+    "centering": 3,
+    "small": 3
+  },
+  "inferred_numbers": {}
+}

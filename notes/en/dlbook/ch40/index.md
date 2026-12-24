@@ -3,11 +3,15 @@ title: "Chapter 40 Ensembles and Free Energy"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -22,7 +26,7 @@ This chapter builds the dictionary of that language. The order is as follows. We
 <div class="dl-box dl-dlconvention">
 <div class="dl-box-title">Convention</div>
 
-This part assumes a reader with no background in physics. All that is needed is conditional expectation and the law of large numbers, Gaussian integrals ([Section F.1](../../../dlbook/apx-f/f-1.md "Korean edition (not yet translated)")), eigendecomposition ([Appendix A](../../../dlbook/apx-a/index.md "Korean edition (not yet translated)")), and Lagrange multipliers and the Laplace approximation ([Appendix C](../../../dlbook/apx-c/index.md "Korean edition (not yet translated)")). <strong>No knowledge of physics is required; every concept needed is defined within this part.</strong> For units, we set the Boltzmann constant to $1$, so that temperature and energy are measured in the same units.
+This part assumes a reader with no background in physics. All that is needed is conditional expectation and the law of large numbers, Gaussian integrals ([Section F.1](../apx-f/f-1.md)), eigendecomposition ([Appendix A](../apx-a/index.md)), and Lagrange multipliers and the Laplace approximation ([Appendix C](../apx-c/index.md)). <strong>No knowledge of physics is required; every concept needed is defined within this part.</strong> For units, we set the Boltzmann constant to $1$, so that temperature and energy are measured in the same units.
 
 </div>
 

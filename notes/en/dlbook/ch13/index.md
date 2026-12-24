@@ -3,11 +3,15 @@ title: "Chapter 13 Attention and Transformers"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -19,7 +23,7 @@ pdf: false
 <div class="dl-tail-title">Notes</div>
 <div class="dl-fn" id="fn-1">
 
-<a class="dl-fn-num" href="#fnref-1">&#42;</a> This chapter draws on [Section 2.3](../ch02/2-3.md) (cross-entropy and log-sum-exp), [Section 2.4](../ch02/2-4.md) (softmax and temperature), [Section 12.6](../ch12/12-6.md) (the origin of attention), and [Section 12.7](../ch12/12-7.md) (the asymmetry of parallelization). The notation follows [Appendix I](../../../dlbook/apx-i/index.md "Korean edition (not yet translated)"), and in this chapter $T$ is the sequence length, $d$ the model width (the embedding dimension), and $h$ the number of heads. Temperature is not written as $T$, so there is no clash over $T$ ([Appendix I.10](../../../dlbook/apx-i/i-10.md "Korean edition (not yet translated)")).
+<a class="dl-fn-num" href="#fnref-1">&#42;</a> This chapter draws on [Section 2.3](../ch02/2-3.md) (cross-entropy and log-sum-exp), [Section 2.4](../ch02/2-4.md) (softmax and temperature), [Section 12.6](../ch12/12-6.md) (the origin of attention), and [Section 12.7](../ch12/12-7.md) (the asymmetry of parallelization). The notation follows [Appendix I](../apx-i/index.md), and in this chapter $T$ is the sequence length, $d$ the model width (the embedding dimension), and $h$ the number of heads. Temperature is not written as $T$, so there is no clash over $T$ ([Appendix I.10](../apx-i/i-10.md)).
 
 </div>
 <div class="dl-fn" id="fn-2">

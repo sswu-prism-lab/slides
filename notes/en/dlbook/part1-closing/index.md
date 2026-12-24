@@ -3,11 +3,15 @@ title: "Part 1 Closing"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -190,7 +194,7 @@ This is the end of Part&nbsp;1. We have defined the loss, learned how to lower i
 </div>
 <div class="dl-fn" id="fn-3">
 
-<a class="dl-fn-num" href="#fnref-3">‡</a> See [Section 2.5.4](../ch02/2-5.md#subsec-2-5-4), and for the same pitfall in importance sampling, [Appendix B.8](../../../dlbook/apx-b/b-8.md "Korean edition (not yet translated)").
+<a class="dl-fn-num" href="#fnref-3">‡</a> See [Section 2.5.4](../ch02/2-5.md#subsec-2-5-4), and for the same pitfall in importance sampling, [Appendix B.8](../apx-b/b-8.md).
 
 </div>
 <div class="dl-fn" id="fn-4">

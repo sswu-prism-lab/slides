@@ -1,0 +1,67 @@
+{
+  "chapter": 104,
+  "kind": "apx",
+  "label": "Appendix D",
+  "part": null,
+  "slug": "apx-d",
+  "title": "Differentiation",
+  "sections": [
+    {
+      "num": "D.1",
+      "title": "Layout Convention",
+      "link": "/en/dlbook/apx-d/d-1"
+    },
+    {
+      "num": "D.2",
+      "title": "The Jacobian",
+      "link": "/en/dlbook/apx-d/d-2"
+    },
+    {
+      "num": "D.3",
+      "title": "The Hessian",
+      "link": "/en/dlbook/apx-d/d-3"
+    },
+    {
+      "num": "D.4",
+      "title": "Rules of Matrix Calculus",
+      "link": "/en/dlbook/apx-d/d-4"
+    },
+    {
+      "num": "D.5",
+      "title": "Points of Nondifferentiability",
+      "link": "/en/dlbook/apx-d/d-5"
+    },
+    {
+      "num": "D.6",
+      "title": "Two Gradient Estimators",
+      "link": "/en/dlbook/apx-d/d-6"
+    }
+  ],
+  "stats": {
+    "autolink": 1,
+    "display_math": 1,
+    "display_math_numbered": 7,
+    "env:definition": 6,
+    "env:equation": 7,
+    "env:equation*": 1,
+    "env:itemize": 1,
+    "env:proof": 4,
+    "env:proposition": 4,
+    "env:remark": 11,
+    "env:table": 7,
+    "env:tabular": 7,
+    "env:theorem": 2,
+    "index": 10,
+    "inline_math": 203,
+    "section": 6,
+    "table": 7,
+    "xref": 37,
+    "xref_in_math": 0,
+    "xref_other_chapter": 25
+  },
+  "dropped_layout_commands": {
+    "centering": 7,
+    "phantom": 5
+  },
+  "inferred_numbers": {}
+}

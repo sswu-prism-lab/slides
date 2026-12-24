@@ -1,0 +1,75 @@
+{
+  "chapter": 106,
+  "kind": "apx",
+  "label": "Appendix F",
+  "part": null,
+  "slug": "apx-f",
+  "title": "Frequently Used Closed Forms",
+  "sections": [
+    {
+      "num": "F.1",
+      "title": "Gaussian Integrals",
+      "link": "/en/dlbook/apx-f/f-1"
+    },
+    {
+      "num": "F.2",
+      "title": "KL Between Gaussians",
+      "link": "/en/dlbook/apx-f/f-2"
+    },
+    {
+      "num": "F.3",
+      "title": "The Softmax Jacobian",
+      "link": "/en/dlbook/apx-f/f-3"
+    },
+    {
+      "num": "F.4",
+      "title": "Sigmoid Identities",
+      "link": "/en/dlbook/apx-f/f-4"
+    },
+    {
+      "num": "F.5",
+      "title": "Jacobians of Normalization Layers",
+      "link": "/en/dlbook/apx-f/f-5"
+    },
+    {
+      "num": "F.6",
+      "title": "Closed Forms Used in Diffusion Models",
+      "link": "/en/dlbook/apx-f/f-6"
+    },
+    {
+      "num": "F.7",
+      "title": "Common Constants and Approximations",
+      "link": "/en/dlbook/apx-f/f-7"
+    }
+  ],
+  "stats": {
+    "autolink": 7,
+    "display_math": 5,
+    "display_math_numbered": 34,
+    "env:align": 3,
+    "env:corollary": 1,
+    "env:definition": 1,
+    "env:equation": 21,
+    "env:equation*": 5,
+    "env:gather": 2,
+    "env:proof": 29,
+    "env:proposition": 28,
+    "env:remark": 17,
+    "env:table": 1,
+    "env:tabular": 1,
+    "env:theorem": 3,
+    "env_numbered_multiline": 5,
+    "index": 14,
+    "inline_math": 349,
+    "section": 7,
+    "table": 1,
+    "xref": 71,
+    "xref_in_math": 0,
+    "xref_other_chapter": 47
+  },
+  "dropped_layout_commands": {
+    "centering": 1,
+    "small": 1
+  },
+  "inferred_numbers": {}
+}

@@ -1,0 +1,66 @@
+{
+  "chapter": 108,
+  "kind": "apx",
+  "label": "Appendix H",
+  "part": null,
+  "slug": "apx-h",
+  "title": "Power-Law Fitting and Validation Procedures",
+  "sections": [
+    {
+      "num": "H.1",
+      "title": "Why a Log–Log Straight Line Is Not Evidence",
+      "link": "/en/dlbook/apx-h/h-1"
+    },
+    {
+      "num": "H.2",
+      "title": "Definition and Basic Properties",
+      "link": "/en/dlbook/apx-h/h-2"
+    },
+    {
+      "num": "H.3",
+      "title": "The Procedure (Problem 1: Fitting a Distribution)",
+      "link": "/en/dlbook/apx-h/h-3"
+    },
+    {
+      "num": "H.4",
+      "title": "Reporting Protocol",
+      "link": "/en/dlbook/apx-h/h-4"
+    },
+    {
+      "num": "H.5",
+      "title": "Problem 2: Regression Fitting of Scaling Laws",
+      "link": "/en/dlbook/apx-h/h-5"
+    },
+    {
+      "num": "H.6",
+      "title": "Checklist of Applications",
+      "link": "/en/dlbook/apx-h/h-6"
+    }
+  ],
+  "stats": {
+    "autolink": 3,
+    "cite": 3,
+    "display_math_numbered": 5,
+    "env:definition": 1,
+    "env:enumerate": 2,
+    "env:equation": 5,
+    "env:itemize": 1,
+    "env:proof": 3,
+    "env:proposition": 2,
+    "env:remark": 9,
+    "env:table": 4,
+    "env:tabular": 4,
+    "index": 1,
+    "inline_math": 151,
+    "section": 6,
+    "table": 4,
+    "xref": 36,
+    "xref_in_math": 0,
+    "xref_other_chapter": 33
+  },
+  "dropped_layout_commands": {
+    "centering": 4,
+    "small": 4
+  },
+  "inferred_numbers": {}
+}

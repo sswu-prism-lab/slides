@@ -39,11 +39,11 @@ python3 scripts/dlbook/audit.py --src /path/to/Neumann --lang en --chapter CH06
 - 그림은 영문 원고의 `en/images/` 를 먼저 찾고, 없으면 한국어 그림(`images/`)을 쓴다(영문 PDF 조판과 같은 규칙).
 - 한↔영 전환 링크는 `notes/.vitepress/theme/DlbookLangSwitch.vue` 가 `dlbook-en.pages.json` 을 보고 단다. 영문 쪽에는 늘 한국어 쪽 링크를, 한국어 쪽에는 영문 쪽이 있을 때만 영문 링크를 단다. 한국어 쪽은 다시 변환하지 않아도 된다.
 - 영문 쪽의 `<html lang="en">` 과 화면 문구(On this page · Previous · Next)는 `config.mts` 의 `locales.en` 이 정한다. `label` 을 비워 두어 VitePress 내장 언어 메뉴는 나오지 않는다.
-- 영문 책 전체 PDF 는 아직 배포하지 않으므로 영문 쪽에는 내려받기 링크를 달지 않는다(`tex2vitepress.py` 의 `EN_BOOK_PDF`).
+- 영문 책 전체 PDF(`DLBook-en.pdf`)도 `dlbook-book-pdf` 브랜치에 두고, 워크플로가 `notes/en/dlbook/pdf/` 로 복사한다. 첫 쪽의 쪽수·크기는 `<tr>/out/main-en.pdf` 가 있으면 거기서 읽는다.
 
 ## 책 전체 PDF
 
-PDF 는 책 전체 한 파일(`DLBook.pdf`, 통합본 `main.pdf` 그대로)만 둔다. 장별로 자르면 파일마다 책 전체 기준의
+PDF 는 판마다 책 전체 한 파일(한국어판 `DLBook.pdf`, 영문판 `DLBook-en.pdf`)만 둔다. 장별로 자르면 파일마다 책 전체 기준의
 한글 글꼴 조각이 되풀이해 들어가 66개에 529 MB 가 되었기 때문이다 (통합본은 47 MB).
 
 파일은 `main` 에 넣지 않고 이력이 분리된 `dlbook-book-pdf` 브랜치에 두며, 배포 워크플로가 사이트의
@@ -97,7 +97,7 @@ git add -A && git commit -m "Update book PDF" && git push origin HEAD:dlbook-boo
 | `\footnote` | 쪽 끝의 각주 (장 단위 번호) |
 | `\index` | 보이지 않는 위치 표시 + 장 첫 쪽의 색인어 목록 |
 | `\mycmt{…}` | 기존 노트의 `.gloss` (위첨자 영문 병기) |
-| 머리말 `CH00.tex`, 맺음말 `CH99.tex` | `notes/dlbook/preface.md`, `afterword.md` (변환할 때마다 함께 만든다) |
+| 머리말 `CH00.tex` | `notes/dlbook/preface.md` (변환할 때마다 함께 만든다) |
 | 책 첫 쪽의 일러두기·저작권·제작 방식·버전 | `scripts/dlbook/about.md` (손으로 고치는 글. 변환할 때 첫 쪽 끝에 붙는다) |
 | 수식 모드에 싸인 참조 `$\refeq{…}$` | 본문 참조(링크)로 싣는다 |
 | 그림 환경 안의 `\def\이름{…}` | TikZ 조판에 함께 넘긴다 |

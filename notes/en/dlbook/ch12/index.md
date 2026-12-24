@@ -3,11 +3,15 @@ title: "Chapter 12 Recurrence and State"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -21,7 +25,7 @@ At the end of this chapter we reach the fundamental limit of recurrence, the imp
 <div class="dl-tail-title">Notes</div>
 <div class="dl-fn" id="fn-1">
 
-<a class="dl-fn-num" href="#fnref-1">&#42;</a> This chapter draws on [Section 5.1](../ch05/5-1.md) (the chain rule and unrolling in time), [Section 7.6](../ch07/7-6.md) (spectral analysis of signal propagation), and [Section 9.2](../ch09/9-2.md) (residual connections). The notation follows [Appendix I](../../../dlbook/apx-i/index.md "Korean edition (not yet translated)"), and in this chapter $T$ is not a temperature but the sequence length.
+<a class="dl-fn-num" href="#fnref-1">&#42;</a> This chapter draws on [Section 5.1](../ch05/5-1.md) (the chain rule and unrolling in time), [Section 7.6](../ch07/7-6.md) (spectral analysis of signal propagation), and [Section 9.2](../ch09/9-2.md) (residual connections). The notation follows [Appendix I](../apx-i/index.md), and in this chapter $T$ is not a temperature but the sequence length.
 
 </div>
 </div>
