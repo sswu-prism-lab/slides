@@ -66,7 +66,7 @@ FLOPs
 
 </td><td style="text-align:left">
 
-at 90% sparsity, ideal $10$-fold vs. measured $1.84$-fold (18% attained)
+at 90% sparsity, ideal $10$-fold vs. measured $2.33$-fold (23% attained)
 
 </td><td style="text-align:center">
 
@@ -173,7 +173,7 @@ preference accuracy
 
 </td><td style="text-align:left">
 
-preference accuracy already $1.0000$ at $5$ steps, yet capability $0.2467$ at $160$ steps
+preference accuracy already $1.0000$ at $5$ steps, yet capability $0.1967$ at $160$ steps
 
 </td><td style="text-align:center">
 
@@ -633,12 +633,12 @@ Can the causes of loss spikes be predicted in advance? [Section 53.9](../ch53/53
 </li>
 <li>
 
-Can one align a model while eliminating the alignment tax? In [Section 55.11.5](../ch55/55-11.md#subsec-55-11-5) the cause was narrowed down not to the <em>content</em> of the preferences but to the <em>form of the loss</em> (capability dropped even when the preferences were flipped). Whether alignment still works once that form is changed remains open.
+Can one align a model while eliminating the alignment tax? In [Section 55.11.5](../ch55/55-11.md#subsec-55-11-5) the cause was narrowed down not to the <em>content</em> of the preferences but to the <em>form of the loss</em>—the term that pushes down the likelihood of sequences the model was using (capability barely dropped when the preferences were flipped so that unused sequences were pushed down). Whether alignment still works once that form is changed remains open.
 
 </li>
 <li>
 
-How can reward hacking be detected when the true objective cannot be measured? [Section 55.8.6](../ch55/55-8.md#subsec-55-8-6) posed this question precisely and could not answer it: the correlation between the ensemble variance and the actual error was only $+0.41$.
+How can reward hacking be detected when the true objective cannot be measured? [Section 55.8.6](../ch55/55-8.md#subsec-55-8-6) posed this question precisely and could not answer it: the correlation between the ensemble variance and the actual error was $-0.03$, as good as none.
 
 </li>
 <li>
