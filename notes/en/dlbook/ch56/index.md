@@ -3,11 +3,15 @@ title: "Chapter 56 Evaluation"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -15,7 +19,7 @@ pdf: false
 
 <span class="dl-lettrine">T</span>he previous two chapters were the story of <em>making</em> models. This chapter is the story of <em>measuring</em> what was made. Coming later in order does not make it less important; quite the opposite. Every time we said “it got better” in the preceding fifty-five chapters of this book, the basis of that judgment was some measurement, and <strong>if that measurement was wrong, everything built on it is shaken.</strong>
 
-The casebook of [Appendix G](../../../dlbook/apx-g/index.md "Korean edition (not yet translated)") showed this thirteen times. An explanation cited for nearly a decade as the reason batch normalization works was refuted ([Section 8.2](../ch08/8-2.md)); much of the accuracy a new architecture supposedly gained came from its training recipe ([Section 11.9.5](../ch11/11-9.md#subsec-11-9-5)); a link-prediction leaderboard was effectively a contest in memorizing inverse relations ([Section 15.7.7](../ch15/15-7.md#subsec-15-7-7)); and a large share of the famous embedding-analogy result was produced by a single line of evaluation code ([Section 20.6.5](../ch20/20-6.md#subsec-20-6-5)). In none of the thirteen cases was the model badly built. <strong>Six were directly problems of comparison and evaluation methodology, and most of the remaining seven came from the same root: no control was included.</strong>
+The casebook of [Appendix G](../apx-g/index.md) showed this thirteen times. An explanation cited for nearly a decade as the reason batch normalization works was refuted ([Section 8.2](../ch08/8-2.md)); much of the accuracy a new architecture supposedly gained came from its training recipe ([Section 11.9.5](../ch11/11-9.md#subsec-11-9-5)); a link-prediction leaderboard was effectively a contest in memorizing inverse relations ([Section 15.7.7](../ch15/15-7.md#subsec-15-7-7)); and a large share of the famous embedding-analogy result was produced by a single line of evaluation code ([Section 20.6.5](../ch20/20-6.md#subsec-20-6-5)). In none of the thirteen cases was the model badly built. <strong>Six were directly problems of comparison and evaluation methodology, and most of the remaining seven came from the same root: no control was included.</strong>
 
 The seven sections of this chapter open, one at a time, the seven places where methods of measurement break down: where test items leak into the training data ([Section 56.1](./56-1.md)), where people are asked ([Section 56.2](./56-2.md)), where not being able to is confused with not doing ([Section 56.3](./56-3.md)), where a model is asked in place of people ([Section 56.4](./56-4.md)), where two numbers are compared ([Section 56.5](./56-5.md)), where the individual items are examined ([Section 56.6](./56-6.md)), and where all of this is handed over to others ([Section 56.7](./56-7.md)).
 

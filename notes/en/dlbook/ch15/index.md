@@ -3,11 +3,15 @@ title: "Chapter 15 Graphs"
 pdf: false
 ---
 
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 <div class="dlbook">
 
 <div class="dl-pagebar">
 
-[Theoretical Foundations of Deep Learning](../index.md)
+[Theoretical Foundations of Deep Learning](../index.md) · <a :href="withBase('/en/dlbook/pdf/DLBook-en.pdf')" target="_blank" download="DLBook-en.pdf">Download the whole book (PDF)</a>
 
 </div>
 
@@ -21,7 +25,7 @@ One honest forewarning must be placed at the outset. The implicit assumption on 
 <div class="dl-tail-title">Notes</div>
 <div class="dl-fn" id="fn-1">
 
-<a class="dl-fn-num" href="#fnref-1">&#42;</a> Notation of this chapter: graph $G=(\mathcal{V},\mathcal{E})$, number of nodes $n=|\mathcal{V}|$, adjacency matrix $A\in\{0,1\}^{n\times n}$, degree matrix $D=\operatorname{diag}(A\mathbf{1})$, neighbors of node $v$ $\mathcal{N}(v)$, and the representation of node $v$ at layer $l$ $h_v^{(l)}\in\mathbb{R}^{d}$. Undirected graphs are the default, and directed or weighted extensions are stated as they arise. This chapter draws on [Section 11.1](../ch11/11-1.md) (weight sharing), [Section 13.1.2](../ch13/13-1.md#subsec-13-1-2) (permutation equivariance), and [Appendix A.2](../../../dlbook/apx-a/a-2.md "Korean edition (not yet translated)") (eigenvalues).
+<a class="dl-fn-num" href="#fnref-1">&#42;</a> Notation of this chapter: graph $G=(\mathcal{V},\mathcal{E})$, number of nodes $n=|\mathcal{V}|$, adjacency matrix $A\in\{0,1\}^{n\times n}$, degree matrix $D=\operatorname{diag}(A\mathbf{1})$, neighbors of node $v$ $\mathcal{N}(v)$, and the representation of node $v$ at layer $l$ $h_v^{(l)}\in\mathbb{R}^{d}$. Undirected graphs are the default, and directed or weighted extensions are stated as they arise. This chapter draws on [Section 11.1](../ch11/11-1.md) (weight sharing), [Section 13.1.2](../ch13/13-1.md#subsec-13-1-2) (permutation equivariance), and [Appendix A.2](../apx-a/a-2.md) (eigenvalues).
 
 </div>
 </div>

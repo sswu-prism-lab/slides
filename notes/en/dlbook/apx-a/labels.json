@@ -1,0 +1,146 @@
+{
+"ch:app-linalg": [
+"index",
+"top"
+],
+"ch:#A": [
+"index",
+"top"
+],
+"sec:#A.1": [
+"a-1",
+"top"
+],
+"sec:app-linalg-rank": [
+"a-1",
+"top"
+],
+"prop:four-subspaces": [
+"a-1",
+"prop-four-subspaces"
+],
+"thm:rank-nullity": [
+"a-1",
+"thm-rank-nullity"
+],
+"prop:rank-identities": [
+"a-1",
+"prop-rank-identities"
+],
+"sec:#A.2": [
+"a-2",
+"top"
+],
+"sec:app-linalg-eig": [
+"a-2",
+"top"
+],
+"thm:spectral": [
+"a-2",
+"thm-spectral"
+],
+"prop:rayleigh": [
+"a-2",
+"prop-rayleigh"
+],
+"prop:power-iter": [
+"a-2",
+"prop-power-iter"
+],
+"eq:power-rate": [
+"a-2",
+"eq-power-rate"
+],
+"thm:perron": [
+"a-2",
+"thm-perron"
+],
+"sec:#A.3": [
+"a-3",
+"top"
+],
+"sec:app-linalg-svd": [
+"a-3",
+"top"
+],
+"thm:svd": [
+"a-3",
+"thm-svd"
+],
+"thm:eym": [
+"a-3",
+"thm-eym"
+],
+"prop:pinv-lsq": [
+"a-3",
+"prop-pinv-lsq"
+],
+"sec:#A.4": [
+"a-4",
+"top"
+],
+"sec:app-linalg-norm": [
+"a-4",
+"top"
+],
+"prop:norm-svd": [
+"a-4",
+"prop-norm-svd"
+],
+"prop:holder": [
+"a-4",
+"prop-holder"
+],
+"prop:spectral-radius": [
+"a-4",
+"prop-spectral-radius"
+],
+"eq:rho-le-sigma": [
+"a-4",
+"eq-rho-le-sigma"
+],
+"sec:#A.5": [
+"a-5",
+"top"
+],
+"sec:app-linalg-cond": [
+"a-5",
+"top"
+],
+"prop:cond-amplify": [
+"a-5",
+"prop-cond-amplify"
+],
+"sec:#A.6": [
+"a-6",
+"top"
+],
+"sec:app-linalg-identities": [
+"a-6",
+"top"
+],
+"prop:woodbury": [
+"a-6",
+"prop-woodbury"
+],
+"prop:schur": [
+"a-6",
+"prop-schur"
+],
+"prop:kron": [
+"a-6",
+"prop-kron"
+],
+"sec:#A.7": [
+"a-7",
+"top"
+],
+"sec:app-linalg-proj": [
+"a-7",
+"top"
+],
+"prop:ridge-shrink": [
+"a-7",
+"prop-ridge-shrink"
+]
+}

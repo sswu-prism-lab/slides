@@ -1,0 +1,74 @@
+{
+  "chapter": 107,
+  "kind": "apx",
+  "label": "Appendix G",
+  "part": null,
+  "slug": "apx-g",
+  "title": "Reproducibility Casebook",
+  "sections": [
+    {
+      "num": "G.1",
+      "title": "The List of Thirteen",
+      "link": "/en/dlbook/apx-g/g-1"
+    },
+    {
+      "num": "G.2",
+      "title": "The Eight-Item Reproducibility Checklist",
+      "link": "/en/dlbook/apx-g/g-2"
+    },
+    {
+      "num": "G.3",
+      "title": "Records of the Thirteen Cases",
+      "link": "/en/dlbook/apx-g/g-3"
+    },
+    {
+      "num": "G.4",
+      "title": "Correspondence Between Cases and Checklist Items",
+      "link": "/en/dlbook/apx-g/g-4"
+    },
+    {
+      "num": "G.5",
+      "title": "What the Distribution of Types Says",
+      "link": "/en/dlbook/apx-g/g-5"
+    },
+    {
+      "num": "G.6",
+      "title": "The Structure Shared by the Thirteen",
+      "link": "/en/dlbook/apx-g/g-6"
+    },
+    {
+      "num": "G.7",
+      "title": "Distinguishing “It Was Wrong” from “Its Scope Was Narrow”",
+      "link": "/en/dlbook/apx-g/g-7"
+    },
+    {
+      "num": "G.8",
+      "title": "This List Is a Lower Bound",
+      "link": "/en/dlbook/apx-g/g-8"
+    },
+    {
+      "num": "G.9",
+      "title": "How to Use This Appendix",
+      "link": "/en/dlbook/apx-g/g-9"
+    }
+  ],
+  "stats": {
+    "cite": 42,
+    "env:kaobox": 3,
+    "env:table": 6,
+    "env:tabular": 6,
+    "inline_math": 47,
+    "section": 9,
+    "subsection": 13,
+    "table": 6,
+    "xref": 72,
+    "xref_in_math": 0,
+    "xref_other_chapter": 60
+  },
+  "dropped_layout_commands": {
+    "centering": 6,
+    "setlength": 6,
+    "small": 6
+  },
+  "inferred_numbers": {}
+}

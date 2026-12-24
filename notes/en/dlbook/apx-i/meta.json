@@ -1,0 +1,88 @@
+{
+  "chapter": 109,
+  "kind": "apx",
+  "label": "Appendix I",
+  "part": null,
+  "slug": "apx-i",
+  "title": "Notation",
+  "sections": [
+    {
+      "num": "I.1",
+      "title": "The Two Things This Appendix Does",
+      "link": "/en/dlbook/apx-i/i-1"
+    },
+    {
+      "num": "I.2",
+      "title": "Seven Declarations",
+      "link": "/en/dlbook/apx-i/i-2"
+    },
+    {
+      "num": "I.3",
+      "title": "General Symbols",
+      "link": "/en/dlbook/apx-i/i-3"
+    },
+    {
+      "num": "I.4",
+      "title": "Typeface Conventions—What Is a Scalar and What Is a Matrix",
+      "link": "/en/dlbook/apx-i/i-4"
+    },
+    {
+      "num": "I.5",
+      "title": "Random Variables and Realized Values",
+      "link": "/en/dlbook/apx-i/i-5"
+    },
+    {
+      "num": "I.6",
+      "title": "Notation for Sets, Spaces, and the Learning Problem",
+      "link": "/en/dlbook/apx-i/i-6"
+    },
+    {
+      "num": "I.7",
+      "title": "Index Conventions",
+      "link": "/en/dlbook/apx-i/i-7"
+    },
+    {
+      "num": "I.8",
+      "title": "Asymptotic Notation",
+      "link": "/en/dlbook/apx-i/i-8"
+    },
+    {
+      "num": "I.9",
+      "title": "Operators and Functions",
+      "link": "/en/dlbook/apx-i/i-9"
+    },
+    {
+      "num": "I.10",
+      "title": "Colliding Symbols",
+      "link": "/en/dlbook/apx-i/i-10"
+    },
+    {
+      "num": "I.11",
+      "title": "Correspondence with the Literature",
+      "link": "/en/dlbook/apx-i/i-11"
+    }
+  ],
+  "stats": {
+    "autolink": 18,
+    "env:enumerate": 3,
+    "env:longtable": 1,
+    "env:remark": 5,
+    "env:table": 10,
+    "env:tabular": 10,
+    "inline_math": 384,
+    "secmark": 1,
+    "section": 11,
+    "table": 11,
+    "xref": 99,
+    "xref_in_math": 0,
+    "xref_other_chapter": 118
+  },
+  "dropped_layout_commands": {
+    "centering": 14,
+    "clearpage": 3,
+    "pagelayout": 2,
+    "phantom": 5,
+    "small": 3
+  },
+  "inferred_numbers": {}
+}

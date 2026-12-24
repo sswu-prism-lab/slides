@@ -254,15 +254,19 @@ jobs:
           cp -r notes/.vitepress/dist/. dist/notes/
 
       # ---- 『딥러닝의 이론적 배경』 책 전체 PDF ----
-      # PDF 는 책 전체 한 파일(약 47MB)만 두며, main 에 넣지 않고 dlbook-book-pdf 브랜치(이력 분리)에 둡니다.
-      # 그 브랜치의 DLBook.pdf 를 dist/notes/dlbook/pdf/ 로 복사합니다 (웹판의 "책 전체 PDF 내려받기"가 가리키는 곳).
+      # PDF 는 판마다 책 전체 한 파일(한국어판 DLBook.pdf, 영문판 DLBook-en.pdf)만 두며, main 에 넣지 않고 dlbook-book-pdf 브랜치(이력 분리)에 둡니다.
+      # 그 브랜치의 DLBook.pdf 를 dist/notes/dlbook/pdf/ 로, DLBook-en.pdf 를 dist/notes/en/dlbook/pdf/ 로 복사합니다
+      # (웹판의 "책 전체 PDF 내려받기"가 가리키는 곳).
       # 브랜치가 없거나 가져오지 못해도 배포는 계속합니다 (그 경우 PDF 링크만 404).
       - name: Fetch DLBook PDF (dlbook-book-pdf branch)
         run: |
           mkdir -p dist/notes/dlbook/pdf
           if git fetch --depth=1 origin dlbook-book-pdf; then
             git archive FETCH_HEAD DLBook.pdf | tar -x -C dist/notes/dlbook/pdf
-            ls -la dist/notes/dlbook/pdf
+            mkdir -p dist/notes/en/dlbook/pdf
+            git archive FETCH_HEAD DLBook-en.pdf | tar -x -C dist/notes/en/dlbook/pdf \
+              || echo "::warning::브랜치에 DLBook-en.pdf 가 없습니다. 영문판 PDF 없이 배포합니다."
+            ls -la dist/notes/dlbook/pdf dist/notes/en/dlbook/pdf
           else
             echo "::warning::dlbook-book-pdf 브랜치를 가져오지 못했습니다. 책 PDF 없이 배포합니다."
           fi

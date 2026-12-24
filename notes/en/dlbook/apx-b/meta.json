@@ -1,0 +1,80 @@
+{
+  "chapter": 102,
+  "kind": "apx",
+  "label": "Appendix B",
+  "part": null,
+  "slug": "apx-b",
+  "title": "Probability and Information Theory",
+  "sections": [
+    {
+      "num": "B.1",
+      "title": "Measure",
+      "link": "/en/dlbook/apx-b/b-1"
+    },
+    {
+      "num": "B.2",
+      "title": "Expectation",
+      "link": "/en/dlbook/apx-b/b-2"
+    },
+    {
+      "num": "B.3",
+      "title": "Common Distributions and the Exponential Family",
+      "link": "/en/dlbook/apx-b/b-3"
+    },
+    {
+      "num": "B.4",
+      "title": "The Multivariate Gaussian",
+      "link": "/en/dlbook/apx-b/b-4"
+    },
+    {
+      "num": "B.5",
+      "title": "Entropy and Mutual Information",
+      "link": "/en/dlbook/apx-b/b-5"
+    },
+    {
+      "num": "B.6",
+      "title": "Divergences",
+      "link": "/en/dlbook/apx-b/b-6"
+    },
+    {
+      "num": "B.7",
+      "title": "Modes of Convergence and Limit Theorems",
+      "link": "/en/dlbook/apx-b/b-7"
+    },
+    {
+      "num": "B.8",
+      "title": "Monte Carlo Estimation",
+      "link": "/en/dlbook/apx-b/b-8"
+    }
+  ],
+  "stats": {
+    "autolink": 3,
+    "display_math": 5,
+    "display_math_numbered": 9,
+    "env:align": 2,
+    "env:definition": 16,
+    "env:equation": 5,
+    "env:equation*": 5,
+    "env:itemize": 1,
+    "env:lemma": 1,
+    "env:proof": 18,
+    "env:proposition": 7,
+    "env:remark": 14,
+    "env:table": 2,
+    "env:tabular": 2,
+    "env:theorem": 10,
+    "env_numbered_multiline": 2,
+    "index": 39,
+    "inline_math": 303,
+    "section": 8,
+    "table": 2,
+    "xref": 58,
+    "xref_in_math": 0,
+    "xref_other_chapter": 43
+  },
+  "dropped_layout_commands": {
+    "centering": 2,
+    "footnotesize": 1
+  },
+  "inferred_numbers": {}
+}
