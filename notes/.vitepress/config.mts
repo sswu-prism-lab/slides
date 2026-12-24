@@ -46,7 +46,19 @@ function packDlbookMath(html: string): string {
   )
 }
 
+// 배포할 때는 사이트를 세 부분으로 나누어 따로 빌드한다 (scripts/build-notes.mjs). 책 두 판을 포함한
+// 1,600여 쪽을 한 번에 빌드하면 12 GB 힙으로도 모자라기 때문이다. NOTES_PART 가 없으면(개발 서버 등) 전부 다룬다.
+// 부분 사이의 이동은 theme/parts.ts 가 쪽을 새로 불러오게 한다.
+const PART_EXCLUDE: Record<string, string[]> = {
+  notes: ['dlbook/**', 'en/**'],
+  dlbook: ['index.md', '*-2027/**', 'en/**'],
+  'dlbook-en': ['index.md', '*-2027/**', 'dlbook/**'],
+}
+const part = process.env.NOTES_PART
+if (part && !PART_EXCLUDE[part]) throw new Error(`NOTES_PART: ${part}`)
+
 export default defineConfig({
+  ...(part ? { srcExclude: PART_EXCLUDE[part], outDir: `./.vitepress/dist-${part}`, cacheDir: `./.vitepress/cache-${part}` } : {}),
   title: 'PRISM Lab Lecture Notes',
   description: 'Advanced Machine Learning — lecture notes and worked problem sets',
   lang: 'ko-KR',
