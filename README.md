@@ -64,7 +64,7 @@ npm run dev:aml-lec1
 
 ```bash
 npm run notes:dev      # 미리 보기
-npm run notes:build    # 빌드 (결과: notes/.vitepress/dist)
+npm run notes:build    # 빌드 (강의노트·책 두 판을 따로 빌드해 notes/.vitepress/dist 로 합침)
 ```
 
 - 새 쪽은 `notes/<과목>/` 아래에 마크다운으로 추가하고, `notes/.vitepress/config.mts` 의 사이드바에 등록합니다.

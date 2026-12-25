@@ -193,7 +193,7 @@
     "dev:tbdl-g5": "slidev courses/theoretical-background-of-deep-learning-2027/module-g-5/slides.md --open",
     "dev:tbdl-g6": "slidev courses/theoretical-background-of-deep-learning-2027/module-g-6/slides.md --open",
     "notes:dev": "vitepress dev notes",
-    "notes:build": "vitepress build notes",
+    "notes:build": "node scripts/build-notes.mjs",
     "build": "slidev build",
     "export": "slidev export"
   },

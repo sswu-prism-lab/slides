@@ -344,12 +344,12 @@ import { withBase } from 'vitepress'
 <ul class="dl-index-list">
 <li>
 
-[$L$-평활](./3-1.md#idx-7)
+[$\mu$-강볼록](./3-2.md#idx-9)
 
 </li>
 <li>
 
-[$\mu$-강볼록](./3-2.md#idx-9)
+[$L$-평활](./3-1.md#idx-7)
 
 </li>
 <li>

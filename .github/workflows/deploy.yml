@@ -241,15 +241,13 @@ jobs:
       # Slidev 덱과 별개로 notes/ 아래 VitePress 사이트를 빌드하여 dist/notes/ 로 복사합니다.
       # 최종 URL: https://<user>.github.io/slides/notes/
       - name: Build lecture notes (VitePress)
-        # 노트가 늘어나면서 빌드가 Node의 기본 힙 한도를 넘습니다 (JavaScript heap out of memory).
-        # 『딥러닝의 이론적 배경』 57개 장이 모두 올라온 뒤(1,100여 쪽) 8GB 한도에서 힙이 가득 차 실패했으므로
-        # 12GB로 올립니다 (GitHub 공개 저장소 러너의 메모리는 16GB). 쪽이 더 늘어 다시 실패하면
-        # 한도를 더 올릴 여유가 거의 없으니, 책을 따로 빌드하거나 쪽당 메모리를 줄여야 합니다.
+        # 책 두 판까지 1,600여 쪽을 한 번에 빌드하면 12GB 힙으로도 모자랍니다 (JavaScript heap out of memory).
+        # 그래서 강의노트·책 한국어판·책 영문판을 차례로 따로 빌드해 합칩니다 (scripts/build-notes.mjs).
         env:
           NODE_OPTIONS: --max-old-space-size=12288
         run: |
           set -e
-          npx vitepress build notes
+          node scripts/build-notes.mjs
           mkdir -p dist/notes
           cp -r notes/.vitepress/dist/. dist/notes/
 

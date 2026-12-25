@@ -6,7 +6,9 @@ dist
 .remote-assets
 components.d.ts
 notes/.vitepress/dist
+notes/.vitepress/dist-*
 notes/.vitepress/cache
+notes/.vitepress/cache-*
 _*.tar.gz
 _to_delete/
 .deck-cache

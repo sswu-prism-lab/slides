@@ -52,9 +52,9 @@ PDF 는 판마다 책 전체 한 파일(한국어판 `DLBook.pdf`, 영문판 `DL
 
 ### 통합본 조판
 
-원고의 `./build.sh all` 은 첫 pdflatex 가 0 이 아닌 값으로 끝나면 멈추는데, 원고에는 여백 항목을 흘려보내려고
-`\clearpage` 앞에 둔 빈 `\marginpar` 때문에 `Float(s) lost` 오류가 12건 나서 늘 첫 패스에서 멈춘다. 그러면 biber 가
-돌지 않아 인용이 키 그대로 찍히고 목차도 빠진다. 아래처럼 단계를 직접 이어 돌린다 (2026-12 기준 패스 하나에 15–18분).
+아래처럼 단계를 직접 이어 돌린다 (2026-12 기준 패스 하나에 15–25분). 전에는 표·알고리즘 안의 `\sidecite` 가
+`Float(s) lost` 오류를 12건 남겨 `./build.sh all` 이 첫 패스에서 멈췄으나, 2026-12-25 원고부터 이 오류는 없다.
+여백 인용의 자리는 앞 패스의 기록을 읽어 정해지므로 쪽수가 멎은 뒤에도 한 번 더 돌린다.
 
 ```bash
 # Ubuntu 24.04: apt-get install texlive-lang-korean texlive-lang-cjk biber texlive-bibtex-extra texlive-latex-extra \

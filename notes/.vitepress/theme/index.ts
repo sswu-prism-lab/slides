@@ -6,6 +6,7 @@ import CppRunner from './CppRunner.vue'
 import PdfButton from './PdfButton.vue'
 // 『딥러닝의 이론적 배경』 한↔영 전환 링크 (영문판 쪽이 있을 때만 보인다).
 import DlbookLangSwitch from './DlbookLangSwitch.vue'
+import { reloadAcrossParts } from './parts'
 import './custom.css'
 // 『딥러닝의 이론적 배경』 웹판 (notes/dlbook/) 전용 스타일.
 import './dlbook.css'
@@ -47,7 +48,9 @@ export default {
       'doc-before': () => h(DlbookLangSwitch),
     })
   },
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
+    // 따로 빌드한 부분(강의노트·책 한국어판·책 영문판) 사이의 이동은 쪽을 새로 불러온다.
+    reloadAcrossParts(router)
     // Reuse the same interactive Python runner used in the Slidev decks.
     app.component('PyRunner', PyRunner)
     // C++ 실습 러너 (원격 컴파일 API, 자료구조 노트용).
