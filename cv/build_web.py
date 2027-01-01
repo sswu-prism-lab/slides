@@ -143,7 +143,7 @@ footer a:hover{{text-decoration:underline;}}
 {chr(10).join(body)}
 </div></div>
 <footer>
-  <a href="https://sites.google.com/sungshin.ac.kr/prism" target="_blank" rel="noopener">← PRISM Lab Home</a>
+  <a href="https://sswu-prism-lab.github.io/" target="_blank" rel="noopener">← PRISM Lab Home</a>
   <a href="/slides/">Prof. Ko's Lectures</a>
   <a href="https://sswu-prism-lab.github.io/teaching/" target="_blank" rel="noopener">Teaching</a>
 </footer>

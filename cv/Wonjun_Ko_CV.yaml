@@ -6,7 +6,7 @@ cv:
   location: Seoul, Republic of Korea
   email: wjko@sungshin.ac.kr
   phone: +82-2-920-7191
-  website: https://sites.google.com/sungshin.ac.kr/prism
+  website: https://sswu-prism-lab.github.io/
   social_networks:
   - network: LinkedIn
     username: wonjun-ko-30475a19a
@@ -45,7 +45,7 @@ cv:
       - Service-specialized generative language models for biomedical applications
     - name: Deep Learning Algorithms and Neural Network Structures for Biomedical Data Analysis
       highlights:
-      - Optimization algorithms based on reinforcement learning (J7, J8), semi-supervised (C11), unsupervised (J6), and self-supervised learning (J1, J2, C3)
+      - Optimization algorithms based on reinforcement learning (J7, J11), semi-supervised (J6, C11), unsupervised (C2), and self-supervised learning (J1, J2, C3)
       - Novel deep architectures for spectro-spatio-temporal feature representation (J12, C7, C9, C12)
       - Neurodegenerative disease-related brain region discovery via graph neural networks (J11)
       - Bayesian- and topology-grounded machine/deep learning methods (J3)
@@ -53,22 +53,26 @@ cv:
       highlights:
       - Neuroimaging-genetic data association mining via deep generative-discriminative learning (C1, C6, J5)
       - 'Deep learning for industrial problems: synthetic device image generation, yield prediction, and job scheduling'
+    - name: Systems Science for Brain and Disease Modeling
+      highlights:
+      - 'Digital brain twins: personalized computational brain models that integrate neuroimaging, EEG, and genomic data to simulate disease progression and treatment response'
+      - 'Disease ontologies: structured knowledge representations that link genes, brain regions, phenotypes, and diagnoses to support interpretable, knowledge-guided AI'
     Publications - International Journals:
     - '(J1) **W. Ko**, J. Choe, and J. Kang, "SLEEP-SAFE: Self-supervised Learning for Estimating Electroencephalogram Patterns with Structural Analysis of Fatigue Evidence," *IEEE Access*, vol. 13, pp. 35805-35817, 2025. (JCR-IF 3.400; CS-Information Systems 87/250) [link](https://ieeexplore.ieee.org/abstract/document/10902181)'
     - (J2) **W. Ko**, S. Jeong, S.-K. Song, and H.-I. Suk, "EEG-Oriented Self-Supervised Learning with Triple Information Pathways Network," *IEEE Trans. Cybernetics*, vol. 54, no. 11, pp. 6495-6508, 2024. (JCR-IF 11.800; CS-Cybernetics 1/24) [link](https://ieeexplore.ieee.org/abstract/document/10588965)
-    - (J3) S. Jeong, **W. Ko**, A. W. Mulyadi, and H.-I. Suk, "Deep Efficient Continuous Manifold Learning for Time Series Modeling," *IEEE Trans. Pattern Analysis and Machine Intelligence*, vol. 46, no. 1, pp. 171-184, 2023. (JCR-IF 23.600; CS-Artificial Intelligence 2/145) [link](https://ieeexplore.ieee.org/abstract/document/10266751)
-    - '(J4) J. Phyo, **W. Ko**, E. Jeon, and H.-I. Suk, "TransSleep: Transitioning-aware Attention-based Deep Neural Network for Sleep Staging," *IEEE Trans. Cybernetics*, vol. 53, no. 9, pp. 4500-4510, 2023. (JCR-IF 19.118; Automation & Control Systems 1/65) [link](https://ieeexplore.ieee.org/document/9877908)'
+    - (J3) S. Jeong, **W. Ko**, A. W. Mulyadi, and H.-I. Suk, "Deep Efficient Continuous Manifold Learning for Time Series Modeling," *IEEE Trans. Pattern Analysis and Machine Intelligence*, vol. 46, no. 1, pp. 171-184, 2024. (JCR-IF 23.600; CS-Artificial Intelligence 2/145) [link](https://ieeexplore.ieee.org/abstract/document/10266751)
+    - '(J4) J. Phyo, **W. Ko**, E. Jeon, and H.-I. Suk, "TransSleep: Transitioning-aware Attention-based Deep Neural Network for Sleep Staging," *IEEE Trans. Cybernetics*, vol. 53, no. 7, pp. 4500-4510, 2023. (JCR-IF 19.118; Automation & Control Systems 1/65) [link](https://ieeexplore.ieee.org/document/9877908)'
     - (J5) **W. Ko**, W. Jung, E. Jeon, and H.-I. Suk, "A Deep Generative-Discriminative Learning for Multi-modal Representation in Imaging Genetics," *IEEE Trans. Medical Imaging*, vol. 41, no. 9, pp. 2348-2359, 2022. (JCR-IF 11.037; Radiology, Nuclear Medicine & Medical Imaging 5/136) [link](https://ieeexplore.ieee.org/document/9743914)
-    - (J6) **W. Ko**, E. Jeon, J. S. Yoon, and H.-I. Suk, "Semi-Supervised Generative and Discriminative Adversarial Learning for Motor Imagery-based Brain-Computer Interface," *Scientific Reports*, vol. 12, no. 1, pp. 1-14, 2022. (JCR-IF 4.997; Multidisciplinary Sciences 19/74) [link](https://www.nature.com/articles/s41598-022-08490-9)
-    - (J7) **W. Ko**, E. Jeon, and H.-I. Suk, "A Novel RL-assisted Deep Learning Framework for Task-informative Signals Selection and Classification for Spontaneous BCIs," *IEEE Trans. Industrial Informatics*, vol. 18, pp. 1873-1882, 2022. (JCR-IF 11.648; CS-Interdisciplinary Applications 4/112) [link](https://ieeexplore.ieee.org/abstract/document/9293035)
+    - (J6) **W. Ko**, E. Jeon, J. S. Yoon, and H.-I. Suk, "Semi-Supervised Generative and Discriminative Adversarial Learning for Motor Imagery-based Brain-Computer Interface," *Scientific Reports*, vol. 12, no. 1, p. 4587, 2022. (JCR-IF 4.997; Multidisciplinary Sciences 19/74) [link](https://www.nature.com/articles/s41598-022-08490-9)
+    - (J7) **W. Ko**, E. Jeon, and H.-I. Suk, "A Novel RL-assisted Deep Learning Framework for Task-informative Signals Selection and Classification for Spontaneous BCIs," *IEEE Trans. Industrial Informatics*, vol. 18, no. 3, pp. 1873-1882, 2022. (JCR-IF 11.648; CS-Interdisciplinary Applications 4/112) [link](https://ieeexplore.ieee.org/abstract/document/9293035)
     - (J8) E. Jeon, **W. Ko**, J. S. Yoon, and H.-I. Suk, "Mutual Information-driven Subject-invariant and Class-relevant Deep Representation Learning in BCI," *IEEE Trans. Neural Networks and Learning Systems*, vol. 34, no. 2, pp. 739-749, 2023. (JCR-IF 14.255; CS-Theory & Methods 4/110) [link](https://ieeexplore.ieee.org/document/9508768)
-    - (J9) **W. Ko**†, E. Jeon†, S. Jeong, J. Phyo, and H.-I. Suk (†equal contribution), "A Survey on Deep Learning-based Short/Zero-calibration Approaches for EEG-based Brain-Computer Interfaces," *Frontiers in Human Neuroscience*, vol. 15, p. 258, 2021. (JCR-IF 3.473; Psychology 29/80) [link](https://www.frontiersin.org/articles/10.3389/fnhum.2021.643386/full)
+    - (J9) **W. Ko**†, E. Jeon†, S. Jeong, J. Phyo, and H.-I. Suk (†equal contribution), "A Survey on Deep Learning-based Short/Zero-calibration Approaches for EEG-based Brain-Computer Interfaces," *Frontiers in Human Neuroscience*, vol. 15, p. 643386, 2021. (JCR-IF 3.473; Psychology 29/80) [link](https://www.frontiersin.org/articles/10.3389/fnhum.2021.643386/full)
     - (J10) B.-K. Min, H.-S. Kim, **W. Ko**, M.-H. Ahn, H.-I. Suk, D. Pantazis, and R. T. Knight, "Electrophysiological Decoding of Spatial and Color Processing in Human Prefrontal Cortex," *NeuroImage*, vol. 237, p. 118165, 2021. (JCR-IF 7.400; Neuroimaging 2/14) [link](https://www.sciencedirect.com/science/article/pii/S1053811921004420?via%3Dihub)
     - (J11) J. Lee†, **W. Ko**†, E. Kang, and H.-I. Suk (†equal contribution), "A Unified Framework for Personalized Regions Selection and Functional Relation Modeling for Early MCI Identification," *NeuroImage*, vol. 236, p. 118048, 2021. (JCR-IF 7.400; Neuroimaging 2/14) [link](https://www.sciencedirect.com/science/article/pii/S1053811921003256)
     - (J12) **W. Ko**, E. Jeon, S. Jeong, and H.-I. Suk, "Multi-Scale Neural Network for EEG Representation Learning in BCI," *IEEE Computational Intelligence Magazine*, vol. 16, pp. 31-45, 2021. (JCR-IF 9.809; CS-Artificial Intelligence 15/145) [link](https://ieeexplore.ieee.org/abstract/document/9403717)
     Publications - International Conferences:
     - (C1) C. Park†, M. Cho†, Y. Kim, W. Jung, and **W. Ko** (†equal contribution), "A Novel Self-Supervised Deep Learning Framework for Pattern Recognition of Neurodegenerative Disease via Graph-based Phenotype-Genotype Relation Modeling," in *Proc. ACM/SIGAPP Symposium on Applied Computing (SAC)*, 2026, pp. 219-221. (Acceptance rate 23.4%) [link](https://dl.acm.org/doi/abs/10.1145/3748522.3779733)
-    - (C2) Y. Kang, C. Park, Y. Kim, and **W. Ko**, "Unsupervised Latent Context Representation of Electroencephalography for Label-Efficient Sleep Apnea Screening," in *Proc. International Conference on Pattern Recognition (ICPR)*, 2026, Accepted. (Acceptance rate 49.6%)
+    - (C2) Y. Kang, C. Park, Y. Kim, and **W. Ko**, "Unsupervised Latent Context Representation of Electroencephalography for Label-Efficient Sleep Apnea Screening," in *Proc. International Conference on Pattern Recognition (ICPR)*, 2026. (Acceptance rate 49.6%) [link](https://link.springer.com/chapter/10.1007/978-3-032-31404-8_19)
     - (C3) **W. Ko** and H.-I. Suk, "EEG-Oriented Self-Supervised Learning and Cluster-Aware Adaptation," in *Proc. ACM Int. Conf. Information and Knowledge Management (CIKM)*, 2022, pp. 4143-4147. (Acceptance rate 27.51%) [link](https://dl.acm.org/doi/abs/10.1145/3511808.3557589)
     - (C4) J. Phyo, **W. Ko**, E. Jeon, and H.-I. Suk, "Enhancing Contextual Encoding with Stage-Confusion and Stage-Transition Estimation for EEG-based Sleep Staging," in *Proc. IEEE Int. Conf. Acoustics, Speech and Signal Processing (ICASSP)*, 2022, pp. 1301-1305. (Acceptance rate 45%) [link](https://ieeexplore.ieee.org/abstract/document/9746353)
     - (C5) S. Jeong, **W. Ko**, A. W. Mulyadi, and H.-I. Suk, "Continuous Riemannian Geometric Learning for Sleep Staging Classification," in *Proc. Int. Winter Conf. Brain-Computer Interface (BCI)*, 2022, pp. 1-2. [link](https://ieeexplore.ieee.org/abstract/document/9734855)
@@ -79,25 +83,49 @@ cv:
     - (C10) E. Jeon, **W. Ko**, and H.-I. Suk, "Domain Adaptation with Source Selection for Motor-Imagery based BCI," in *Proc. Int. Winter Conf. Brain-Computer Interface (BCI)*, 2019, pp. 1-4. [link](https://ieeexplore.ieee.org/abstract/document/8737340)
     - (C11) **W. Ko**, E. Jeon, J. Lee, and H.-I. Suk, "Semi-Supervised Deep Adversarial Learning for Brain-Computer Interface," in *Proc. Int. Winter Conf. Brain-Computer Interface (BCI)*, 2019, pp. 1-4. [link](https://ieeexplore.ieee.org/abstract/document/8737345)
     - (C12) **W. Ko**, J. S. Yoon, E. Kang, E. Jun, J.-S. Choi, and H.-I. Suk, "Deep Recurrent Spatio-Temporal Neural Network for Motor Imagery based BCI," in *Proc. Int. Winter Conf. Brain-Computer Interface (BCI)*, 2018, pp. 1-3. [link](https://ieeexplore.ieee.org/document/8311535)
+    Publications - Domestic Papers:
+    - '(D1) 이지호, 김연지, **고원준**, "환자-유전자 이분 그래프 기반 베이지안 불확실성 추정을 이용한 뇌종양 변이 예측," *2026 한국컴퓨터종합학술대회 논문집 (KCC 2026)*, pp. 1973-1975. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929864)'
+    - '(D2) 정민규, 유지원, 안치현, **고원준**, 정원식, "알츠하이머병 진행 단계 분류를 위한 유전 및 뇌 영상 정보 기반의 양방향 교차 주의 멀티모달 학습 모델," *2026 한국컴퓨터종합학술대회 논문집 (KCC 2026)*, pp. 1985-1987. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929868)'
+    - '(D3) 정은혜, 이채영, **고원준**, "뇌 영역 간 고차 연결성을 반영한 하이퍼그래프 신경망 기반 조현병 분류 모델," *2026 한국컴퓨터종합학술대회 논문집 (KCC 2026)*, pp. 2314-2316. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929979)'
+    - '(D4) 조민서†, 박찬미†, 김연지†, **고원준** (†equal contribution), "자가지도학습을 통한 기계학습-기반 퇴행성 뇌질환 조기 진단 프레임워크 성능 향상," *2025 한국컴퓨터종합학술대회 논문집 (KCC 2025)*, pp. 2105-2107. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318761)'
+    - '(D5) 신희영, **고원준**, "주파수 분리 그래프 합성곱 신경망 기반 파킨슨병 진단," *2025 한국컴퓨터종합학술대회 논문집 (KCC 2025)*, pp. 2153-2155. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318777)'
+    - '(D6) 최정원†, 이채영†, **고원준** (†equal contribution), "데이터-중심적 사전 과제 기반 자가-지도 학습 알고리즘을 통한 파킨슨병 진단 딥러닝 모델의 성능 개선," *2025 한국컴퓨터종합학술대회 논문집 (KCC 2025)*, pp. 2159-2160. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318779)'
+    - '(D7) 이채원, 강종구, **고원준**, "EEG 기반 우울증 판별을 위한 CSP와 FBCSP 기법 성능 비교 연구," *2025 한국컴퓨터종합학술대회 논문집 (KCC 2025)*, pp. 2320-2322. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12318833)'
+    - '(D8) **고원준**, "딥 뉴럴 네트워크의 적절한 구조 및 자가-지도 학습 방법에 따른 뇌신호 데이터 표현 기술 분석 및 고찰," *한국전자통신학회 논문지 19, 1 (2024)*, pp. 137-142. [link](https://doi.org/10.13067/JKIECS.2024.19.1.137)'
+    - '(D9) 김준영, 김영은, **고원준**, "차량 인포테인먼트 아키텍처 분석 기반 향후 협력 지능형 교통 체계와 SDV 연동 방향성에 대한 고찰," *한국전자통신학회 논문지 19, 1 (2024)*, pp. 149-156. [link](https://doi.org/10.13067/JKIECS.2024.19.1.149)'
+    - '(D10) 전재현, **고원준**, 석흥일, "뇌전도 신호 자가-지도 표현 학습을 통한 발화 상상 BCI 성능 향상," *2022 한국컴퓨터종합학술대회 논문집 (KCC 2022)*, pp. 621-623. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11113419)'
+    - '(D11) 이지연, **고원준**, 강은송, 석흥일, "조기 경도인지장애 진단을 위한 뇌 영역간 지역적 관계 표현 학습," *2020 한국컴퓨터종합학술대회 논문집 (KCC 2020)*, pp. 575-577. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09874509)'
+    - '(D12) **고원준**, 석흥일, "강화학습 방식을 통한 의도-상관적 뇌신호 분석 및 인식 모델링," *2020 대한전자공학회 하계학술대회 논문집*, pp. 2142-2144. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10448414)'
+    - '(D13) **고원준**, 전은진, 석흥일, "조건부 적대적 생성 신경망을 이용한 동작 상상 기반 뇌-컴퓨터 인터페이스 성능 향상을 위한 뇌 신호 데이터 증대," *2018 한국컴퓨터종합학술대회 논문집 (KCC 2018)*, pp. 808-810. [link](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07503159)'
     Research Projects & Grants:
     - name: Development of a Unified Diagnostic Framework for Mental Disorder/Brain Disease through User-independent and Protocol-agnostic EEG Representation based on Interpretable Topological Deep Learning Techniques
       date: 2025 - 2028
       highlights:
       - National Research Foundation of Korea, Outstanding Young Scientist (~$400,000)
+    Patent Applications (Republic of Korea):
+    - '(P1) 교모세포종 병변 변화 예측 방법, filed 2026.05'
+    - '(P2) 중환자실 재실 기간 예측 방법, filed 2026.05'
+    - '(P3) 자가지도학습모델을 이용한 원발불명암 진단 방법, filed 2026.04'
+    - '(P4) 비지도 학습 기반 수면 무호흡 판별 방법, filed 2026.04'
+    - '(P5) 그래프 기반 표현형-유전형 관계 모델링을 이용한 자기지도 학습 기반 신경퇴행성 질환 패턴 인식 방법, filed 2025.12'
+    - '(P6) 다중채널 뇌전도 신호 기반 신경발달장애 진단 시스템, filed 2025.12'
+    - '(P7) 뇌전도 신호를 이용한 자기지도학습 기반 피로 상태 추정 학습 모델 구축 방법 및 이를 이용한 피로 상태 추정 장치, filed 2025.12'
     Teaching:
-    - '**Advanced Machine Learning** (LH002800) - Spring 2025. [Slides](https://sswu-prism-lab.github.io/slides/advanced-machine-learning-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/advanced-machine-learning-2027/)'
-    - '**Introduction to AI Convergence** (LH000100) - Spring 2025, Fall 2024'
-    - '**Mathematics for Artificial Intelligence** (LH002500) - Fall 2024. [Slides](https://sswu-prism-lab.github.io/slides/mathematics-for-artificial-intelligence-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/mathematics-for-artificial-intelligence-2027/)'
-    - '**Artificial Intelligence** (LZ001600) - Fall 2024, Spring 2024'
+    - '**Advanced Machine Learning** (LH002800) - Spring 2027, Spring 2025. [Slides](https://sswu-prism-lab.github.io/slides/advanced-machine-learning-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/advanced-machine-learning-2027/)'
+    - '**Introduction to AI Convergence** (LH000100) - Spring 2027, Spring 2025, Fall 2024. [Slides](https://sswu-prism-lab.github.io/slides/introduction-to-ai-convergence-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/introduction-to-ai-convergence-2027/)'
+    - '**Mathematics for Artificial Intelligence** (LH002500) - Fall 2025, Fall 2024. [Slides](https://sswu-prism-lab.github.io/slides/mathematics-for-artificial-intelligence-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/mathematics-for-artificial-intelligence-2027/)'
+    - '**Artificial Intelligence** (LZ001600) - Spring 2027, Fall 2024, Spring 2024. [Slides](https://sswu-prism-lab.github.io/slides/artificial-intelligence-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/artificial-intelligence-2027/)'
     - '**Data Structures** (LZ000500) - Spring 2024. [Slides](https://sswu-prism-lab.github.io/slides/data-structure-2027/) / [Notes & Exams](https://sswu-prism-lab.github.io/slides/notes/data-structure-2027/)'
-    - '**Data Structures and Applications** (LH000500) - Fall 2023'
-    - '**C++ Programming** (LZ000500) - Fall 2023. [Slides](https://sswu-prism-lab.github.io/slides/cpp-programming-2027/) / [Exams](https://sswu-prism-lab.github.io/slides/notes/cpp-programming-2027/)'
+    - '**Data Structures and Applications** (LH000500) - Fall 2023. [Slides](https://sswu-prism-lab.github.io/slides/data-structures-and-applications-2027/) / [Exam](https://sswu-prism-lab.github.io/slides/notes/data-structures-and-applications-2027/)'
+    - '**C++ Programming** (LZ000100) - Fall 2023. [Slides](https://sswu-prism-lab.github.io/slides/cpp-programming-2027/) / [Exams](https://sswu-prism-lab.github.io/slides/notes/cpp-programming-2027/)'
     Editorial & Review Service:
     - '**Editor** - Frontiers in Human Neuroscience'
-    - '**Reviewer** - IEEE Trans. Neural Networks and Learning Systems; IEEE Trans. Cybernetics; Biomedical Signal Processing and Control; Scientific Reports; Artificial Intelligence in Medicine; Asian Conf. on Pattern Recognition'
-    Advisory:
+    - '**Reviewer** - IEEE Trans. Medical Imaging; IEEE Trans. Cybernetics; IEEE Trans. Industrial Informatics; IEEE Trans. Neural Networks and Learning Systems; Biomedical Signal Processing and Control; Scientific Reports; Artificial Intelligence in Medicine; MICCAI; ICASSP; Asian Conf. on Pattern Recognition'
+    Advisory & Committee:
+    - 제4기 국가산학연협력위원회 위원, 교육부 (2026-2028)
     - 초거대 AI 확산 조성 사업(군 대상품 상태 검사 데이터), (주)에스지앤아이 (2024)
     Awards & Honors:
+    - Excellence Award, Korea Computer Congress (2026)
     - Sungshin Excellent Teaching Award, Sungshin Women's University (2024)
     - Korea University Achievement Award, Korea University (2022)
     - NAVER Ph.D. Fellowship (~$5,000), NAVER (2021)
@@ -109,6 +137,7 @@ cv:
     - Best Presentation Award, Korean Society for Human Brain Mapping (2019)
     - Best Paper Award, Korea Computer Congress (2018)
     Invited Talks & Seminars:
+    - Present and Future of Artificial Intelligence in Sports Medicine, Sports Medicine Symposium, Myongji Hospital (2025)
     - Design and Implementation of Deep Learning Models using PyTorch, Sungshin Women's University (2025, 2024)
     - Deep Representation Learning in EEG Analysis, Korean Society for EEG and Neurophysiology (2024)
     - Deep Representation Learning in Biomedicine, The Catholic University of Korea (2024)
