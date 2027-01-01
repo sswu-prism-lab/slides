@@ -53,6 +53,10 @@ cv:
       highlights:
       - Neuroimaging-genetic data association mining via deep generative-discriminative learning (C1, C6, J5)
       - 'Deep learning for industrial problems: synthetic device image generation, yield prediction, and job scheduling'
+    - name: Systems Science for Brain and Disease Modeling
+      highlights:
+      - 'Digital brain twins: personalized computational brain models that integrate neuroimaging, EEG, and genomic data to simulate disease progression and treatment response'
+      - 'Disease ontologies: structured knowledge representations that link genes, brain regions, phenotypes, and diagnoses to support interpretable, knowledge-guided AI'
     Publications - International Journals:
     - '(J1) **W. Ko**, J. Choe, and J. Kang, "SLEEP-SAFE: Self-supervised Learning for Estimating Electroencephalogram Patterns with Structural Analysis of Fatigue Evidence," *IEEE Access*, vol. 13, pp. 35805-35817, 2025. (JCR-IF 3.400; CS-Information Systems 87/250) [link](https://ieeexplore.ieee.org/abstract/document/10902181)'
     - (J2) **W. Ko**, S. Jeong, S.-K. Song, and H.-I. Suk, "EEG-Oriented Self-Supervised Learning with Triple Information Pathways Network," *IEEE Trans. Cybernetics*, vol. 54, no. 11, pp. 6495-6508, 2024. (JCR-IF 11.800; CS-Cybernetics 1/24) [link](https://ieeexplore.ieee.org/abstract/document/10588965)
